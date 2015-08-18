@@ -10,7 +10,7 @@ For more information see the [official website](http://keeper.lubiki.pl/html/dk_
 
 ## Installation of KeeperFX CCP
 
-You need an [official Dungeon Keeper version](## Supported DK releases) to install KeeperFX.
+You need an [official Dungeon Keeper version](# Supported DK releases) to install KeeperFX.
 
 Please note that there are two types of releases: complete
 version and patch. You need a complete version to play the game;
