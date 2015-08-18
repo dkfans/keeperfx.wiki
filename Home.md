@@ -10,8 +10,7 @@ For more information see the [official website](http://keeper.lubiki.pl/html/dk_
 
 ## Installation of KeeperFX CCP
 
-You need original Dungeon Keeper CD (or CD image) to perform
-complete installation.
+You need an [official Dungeon Keeper version](## Supported DK releases) to install KeeperFX.
 
 Please note that there are two types of releases: complete
 version and patch. You need a complete version to play the game;
@@ -39,7 +38,7 @@ For information about running the game executable directly,
 see [running KeeperFX section](## running KeeperFX). If something doesn't work,
 see the [troubleshooting section](troubleshooting).
 
-### Supported DK releases to install from:
+## Supported DK releases
 
 Here you can find a list of releases which you can use to get
 files required by KeeperFX:
@@ -47,7 +46,8 @@ files required by KeeperFX:
   * Dungeon Keeper, multilingual release
   * Dungeon Keeper Gold, english release
   * Dungeon Keeper Gold, multilingual release
-  * Dungeon Keeper from GOG.com (the CD image "game.gog")  
+  * Dungeon Keeper from GOG.com ([read more](http://www.gog.com/forum/dungeon_keeper_series/keeperfx_hires_dk1_latest_builds_and_install_instructions/page1)) 
+
 Remember that KeeperFX needs the original CD, or mounted
 CD image. The files installed on disk by original DK setup
 are not enough. Also, you must select the "keeper" folder from
