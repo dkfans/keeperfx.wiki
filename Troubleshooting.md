@@ -37,7 +37,7 @@ A: KeeperFX does not support serial cable, modem and IPX multiplayer. Use standa
 
 #### Q: I'm having problems with TCP/IP multiplayer. 
 
-A: See 'tcp_readme.txt' for more information about multiplayer. 
+A: See [tcp_readme.txt](https://github.com/dkfans/keeperfx/blob/master/keeperfx/docs/tcp_readme.txt) for more information about multiplayer. 
 
 
 #### Q: There are no special eye effects when I possess Beetle, Fly, Dragon, Tentacle etc.! 
