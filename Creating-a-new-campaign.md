@@ -24,8 +24,8 @@ You can create levels in any of the [editors](http://keeper.lubiki.pl/html/dk1_t
 * UnDED - A simple editor, not recommended  
 
 Then, you have to prepare scripts for the levels. Scripts are TXT files which store instructions
- regarding the behavior of the level and its players. Use the [Dungeon Keeper Script Commands
- Reference](http://keeper.lubiki.pl/dk1_docs/dk_scripting_ref.htm) and the [KeeperFX Addendum](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands) - these documents will be very helpful for creating the script.
+ regarding the behavior of the level and its players. There is [documentation](http://keeper.lubiki.pl/dk1_docs/) available on how to do this, especially the [Dungeon Keeper Script Commands
+ Reference](http://keeper.lubiki.pl/dk1_docs/dk_scripting_ref.htm) and the [KeeperFX Addendum](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands) will be very helpful for creating the script.
 
 There are also some helper tools for creating scripts - visit [keeper.lubiki.pl](http://keeper.lubiki.pl/index.php) for details.
 
