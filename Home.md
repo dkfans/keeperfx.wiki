@@ -95,4 +95,4 @@ a few hours of play it will have several hundreds megabytes.
 This is why you should use standard "keeperfx.exe" if you're
 not planning reporting any errors.
 
-Both versions will recognize all [command line options](https://github.com/dkfans/keeperfx/wiki/Command-Line-Options-for-KeeperFX).
+Both versions will recognize all [command line options](https://github.com/dkfans/keeperfx/wiki/Command-Line-Options).
