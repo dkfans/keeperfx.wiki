@@ -1,4 +1,4 @@
-# General Information on Keeper FX
+# General Information on KeeperFX
 
 KeeperFX is an extensive mod for Dungeon Keeper.
 
@@ -8,7 +8,7 @@ are also modified or remade.
 
 For more information see the [official website](http://keeper.lubiki.pl/html/dk_keeperfx.php) or visit [Keeper Klan Forum](https://keeperklan.com/).
 
-## Installation of KeeperFX CCP
+## Installation of KeeperFX
 
 You need an [official Dungeon Keeper version](https://github.com/dkfans/keeperfx/wiki#supported-dk-releases) to install KeeperFX.
 
@@ -19,7 +19,7 @@ overwriting some files from complete version with new ones.
 Even with complete version, you still need original Dungeon
 Keeper CD to prepare the game for playing.
 
-To install KeeperFX CCP, you have to unpack the archive to
+To install KeeperFX, you have to unpack the archive to
 your desired target location, and then run "launcher.exe".
 The Launcher utility will allow you to select source folder
 from which original DK files will be taken. To select the
@@ -42,9 +42,9 @@ see the [troubleshooting section](troubleshooting).
 
 Here you can find a list of releases which you can use to get
 files required by KeeperFX:
-  * Dungeon Keeper, english release
+  * Dungeon Keeper, English release
   * Dungeon Keeper, multilingual release
-  * Dungeon Keeper Gold, english release
+  * Dungeon Keeper Gold, English release
   * Dungeon Keeper Gold, multilingual release
   * Dungeon Keeper from GOG.com ([read more](http://www.gog.com/forum/dungeon_keeper_series/keeperfx_hires_dk1_latest_builds_and_install_instructions/page1)) 
 
@@ -77,7 +77,7 @@ Screen mode can be in a form `WIDTHxHEIGHTxBPP` which defines fullscreen mode, o
 There are two lines which define resolutions:  'FRONTEND_RES=' and 'INGAME_RES='  
 'FRONTEND_RES=' should have exactly 3 parameters and is used in the menu, while 'INGAME_RES=' can have 1-5 parameters, which define list of resolutions to switch between in the actual game. 
  
-If your preferred resolution is unstable try 640x400 or 640x480 instead
+If your preferred resolution is unstable try 640x400 or 640x480 instead.
 
 ## Running KeeperFX
 
