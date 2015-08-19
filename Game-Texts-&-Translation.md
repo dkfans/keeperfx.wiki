@@ -48,7 +48,7 @@ It is a good idea to do this to prevent duplication of effort (i.e. someone else
 
 You may have played a campaign, and noticed an error, or a poor translation, and want to fix it. You can do this quite easily.
 
-You will need [[POEdit]] (open-source translation tool) to do this.
+You will need [POedit](Game-Texts-&-Translation#poedit) (open-source translation tool) to do this.
 
 ### Getting the files and tools you need
 
@@ -56,7 +56,7 @@ Go to the [Language folder in KeeperFX source code tree](https://github.com/dkfa
 
 Then right-click on ‘save target as’, and download the file ‘text_xxx.po’ (where xxx is the language you wish to translate into). Also download the English template file, which is usually text_eng.pot
 
-Download [POEdit] from its [official site](http://www.poedit.net/download.php).
+Download [POedit](Game-Texts-&-Translation#poedit) from its [official site](http://www.poedit.net/download.php).
 
 ### Updating translation
 
@@ -80,7 +80,7 @@ These instructions assume that:
   * an English version of the campaign file is available
   * the target language is already a supported KeeperFX language (there are official campaign translations)
 
-You will need [[POEdit]] (open-source translation tool) to do this.
+You will need [POedit](Game-Texts-&-Translation#poedit) (open-source translation tool) to do this.
 
 ### Getting the files and tools you need
 
@@ -90,7 +90,7 @@ After the file is clicked, right-click on the ‘Raw’ button and download the 
 
 Similarly, download the .pot file for the campaign you wish to translate. If it is an official campaign within KeeperFX, go to the [Language folder in KeeperFX source](https://github.com/dkfans/keeperfx/tree/master/keeperfx/lang) again, and enter the folder of the campaign to download the right file. If it is a campaign which isn't shipped with KeeperFX, then you’ll need to have the English template (.pot file) from the author(s).
 
-Download [[POEdit]] from its [official site](http://www.poedit.net/download.php).
+Download [POedit](Game-Texts-&-Translation#poedit) from its [official site](http://www.poedit.net/download.php).
 
 ### Preparing initial translation
 
@@ -136,7 +136,7 @@ If you think some national characters won't be available in KeeperFX, you should
 
 While .po file have a great tool to create, update and edit them, the .pot files do not have such editor. The best way is to open them in your favorite text editor and make changes there.
 
-Remember to use simple text editor, which will not support text formatting, and will not break syntax of the .pot file. Notepad or [[MadEdit]] are both a good choice; don't use Ms Word.
+Remember to use simple text editor, which will not support text formatting, and will not break syntax of the .pot file. Notepad or [wxMEdit](Game-Texts-&-Translation#wxmedit) are both good choices; don't use Ms Word.
 
 ### Testing the results
 
@@ -204,7 +204,7 @@ On first use go to `File>preferences>editor` and uncheck ‘automatically compil
 
 ##### wxMEdit
 
-wxMEdit is opensource software for text file editing. Download it from [wxmedit.github.io](http://wxmedit.github.io/). This program is not required; alternative text editors may also be used. 
+wxMEdit is opensource software for text file editing. Download it from [wxmedit.github.io](http://wxmedit.github.io/). This program is not required, alternative text editors may also be used. 
 
 For KeeperFX, this program is used to:  
 * edit .pot English template files. These are the 'master' English files containing the in-game messages & information. There is usually a distinct file for each campaign. 
