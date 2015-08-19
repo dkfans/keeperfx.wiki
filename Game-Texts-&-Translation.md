@@ -134,9 +134,9 @@ If you think some national characters won't be available in KeeperFX, you should
 
 # Modifying English language template
 
-While .po file have a great tool to create, update and edit them, the .pot files do not have such editor. The best way is to open them in your favourite text editor and make changes there.
+While .po file have a great tool to create, update and edit them, the .pot files do not have such editor. The best way is to open them in your favorite text editor and make changes there.
 
-Remember to use simple text editor, which will not support text formatting, and will not break syntax of the .pot file. Notepad or MadEdit are both a good choice; don't use Ms Word.
+Remember to use simple text editor, which will not support text formatting, and will not break syntax of the .pot file. Notepad or [[MadEdit]] are both a good choice; don't use Ms Word.
 
 ### Testing the results
 
@@ -193,3 +193,19 @@ To convert .po or .pot file to .dat, get [KeeperFX tools](http://keeper.lubiki.p
 If you've made the .dat file which fixes existing one, just find it in the KeeperFX folders and replace with new version.
 
 If this is a new file, then you must enable it in a campaign .cfg file and place it into the same folder where other translations for this campaign are.
+
+## Useful software
+
+##### POEdit
+
+POEdit is used for generation of new .po files for new campaign translations, or for editing existing .po files. So use it when making translations. It is opensource software, get it from [poedit.net](https://poedit.net/).
+
+On first use go to `File>preferences>editor` and uncheck ‘automatically compile .mo file on save’ (these files are not needed).
+
+##### wxMEdit
+
+wxMEdit is opensource software for text file editing. Download it from [wxmedit.github.io](http://wxmedit.github.io/). This program is not required; alternative text editors may also be used. 
+
+For KeeperFX, this program is used to:  
+* edit .pot English template files. These are the 'master' English files containing the in-game messages & information. There is usually a distinct file for each campaign. 
+* generate new .pot English language templates (for a new campaign). This is best done by modifying a copy of gtext_eng.pot, the original campaign file.
