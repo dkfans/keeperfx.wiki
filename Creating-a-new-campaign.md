@@ -4,9 +4,9 @@ KeeperFX allows you not only adding your own custom-made levels, but also mergin
  a campaign and configuring levels to be played in certain order for the campaign.
  
 A campaign consists of the following elements:  
-* [Levels to be played](#Creating-levels)
-* [Land view images](#Creating-land-view)
-* [Mentor description voices](## Creating-mentor-description)
+* [Levels to be played](Creating-a-new-campaign#2-creating-levels)
+* [Land view images](Creating-a-new-campaign#3-creating-land-view)
+* [Mentor description voices](Creating-a-new-campaign#4-creating-mentor-description)
 * [Campaign configuration file](Creating-a-new-campaign#5-preparing-campaign-configuration-file)
 * [[Custom configuration files]] 
   
