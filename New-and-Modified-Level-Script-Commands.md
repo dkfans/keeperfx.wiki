@@ -1,8 +1,8 @@
 ## Introduction
 
-KeeperFX has new and updated 'level script commands'. To use the new commands include the [LEVEL_VERSION](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#level_version) in your script, or KeeperFX will interpret the level as a classic DK map.
+KeeperFX has new and updated 'level script commands'. To use the new commands include the [LEVEL_VERSION](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#level_version) command in your script, or KeeperFX will interpret the level as a classic DK map.
 
-This page can be treated as an addendum to the [script commands reference](http://keeper.lubiki.pl/dk1_docs/dk_scripting_ref.htm).
+This page can be treated as an addendum to the [Dungeon Keeper Script Commands Reference](http://keeper.lubiki.pl/dk1_docs/dk_scripting_ref.htm).
 
 ## Command list
 
@@ -69,10 +69,10 @@ Displays one of the text messages from language-specific strings banks in an Inf
   [a] - The number of the message, assigned to it in .po or .pot translation file.
 
   [place] - Location where the view should be centered if the player clicks on the "zoom to" icon on the Message Panel. It can now have the following values:
-  * _PLAYERx_ - zoom to player's dungeon heart
+  * PLAYERx - zoom to player's dungeon heart
   * positive integer - zoom to Action Point of given number
   * negative integer - zoom to Hero Gate of given number
-  * _ALL_PLAYERS_ - zoom button will be inactive
+  * ALL_PLAYERS - zoom button will be inactive
 
 ### DISPLAY_OBJECTIVE
 Displays one of the text messages from language-specific strings banks in an Objective Box. Each Objective Box replaces previous one, and cannot be removed from the messages list. It removes itself only after level is won or lost.
@@ -83,7 +83,7 @@ Displays one of the text messages from language-specific strings banks in an Obj
 
   [a] - The number of the message, assigned to it in .po or .pot translation file.
 
-  [place] - Location where the view should be centered if the player clicks on the "zoom to" icon on the Message Panel. It can have the same values as in `DISPLAY_INFORMATION` command above.
+  [place] - Location where the view should be centered if the player clicks on the "zoom to" icon on the Message Panel. It can have the same values as in [DISPLAY_INFORMATION](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#display_information) command above.
 
 ### DRAWFROM
   Is not a command itself but may replace a parameter of most other commands.
@@ -117,12 +117,12 @@ Displays one of the text messages from language-specific strings banks in an Obj
 
   The command shouldn't be used in multiplayer
   maps, as it will lead to synchronization problems.
-  Value represented by `DRAWFROM` is selected at start of a map,
+  Value represented by DRAWFROM is selected at start of a map,
   and never changes during the gameplay.
 
 ### IF
 
-  This is used to test the differences between two values (`[name]` and `[a]`). If those two values agree with the comparison, the script will continue. If the two values do not agree with the comparison, the script will find the next `ENDIF` and continue from there. New option values have been added to this command, and some original options were changed:
+  This is used to test the differences between two values ([name] and [a]). If those two values agree with the comparison, the script will continue. If the two values do not agree with the comparison, the script will find the next ENDIF and continue from there. New option values have been added to this command, and some original options were changed:
 
 ```
   IF(​[player],​[name]​[comparison]​[a])
@@ -233,7 +233,7 @@ PLAY_MESSAGE(PLAYER0,SPEECH,107)
 ```
 
 ### QUICK_INFORMATION
-Works like `DISPLAY_INFORMATION`, but instead of using a string from translations, allows to type it directly.
+Works like [DISPLAY_INFORMATION](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#display_information), but instead of using a string from translations, allows to type it directly.
 ```
   QUICK_INFORMATION(​[a],​["message"],[place])
 ```
@@ -247,11 +247,11 @@ Works like `DISPLAY_INFORMATION`, but instead of using a string from translation
   [place] - Location where the view should be centered if the player clicks on the "zoom to" icon on the Message Panel. It can have the same values as in DISPLAY_INFORMATION command.
 
 ### QUICK_OBJECTIVE
-Works like `DISPLAY_OBJECTIVE`, but instead of using a string from translations, allows to type it directly.
+Works like DISPLAY_OBJECTIVE, but instead of using a string from translations, allows to type it directly.
 ```
   QUICK_OBJECTIVE(​[a],​["message"],[place])
 ```
-Parameters have the same meaning as in `QUICK_INFORMATION` command.
+Parameters have the same meaning as in [QUICK_INFORMATION](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#quick_information) command.
 
 ### QUICK_INFORMATION_WITH_POS, QUICK_OBJECTIVE_WITH_POS
   Accepts additional XY coordinates of the zoom place.
@@ -297,7 +297,7 @@ SET_CREATURE_TENDENCIES(PLAYER2,FLEE,1)
 
 ### REVEAL_MAP_LOCATION
   Reveals square area of subtiles around given location.
-  Location meaning is identical to the one in `DISPLAY_OBJECTIVE`.
+  Location meaning is identical to the one in [DISPLAY_OBJECTIVE](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#display_objective).
   For example, to reveal Hero Gate no.1:
 ```
   REVEAL_MAP_LOCATION(PLAYER0,-1,11)
@@ -325,8 +325,8 @@ SET_CREATURE_TENDENCIES(PLAYER2,FLEE,1)
 ```
 
 ### RANDOM
-  The RANDOM() function of original DK has been replaced by `DRAWFROM`.
-  This command is currently unimplemented - use DRAWFROM instead.
+  The RANDOM() function of original DK has been replaced by DRAWFROM.
+  This command is currently unimplemented - use [DRAWFROM](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#drawfrom) instead.
 
   It is meant to be a function used in same way as DRAWFROM, but selecting
   value each time during gameplay instead of doing it once at start of the level.
