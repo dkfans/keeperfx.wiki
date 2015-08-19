@@ -35,7 +35,7 @@ also edit "keeperfx.cfg" by hand, using text editor.
 
 Press the correct button inside Launcher to start the game.
 For information about running the game executable directly,
-see [running KeeperFX section](## running KeeperFX). If something doesn't work,
+see [running KeeperFX section](#running KeeperFX). If something doesn't work,
 see the [troubleshooting section](troubleshooting).
 
 ## Supported DK releases
