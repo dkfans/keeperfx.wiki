@@ -13,7 +13,7 @@ This utility can be used to:
 
 #### List of required Dungeon Keeper files
 
-During installation with the Launcher the required files from the Keeper folder will be copied over to the KeeperFX game directory.
+During installation with the Launcher the required files from the Keeper folder will be copied over to the KeeperFX game directory.  
 Files included in the [GOG version](http://www.gog.com/en/gamecard/dungeon_keeper) can be used, but only those inside CD image file shipped with that version. The CD image with this release is called 'game.gog'. Rename it to 'DungeonKeeper.iso' and extract or mount it (with for example [WinCDEmu](http://wincdemu.sysprogs.org/)) to find the keeper folder and the required files inside.
 
 These are the required files:
