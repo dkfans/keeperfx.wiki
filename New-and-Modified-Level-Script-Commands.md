@@ -1,10 +1,10 @@
 ## Introduction
 
-Level script commands that have a new or different meaning in KeeperFX can be found here.
+KeeperFX has new and updated 'level script commands'. To use the new commands include the [LEVEL_VERSION](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#level_version) in your script, or KeeperFX will interpret the level as a classic DK map.
 
 This page can be treated as an addendum to the [script commands reference](http://keeper.lubiki.pl/dk1_docs/dk_scripting_ref.htm).
 
-## Details
+## Command list
 
 ### ADD_GOLD_TO_PLAYER
   Allows to add some off-map gold as a reward to a player.
@@ -50,11 +50,11 @@ BONUS_LEVEL_TIME(12000)
 ```
   where:
 
-  `[can be attracted]` - If set to 1, it is possible to attract
+  [can be attracted] - If set to 1, it is possible to attract
       the creature, either by rooms or by forced attraction.
       (so it works like 4th parameter in original command).
 
-  `[amount forced]` - Amount of creatures of that kind which
+  [amount forced] - Amount of creatures of that kind which
       can be force-attracted (attracted even if player doesn't
       have rooms required by that creature). Originally
       there was no possibility to skip attraction conditions.
@@ -66,13 +66,13 @@ Displays one of the text messages from language-specific strings banks in an Inf
 ```
   where:
 
-  `[a]` - The number of the message, assigned to it in .po or .pot translation file.
+  [a] - The number of the message, assigned to it in .po or .pot translation file.
 
-  `[place]` - Location where the view should be centered if the player clicks on the "zoom to" icon on the Message Panel. It can now have the following values:
-  * `PLAYERx` - zoom to player's dungeon heart
+  [place] - Location where the view should be centered if the player clicks on the "zoom to" icon on the Message Panel. It can now have the following values:
+  * _PLAYERx_ - zoom to player's dungeon heart
   * positive integer - zoom to Action Point of given number
   * negative integer - zoom to Hero Gate of given number
-  * `ALL_PLAYERS` - zoom button will be inactive
+  * _ALL_PLAYERS_ - zoom button will be inactive
 
 ### DISPLAY_OBJECTIVE
 Displays one of the text messages from language-specific strings banks in an Objective Box. Each Objective Box replaces previous one, and cannot be removed from the messages list. It removes itself only after level is won or lost.
@@ -81,9 +81,9 @@ Displays one of the text messages from language-specific strings banks in an Obj
 ```
   where:
 
-  `[a]` - The number of the message, assigned to it in .po or .pot translation file.
+  [a] - The number of the message, assigned to it in .po or .pot translation file.
 
-  `[place]` - Location where the view should be centered if the player clicks on the "zoom to" icon on the Message Panel. It can have the same values as in `DISPLAY_INFORMATION` command above.
+  [place] - Location where the view should be centered if the player clicks on the "zoom to" icon on the Message Panel. It can have the same values as in `DISPLAY_INFORMATION` command above.
 
 ### DRAWFROM
   Is not a command itself but may replace a parameter of most other commands.
@@ -129,7 +129,7 @@ Displays one of the text messages from language-specific strings banks in an Obj
 ```
   where:
 
-  `[name]` -  The name of a variable, timer, flag, creature, room, trap or door.
+  [name] -  The name of a variable, timer, flag, creature, room, trap or door.
   * Checking variable returns its value at the moment. Variables are:
 
 | *name* | *description* |
@@ -164,7 +164,7 @@ Displays one of the text messages from language-specific strings banks in an Obj
   * Checking trap or door availability returns amount of deployed traps and doors owned by that player.
   * Checking TIMERx or FLAGx returns its current value.
 
-  `[player]` - The player’s name, e.g. PLAYER1. if ALL_PLAYERS is used, then the condition has to be met for all of the players in order for the commands inside to be executed.
+  [player] - The player’s name, e.g. PLAYER1. if ALL_PLAYERS is used, then the condition has to be met for all of the players in order for the commands inside to be executed.
 
 ### IF_AVAILABLE
   Checks availability of an item for the player. New option values have been added to this command:
@@ -173,10 +173,10 @@ Displays one of the text messages from language-specific strings banks in an Obj
 ```
   where:
 
-  `[name]` -  The name of a creature, room, spell, trap or door.
+  [name] -  The name of a creature, room, spell, trap or door.
   * Checking creature availability returns how many creatures of that kind can come from portal to that player. The check includes creature pool, players creature limit and whether attraction criteria are met.
   * Checking room availability returns whether the room can be built by a player. Cost of the room is not considered.
-  * Checking spell availability returns whether the spell can be casted by a player. Cost of the spell is not considered.
+  * Checking spell availability returns whether the spell can be cast by a player. Cost of the spell is not considered.
   * Checking trap or door availability returns amount of traps and doors a player has stored, either in workshop or in off-map storage.
 
 ### IF_CONTROLS
@@ -186,7 +186,7 @@ Displays one of the text messages from language-specific strings banks in an Obj
 ```
   where:
 
-  `[name]` -  The name of a creature. Returns how many creatures of given kind the player owns, excluding these under enemy control (in custody). Also accepts TOTAL_CREATURES, TOTAL_DIGGERS, EVIL_CREATURES and GOOD_CREATURES.
+  [name] -  The name of a creature. Returns how many creatures of given kind the player owns, excluding these under enemy control (in custody). Also accepts TOTAL_CREATURES, TOTAL_DIGGERS, EVIL_CREATURES and GOOD_CREATURES.
 
 ### KILL_CREATURE
   Kills given amount of creatures based on given criteria.
@@ -196,11 +196,11 @@ Displays one of the text messages from language-specific strings banks in an Obj
 ```
   where:
 
-  `[player]` - The player who owns creatures to be affected.
+  [player] - The player who owns creatures to be affected.
 
-  `[creature]` - Creature model to be searched.
+  [creature] - Creature model to be searched.
 
-  `[criteria]` - Creature selection criteria.  
+  [criteria] - Creature selection criteria.  
   
 | *criterium* | *description* |  
 |:------- |:---------------- |  
@@ -216,7 +216,7 @@ Displays one of the text messages from language-specific strings banks in an Obj
 | NEAR_ENEMY_HEART | Creature close to enemy dungeon heart |  
 | ON_ENEMY_GROUND | Creature on enemy tile |  
 
-  `[count]` - Amount of creatures affected.
+  [count] - Amount of creatures affected.
 
 ### LEVEL_VERSION
   Lets the game know if the level was designed specially for
@@ -226,7 +226,7 @@ Displays one of the text messages from language-specific strings banks in an Obj
   behavior of commands which were modified.
 
 ### PLAY_MESSAGE
-  Allows to play any `SOUND` or `SPEECH` from the game. Messages can be found <a href="https://code.google.com/p/keeperfx/source/browse/trunk/keeperfx/lang/speech_eng.pot">here</a>.
+  Allows to play any `SOUND` or `SPEECH` from the game. Messages can be found <a href="https://github.com/dkfans/keeperfx/blob/master/keeperfx/lang/speech_eng.pot">here</a>.
   Example:
 ```
 PLAY_MESSAGE(PLAYER0,SPEECH,107)
@@ -239,12 +239,12 @@ Works like `DISPLAY_INFORMATION`, but instead of using a string from translation
 ```
   where:
 
-  `[a]` -  Message slot selection. There are 50 quick message slots, and each message you're making should use a different one. Using one message slot twice will lead to the first message being lost.
+  [a] -  Message slot selection. There are 50 quick message slots, and each message you're making should use a different one. Using one message slot twice will lead to the first message being lost.
 
-  `["message"]` -  The message string to be shown in a box. Message
+  ["message"] -  The message string to be shown in a box. Message
   length may be up to 1024 characters.
 
-  `[place]` - Location where the view should be centered if the player clicks on the "zoom to" icon on the Message Panel. It can have the same values as in `DISPLAY_INFORMATION` command.
+  [place] - Location where the view should be centered if the player clicks on the "zoom to" icon on the Message Panel. It can have the same values as in DISPLAY_INFORMATION command.
 
 ### QUICK_OBJECTIVE
 Works like `DISPLAY_OBJECTIVE`, but instead of using a string from translations, allows to type it directly.
@@ -253,20 +253,20 @@ Works like `DISPLAY_OBJECTIVE`, but instead of using a string from translations,
 ```
 Parameters have the same meaning as in `QUICK_INFORMATION` command.
 
-### QUICK_INFORMATION_WITH_POS`, `QUICK_OBJECTIVE_WITH_POS
+### QUICK_INFORMATION_WITH_POS, QUICK_OBJECTIVE_WITH_POS
   Accepts additional XY coordinates of the zoom place.
 
 ### SET_CREATURE_TENDENCIES
-  Allows to set tendencies: `IMPRISON` and `FLEE`, for a player's
+  Allows to set tendencies: IMPRISON and FLEE, for a player's
   creatures. Example:
 ```
 SET_CREATURE_TENDENCIES(PLAYER2,FLEE,1)
 ```
-  Note that a player must have prison when `IMPRISON` command
+  Note that a player must have prison when IMPRISON command
   is triggered; otherwise it won't make any change.
 
 ### SET_CREATURE_FEAR_WOUNDED
-  Replacements for `SET_CREATURE_FEAR`. The value taken by this
+  Replacements for SET_CREATURE_FEAR. The value taken by this
   function is a percentage (0..100) and defines health drop
   required for the creature to escape from combat. A special
   value of 101 makes creature avoid any combat other than with
