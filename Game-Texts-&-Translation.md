@@ -26,7 +26,7 @@ If you have played KeeperFX and noticed badly translated messages, or missing an
 * [I want to add a translation for a campaign](Game-Texts-&-Translation#i-want-to-add-a-translation-for-a-campaign)  
 If you have noticed a particular campaign is not available in a language supported by KeeperFX(i.e. other campaigns have this support) and you wish to add this language.
 
-* [I want to add a new language to KeeperFX](Game-Texts-&-Translation#adding-new-language) 
+* [I want to add a new language to KeeperFX](Game-Texts-&-Translation#adding-new-language)  
 If you want to add a completely new language KeeperFX, one which doesn't currently exist in any campaign.
 
 * [I want to make changes to the English language template for a campaign](Game-Texts-&-Translation#modifying-english-language-template)  
@@ -48,11 +48,11 @@ It is a good idea to do this to prevent duplication of effort (i.e. someone else
 
 You may have played a campaign, and noticed an error, or a poor translation, and want to fix it. You can do this quite easily.
 
-You will need [][POEdit]] (open-source translation tool) to do this.
+You will need [[POEdit]] (open-source translation tool) to do this.
 
 ### Getting the files and tools you need
 
-Go to [[Language folder in KeeperFX source code tree]] and you will see a list of the language files for the original campaign. Expand the menu on the left (click the triangle next to ‘lang’) and the various KeeperFX campaigns will be visible. Select the campaign, and find and click to show the .po file for the language you wish to correct.
+Go to the [Language folder in KeeperFX source code tree](https://github.com/dkfans/keeperfx/tree/master/keeperfx/lang) and you will see a list of the language files for the original campaign and the various KeeperFX campaigns. Select the campaign, and find and click to show the .po file for the language you wish to correct.
 
 Then right-click on ‘save target as’, and download the file ‘text_xxx.po’ (where xxx is the language you wish to translate into). Also download the English template file, which is usually text_eng.pot
 
@@ -72,7 +72,7 @@ And when prompted, choose the text_eng.pot file. When complete, this will highli
 
 After you've made a few corrections, you may want to check how the changes look inside the game. This is not trivial, as KeeperFX needs translation to be converted to .dat format before use in the game.
 
-If you'll send the translation to developers, you will soon be able to see the results in new [Nightly Builds](http://keeper.lubiki.pl/html/dk_keeperfx_nightly.php). But if you'd like to integrate the changes to the game by yourself, you need to [ConvertPoToDat convert the file to .dat format].
+If you'll send the translation to developers, you will soon be able to see the results in new [Nightly Builds](http://keeper.lubiki.pl/html/dk_keeperfx_nightly.php). But if you'd like to integrate the changes to the game by yourself, you need to [convert the file to .dat format](Game-Texts-&-Translation#converting-po-or-pot-file-into-dat-format).
 
 # I want to add a translation for a campaign  
 
@@ -80,17 +80,17 @@ These instructions assume that:
   * an English version of the campaign file is available
   * the target language is already a supported KeeperFX language (there are official campaign translations)
 
-You will need [POEdit] (open-source translation tool) to do this.
+You will need [[POEdit]] (open-source translation tool) to do this.
 
 ### Getting the files and tools you need
 
-Go to [http://code.google.com/p/keeperfx/source/browse/#svn%2Ftrunk%2Fkeeperfx%2Flang%253Fstate%253Dopen Language folder in KeeperFX source code tree]  and you will see a list of the language files for the original campaign. Click on the file of the language you wish to use - ‘gtext_xxx.po’ (where xxx is the language you wish to translate into). If there's no .po file for your language, then you'll have to create it from .pot file - click ‘gtext_eng.pot’.
+Go to the [Language folder in KeeperFX source code tree](https://github.com/dkfans/keeperfx/tree/master/keeperfx/lang) and you will see a list of the language files for the original campaign. Click on the file of the language you wish to use - ‘gtext_xxx.po’ (where xxx is the language you wish to translate into). If there's no .po file for your language, then you'll have to create it from .pot file - click ‘gtext_eng.pot’.
 
-After the file is clicked, you will see its content on the left, and a small toolbar on the right. Right-click on ‘View RAW file’ in that toolbar, and download the file.
+After the file is clicked, right-click on the ‘Raw’ button and download the file.
 
-Similarly, download the .pot file for the campaign you wish to translate. If it is an official campaign within KeeperFX, go to [http://code.google.com/p/keeperfx/source/browse/#svn%2Ftrunk%2Fkeeperfx%2Flang Language folder in KeeperFX sources] again, expand the folder view on the left hand pane and download the right file. If it is a campaign which isn't shipped with KeeperFX, then you’ll need to have the English template (.pot file) from the author(s).
+Similarly, download the .pot file for the campaign you wish to translate. If it is an official campaign within KeeperFX, go to the [Language folder in KeeperFX source](https://github.com/dkfans/keeperfx/tree/master/keeperfx/lang) again, and enter the folder of the campaign to download the right file. If it is a campaign which isn't shipped with KeeperFX, then you’ll need to have the English template (.pot file) from the author(s).
 
-Download [POEdit] from its [http://www.poedit.net/download.php official site].
+Download [[POEdit]] from its [official site](http://www.poedit.net/download.php).
 
 ### Preparing initial translation
 
@@ -106,11 +106,11 @@ POEdit will now have highlighted all the campaign specific messages that need th
 
 Translate the highlighted messages into the new language, either all at once, or some at a time.
 
-When the file is completed, you have to send it to KeeperFX developers. You may either create an enhacement proposal in [https://code.google.com/p/keeperfx/issues/list KeeperFX tracker], or e-mail it to a developer (ie. [http://keeper.lubiki.pl/html/contact.php Mefistotelis]) for inclusion in the campaign. 
+When the file is completed, you have to send it to KeeperFX developers. You may either create an enhancement proposal in the[KeeperFX tracker](https://github.com/dkfans/keeperfx/issues), or e-mail it to a developer (ie. [Mefistotelis](http://keeper.lubiki.pl/html/contact.php)) for inclusion in the campaign. 
 
 ### Testing the results
 
-If you'll send the translation to developers, you will soon be able to see the results in new [http://keeper.lubiki.pl/html/dk_keeperfx_nightly.php Nightly Builds]. But if you'd like to integrate the changes to the game by yourself, you need to [ConvertPoToDat convert the file to .dat format].
+If you'll send the translation to developers, you will soon be able to see the results in new [Nightly Builds](http://keeper.lubiki.pl/html/dk_keeperfx_nightly.php ). But if you'd like to integrate the changes to the game by yourself, you need to [convert the file to .dat format](Game-Texts-&-Translation#converting-po-or-pot-file-into-dat-format).
 
 ### Problems
 
@@ -124,13 +124,13 @@ A: Some campaigns do not have translations, because they don't have any in-game 
 
 # Adding new language
 
-KeeperFX supports many languages - all of them are mentioned in README file. If the language you want to add is within that list, then it is supported - you should look at [NewTrans how to generate a new language file for a campaign].
+KeeperFX supports many languages - all of them are mentioned in README file. If the language you want to add is within that list, then it is supported - you should look at [how to add a translation for a campaign](Game-Texts-&-Translation#i-want-to-add-a-translation-for-a-campaign) .
 
-If the language isn't supported, it requires some programming to add the support. Go to the [http://code.google.com/p/keeperfx/issues/list KeeperFX Issues] page and click ‘New Issue’ (top left of screen). Choose ‘Enhancement Proposal from User’ from the dropdown menu, and enter the relevant details in the form where you can. Ask if someone is willing to add the new language. If there are national characters in that language, or it has other rules which seem relevant, state them in the description.
+If the language isn't supported, it requires some programming to add the support. Go to the [KeeperFX Issues](https://github.com/dkfans/keeperfx/issues) page to create a ‘New Issue’. On the ‘Enhancement Proposal’ enter all the relevant details you can. Ask if someone is willing to add the new language. If there are national characters in that language, or it has other rules which seem relevant, state them in the description.
 
-Sooner or later, a programmer will read your issue and answer it. In the meantime, you may start translating the game, you just won't be able to test your changes until the support is added. Read [NewTrans how to generate a new language file] for details.
+Sooner or later, a programmer will read your issue and answer it. In the meantime, you may start translating the game, you just won't be able to test your changes until the support is added. See the section '[Add a translation for a campaign](Game-Texts-&-Translation#i-want-to-add-a-translation-for-a-campaign)' for details.
 
-If you think some national characters won't be available in KeeperFX, you should still use them inside your translation - if the char will be missing, automated tools will replace characters with closest english equivalent. This way, when the character will be added to KeeperFX bitmap fonts, the translation won't need any fixing.
+If you think some national characters won't be available in KeeperFX, you should still use them inside your translation - if the char will be missing, automated tools will replace characters with closest English equivalent. This way, when the character will be added to KeeperFX bitmap fonts, the translation won't need any fixing.
 
 # Modifying English language template
 
@@ -142,51 +142,51 @@ Remember to use simple text editor, which will not support text formatting, and 
 
 After you've made a few corrections, you may want to check how the changes look inside the game. This is not trivial, as KeeperFX needs translation to be converted to .dat format before use in the game.
 
-If you'll send the translation to developers, you will soon be able to see the results in new [http://keeper.lubiki.pl/html/dk_keeperfx_nightly.php Nightly Builds]. But if you'd like to integrate the changes to the game by yourself, you need to [ConvertPoToDat convert the file to .dat format].
+If you'll send the translation to developers, you will soon be able to see the results in new [Nightly Builds](http://keeper.lubiki.pl/html/dk_keeperfx_nightly.php). But if you'd like to integrate the changes to the game by yourself, you need to [convert the file to .dat format](Game-Texts-&-Translation#converting-po-or-pot-file-into-dat-format).
 
 # Making a Translation template for a new campaign
 
 While making levels, you do not necessarily want to start with all messages in .pot files. It is much more convenient to keep all the messages inside your level script file. Later, when your campaign is almost ready, you can easily export all strings to .pot file, in a partially automated way.
 
-So, it is best to use QUICK_INFORMATION() and QUICK_OBJECTIVE() for displaying messages while creating levels. Just remember to use QUICK_*() commands for all the messages - don't mix them with DISPLAY_*(), as that would make automating .pot file generation much harder.
+So, it is best to use QUICK_INFORMATION() and QUICK_OBJECTIVE() for displaying messages while creating levels. Just remember to use QUICK_\*() commands for all the messages - don't mix them with DISPLAY_\*(), as that would make automating .pot file generation much harder.
 
 ### Creating new translation template
 
-To make a new translation template, it is best to start with an existing .pot file from another campaign, like [https://code.google.com/p/keeperfx/source/browse/trunk/keeperfx/lang/burdnimp/text_eng.pot the one from Burdened Imp campaign].
+To make a new translation template, it is best to start with an existing .pot file from another campaign, like [the one from Burdened Imp campaign](https://github.com/dkfans/keeperfx/raw/master/keeperfx/lang/burdnimp/text_eng.pot).
 
 Open the file in any text editor (ie. Notepad under Ms Windows) and replace strings with the ones from QUICK_*() commands in your script. Keep string 0 (marked guitext:0) intact - it's a message shown after winning a level. Use strings 1..200 for your objectives and infos, then strings 202..225 for your level names - that would keep the convention used in other levels. Group unused message numbers under the "Moo" string - there shouldn't be missing string other that guitext:201 (and leave this one missing - it is by purpose an empty string). Note that this part of work can be automated - see the next chapter for details.
 
-After the .pot file is ready, comment out all the QUICK_*() commands in your scripts and insert DISPLAY_*() commands below, using the same message numbers you've assigned to each string in .pot file with guitext:.
+After the .pot file is ready, comment out all the QUICK_\*() commands in your scripts and insert DISPLAY_\*() commands below, using the same message numbers you've assigned to each string in .pot file with guitext:.
 
-To convert .pot file to .dat, follow [ConvertPoToDat conversion instructions].
+To convert .pot file to .dat, follow [conversion instructions](Game-Texts-&-Translation#converting-po-or-pot-file-into-dat-format).
 
 ### Automating extraction of strings to translate
 
-There is a [https://code.google.com/p/keeperfx/source/browse/#svn%2Ftrunk%2Fkeeperfx%2Ftools%2Fcampgn2pot script in KeeperFX code repository] which allows fast generation of .pot file based on QUICK_INFORMATION() and QUICK_OBJECTIVE() commands within levels.
+There is a [script in KeeperFX code repository](https://github.com/dkfans/keeperfx/raw/master/keeperfx/tools/campgn2pot/campgn2pot.sh) which allows fast generation of .pot file based on QUICK_INFORMATION() and QUICK_OBJECTIVE() commands within levels.
 
 After your levels are ready, run this script under Unix shell (ie. any Linux distribution, or on Windows with MinGW installed). This will create a .pot file automatically. You will still have to do a few modifications to it - it will contain only strings from your levels, so will lack some of the strings for spells, rooms, creatures etc. You may copy and paste that missing part at end of file from any other campaign .pot file.
 
 If you don't know how to use that script, ask a programmer to do so - ie. by creating a request in KeeperFX issue tracker, and attaching an archive with all your levels to it.
 
-After .pot file is ready, you still have to replace QUICK_*() commands with DISPLAY_*() in all your scripts - that part is not automated.
+After .pot file is ready, you still have to replace QUICK_\*() commands with DISPLAY_\*() in all your scripts - that part is not automated.
 
 ##### Testing the results
 
 After you've made a few strings, you may want to check how the changes look inside the game. This is not trivial, as KeeperFX needs translation to be converted to .dat format before use in the game.
 
-If the translation is to be added to official KeeperFX builds, then send it to developers, and you will soon be able to see the results in new [http://keeper.lubiki.pl/html/dk_keeperfx_nightly.php Nightly Builds]. But if you'd like to integrate the changes to the game by yourself, you need to [ConvertPoToDat convert the file to .dat format].
+If the translation is to be added to official KeeperFX builds, then send it to developers, and you will soon be able to see the results in new [Nightly Builds](http://keeper.lubiki.pl/html/dk_keeperfx_nightly.php). But if you'd like to integrate the changes to the game by yourself, you need to [convert the file to .dat format](Game-Texts-&-Translation#converting-po-or-pot-file-into-dat-format).
 
 # Converting .po or .pot file into .dat format
 
 KeeperFX cannot read .po or .pot files directly. These formats are used to help with translations, but then have to be converted into a format which the game engine supports, which is .dat.
 
-You don't really have to deal with that - if you will send the new .po or .pot to be included in new KeeperFX builds, it will be converted automatically and included in the next nighty build. To send the file to KeeperFX developers, you may either create an enhacement proposal in [https://code.google.com/p/keeperfx/issues/list KeeperFX tracker], or e-mail it to a developer (ie [http://keeper.lubiki.pl/html/contact.php Mefistotelis]) for inclusion in the campaign. 
+You don't really have to deal with that - if you will send the new .po or .pot to be included in new KeeperFX builds, it will be converted automatically and included in the next nighty build. To send the file to KeeperFX developers, you may either create an enhancement proposal in [KeeperFX tracker](https://github.com/dkfans/keeperfx/issues), or e-mail it to a developer (ie [Mefistotelis](http://keeper.lubiki.pl/html/contact.php)) for inclusion in the campaign. 
 
 Still, if you'd like to test your translation by yourself, here's how to do the conversion:
 
 ### Conversion utility  
 
-To convert .po or .pot file to .dat, get [http://keeper.lubiki.pl/html/dk_keeperfx_devel.php#tools KeeperFX tools] (or compile them from KeeperFX source code), and use [https://code.google.com/p/keeperfx/source/browse/trunk/keeperfx/tools/po2ngdat/docs/po2ngdat_readme.txt po2ngdat command line utility] which can do the conversion.
+To convert .po or .pot file to .dat, get [KeeperFX tools](http://keeper.lubiki.pl/html/dk_keeperfx_devel.php#tools) (or compile them from KeeperFX source code), and use [po2ngdat command line utility](https://raw.githubusercontent.com/dkfans/keeperfx/master/keeperfx/tools/po2ngdat/docs/po2ngdat_readme.txt) which can do the conversion.
 
 ### Using the .dat file in the game  
 
