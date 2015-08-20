@@ -21,7 +21,7 @@ Keeper CD to prepare the game for playing.
 
 To install KeeperFX, you have to unpack the archive to
 your desired target location, and then run "launcher.exe".
-The Launcher utility will allow you to select source folder
+The [Launcher utility](Launcher-Application) will allow you to select source folder
 from which original DK files will be taken. To select the
 "keeper" folder and start copying files, press "Install" button.
 
