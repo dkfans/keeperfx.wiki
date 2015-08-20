@@ -27,11 +27,13 @@ Then, you have to prepare scripts for the levels. Scripts are TXT files which st
  regarding the behavior of the level and its players. There is [documentation](http://keeper.lubiki.pl/dk1_docs/) available on how to do this, especially the [Dungeon Keeper Script Commands
  Reference](http://keeper.lubiki.pl/dk1_docs/dk_scripting_ref.htm) and the [KeeperFX Addendum](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands) will be very helpful for creating the script.
 
-There are also some helper tools for creating scripts - visit [keeper.lubiki.pl](http://keeper.lubiki.pl/index.php) for details.
+There are also some helper tools for creating scripts - visit [keeper.lubiki.pl](http://keeper.lubiki.pl/index.php) for details.  
 
-Remember to playtest every level to make sure it is balanced, isn't too hard and it is possible
- to win. You don't need a campaign to play a single level - just put it into "levels" folder,
- and start it from "Free play levels" menu inside KeeperFX. 
+Objectives and Messages can be placed in the script with with QUICK_OBJECTIVE and QUICK_INFORMATION commands. If you want to make your campaign multilingual you can make a [translation template](Game-Texts-&-Translation#making-a-translation-template-for-a-new-campaign). The best time to do this is when the entire campaign is finished.
+
+Remember to playtest every level to make sure it is fun and balanced, isn't too hard and it is possible
+to win. You don't need a campaign to play a single level - just put it into "levels" folder,
+and start it from "Free play levels" menu inside KeeperFX. 
 
 ##3. Creating land view
 
