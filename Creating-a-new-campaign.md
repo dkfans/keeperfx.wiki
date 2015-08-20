@@ -7,8 +7,9 @@ A campaign consists of the following elements:
 * [Levels to be played](Creating-a-new-campaign#2-creating-levels)
 * [Land view images](Creating-a-new-campaign#3-creating-land-view)
 * [Mentor description voices](Creating-a-new-campaign#4-creating-mentor-description)
-* [Campaign configuration file](Creating-a-new-campaign#5-preparing-campaign-configuration-file)
-* [[Custom configuration files]] 
+* [Custom configuration files](Creating-a-new-campaign#5-custom-configuration-files)
+* [Campaign configuration file](Creating-a-new-campaign#6-preparing-campaign-configuration-file)
+ 
   
 You will have to prepare all of these items to make a campaign. You could also use land view images
  from another campaign, or skip the mentor voices - but without these elements, your campaign
@@ -185,7 +186,14 @@ Then you have to write them in a format which will be accepted by KeeperFX.
 Place all the generated WAV files into one, separate folder. It is a custom to end
  name of the folder which stores speech files with language shortcut, ie. "_eng".
 
-## 5. Preparing campaign configuration file
+
+## 5. Custom configuration files
+
+If you wish your campaign to have customized creatures or rules or other configs, you can include custom config files with your campaign. For custom creatures use the files from './creatrs' as a basis, the other configs can be found in './fxdata'. Create a new folder for these files and list them in the [campaign configuration file](Creating-a-new-campaign#6-preparing-campaign-configuration-file)
+
+Keep in mind that players are unaware of changes you make but are familiar with the default configuration. Make sure your changes do not frustrate the player.
+
+## 6. Preparing campaign configuration file
 
 Now as we have all the required files, we need to bind them together with a campaign
  configuration file. The configuration file does not physically bind all the files
@@ -194,7 +202,7 @@ Now as we have all the required files, we need to bind them together with a camp
  "New game" menu.
  
 You can base your CFG file on any of the pre-existing files. Note that the one which
- contains most verbose comments is "keeporig.cfg". Read all the descriptions,
+ contains most verbose comments is ["keeporig.cfg"](https://github.com/dkfans/keeperfx/blob/master/keeperfx/campgns/keeporig.cfg). Read all the descriptions,
  and replace level names, level numbers and folder names with the ones you created
  for your campaign.
 
