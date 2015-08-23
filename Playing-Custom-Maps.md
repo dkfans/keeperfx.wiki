@@ -67,7 +67,7 @@ AUTHOR = Anonymous
 DESCRIPTION = Map downloaded from keeper.lubiki.pl
 DATE = 2010-01-01
 ```
-The coordinates <x> <y> are position on the multiplayer land; <x> is ranged 160..1120, while <y> is 120..840. Both ENSIGN_ commands should have identical coordinates. The <number of keepers> option should include human player, so for example if there's one enemy, value should be "2".
+The coordinates \<x\> \<y\> are position on the multiplayer land; \<x\> is ranged 160..1120, while \<y\> is 120..840. Both ENSIGN_ commands should have identical coordinates. The \<number of keepers\> option should include human player, so for example if there's one enemy, value should be "2".
 Examples of LOF files can be found in "levels" folder of keeperFX - for example:
 ```
 ; KeeperFX Level Overview File (LOF)
