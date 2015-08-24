@@ -66,7 +66,7 @@ It is up to you what will be on these pictures. Usually, the pictures are showin
  your campaign - you can use any theme you want.
 
 While selecting photos or drawing your pictures, make notice of their resolution
- /- the Land View images in KeeperFX need to have size 1280x960 pixels, and Frame
+ - the Land View images in KeeperFX need to have size 1280x960 pixels, and Frame
  Window image needs to be 960x720 pixels. Also, make sure the important part of
  the picture isn't very close to its border - otherwise, the area you wanted
  to be visible may prove to be covered by a frame window picture.
@@ -130,7 +130,7 @@ The above commands needs to be repeated for all the PNG files you've made. This 
 
 From the commands above, you should now have PAL,RAW and DAT file for every of your levels.
 Place all these files into one folder - they are ready to be used in KeeperFX.
-It is a custom to end name of the folder which stores land view files with "_lnd".
+It is best practice to end the name of the folder which stores land view files with "_lnd".
 If you will do that, other people won't get confused when looking at your files.
 
 Every of the resulting RAW files should have size of exactly 1228800 bytes - if it's
@@ -191,7 +191,7 @@ Place all the generated WAV files into one, separate folder. It is a custom to e
 
 If you wish your campaign to have customized creatures or rules or other configs, you can include custom config files with your campaign. For custom creatures use the files from './creatrs' as a basis, the other configs can be found in './fxdata'. Create a new folder for these files and list them in the [campaign configuration file](Creating-a-new-campaign#6-preparing-campaign-configuration-file)
 
-Keep in mind that players are unaware of changes you make but are familiar with the default configuration. Make sure your changes do not frustrate the player.
+Keep in mind that players are unaware of changes you make so will expect the default configuration. Make sure your changes do not frustrate the player.
 
 ## 6. Preparing campaign configuration file
 
