@@ -226,7 +226,7 @@ Displays one of the text messages from language-specific strings banks in an Obj
   behavior of commands which were modified.
 
 ### PLAY_MESSAGE
-  Allows to play any `SOUND` or `SPEECH` from the game. Messages can be found <a href="https://github.com/dkfans/keeperfx/blob/master/keeperfx/lang/speech_eng.pot">here</a>.
+  Allows to play any `SOUND` or `SPEECH` from the game. Messages can be found <a href="https://github.com/dkfans/keeperfx/blob/master/keeperfx/lang/speech_eng.pot">here</a>. To hear which sounds are available use the DKSound utility from the [DKtools pack](https://keeperklan.com/downloads.php?do=file&id=116).
   Example:
 ```
 PLAY_MESSAGE(PLAYER0,SPEECH,107)
