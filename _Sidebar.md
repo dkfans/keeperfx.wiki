@@ -1,10 +1,10 @@
 * **[Installing KeeperFX](home)**  
-* **[[Where to download KeeperFX]]**  
+* **[Where to download](Where to download KeeperFX)**  
 * **[[Launcher Application]]**  
 * **[[Troubleshooting]]**  
 * **[[Command Line Options]]**  
 
-* **[History of KeeperFX releases](KeeperFX Changelog)**  
+* **[KeeperFX Changelog](History of KeeperFX releases)**  
 * **[[Playing Custom Maps]]**  
 * **[[New In Game Commands]]**  
 
