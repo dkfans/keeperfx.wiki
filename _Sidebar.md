@@ -2,16 +2,16 @@
 * **[Where to download](Where to download KeeperFX)**  
 * **[[Launcher Application]]**  
 * **[[Troubleshooting]]**  
+* **[KeeperFX Changelog](History of KeeperFX releases)**  
 
 ***
 
 * **[[Command Line Options]]**  
-* **[KeeperFX Changelog](History of KeeperFX releases)**  
+* **[[New In Game Commands]]**
 * **[[Playing Custom Maps]]** 
 
 ***
  
-* **[[New In Game Commands]]**
 * **[[Creating a new campaign]]**  
 * **[[Game Texts & Translation]]**  
 * **[[New and Modified Level Script Commands]]**  
