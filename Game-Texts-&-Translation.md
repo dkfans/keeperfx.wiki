@@ -208,4 +208,4 @@ wxMEdit is opensource software for text file editing. Download it from [wxmedit.
 
 For KeeperFX, this program is used to:  
 * edit .pot English template files. These are the 'master' English files containing the in-game messages & information. There is usually a distinct file for each campaign. 
-* generate new .pot English language templates (for a new campaign). This is best done by modifying a copy of gtext_eng.pot, the original campaign file.
+* generate new .pot English language templates (for a new campaign). This is best done by modifying a copy of gtext_eng.pot, the original campaign file, as it contains all the generic messages, descriptors, tool-tips etc that are required by all campaigns.
