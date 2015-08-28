@@ -19,7 +19,7 @@ Note that the [Launcher App](Launcher Application) can be used to choose command
 **-nosound** or **-s**  
   Disables all the sounds.
 
-**-fps <num>**  
+**-fps \<num\>**  
   Changes the game speed; default _num_ is 20.
 
 **-usersfont**  
@@ -28,12 +28,12 @@ Note that the [Launcher App](Launcher Application) can be used to choose command
 **-alex**  
   Used to show the 'JLW' easter egg. And not only that.
 
-**-level <num>**  
+**-level \<num\>**  
   Brings you directly to level number _num_.
   After the level is finished, quits the game.
   Note that level number must be 1..65534.
 
-**-human <num>**  
+**-human \<num\>**  
   Changes human player to _num_. This option will
   work properly only in skirmish mode. Single player
   levels must be specially designed for this option
@@ -50,7 +50,7 @@ Note that the [Launcher App](Launcher Application) can be used to choose command
 **-lightconvert**  
   Same thing, but for lights.
 
-**-vidriver <driver>**  
+**-vidriver \<driver\>**  
   Set the video driver to be used by SDL library.
   Valid options on Windows host are 'directx' and 'windib'.
   Use this if your system is broken and most games do not work on it. Only available in KeeperFX versions 0.4.5 and before.
@@ -60,7 +60,7 @@ Note that the [Launcher App](Launcher Application) can be used to choose command
   This consumes more CPU, and the effect is merely visible,
   so blurring is disabled by default.
 
-**-ppropoly <mode>**  
+**-ppropoly \<mode\>**  
   Allows to control "pentium pro polygon rendering". Default
   value is 0, which means the game will detect if the CPU is
   modern enough and enable advanced rendering based on that.
@@ -74,7 +74,7 @@ Note that the [Launcher App](Launcher Application) can be used to choose command
   Uses alternate mouse input method. This allows the mouse cursor to go outside of the game window. Ingame mouse sensitivity setting will be ignored. May be helpful if original method isn't working right
   (ie. mouse stops).
 
-**-packetsave <filename>**  
+**-packetsave \<filename\>**  
   Writes a packet file (replay file) when playing.
   After using this option, you must start a new level
   (or use '-level' parameter). Saved replay will work
@@ -82,7 +82,7 @@ Note that the [Launcher App](Launcher Application) can be used to choose command
   files. Even a minor change in map or configuration
   may make the replay invalid.
 
-**-packetload <filename>**  
+**-packetload \<filename\>**  
   Loads a previously created packet file. Starts the
   level for which packet file was created, and continues
   the gameplay. You may exit this mode by pressing
@@ -90,10 +90,10 @@ Note that the [Launcher App](Launcher Application) can be used to choose command
   Note that this option is experimental, and packet files
   may sometimes not work as intended.
 
-**-sessions <hostname1:port;hostname2:port;etc>**  
+**-sessions \<hostname1:port;hostname2:port;etc\>**  
   Adds sessions to the TCP/IP session list. _hostname_
   is either a DNS name or an IPv4 address (the latter ought
   to be far more common).
 
-**-compuchat <mode>**  
+**-compuchat \<mode\>**  
   Makes the Computer Player announce all his actions. Useful for testers and mapmakers. Valid options are 'scarce' for announcing only the major decisions and 'frequent' which will announce every task the computer player takes.
