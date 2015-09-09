@@ -256,52 +256,12 @@ Parameters have the same meaning as in [QUICK_INFORMATION](https://github.com/dk
 ### QUICK_INFORMATION_WITH_POS, QUICK_OBJECTIVE_WITH_POS
   Accepts additional XY coordinates of the zoom place.
 
-### SET_CREATURE_TENDENCIES
-  Allows to set tendencies: IMPRISON and FLEE, for a player's
-  creatures. Example:
-```
-SET_CREATURE_TENDENCIES(PLAYER2,FLEE,1)
-```
-  Note that a player must have prison when IMPRISON command
-  is triggered; otherwise it won't make any change.
+### RANDOM
+  The RANDOM() function of original DK has been replaced by DRAWFROM.
+  This command is currently unimplemented - use [DRAWFROM](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#drawfrom) instead.
 
-### SET_CREATURE_FEAR_WOUNDED
-  Replacements for SET_CREATURE_FEAR. The value taken by this
-  function is a percentage (0..100) and defines health drop
-  required for the creature to escape from combat. A special
-  value of 101 makes creature avoid any combat other than with
-  one creature of the same kind.
-  Example:
-```
-    REM Make Imp escape combat only when his health drops below half
-    SET_CREATURE_FEAR_WOUNDED(IMP,50)
-```
-
-### SET_CREATURE_FEAR_STRONGER
-  Allows to define how many times stronger the enemy has to be
-  for our creature to escape from combat. The value is in %.
-  Example:
-```
-    REM Make Avatar fear any other creature which is twice as strong as him
-    SET_CREATURE_FEAR_STRONGER(AVATAR,200)
-```
-
-### REVEAL_MAP_RECT
-  Reveals rectangular map area for given player. Requires
-  coordinates of area center point, and rectangle dimensions.
-  Numbers are scaled in subtiles (range is 1..254).
-  Example:
-```
-    REVEAL_MAP_RECT(PLAYER0,132,96,13,11)
-```
-
-### REVEAL_MAP_LOCATION
-  Reveals square area of subtiles around given location.
-  Location meaning is identical to the one in [DISPLAY_OBJECTIVE](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#display_objective).
-  For example, to reveal Hero Gate no.1:
-```
-  REVEAL_MAP_LOCATION(PLAYER0,-1,11)
-```
+  It is meant to be a function used in same way as DRAWFROM, but selecting
+  value each time during gameplay instead of doing it once at start of the level.
 
 ### RESEARCH
   Changes amount of research points needed to discover an item
@@ -324,9 +284,49 @@ SET_CREATURE_TENDENCIES(PLAYER2,FLEE,1)
    [...] - more RESEARCH_ORDER commands should follow.
 ```
 
-### RANDOM
-  The RANDOM() function of original DK has been replaced by DRAWFROM.
-  This command is currently unimplemented - use [DRAWFROM](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#drawfrom) instead.
+### REVEAL_MAP_LOCATION
+  Reveals square area of subtiles around given location.
+  Location meaning is identical to the one in [DISPLAY_OBJECTIVE](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#display_objective).
+  For example, to reveal Hero Gate no.1:
+```
+  REVEAL_MAP_LOCATION(PLAYER0,-1,11)
+```
 
-  It is meant to be a function used in same way as DRAWFROM, but selecting
-  value each time during gameplay instead of doing it once at start of the level.
+### REVEAL_MAP_RECT
+  Reveals rectangular map area for given player. Requires
+  coordinates of area center point, and rectangle dimensions.
+  Numbers are scaled in subtiles (range is 1..254).
+  Example:
+```
+    REVEAL_MAP_RECT(PLAYER0,132,96,13,11)
+```
+
+### SET_CREATURE_FEAR_STRONGER
+  Allows to define how many times stronger the enemy has to be
+  for our creature to escape from combat. The value is in %.
+  Example:
+```
+    REM Make Avatar fear any other creature which is twice as strong as him
+    SET_CREATURE_FEAR_STRONGER(AVATAR,200)
+```
+
+### SET_CREATURE_FEAR_WOUNDED
+  Replacements for SET_CREATURE_FEAR. The value taken by this
+  function is a percentage (0..100) and defines health drop
+  required for the creature to escape from combat. A special
+  value of 101 makes creature avoid any combat other than with
+  one creature of the same kind.
+  Example:
+```
+    REM Make Imp escape combat only when his health drops below half
+    SET_CREATURE_FEAR_WOUNDED(IMP,50)
+```
+
+### SET_CREATURE_TENDENCIES
+  Allows to set tendencies: IMPRISON and FLEE, for a player's
+  creatures. Example:
+```
+SET_CREATURE_TENDENCIES(PLAYER2,FLEE,1)
+```
+  Note that a player must have prison when IMPRISON command
+  is triggered; otherwise it won't make any change.
