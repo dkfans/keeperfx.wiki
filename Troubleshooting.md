@@ -19,6 +19,10 @@ A: To switch resolutions during the game, press Alt+R. If the screen blanks, but
 
 A: The problem is that your drivers can't support 640x400 mode. Change the resolution config lines in KEEPERFX.CFG into: FRONTEND_RES=640x480x8 640x480x8 640x480x8 INGAME_RES=640x480x8 
 
+#### Q: The game starts up to main menu, but when I try to load a level, it exits back to desktop.
+
+A: There may be many reasons for that. Try checking your LOG file.   
+Also, try adding keeperfx.exe and Keeperfx_hvlog.exe to DEP list in Windows - that's the solution to most common problem. DEP is a Data Execution prevention mechanism; search the net for details about it.  
 
 #### Q: The game doesn't run. LOG file says: Error: setup_strings_data: Strings file couldn't be loaded or is too small 
 
