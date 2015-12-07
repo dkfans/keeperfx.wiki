@@ -24,6 +24,10 @@ A: The problem is that your drivers can't support 640x400 mode. Change the resol
 A: There may be many reasons for that. Try checking your LOG file.   
 Also, try adding keeperfx.exe and Keeperfx_hvlog.exe to DEP list in Windows - that's the solution to most common problem. DEP is a Data Execution prevention mechanism; search the net for details about it.  
 
+#### Q: I'm using windows 8, 8.1 or 10 and the game doesn't start up at all. I get error message 'The application was unable to start correctly (0xc0000022). Click OK to close the application.' 
+
+A: You need to have 'DirectPlay' enabled. In the Windows start menu, type 'Turn Windows features on or off' and select DirectPlay under 'Legacy Components'. 
+
 #### Q: The game doesn't run. LOG file says: Error: setup_strings_data: Strings file couldn't be loaded or is too small 
 
 A: Check if there's a language file in 'FXDATA' folder for the language which you've selected in KEEPERFX.CFG. 
