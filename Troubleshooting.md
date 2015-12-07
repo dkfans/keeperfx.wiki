@@ -5,7 +5,7 @@
 A: Select "Run in 256 colors" and "Run in 640x480" in the program properties, and change lines in KEEPERFX.CFG into those written in next answer. 
 
 
-#### Q: Intro doesn't play. LOG file says: Error: setup_game: Can't enter movies screen mode to play intro 
+#### Q: Intro doesn't play. LOG file says: 'Error: setup_game: Can't enter movies screen mode to play intro' 
 
 A: The problem is that your drivers can't support 320x200 mode. Change the resolution config lines in KEEPERFX.CFG into those written in next answer. 
 
@@ -15,7 +15,7 @@ A: The problem is that your drivers can't support 320x200 mode. Change the resol
 A: To switch resolutions during the game, press Alt+R. If the screen blanks, but resolution doesn't change, then the video mode used for higher resolution is probably not supported by your video card/driver. In that case, change the resolution config line in KEEPERFX.CFG into: INGAME_RES=320x200x8 640x480x8 You may also try other resolutions, but those over 640x480 may be unstable. 
 
 
-#### Q: Game stops when loading a map. LOG file says: Error: setup_screen_mode: Unable to setup screen resolution 640x400x8 (mode 10) 
+#### Q: Game stops when loading a map. LOG file says: 'Error: setup_screen_mode: Unable to setup screen resolution 640x400x8 (mode 10)' 
 
 A: The problem is that your drivers can't support 640x400 mode. Change the resolution config lines in KEEPERFX.CFG into: FRONTEND_RES=640x480x8 640x480x8 640x480x8 INGAME_RES=640x480x8 
 
@@ -24,11 +24,11 @@ A: The problem is that your drivers can't support 640x400 mode. Change the resol
 A: There may be many reasons for that. Try checking your LOG file.   
 Also, try adding keeperfx.exe and Keeperfx_hvlog.exe to DEP list in Windows - that's the solution to most common problem. DEP is a Data Execution prevention mechanism; search the net for details about it.  
 
-#### Q: I'm using windows 8, 8.1 or 10 and the game doesn't start up at all. I get error message 'The application was unable to start correctly (0xc0000022). Click OK to close the application.' 
+#### Q: In Windows 8, 8.1 or 10 and the game doesn't start up at all. I get a message 'The application was unable to start correctly (0xc0000022). Click OK to close the application.' 
 
-A: You need to have 'DirectPlay' enabled. In the Windows start menu, type 'Turn Windows features on or off' and select DirectPlay under 'Legacy Components'. 
+A: You need to have 'DirectPlay' enabled. In the Windows start menu, type "Turn Windows features on or off" and select "DirectPlay" under "Legacy Components". 
 
-#### Q: The game doesn't run. LOG file says: Error: setup_strings_data: Strings file couldn't be loaded or is too small 
+#### Q: The game doesn't run. LOG file says: 'Error: setup_strings_data: Strings file couldn't be loaded or is too small' 
 
 A: Check if there's a language file in 'FXDATA' folder for the language which you've selected in KEEPERFX.CFG. 
 
