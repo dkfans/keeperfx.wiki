@@ -19,14 +19,17 @@ A: To switch resolutions during the game, press Alt+R. If the screen blanks, but
 
 A: The problem is that your drivers can't support 640x400 mode. Change the resolution config lines in KEEPERFX.CFG into: FRONTEND_RES=640x480x8 640x480x8 640x480x8 INGAME_RES=640x480x8 
 
+
 #### Q: The game starts up to main menu, but when I try to load a level, it exits back to desktop.
 
 A: There may be many reasons for that. Try checking your LOG file.   
 Also, try adding keeperfx.exe and Keeperfx_hvlog.exe to DEP list in Windows - that's the solution to most common problem. DEP is a Data Execution prevention mechanism; search the net for details about it.  
 
-#### Q: In Windows 8, 8.1 or 10 and the game doesn't start up at all. I get a message 'The application was unable to start correctly (0xc0000022). Click OK to close the application.' 
+
+#### Q: In Windows 8, 8.1 or 10 the game doesn't start up at all. I get a message 'The application was unable to start correctly (0xc0000022). Click OK to close the application.' 
 
 A: You need to have 'DirectPlay' enabled. In the Windows start menu, type "Turn Windows features on or off" and select "DirectPlay" under "Legacy Components". 
+
 
 #### Q: The game doesn't run. LOG file says: 'Error: setup_strings_data: Strings file couldn't be loaded or is too small' 
 
@@ -66,6 +69,7 @@ A: These files are identical except of one thing: 'keeperfx_dbg.exe' writes A LO
 #### Q: I've bought the GOG.com edition of Dungeon Keeper. Where can I find the 'Keeper' folder to finalize KeeperFX installation?
 
 A: In the root of your GOG Games Dungeon Keeper Gold folder you will find a file called 'game.gog', this is actually a CD Image which contains the required folder and files to install KeeperFX. Rename 'game.gog' to 'dungeonkeeper.iso' which can be opened and extracted with [7-zip](http://www.7-zip.org/) or mounted with [WinCDEmu](http://wincdemu.sysprogs.org/). Do so then point the [Launcher](Launcher-Application) to the keeper folder to finalize the installation. Experts on the GOG version can be found on the [GOG forum](http://www.gog.com/forum/dungeon_keeper_series/keeperfx_hires_dk1_latest_builds_and_install_instructions/page1).
+
 
 #### Q: I've found a cheat menu, but it doesn't work! 
 
