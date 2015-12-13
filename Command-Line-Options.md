@@ -2,7 +2,7 @@
 
 This page displays the command line options available in the most recent release of KeeperFX.
 
-Note that the [Launcher App](Launcher Application) can be used to choose command line options - this way you won't have to type them by youself, but check the ones you want in a list.
+Note that the [Launcher App](Launcher Application) can be used to choose command line options - this way you won't have to type them by yourself, but check the ones you want in a list.
 
 ## Details
 
@@ -44,8 +44,8 @@ Note that the [Launcher App](Launcher Application) can be used to choose command
   Works like '-level 1'.
 
 **-columnconvert**  
-  It converts the columns data. Watch out with
-  this one or you may be unable to play the game again.
+  Deprecated flag, it was used to converts columns data to new format.
+  Watch out with this one or you may be unable to play the game again.
 
 **-lightconvert**  
   Same thing, but for lights.
@@ -97,3 +97,9 @@ Note that the [Launcher App](Launcher Application) can be used to choose command
 
 **-compuchat \<mode\>**  
   Makes the Computer Player announce all his actions. Useful for testers and mapmakers. Valid options are 'scarce' for announcing only the major decisions and 'frequent' which will announce every task the computer player takes.
+
+**-dbgshots**  
+  Debug shots. Will show damage of a shot on screen when it hits the target.
+
+**-dbgpathfind**  
+  Debug pathfinding. Will show paths the creatures follow, as lines on screen. Path for specific creature is shown as long as the creature stays visible on screen.
