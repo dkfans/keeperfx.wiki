@@ -71,6 +71,11 @@ A: These files are identical except of one thing: 'keeperfx_dbg.exe' writes A LO
 A: In the root of your GOG Games Dungeon Keeper Gold folder you will find a file called 'game.gog', this is actually a CD Image which contains the required folder and files to install KeeperFX. Rename 'game.gog' to 'dungeonkeeper.iso' which can be opened and extracted with [7-zip](http://www.7-zip.org/) or mounted with [WinCDEmu](http://wincdemu.sysprogs.org/). Do so then point the [Launcher](Launcher-Application) to the keeper folder to finalize the installation. Experts on the GOG version can be found on the [GOG forum](http://www.gog.com/forum/dungeon_keeper_series/keeperfx_hires_dk1_latest_builds_and_install_instructions/page1).
 
 
+#### Q: Within the first few minutes of play the game crashes. I get a message 'Runtime Error! R6028 - Unable to initialize heap.'  
+
+A: You might have a problem with your sound card. Play the game with ['-nosound'](Command-Line-Options) without it crashing to confirm. Disabling 'GX Mode' in your 'Audio Center' will solve the issue.
+
+
 #### Q: I've found a cheat menu, but it doesn't work! 
 
 A: The three cheat menus are only partially functional.
