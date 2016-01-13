@@ -20,7 +20,7 @@ ADD_GOLD_TO_PLAYER(PLAYER0,5000)
   alliance is being created, and 0 if it is being broken.
   Note that computer players will not break the alliance
   by themselves, but human player may do so. So this command
-  is mostly for controlling the computer players behaviour.
+  is mostly for controlling the computer players behavior.
   Example:
 ```
 ALLY_PLAYERS(PLAYER1,PLAYER2,1)
@@ -105,7 +105,7 @@ Displays one of the text messages from language-specific strings banks in an Obj
   It is also possible to draw a value from a range of numbers using a tilde(~). Example:
 ```
     REM Spawn a BUG at a random time at the start or near the end of the level
-    IF(PLAYER0,TIMER1 >## DRAWFROM(0~12000,72000~108000))
+    IF(PLAYER0,TIMER1 >= DRAWFROM(0~12000,72000~108000))
         ADD_CREATURE_TO_LEVEL(PLAYER_GOOD,BUG,-1,1,1,500)
     ENDIF
 ```
