@@ -61,6 +61,11 @@ A: Lens effect only work if the game detects over 16MB RAM. Also, make sure that
 A: The game has a limit for amount of 'things' - these 'things' are all the objects that generate sprites (graphic representations as an image). They are limited to 2047, and if all slots are taken, it's no longer possible to create spell shots, gold piles or doors. Creatures have additional limit - even if there are still free 'thing' slots, they are limited to 255. 
 
 
+#### Q: On a specific map I'm playing the game eventually crashes or hangs, sometimes preceded by stutters. The log file contains error messages which contain information like 'triangle not found', 'triangle_find8: Infinite loop detected' or 'Triangles overflow'. 
+
+A: You ran into the yet unsolved ['Pathfinding crash'](https://github.com/dkfans/keeperfx/issues/391). It happens when the terrain on the map you're playing is too complex for the game to handle, with many pathways or many changes between lava/path/water. You may have caused this by making a large maze-like dungeon, but most likely the only solution is to play a different maps until this bug is fixed. If you are the mapmaker, simplify the layout of your map.
+
+
 #### Q: What's the difference between 'keeperfx.exe' and 'keeperfx_dbg.exe'? 
 
 A: These files are identical except of one thing: 'keeperfx_dbg.exe' writes A LOT of messages into 'keeperfx.log', allowing to trace any bugs and problems during the game. Because of the amount of data being written, the debug version, 'keeperfx_dbg.exe', is a few times slower than standard version, 'keeperfx.exe'. If you're not planning to report any bugs, you should use 'keeperfx.exe'. 
