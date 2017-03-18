@@ -1,8 +1,8 @@
 * **[Installing KeeperFX](home)**  
-* **[Where to download](Where to download KeeperFX)**  
+* **[Where to download](https://github.com/dkfans/keeperfx/wiki/Where-to-download-KeeperFX)**  
 * **[[Launcher Application]]**  
 * **[[Troubleshooting]]**  
-* **[KeeperFX Changelog](History of KeeperFX releases)**  
+* **[KeeperFX Changelog](https://github.com/dkfans/keeperfx/wiki/History-of-KeeperFX-releases)**  
 
 ***
 
