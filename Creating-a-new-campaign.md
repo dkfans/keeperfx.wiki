@@ -1,4 +1,4 @@
-##1. Introduction
+## 1. Introduction
 
 KeeperFX allows you not only adding your own custom-made levels, but also merging the levels into
  a campaign and configuring levels to be played in certain order for the campaign.
@@ -17,7 +17,7 @@ You will have to prepare all of these items to make a campaign. You could also u
 
 This guide will try to show you how to create all the elements of KeeperFX campaign. 
 
-##2. Creating levels
+## 2. Creating levels
 
 You can create levels in any of the [editors](http://keeper.lubiki.pl/html/dk1_tools_mapedit.php):  
 * Official DK Level Editor  
@@ -36,7 +36,7 @@ Remember to playtest every level to make sure it is fun and balanced, isn't too 
 to win. You don't need a campaign to play a single level - just put it into "levels" folder,
 and start it from "Free play levels" menu inside KeeperFX. 
 
-##3. Creating land view
+## 3. Creating land view
 
 The land view is the place where you're selecting the level to play. The land view consists of:
 * a background picture over which you can move the view
