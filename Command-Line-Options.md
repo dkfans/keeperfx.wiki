@@ -2,7 +2,7 @@
 
 This page displays the command line options available in the most recent release of KeeperFX.
 
-Note that the [Launcher App](Launcher Application) can be used to choose command line options - this way you won't have to type them by yourself, but check the ones you want in a list.
+Note that the [Launcher](https://github.com/dkfans/keeperfx/wiki/Launcher-Application) can be used to choose command line options - this way you won't have to type them by yourself, but check the ones you want in a list.
 
 ## Details
 
