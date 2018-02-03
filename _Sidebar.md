@@ -13,5 +13,5 @@
 ***
  
 * **[[Creating a new campaign]]**  
-* **[[Game Texts & Translation]]**  
+* **[Game Texts & Translation](https://github.com/dkfans/keeperfx/wiki/Game-Texts-&-Translation)**  
 * **[[New and Modified Level Script Commands]]**  
