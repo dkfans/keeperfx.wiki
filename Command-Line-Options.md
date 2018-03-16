@@ -99,7 +99,7 @@ Note that the [Launcher](https://github.com/dkfans/keeperfx/wiki/Launcher-Applic
   Makes the Computer Player announce all his actions. Useful for testers and mapmakers. Valid options are 'scarce' for announcing only the major decisions and 'frequent' which will announce every task the computer player takes.
 
 **-dbgshots**  
-  Debug shots. Will show damage of a shot on screen when it hits the target.
+  Debug shots. Will show damage of a shot on screen when it hits the target. Only works in debug versions, so run keeperfx_hvlog.exe for this.
 
 **-dbgpathfind**  
   Debug pathfinding. Will show paths the creatures follow, as lines on screen. Path for specific creature is shown as long as the creature stays visible on screen.
