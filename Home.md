@@ -46,7 +46,8 @@ files required by KeeperFX:
   * Dungeon Keeper, multilingual release
   * Dungeon Keeper Gold, English release
   * Dungeon Keeper Gold, multilingual release
-  * Dungeon Keeper from GOG.com ([read more](http://www.gog.com/forum/dungeon_keeper_series/keeperfx_hires_dk1_latest_builds_and_install_instructions/page1)) 
+  * Dungeon Keeper from GOG.com ([read more](http://www.gog.com/forum/dungeon_keeper_series/keeperfx_hires_dk1_latest_builds_and_install_instructions/page1))
+  * Dungen Keeper from EA Origin (select the data folder inside the data folder to install) 
 
 Remember that KeeperFX needs the original CD, or mounted
 CD image. The files installed on disk by original DK setup
