@@ -63,7 +63,7 @@ A: The game has a limit for amount of 'things' - these 'things' are all the obje
 
 #### Q: On a specific map I'm playing the game eventually crashes or hangs, sometimes preceded by stutters. The log file contains error messages which contain information like 'triangle not found', 'triangle_find8: Infinite loop detected' or 'Triangles overflow'. 
 
-A: You ran into the yet unsolved ['Pathfinding crash'](https://github.com/dkfans/keeperfx/issues/391). It happens when the terrain on the map you're playing is too complex for the game to handle, with many pathways or many changes between lava/path/water. You may have caused this by making a large maze-like dungeon, but most likely the only solution is to play a different maps until this bug is fixed. If you are the mapmaker, simplify the layout of your map.
+A: You ran into the yet unsolved ['Pathfinding crash'](https://github.com/dkfans/keeperfx/issues/391). It happens when the terrain on the map you're playing is too complex for the game to handle, with many pathways or many changes between lava/path/water. You may have caused this by making a large maze-like dungeon, but most likely the only solution is to play a different maps until this bug is fixed. If you are the mapmaker, simplify the layout of your map. What also makes a very big difference, is to make sure the map has 'filled columns'. Edit the map.ini file in your ADiKtEd folder and set these settings: "FRAIL_COLUMNS=0 UNAFFECTED_GEMS=1 UNAFFECTED_ROCK=1". Then edit your map in ADiKtEd and press 'U' to update to the new settings and the map should play out fine.
 
 
 #### Q: What's the difference between 'keeperfx.exe' and 'keeperfx_dbg.exe'? 
