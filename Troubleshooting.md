@@ -88,5 +88,5 @@ A: The three cheat menus are only partially functional.
 
 #### Q: My problem is not in this list, what do I do now?
 
-A: Ask for help on the [Keeper Klan forum](https://keeperklan.com/) or report an issue on GitHub. Be sure to include your LOG file. If it is possible to reproduce the error by loading a specific saved game and
+A: Ask for help on the [Keeper Klan forum](https://keeperklan.com/) or [Discord](https://discord.gg/zKTjfDh) or report an issue on GitHub. Be sure to include your LOG file. If it is possible to reproduce the error by loading a specific saved game and
 doing a few simple actions, then attach the saved game.
