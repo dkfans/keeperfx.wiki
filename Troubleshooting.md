@@ -80,6 +80,9 @@ A: In the root of your GOG Games Dungeon Keeper Gold folder you will find a file
 
 A: You might have a problem with your sound card. Play the game with ['-nosound'](Command-Line-Options) without it crashing to confirm. Disabling 'GX Mode' in your 'Audio Center' will solve the issue.
 
+#### Q: I can't change the resolution with the KeeperFX Launcher 
+
+A: The launcher will not show all options when your monitor has a really high screen resolution. Reduce it temporarily or edit keeperfx.cfg with a text-editor like notepad instead.
 
 #### Q: I've found a cheat menu, but it doesn't work! 
 
