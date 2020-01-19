@@ -23,8 +23,6 @@ These are the required files:
 ./data/dogpal.pal  
 ./data/hitpall.dat  
 ./data/lightng.pal  
-./data/main.pal  
-./data/mapfadeg.dat  
 ./data/redpal.col  
 ./data/redpall.dat  
 ./data/slab0-0.dat  
