@@ -13,6 +13,66 @@ This page can be treated as an addendum to the [Dungeon Keeper Script Commands R
 ADD_GOLD_TO_PLAYER(PLAYER0,5000)
 ```
 
+
+### ADD_TO_CAMPAIGN_FLAG
+Adds a numeric value to the current campaign_flag value. Works exactly like the ADD_TO_FLAG command.
+```
+ADD_TO_CAMPAIGN_FLAG(​[player],​[flag],​[a])
+```
+
+### ADD_TO_FLAG
+  Adds a numeric value to the current flag value.
+```
+ADD_TO_FLAG(​[player],​[flag],​[a])
+```
+  where:
+
+  [player] - The player’s name, e.g. PLAYER1.
+
+  [flag] - The flag’s name to which you'll add the value, e.g. FLAG1
+
+  [a] - The amount added. This may be a positive or negative value, e.g. -1
+
+
+Can be used to count the amount of loops, or give different weights to certain events. The values will always be positive and never get bigger than 255. Example:
+```
+REM Spawn troll 3 times.
+IF(PLAYER0,FLAG2 <= 3)
+    IF(PLAYER_GOOD,TIMER1 >= 100)
+        NEXT_COMMAND_REUSABLE
+        ADD_CREATURE_TO_LEVEL(PLAYER0,TROLL,PLAYER0,1,1,0)
+        NEXT_COMMAND_REUSABLE
+        ADD_TO_FLAG(PLAYER0,FLAG2,1)
+        NEXT_COMMAND_REUSABLE
+        SET_TIMER(PLAYER_GOOD,TIMER1)
+    ENDIF
+ENDIF
+REM If player has a lair the troll spawns two more times.
+IF(PLAYER0,LAIR >= 1)
+    ADD_TO_FLAG(PLAYER0,FLAG2,-2)
+ENDIF
+```
+
+### ADD_TO_PARTY
+  This command adds a unit to a party, like it did in the original game. It comes with more objectives. The party leader - the unit with the highest level, or most power when equal - is the one which will follow an objective, the others will follow the leader.
+```
+ADD_TO_PARTY(​[party name],​[creature],​[experience],​[gold],​[objective],​[countdown])
+```
+These are the possible objectives:
+
+| *objective* | *description* |
+|:------- |:---------------- |
+| ATTACK_DUNGEON_HEART | Attack the nearest Dungeon Heart. |
+| ATTACK_ENEMIES | Attack any enemies. |
+| ATTACK_ROOMS | Attack the nearest rooms. |
+| DEFEND_HEART | Go to own heart and defend it until destroyed. |
+| DEFEND_LOCATION | Never do any objective. |
+| DEFEND_PARTY | Will not do any objective so will not assume party leadership. |
+| DEFEND_ROOMS| Defend nearest owned room, not counting portals, hearts or bridges. |
+| STEAL_GOLD | Steal gold from the Treasure Room until unit carries 1000 gold. |
+| STEAL_SPELLS | Go to Library and steal one spell book. |
+
+
 ### ALLY_PLAYERS
   Marks two players as allied, or ends the alliance. The
   difference to original DK is that this command takes 3
@@ -40,6 +100,71 @@ ALLY_PLAYERS(PLAYER1,PLAYER2,1)
 ```
 BONUS_LEVEL_TIME(12000)
 ```
+
+### CHANGE_CREATURE_OWNER
+  Changes the owner of given creature based on given criterion.
+```
+  CHANGE_CREATURE_OWNER(​[player_from],​[creature],​[criterion],​[player_to])
+```
+  where:
+
+  [player_from] - The player who owns creatures to be affected.
+
+  [creature] - Creature model to be searched.
+
+  [criterion] - Creature selection criterion. Same criteria as for KILL_CREATURE command.
+
+  [player_to] - The player who will receive the creature.
+
+Example:
+```
+REM If the player has too many heroes in his army, the barbarians will escape when possible.
+IF_CONTROLS(PLAYER0,GOOD_CREATURES >= 20)
+	NEXT_COMMAND_REUSABLE
+	CHANGE_CREATURE_OWNER(PLAYER0,BARBARIAN,ON_ENEMY_GROUND,PLAYER_GOOD)
+ENDIF
+```
+
+### CHANGE_SLAB_OWNER
+  Changes the owner of a slab on the map to specified player. If it's part of a room, the entire room changes owner.
+  Will change PATH to PRETTY_PATH.
+```
+  CHANGE_SLAB_OWNER(​[slab x pos],​[slab y pos],​[player]])
+```
+  where:
+
+  [slab x pos][slab y pos] - The x and y coordinates of the slab. Range 0-85.
+
+  [player] - The player’s name, e.g. PLAYER1, of the new owner of the slab/room
+
+Example:
+```
+REM If the player has stolen his allies room, just give it back.
+IF_SLAB_OWNER(30,65,PLAYER0)
+	NEXT_COMMAND_REUSABLE
+	CHANGE_SLAB_OWNER(30,65,PLAYER1)
+ENDIF
+```
+
+### CHANGE_SLAB_TYPE
+  Changes a slab on the map to the specified new one. It will not change an entire room, just a single slab.
+```
+  CHANGE_SLAB_TYPE(​[slab x pos],​[slab y pos],​[slab]])
+```
+  where:
+
+  [slab x pos][slab y pos] - The x and y coordinates of the slab. Range 0-85.
+
+  [slab] - The name of the new slab. Take if from fxdata\terrain.cfg.
+
+Example:
+```
+REM Break open the unbreakable wall when the player reaches the first objective.
+IF_ACTION_POINT(1,PLAYER0)
+	CHANGE_SLAB_TYPE(13,44,PRETTY_PATH)
+ENDIF
+```
+
 ### CREATURE_AVAILABLE
   Tells the game whether a creature of specific kind can
   come through that player's Portal. Parameters of this
@@ -118,6 +243,32 @@ Displays one of the text messages from language-specific strings banks in an Obj
   maps, as it will lead to synchronization problems.
   Value represented by DRAWFROM is selected at start of a map,
   and never changes during the gameplay.
+
+### EXPORT_VARIABLE
+Exports a variable to a campaign flag to use in a future campaign level. To be used together with the IMPORT command.
+```
+EXPORT_VARIABLE(​[player],​[variable],​[flag])
+```
+  where:
+
+  [player] - The player’s name, e.g. PLAYER1. Linked to both the variable and campaign flag.
+
+  [variable] - The variable that is to be exported, e.g. BATTLES_WON
+
+  [flag] - The flag’s name to which you'll export the variable. Must be a campaign flag, e.g. CAMPAIGN_FLAG1.
+
+Example:
+```
+REM Save annoyed creatures of player1 to player1,campaign_flag1 for next level.
+NEXT_COMMAND_REUSABLE
+EXPORT_VARIABLE(PLAYER1,CREATURES_ANNOYED,CAMPAIGN_FLAG1)
+
+REM Bring over how much gold player 2 has for next level
+IF(PLAYER0,ALL_DUNGEONS_DESTROYED == 1)
+	EXPORT_VARIABLE(PLAYER2,MONEY,CAMPAIGN_FLAG7)
+	WIN_GAME
+ENDIF
+```
 
 ### IF
 
@@ -205,6 +356,49 @@ Displays one of the text messages from language-specific strings banks in an Obj
 
   [name] -  The name of a creature. Returns how many creatures of given kind the player owns, excluding these under enemy control (in custody). Also accepts TOTAL_CREATURES, TOTAL_DIGGERS, EVIL_CREATURES and GOOD_CREATURES.
 
+### IF_SLAB_OWNER
+  Checks if a specific slab on the map belongs to specified player. 
+```
+  IF_SLAB_OWNER(​[slab x pos],​[slab y pos],​[player]])
+```
+  where:
+
+  [slab x pos][slab y pos] - The x and y coordinates of the slab. Range 0-85.
+
+  [player] - The player’s name, e.g. PLAYER1, to check against.
+
+### IF_SLAB_TYPE
+  Checks if a specific slab is of a specific type. 
+```
+  IF_SLAB_TYPE(​[slab x pos],​[slab y pos],​[player]])
+```
+  where:
+
+  [slab x pos][slab y pos] - The x and y coordinates of the slab. Range 0-85.
+
+  [slab] - The name of the slab to check for. Take if from fxdata\terrain.cfg.
+
+### IMPORT
+Like DRAWFROM it is not a command itself but may replace a parameter of most other commands. At the start of the level it is replaced by the value of the specified campaign flag.
+
+```
+IMPORT(​[player],​​[flag])
+```
+where:
+
+  [player] - The player’s name, e.g. PLAYER0.
+
+  [flag] - The flag’s name to which you'll export the variable. Must be a campaign flag, e.g. CAMPAIGN_FLAG1.
+
+Example:
+```
+REM Give player 2 the gold he ended with on the previous level
+ADD_GOLD_TO_PLAYER(PLAYER2,IMPORT(PLAYER2,CAMPAIGN_FLAG7))
+
+REM Player0 gets no more creatures as he managed to annoy from player1 last level.
+MAX_CREATURES(PLAYER0,IMPORT(PLAYER1,CAMPAIGN_FLAG1))
+```
+
 ### KILL_CREATURE
   Kills given amount of creatures based on given criterion.
 
@@ -239,6 +433,32 @@ The last 3 criteria are specific to KeeperFX Unofficial.
 
   [count] - Amount of creatures affected.
   
+### LEVEL_UP_CREATURE
+  Levels up given creature based on given criterion.
+```
+  LEVEL_UP_CREATURE(​[player],​[creature],​[criterion],​[levels])
+```
+  where:
+
+  [player] - The player who owns creatures to be affected.
+
+  [creature] - Creature model to be searched.
+
+  [criterion] - Creature selection criterion. Same criteria as for KILL_CREATURE command.
+
+  [levels] - Number of times the unit levels up.
+
+Example:
+```
+REM The Lord that remain inside hero dungeon will level up every 3 minutes
+IF(PLAYER_GOOD,TIMER1 >= 3600)
+	NEXT_COMMAND_REUSABLE
+	LEVEL_UP_CREATURE(PLAYER_GOOD,KNIGHT,ON_FRIENDLY_GROUND,1)
+	NEXT_COMMAND_REUSABLE
+	SET_TIMER(PLAYER_GOOD,TIMER1)
+ENDIF
+```
+
 ### LEVEL_VERSION
   Lets the game know if the level was designed specially for
   KeeperFX. To use new script commands, you must start the
@@ -328,6 +548,11 @@ Parameters have the same meaning as in [QUICK_INFORMATION](https://github.com/dk
 
   [height] - The height of the area in subtiles
 
+
+### RUN_AFTER_VICTORY
+Lets the game know the script should continue to run after the game is won. Normally everything stops as soon as the a player wins the map, but include `RUN_AFTER_VICTORY(1)` in the script to have the game continue normally until the player presses the space bar.
+Useful if you want to give a player the chance to complete an optional objective you want to bring over to a next campaign level with SET_CAMPAIGN_FLAG or EXPORT_VARIABLE.
+
 ### SET_CREATURE_FEAR_STRONGER
   Allows to define how many times stronger the enemy has to be
   for our creature to escape from combat. The value is in %.
@@ -349,243 +574,6 @@ Parameters have the same meaning as in [QUICK_INFORMATION](https://github.com/dk
     SET_CREATURE_FEAR_WOUNDED(IMP,50)
 ```
 
-### SET_CREATURE_TENDENCIES
-  Allows to set tendencies: IMPRISON and FLEE, for a player's
-  creatures. Example:
-```
-SET_CREATURE_TENDENCIES(PLAYER2,FLEE,1)
-```
-  Note that a player must have prison when IMPRISON command
-  is triggered; otherwise, it won't make any change.
-
-## KeeperFX Unofficial Additions
-
-### ADD_TO_CAMPAIGN_FLAG
-Adds a numeric value to the current campaign_flag value. Works exactly like the ADD_TO_FLAG command.
-```
-ADD_TO_CAMPAIGN_FLAG(​[player],​[flag],​[a])
-```
-
-### ADD_TO_FLAG
-  Adds a numeric value to the current flag value.
-```
-ADD_TO_FLAG(​[player],​[flag],​[a])
-```
-  where:
-
-  [player] - The player’s name, e.g. PLAYER1.
-
-  [flag] - The flag’s name to which you'll add the value, e.g. FLAG1
-
-  [a] - The amount added. This may be a positive or negative value, e.g. -1
-
-
-Can be used to count the amount of loops, or give different weights to certain events. The values will always be positive and never get bigger than 255. Example:
-```
-REM Spawn troll 3 times.
-IF(PLAYER0,FLAG2 <= 3)
-    IF(PLAYER_GOOD,TIMER1 >= 100)
-        NEXT_COMMAND_REUSABLE
-        ADD_CREATURE_TO_LEVEL(PLAYER0,TROLL,PLAYER0,1,1,0)
-        NEXT_COMMAND_REUSABLE
-        ADD_TO_FLAG(PLAYER0,FLAG2,1)
-        NEXT_COMMAND_REUSABLE
-        SET_TIMER(PLAYER_GOOD,TIMER1)
-    ENDIF
-ENDIF
-REM If player has a lair the troll spawns two more times.
-IF(PLAYER0,LAIR >= 1)
-    ADD_TO_FLAG(PLAYER0,FLAG2,-2)
-ENDIF
-```
-
-### ADD_TO_PARTY
-  This command adds a unit to a party, like it did in the original game. It comes with more objectives. The party leader - the unit with the highest level, or most power when equal - is the one which will follow an objective, the others will follow the leader.
-```
-ADD_TO_PARTY(​[party name],​[creature],​[experience],​[gold],​[objective],​[countdown])
-```
-These are the possible objectives:
-
-| *objective* | *description* |
-|:------- |:---------------- |
-| ATTACK_DUNGEON_HEART | Attack the nearest Dungeon Heart. |
-| ATTACK_ENEMIES | Attack any enemies. |
-| ATTACK_ROOMS | Attack the nearest rooms. |
-| DEFEND_HEART | Go to own heart and defend it until destroyed. |
-| DEFEND_LOCATION | Never do any objective. |
-| DEFEND_PARTY | Will not do any objective so will not assume party leadership. |
-| DEFEND_ROOMS| Defend nearest owned room, not counting portals, hearts or bridges. |
-| STEAL_GOLD | Steal gold from the Treasure Room until unit carries 1000 gold. |
-| STEAL_SPELLS | Go to Library and steal one spell book. |
-
-
-### CHANGE_CREATURE_OWNER
-  Changes the owner of given creature based on given criterion.
-```
-  CHANGE_CREATURE_OWNER(​[player_from],​[creature],​[criterion],​[player_to])
-```
-  where:
-
-  [player_from] - The player who owns creatures to be affected.
-
-  [creature] - Creature model to be searched.
-
-  [criterion] - Creature selection criterion. Same criteria as for KILL_CREATURE command.
-
-  [player_to] - The player who will receive the creature.
-
-Example:
-```
-REM If the player has too many heroes in his army, the barbarians will escape when possible.
-IF_CONTROLS(PLAYER0,GOOD_CREATURES >= 20)
-	NEXT_COMMAND_REUSABLE
-	CHANGE_CREATURE_OWNER(PLAYER0,BARBARIAN,ON_ENEMY_GROUND,PLAYER_GOOD)
-ENDIF
-```
-
-### CHANGE_SLAB_OWNER
-  Changes the owner of a slab on the map to specified player. If it's part of a room, the entire room changes owner.
-  Will change PATH to PRETTY_PATH.
-```
-  CHANGE_SLAB_OWNER(​[slab x pos],​[slab y pos],​[player]])
-```
-  where:
-
-  [slab x pos][slab y pos] - The x and y coordinates of the slab. Range 0-85.
-
-  [player] - The player’s name, e.g. PLAYER1, of the new owner of the slab/room
-
-Example:
-```
-REM If the player has stolen his allies room, just give it back.
-IF_SLAB_OWNER(30,65,PLAYER0)
-	NEXT_COMMAND_REUSABLE
-	CHANGE_SLAB_OWNER(30,65,PLAYER1)
-ENDIF
-```
-
-### CHANGE_SLAB_TYPE
-  Changes a slab on the map to the specified new one. It will not change an entire room, just a single slab.
-```
-  CHANGE_SLAB_TYPE(​[slab x pos],​[slab y pos],​[slab]])
-```
-  where:
-
-  [slab x pos][slab y pos] - The x and y coordinates of the slab. Range 0-85.
-
-  [slab] - The name of the new slab. Take if from fxdata\terrain.cfg.
-
-Example:
-```
-REM Break open the unbreakable wall when the player reaches the first objective.
-IF_ACTION_POINT(1,PLAYER0)
-	CHANGE_SLAB_TYPE(13,44,PRETTY_PATH)
-ENDIF
-```
-
-### IF_SLAB_OWNER
-  Checks if a specific slab on the map belongs to specified player. 
-```
-  IF_SLAB_OWNER(​[slab x pos],​[slab y pos],​[player]])
-```
-  where:
-
-  [slab x pos][slab y pos] - The x and y coordinates of the slab. Range 0-85.
-
-  [player] - The player’s name, e.g. PLAYER1, to check against.
-
-### IF_SLAB_TYPE
-  Checks if a specific slab is of a specific type. 
-```
-  IF_SLAB_TYPE(​[slab x pos],​[slab y pos],​[player]])
-```
-  where:
-
-  [slab x pos][slab y pos] - The x and y coordinates of the slab. Range 0-85.
-
-  [slab] - The name of the slab to check for. Take if from fxdata\terrain.cfg.
-
-### EXPORT_VARIABLE
-Exports a variable to a campaign flag to use in a future campaign level. To be used together with the IMPORT command.
-```
-EXPORT_VARIABLE(​[player],​[variable],​[flag])
-```
-  where:
-
-  [player] - The player’s name, e.g. PLAYER1. Linked to both the variable and campaign flag.
-
-  [variable] - The variable that is to be exported, e.g. BATTLES_WON
-
-  [flag] - The flag’s name to which you'll export the variable. Must be a campaign flag, e.g. CAMPAIGN_FLAG1.
-
-Example:
-```
-REM Save annoyed creatures of player1 to player1,campaign_flag1 for next level.
-NEXT_COMMAND_REUSABLE
-EXPORT_VARIABLE(PLAYER1,CREATURES_ANNOYED,CAMPAIGN_FLAG1)
-
-REM Bring over how much gold player 2 has for next level
-IF(PLAYER0,ALL_DUNGEONS_DESTROYED == 1)
-	EXPORT_VARIABLE(PLAYER2,MONEY,CAMPAIGN_FLAG7)
-	WIN_GAME
-ENDIF
-```
-
-### IMPORT
-Like DRAWFROM it is not a command itself but may replace a parameter of most other commands. At the start of the level it is replaced by the value of the specified campaign flag.
-
-```
-IMPORT(​[player],​​[flag])
-```
-where:
-
-  [player] - The player’s name, e.g. PLAYER0.
-
-  [flag] - The flag’s name to which you'll export the variable. Must be a campaign flag, e.g. CAMPAIGN_FLAG1.
-
-Example:
-```
-REM Give player 2 the gold he ended with on the previous level
-ADD_GOLD_TO_PLAYER(PLAYER2,IMPORT(PLAYER2,CAMPAIGN_FLAG7))
-
-REM Player0 gets no more creatures as he managed to annoy from player1 last level.
-MAX_CREATURES(PLAYER0,IMPORT(PLAYER1,CAMPAIGN_FLAG1))
-```
-
-### LEVEL_UP_CREATURE
-  Levels up given creature based on given criterion.
-```
-  LEVEL_UP_CREATURE(​[player],​[creature],​[criterion],​[levels])
-```
-  where:
-
-  [player] - The player who owns creatures to be affected.
-
-  [creature] - Creature model to be searched.
-
-  [criterion] - Creature selection criterion. Same criteria as for KILL_CREATURE command.
-
-  [levels] - Number of times the unit levels up.
-
-Example:
-```
-REM The Lord that remain inside hero dungeon will level up every 3 minutes
-IF(PLAYER_GOOD,TIMER1 >= 3600)
-	NEXT_COMMAND_REUSABLE
-	LEVEL_UP_CREATURE(PLAYER_GOOD,KNIGHT,ON_FRIENDLY_GROUND,1)
-	NEXT_COMMAND_REUSABLE
-	SET_TIMER(PLAYER_GOOD,TIMER1)
-ENDIF
-```
-
-### PLAYER_NEUTRAL
-  PLAYER_NEUTRAL is now possible as a [player command](https://lubiki.keeperklan.com/dk1_docs/dk_scripting_ref.htm#scrpt_players) on many commands that need a [player].
-
-Example:
-```
-REM Add a neutral reaper on the map for the first player to find.
-ADD_CREATURE_TO_LEVEL(PLAYER_NEUTRAL,HORNY,5,1,3,300)
-```
 
 ### SET_CAMPAIGN_FLAG
 Assign a numeric value to a campaign-wide persistent variable. Works like the SET_FLAG command, but the values set can be accessed throughout the campaign.
@@ -758,6 +746,11 @@ REM And gas traps will hurt you from a distance.
 SET_TRAP_CONFIGURATION(POISON_GAS,5,200,845,3,5,5,1)
 ```
 
-### RUN_AFTER_VICTORY
-Lets the game know the script should continue to run after the game is won. Normally everything stops as soon as the a player wins the map, but include `RUN_AFTER_VICTORY(1)` in the script to have the game continue normally until the player presses the space bar.
-Useful if you want to give a player the chance to complete an optional objective you want to bring over to a next campaign level with SET_CAMPAIGN_FLAG or EXPORT_VARIABLE.
+### SET_CREATURE_TENDENCIES
+  Allows to set tendencies: IMPRISON and FLEE, for a player's
+  creatures. Example:
+```
+SET_CREATURE_TENDENCIES(PLAYER2,FLEE,1)
+```
+  Note that a player must have prison when IMPRISON command
+  is triggered; otherwise, it won't make any change.
