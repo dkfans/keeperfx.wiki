@@ -6,7 +6,7 @@ It is written by fans and not supported by original developer.
 It contains some of original Dungeon Keeper data, but many files
 are also modified or remade.
 
-For more information see the [official website](http://keeper.lubiki.pl/html/dk_keeperfx.php) or visit [Keeper Klan Forum](https://keeperklan.com/).
+For more information see the [official website](https://lubiki.keeperklan.com/html/dk_keeperfx_dwnld.php) or visit [Keeper Klan Forum](https://keeperklan.com/).
 
 ## Installation of KeeperFX
 
@@ -60,7 +60,7 @@ Pointing the launcher to the Dungeon Keeper GOG installation folder does work.
 
 The following languages are currently functional:
 
-   ENG ITA FRE SPA DUT GER POL SWE JAP RUS
+   ENG ITA FRE SPA DUT GER POL SWE JAP RUS KOR
 
 The following languages are partially functional:
 
