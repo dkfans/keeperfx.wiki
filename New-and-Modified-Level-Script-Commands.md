@@ -370,7 +370,7 @@ ENDIF
 ### IF_SLAB_TYPE
   Checks if a specific slab is of a specific type. 
 ```
-  IF_SLAB_TYPE(​[slab x pos],​[slab y pos],​[player]])
+  IF_SLAB_TYPE(​[slab x pos],​[slab y pos],​[slab]])
 ```
   where:
 
@@ -754,3 +754,80 @@ SET_CREATURE_TENDENCIES(PLAYER2,FLEE,1)
 ```
   Note that a player must have prison when IMPRISON command
   is triggered; otherwise, it won't make any change.
+
+## Unreleased
+
+The script commands below are possible in the latest code, but have not been included in the latest full release. Wait for the next full version, compile your own version of the game, or download a prototype/alpha build of the next version.
+
+### CAST_SPELL
+Casts an untargeted keeper power through the level script.
+```
+CAST_SPELL([caster_player],[power_name],[free])
+```
+Where:  
+[caster_player] - The player which counts as the casting player
+  
+[power_name] - The name of the power to cast. E.g. POWER_HOLD_AUDIENCE. Get the names from fxdata\magic.cfg
+  
+[free] - When at 0, the price of the power is deducted from the players gold reserves. At 1 the power is free.
+
+Example:
+```
+REM Blue will end the level when at 25 units
+IF(PLAYER1,TOTAL_CREATURES >= 25)
+  CAST_SPELL(PLAYER1,POWER_ARMAGEDDON,1)
+ENDIF
+```
+
+### CAST_SPELL_AT_LOCATION
+Casts a keeper power somewhere at the map keeper power through the level script.
+```
+CAST_SPELL_AT_LOCATION([caster_player],[subtile_x],[subtile_y],[power_name],[power_level],[free])
+```
+Where:  
+[caster_player] - The player which counts as the casting player
+
+[subtile_x][subtile_y] - The subtile where the power is cast. Range 1-254.
+  
+[power_name] - The name of the power to cast. E.g. POWER_CAVE_IN. Get the names from fxdata\magic.cfg
+
+[power_level] - The charge level of the power. Range 1-9. Is ignored for powers that cannot be charged.
+  
+[free] - When at 0, the price of the power is deducted from the players gold reserves. At 1 the power is free.
+
+Example:
+```
+REM If Red has a fortified wall at the breach point, blue will break it with a lvl3 cast of destroy walls
+IF_SLAB_TYPE(14,11,DRAPE_WALL)
+  CAST_SPELL(PLAYER1,44,35,POWER_DESTROY_WALLS,3,1)
+ENDIF
+```
+
+### CAST_SPELL_ON_CREATURE
+Casts a keeper power on a specific creature. It also accepts non-targeted powers like POWER_SIGHT, which will simply use the location of the unit.
+```
+CAST_SPELL_ON_CREATURE([player],[creature],[criterion],[caster_player],[power_name],[power_level],[free])
+```
+Where:  
+[player] - The player's name that owns the creature, e.g. PLAYER1.
+
+[creature] - Creature model to be searched.
+
+[criterion] - Creature selection criterion. Same criteria as for KILL_CREATURE command.
+
+[caster_player] - The player which counts as the casting player
+
+[power_name] - The name of the power to cast. E.g. POWER_HEAL. Get the names from fxdata\magic.cfg
+
+[power_level] - The charge level of the power. Range 1-9. Is ignored for powers that cannot be charged.
+  
+[free] - When at 0, the price of the power is deducted from the players gold reserves. At 1 the power is free.
+
+Example:
+```
+REM Stop Red from claiming Blue tiles
+IF(PLAYER1,FLAG1 == 1)
+  NEXT_COMMAND_REUSABLE
+  CAST_SPELL_ON_CREATURE(PLAYER0,IMP,ON_ENEMY_GROUND,PLAYER1,POWER_CAVE_IN,1,1)
+ENDIF
+```
