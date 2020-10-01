@@ -553,27 +553,6 @@ Parameters have the same meaning as in [QUICK_INFORMATION](https://github.com/dk
 Lets the game know the script should continue to run after the game is won. Normally everything stops as soon as the a player wins the map, but include `RUN_AFTER_VICTORY(1)` in the script to have the game continue normally until the player presses the space bar.
 Useful if you want to give a player the chance to complete an optional objective you want to bring over to a next campaign level with SET_CAMPAIGN_FLAG or EXPORT_VARIABLE.
 
-### SET_CREATURE_FEAR_STRONGER
-  Allows to define how many times stronger the enemy has to be
-  for our creature to escape from combat. The value is in %.
-  Example:
-```
-    REM Make Avatar fear any other creature which is twice as strong as him
-    SET_CREATURE_FEAR_STRONGER(AVATAR,200)
-```
-
-### SET_CREATURE_FEAR_WOUNDED
-  Replacements for SET_CREATURE_FEAR. The value taken by this
-  function is a percentage (0..100) and defines health drop
-  required for the creature to escape from combat. A special
-  value of 101 makes creature avoid any combat other than with
-  one creature of the same kind.
-  Example:
-```
-    REM Make Imp escape combat only when his health drops below half
-    SET_CREATURE_FEAR_WOUNDED(IMP,50)
-```
-
 
 ### SET_CAMPAIGN_FLAG
 Assign a numeric value to a campaign-wide persistent variable. Works like the SET_FLAG command, but the values set can be accessed throughout the campaign.
@@ -634,6 +613,26 @@ SET_COMPUTER_EVENT(PLAYER1,"EVENT CHECK ROOMS FULL",400,0,0,36,0)
 
 Note that without level_version(1) only Param1 and Param2 can be set.
 
+### SET_CREATURE_FEAR_STRONGER
+  Allows to define how many times stronger the enemy has to be
+  for our creature to escape from combat. The value is in %.
+  Example:
+```
+    REM Make Avatar fear any other creature which is twice as strong as him
+    SET_CREATURE_FEAR_STRONGER(AVATAR,200)
+```
+
+### SET_CREATURE_FEAR_WOUNDED
+  Replacements for SET_CREATURE_FEAR. The value taken by this
+  function is a percentage (0..100) and defines health drop
+  required for the creature to escape from combat. A special
+  value of 101 makes creature avoid any combat other than with
+  one creature of the same kind.
+  Example:
+```
+    REM Make Imp escape combat only when his health drops below half
+    SET_CREATURE_FEAR_WOUNDED(IMP,50)
+```
 
 ### SET_CREATURE_PROPERTY
 ```
@@ -645,6 +644,16 @@ Where:
 [property] - The name of the creature property you want to set, e.g. NEVER_CHICKENS. See imp.cfg for options.
 
 [enable] - Set this to 1 to enable the property, or 0 to disable to property
+
+
+### SET_CREATURE_TENDENCIES
+  Allows to set tendencies: IMPRISON and FLEE, for a player's
+  creatures. Example:
+```
+SET_CREATURE_TENDENCIES(PLAYER2,FLEE,1)
+```
+  Note that a player must have prison when IMPRISON command
+  is triggered; otherwise, it won't make any change.
 
 ### SET_DOOR_CONFIGURATION
 Allows you to make changes to door values set in trapdoor.cfg
@@ -745,15 +754,6 @@ SET_TRAP_CONFIGURATION(ALARM,1,0,931,2,5,2,0)
 REM And gas traps will hurt you from a distance.
 SET_TRAP_CONFIGURATION(POISON_GAS,5,200,845,3,5,5,1)
 ```
-
-### SET_CREATURE_TENDENCIES
-  Allows to set tendencies: IMPRISON and FLEE, for a player's
-  creatures. Example:
-```
-SET_CREATURE_TENDENCIES(PLAYER2,FLEE,1)
-```
-  Note that a player must have prison when IMPRISON command
-  is triggered; otherwise, it won't make any change.
 
 ## Unreleased
 
