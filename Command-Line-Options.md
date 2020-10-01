@@ -103,3 +103,15 @@ Note that the [Launcher](https://github.com/dkfans/keeperfx/wiki/Launcher-Applic
 
 **-dbgpathfind**  
   Debug pathfinding. Will show paths the creatures follow, as lines on screen. Path for specific creature is shown as long as the creature stays visible on screen.
+
+## Unreleased
+
+The command line options below are possible in the latest code, but have not been included in the latest full release. Wait for the next full version, build your own version of the code, or download a prototype/alpha build for the next version.
+
+**-1player**  
+  Automatically assigns computer players to undefined keepers on a map. Use this when you've got a 1player or multiplayer map in a map pack and one to play against computers without having to change the level script.
+
+**-campaign \<filename\>** 
+  Works in conjunction with the -level command line option, to load a level from a specific campaign, or mappack.
+  Example: Use "keeperfx.exe -level 80 -campaign deepdngn" to load Morkardar.
+ 
