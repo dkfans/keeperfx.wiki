@@ -106,7 +106,7 @@ Note that the [Launcher](https://github.com/dkfans/keeperfx/wiki/Launcher-Applic
 
 ## Unreleased
 
-The command line options below are possible in the latest code, but have not been included in the latest full release. Wait for the next full version, build your own version of the code, or download a prototype/alpha build for the next version.
+The command line options below are possible in the latest code, but have not been included in the latest full release. Wait for the next full version, compile your own version of the game, or download a prototype/alpha build of the next version.
 
 **-1player**  
   Automatically assigns computer players to undefined keepers on a map. Use this when you've got a 1player or multiplayer map in a map pack and one to play against computers without having to change the level script.
