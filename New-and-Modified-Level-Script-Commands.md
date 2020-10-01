@@ -13,7 +13,6 @@ This page can be treated as an addendum to the [Dungeon Keeper Script Commands R
 ADD_GOLD_TO_PLAYER(PLAYER0,5000)
 ```
 
-
 ### ADD_TO_CAMPAIGN_FLAG
 Adds a numeric value to the current campaign_flag value. Works exactly like the ADD_TO_FLAG command.
 ```
@@ -633,6 +632,16 @@ Note that without level_version(1) only Param1 and Param2 can be set.
     REM Make Imp escape combat only when his health drops below half
     SET_CREATURE_FEAR_WOUNDED(IMP,50)
 ```
+
+### SET_CREATURE_FEARSOME_FACTOR
+Modifies this value from the creature config for a creature type. It determines how much more or less intimidating a unit is compared to what you would expect from looking at his Strength and Health values. Creatures with lots of spells tend to have a value above 100. Use this command when you've modified a unit type in the level script and need a fear response to match.
+```
+SET_CREATURE_FEARSOME_FACTOR([creature],[FearsomeFactor])
+```
+Where:  
+[creature] - The creature name, e.g. BILE_DEMON.
+
+[FearsomeFactor] - The name of the creature property you want to set, e.g. NEVER_CHICKENS. See imp.cfg for options.
 
 ### SET_CREATURE_PROPERTY
 ```
