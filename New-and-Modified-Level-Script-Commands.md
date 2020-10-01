@@ -768,10 +768,10 @@ SET_TRAP_CONFIGURATION(POISON_GAS,5,200,845,3,5,5,1)
 
 The script commands below are possible in the latest code, but have not been included in the latest full release. Wait for the next full version, compile your own version of the game, or download a prototype/alpha build of the next version.
 
-### CAST_SPELL
+### USE_POWER
 Casts an untargeted keeper power through the level script.
 ```
-CAST_SPELL([caster_player],[power_name],[free])
+USE_POWER([caster_player],[power_name],[free])
 ```
 Where:  
 [caster_player] - The player which counts as the casting player
@@ -788,10 +788,10 @@ IF(PLAYER1,TOTAL_CREATURES >= 25)
 ENDIF
 ```
 
-### CAST_SPELL_AT_LOCATION
+### USE_POWER_AT_LOCATION
 Casts a keeper power somewhere at the map keeper power through the level script.
 ```
-CAST_SPELL_AT_LOCATION([caster_player],[subtile_x],[subtile_y],[power_name],[power_level],[free])
+USE_POWER_AT_LOCATION([caster_player],[subtile_x],[subtile_y],[power_name],[power_level],[free])
 ```
 Where:  
 [caster_player] - The player which counts as the casting player
@@ -812,10 +812,10 @@ IF_SLAB_TYPE(14,11,DRAPE_WALL)
 ENDIF
 ```
 
-### CAST_SPELL_ON_CREATURE
+### USE_POWER_ON_CREATURE
 Casts a keeper power on a specific creature. It also accepts non-targeted powers like POWER_SIGHT, which will simply use the location of the unit.
 ```
-CAST_SPELL_ON_CREATURE([player],[creature],[criterion],[caster_player],[power_name],[power_level],[free])
+USE_POWER_ON_CREATURE([player],[creature],[criterion],[caster_player],[power_name],[power_level],[free])
 ```
 Where:  
 [player] - The player's name that owns the creature, e.g. PLAYER1.
