@@ -47,18 +47,12 @@ Use the mouse wheel to scroll up and down lists. Scrolling the creature list is 
 
 Hold Ctrl and scroll the mouse wheel to scroll the ingame objective messages and battle menu.
 
-##### Release speed mode
-  This mode is also available in original DK, but here it's
-  a bit enhanced. Normally, the engine limits amount of
-  game turns per second. This function allows to stop
-  controlling speed - the game will work at its maximum speed,
-  which highly depends on your computer hardware.
-  To enter released speed mode, press Ctrl+'+' from numpad
-  section of your keyboard, or Ctrl+'=' from the alphanumeric field. Pressing it more than once will
-  increase frameskip - some of the frames will not be drawn,
-  which will result in even greater increase in speed.
-  To cancel the effect, press Ctrl+'-' as many times as you
-  pressed Ctrl+'+' before.
+##### Change game speed
+  This function is also available in original DK, but here it's a bit enhanced. Normally, the engine runs at 20 turns per second
+  and shows a frame each turn. This function decouples this connection and skips frames being displayed causing the game to go faster.
+  To increase this frameskip, press Ctrl+'+' from numpad section of your keyboard, or Ctrl+'=' from the alphanumeric field. 
+  Pressing it more than once will skip more frames which will result in even greater increase in speed.
+  To cancel the effect, press Ctrl+'-' as many times as you pressed Ctrl+'+' before.
 
 ##### Snap camera to angle
   Pressing the middle mouse button will rotate the camera straight north. Unless the camera is already pointing either directly north, east, south or west, in which case the camera will do a 180 degree flip. Do it while holding 'Shift' to rotate 45 degrees clockwise or 'Ctrl' to rotate 45 degrees counter clockwise.
