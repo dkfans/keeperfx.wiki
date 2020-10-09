@@ -48,9 +48,10 @@ Use the mouse wheel to scroll up and down lists. Scrolling the creature list is 
 Hold Ctrl and scroll the mouse wheel to scroll the ingame objective messages and battle menu.
 
 ##### Change game speed
-  This function is also available in original DK, but here it's a bit enhanced. Normally, the engine runs at 20 turns per second
-  and shows a frame each turn. This function decouples this connection and skips frames being displayed causing the game to go faster.
-  To increase this frameskip, press Ctrl+'+' from numpad section of your keyboard, or Ctrl+'=' from the alphanumeric field. 
+  This function is also available in original DK, but here it's a bit enhanced. The engine displays 20 frames per second, and normally does one
+  game turn per frame. This function decouples this connection and skips frames from being displayed, allowing for more game turns per second and 
+  thus causing the game to go faster.
+  To increase the number of game turns per second press Ctrl+'+' from numpad section of your keyboard, or Ctrl+'=' from the alphanumeric field.
   Pressing it more than once will skip more frames which will result in even greater increase in speed.
   To cancel the effect, press Ctrl+'-' as many times as you pressed Ctrl+'+' before.
 
