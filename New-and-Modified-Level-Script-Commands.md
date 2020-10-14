@@ -278,7 +278,7 @@ ENDIF
 ```
   where:
 
-  [name] -  The name of a variable, timer, flag, creature, room, trap or door. In Unofficial it's also possible to compare the campaign_flag.
+  [name] -  The name of a variable, timer, flag, creature, room, trap or door. In Unofficial, it's also possible to compare the campaign_flag.
   * Checking variable returns its value at the moment. Variables are:
 
 | *name* | *description* |
@@ -378,7 +378,7 @@ ENDIF
   [slab] - The name of the slab to check for. Take if from fxdata\terrain.cfg.
 
 ### IMPORT
-Like DRAWFROM it is not a command itself but may replace a parameter of most other commands. At the start of the level it is replaced by the value of the specified campaign flag.
+Like DRAWFROM, it is not a command itself but may replace a parameter of most other commands. At the start of the level it is replaced by the value of the specified campaign flag.
 
 ```
 IMPORT(​[player],​​[flag])
@@ -652,7 +652,7 @@ Where:
 
 [property] - The name of the creature property you want to set, e.g. NEVER_CHICKENS. See imp.cfg for options.
 
-[enable] - Set this to 1 to enable the property, or 0 to disable to property
+[enable] - Set this to 1 to enable the property, or 0 to disable to property.
 
 
 ### SET_CREATURE_TENDENCIES
@@ -774,17 +774,17 @@ Casts an untargeted keeper power through the level script.
 USE_POWER([caster_player],[power_name],[free])
 ```
 Where:  
-[caster_player] - The player which counts as the casting player
+[caster_player] - The player who counts as the casting player.
   
 [power_name] - The name of the power to cast. E.g. POWER_HOLD_AUDIENCE. Get the names from fxdata\magic.cfg
   
-[free] - When at 0, the price of the power is deducted from the players gold reserves. At 1 the power is free.
+[free] - When at 0, the price of the power is deducted from the player's gold reserves. At 1 the power is free.
 
 Example:
 ```
 REM Blue will end the level when at 25 units
 IF(PLAYER1,TOTAL_CREATURES >= 25)
-  CAST_SPELL(PLAYER1,POWER_ARMAGEDDON,1)
+  USE_POWER(PLAYER1,POWER_ARMAGEDDON,1)
 ENDIF
 ```
 
@@ -794,7 +794,7 @@ Casts a keeper power somewhere at the map keeper power through the level script.
 USE_POWER_AT_LOCATION([caster_player],[subtile_x],[subtile_y],[power_name],[power_level],[free])
 ```
 Where:  
-[caster_player] - The player which counts as the casting player
+[caster_player] - The player who counts as the casting player.
 
 [subtile_x][subtile_y] - The subtile where the power is cast. Range 1-254.
   
@@ -802,13 +802,13 @@ Where:
 
 [power_level] - The charge level of the power. Range 1-9. Is ignored for powers that cannot be charged.
   
-[free] - When at 0, the price of the power is deducted from the players gold reserves. At 1 the power is free.
+[free] - When at 0, the price of the power is deducted from the player's gold reserves. At 1 the power is free.
 
 Example:
 ```
 REM If Red has a fortified wall at the breach point, blue will break it with a lvl3 cast of destroy walls
 IF_SLAB_TYPE(14,11,DRAPE_WALL)
-  CAST_SPELL(PLAYER1,44,35,POWER_DESTROY_WALLS,3,1)
+  USE_POWER_AT_LOCATION(PLAYER1,44,35,POWER_DESTROY_WALLS,3,1)
 ENDIF
 ```
 
@@ -818,7 +818,7 @@ Casts a keeper power on a specific creature. It also accepts non-targeted powers
 USE_POWER_ON_CREATURE([player],[creature],[criterion],[caster_player],[power_name],[power_level],[free])
 ```
 Where:  
-[player] - The player's name that owns the creature, e.g. PLAYER1.
+[player] - The name of the player who owns the creature, e.g. PLAYER1.
 
 [creature] - Creature model to be searched.
 
@@ -837,6 +837,6 @@ Example:
 REM Stop Red from claiming Blue tiles
 IF(PLAYER1,FLAG1 == 1)
   NEXT_COMMAND_REUSABLE
-  CAST_SPELL_ON_CREATURE(PLAYER0,IMP,ON_ENEMY_GROUND,PLAYER1,POWER_CAVE_IN,1,1)
+  USE_POWER_ON_CREATURE(PLAYER0,IMP,ON_ENEMY_GROUND,PLAYER1,POWER_CAVE_IN,1,1)
 ENDIF
 ```
