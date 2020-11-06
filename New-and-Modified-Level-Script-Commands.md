@@ -789,9 +789,26 @@ ENDIF
 ```
 
 ### USE_POWER_AT_LOCATION
-Casts a keeper power somewhere at the map keeper power through the level script.
+Casts a keeper power at specific map location through the level script.
 ```
-USE_POWER_AT_LOCATION([caster_player],[subtile_x],[subtile_y],[power_name],[power_level],[free])
+USE_POWER_AT_LOCATION([caster_player],[action point],[power_name],[power_level],[free])
+```
+Where:  
+[caster_player] - The player who counts as the casting player.
+
+[action point] - The location you want to cast on. Works like [other commands](https://lubiki.keeperklan.com/dk1_docs/dk_scripting_ref.htm#scrpt_group_crtradd) and accepts action points, hero gates and players.
+  
+[power_name] - The name of the power to cast. E.g. POWER_CAVE_IN. Get the names from fxdata\magic.cfg
+
+[power_level] - The charge level of the power. Range 1-9. Is ignored for powers that cannot be charged.
+  
+[free] - When at 0, the price of the power is deducted from the player's gold reserves. At 1 the power is free.
+
+
+### USE_POWER_AT_SUBTILE
+Casts a keeper power somewhere at the map through the level script.
+```
+USE_POWER_AT_SUBTILE([caster_player],[subtile_x],[subtile_y],[power_name],[power_level],[free])
 ```
 Where:  
 [caster_player] - The player who counts as the casting player.
@@ -808,7 +825,7 @@ Example:
 ```
 REM If Red has a fortified wall at the breach point, blue will break it with a lvl3 cast of destroy walls
 IF_SLAB_TYPE(14,11,DRAPE_WALL)
-  USE_POWER_AT_LOCATION(PLAYER1,44,35,POWER_DESTROY_WALLS,3,1)
+  USE_POWER_AT_SUBTILE(PLAYER1,44,35,POWER_DESTROY_WALLS,3,1)
 ENDIF
 ```
 
