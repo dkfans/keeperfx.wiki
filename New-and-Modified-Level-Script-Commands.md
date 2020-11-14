@@ -804,9 +804,33 @@ This is used to test the differences between two values ([name] and [a]). If tho
 
 * It can now be used to compare BOX#_ACTIVATED flags
 
+
 ### Location
 
-There's a new location. Just like Action Points, Hero Gates and players, you can now spawn units at 'TRIGGERED_OBJECT', which is the location of the last triggered Custom Mystery box
+There's a new location. Just like Action Points, Hero Gates and players, you can now spawn units at 'TRIGGERED_OBJECT', which is the location of the last triggered Custom Mystery box.
+
+
+### ROOM_AVAILABLE
+This command tells the game that a specific room is available for the player to place down.
+```
+ROOM_AVAILABLE(​[player],​[room],​[can be available],​[is available])
+```
+Where:
+
+[player] - The player’s name, e.g. PLAYER1. See players section for more information.
+
+[room] - The room’s name, e.g. TEMPLE. See room names section for more information.
+
+[can be available] - This value can be set to 0, 1, 2, 3 or 4.
+
+0. It will not become available at all.
+1. The room may be researched at some point.
+2. The room may be researched or be found on map.
+3. The room may not be researched but becomes available when claimed on the map.
+4. The room becomes available for research after claimed on the map.
+
+[is available] - This value should either be 0 or 1. If it is 1 then the room is available straight away. If it is 0 then the room can not be build until the conditions of 'can be available' are met.
+
 
 ### SET_CAMPAIGN_FLAG
 Script command remains active but is to be considered deprecated. Function has been completely absorbed by SET_FLAG command which now accepts all Flag types, including campaign flags.
