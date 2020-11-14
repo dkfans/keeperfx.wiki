@@ -857,3 +857,31 @@ IF(PLAYER1,FLAG1 == 1)
   USE_POWER_ON_CREATURE(PLAYER0,IMP,ON_ENEMY_GROUND,PLAYER1,POWER_CAVE_IN,1,1)
 ENDIF
 ```
+
+### USE_SPECIAL_INCREASE_LEVEL
+Actives the effect of an 'Increase Level' dungeon special.
+```
+USE_SPECIAL_INCREASE_LEVEL([player],[count])
+```
+Where:  
+[player] - The name of the player who owns the creature, e.g. PLAYER1.
+
+[count] - How many times the special is activated. 
+
+### USE_SPECIAL_MULTIPLY_CREATURES
+Actives the effect of an 'Multiply Creatures' dungeon special.
+```
+USE_SPECIAL_MULTIPLY_CREATURES([player],[count])
+```
+
+### USE_SPECIAL_MAKE_SAFE
+Actives the effect of an 'Make Safe' dungeon special.
+```
+USE_SPECIAL_MAKE_SAFE([player])
+```
+
+### USE_SPECIAL_LOCATE_HIDDEN_WORLD
+Actives the effect of an 'Locate Hidden World' dungeon special.
+```
+USE_SPECIAL_LOCATE_HIDDEN_WORLD
+```
