@@ -768,6 +768,52 @@ SET_TRAP_CONFIGURATION(POISON_GAS,5,200,845,3,5,5,1)
 
 The script commands below are possible in the latest code, but have not been included in the latest full release. Wait for the next full version, compile your own version of the game, or download a prototype/alpha build of the next version.
 
+`
+
+### ADD_TO_CAMPAIGN_FLAG
+Script remains active but is to be considered depricated. Function has been completely absorbed by ADD_TO_FLAG command which now accepts all Flag types, including campaign flags.
+
+
+### ADD_TO_FLAG
+  Adds a numeric value to the current flag value.
+```
+ADD_TO_FLAG(​[player],​[flag],​[a])
+```
+  where:
+
+  [player] - The player’s name, e.g. PLAYER1.
+
+  [flag] - The flag’s name to which you'll add the value, e.g. FLAG1, CAMPAIGN_FLAG2, BOX0_ACTIVATED
+
+  [a] - The amount added. This may be a positive or negative value, e.g. -1
+
+
+### SET_CAMPAIGN_FLAG
+Script command remains active but is to be considered depricated. Function has been completely absorbed by SET_FLAG command which now accepts all Flag types, including campaign flags.
+
+### SET_FLAG
+Sets up a flag that is assigned a number.
+```
+SET_FLAG(​[player],​[flag],​[a])
+```
+
+Where: 
+
+[player] - The player’s name, e.g. PLAYER1.
+
+[flag] - The flag’s name. There are eight flag names which can be used for multiple players:
+
+| *Flags* | *Campaign Flags* | *Mystery box flags* |
+|:------- |:------- |:------- |
+| FLAG0 | CAMPAIGN_FLAG0 | BOX0_ACTIVATED |
+| FLAG1 | CAMPAIGN_FLAG1 | BOX1_ACTIVATED |
+| FLAG2 | CAMPAIGN_FLAG2 | BOX2_ACTIVATED |
+| FLAG3 | CAMPAIGN_FLAG3 | BOX3_ACTIVATED |
+| FLAG4 | CAMPAIGN_FLAG4 | BOX4_ACTIVATED |
+| FLAG5 | CAMPAIGN_FLAG5 | BOX253_ACTIVATED |
+| FLAG6 | CAMPAIGN_FLAG6 | BOX254_ACTIVATED |
+| FLAG7 | CAMPAIGN_FLAG7 | BOX255_ACTIVATED |
+
 ### USE_POWER
 Casts an untargeted keeper power through the level script.
 ```
