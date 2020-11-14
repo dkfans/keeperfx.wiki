@@ -768,35 +768,54 @@ SET_TRAP_CONFIGURATION(POISON_GAS,5,200,845,3,5,5,1)
 
 The script commands below are possible in the latest code, but have not been included in the latest full release. Wait for the next full version, compile your own version of the game, or download a prototype/alpha build of the next version.
 
-`
+### ADD_OBJECT_TO_LEVEL
+Place any object at a specific place on the map
+```
+ADD_OBJECT_TO_LEVEL[object],[action point],[property])
+```
+Where:
+[object] - The object name from fxdata\objects.cfg
+
+[action point] - The location you want to cast on. Works like [other commands](https://lubiki.keeperklan.com/dk1_docs/dk_scripting_ref.htm#scrpt_group_crtradd) and accepts action points, hero gates and players.
+
+[property] - If the objects has properties, set it. For Gold, it's the amount. If you use SPECBOX_CUSTOM to place the mystery box, it's the box number in the BOX#_ACTIVATED variable.
+
 
 ### ADD_TO_CAMPAIGN_FLAG
-Script remains active but is to be considered depricated. Function has been completely absorbed by ADD_TO_FLAG command which now accepts all Flag types, including campaign flags.
+Script remains active but is to be considered deprecated. Function has been completely absorbed by ADD_TO_FLAG command which now accepts all Flag types, including campaign flags.
 
 
 ### ADD_TO_FLAG
-  Adds a numeric value to the current flag value.
+Adds a numeric value to the current flag value.
 ```
 ADD_TO_FLAG(​[player],​[flag],​[a])
 ```
-  where:
+Where:
 
-  [player] - The player’s name, e.g. PLAYER1.
+[player] - The player’s name, e.g. PLAYER1.
 
-  [flag] - The flag’s name to which you'll add the value, e.g. FLAG1, CAMPAIGN_FLAG2, BOX0_ACTIVATED
+[flag] - The flag’s name to which you'll add the value, e.g. FLAG1, CAMPAIGN_FLAG2, BOX0_ACTIVATED
 
-  [a] - The amount added. This may be a positive or negative value, e.g. -1
+[a] - The amount added. This may be a positive or negative value, e.g. -1
 
+### IF
+
+This is used to test the differences between two values ([name] and [a]). If those two values agree with the comparison, the script will continue. If the two values do not agree with the comparison, the script will find the next ENDIF and continue from there. New option values have been added to this command, and some original options were changed:
+
+* It can now be used to compare BOX#_ACTIVATED flags
+
+### Location
+
+There's a new location. Just like Action Points, Hero Gates and players, you can now spawn units at 'TRIGGERED_OBJECT', which is the location of the last triggered Custom Mystery box
 
 ### SET_CAMPAIGN_FLAG
-Script command remains active but is to be considered depricated. Function has been completely absorbed by SET_FLAG command which now accepts all Flag types, including campaign flags.
+Script command remains active but is to be considered deprecated. Function has been completely absorbed by SET_FLAG command which now accepts all Flag types, including campaign flags.
 
 ### SET_FLAG
 Sets up a flag that is assigned a number.
 ```
 SET_FLAG(​[player],​[flag],​[a])
 ```
-
 Where: 
 
 [player] - The player’s name, e.g. PLAYER1.
