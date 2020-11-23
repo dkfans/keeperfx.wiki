@@ -1,5 +1,10 @@
 ## Troubleshooting KeeperFX Problems
 
+
+#### Q: I download KeeperFX but I cannot open that file.
+
+A: It's a 7z file, which can be opened by the 7zip application. Download it [here](https://www.7-zip.org/).
+
 #### Q: Colors are changed in menu or during gameplay, but no problem is mentioned in "keeperfx.log". 
 
 A: Select "Run in 256 colors" and "Run in 640x480" in the program properties, and change lines in KEEPERFX.CFG into those written in next answer. 
@@ -45,6 +50,11 @@ A: Try the '-altinput' command line switch.
 
 A: KeeperFX does not support serial cable, modem and IPX multiplayer. Use standard, retail version of DK if you wish to play serial or modem game. Use standard DK with IPX fix (or DK Gold) if you wish to play IPX game. KeeperFX supports only TCP/IP protocol. 
 
+
+#### Q: My screen flashes when in possession I use lots of lightning spells and I do not like that one bit and/or I am getting seizures.
+
+A: Go to your KeeperFX folder and delete the file data/lightng.pal. Then, make a copy of the file data/dogpal.pal and give that copy the data/lightng.pal name. Now, when you hit a lightning strike, you'll have a cool red screen instead of a bright white screen.
+  
 
 #### Q: I'm having problems with TCP/IP multiplayer. 
 
