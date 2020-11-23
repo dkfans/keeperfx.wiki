@@ -1,7 +1,7 @@
 ## Troubleshooting KeeperFX Problems
 
 
-#### Q: I download KeeperFX but I cannot open that file.
+#### Q: I downloaded KeeperFX but I cannot open that file.
 
 A: It's a 7z file, which can be opened by the 7zip application. Download it [here](https://www.7-zip.org/).
 
