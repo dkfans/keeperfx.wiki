@@ -77,6 +77,10 @@ The commands below are possible in the latest code, but have not been included i
 #### One-Click-Build
   Hold Shift when building a room to auto fill the entire space. Hold Ctrl to build/sell a large square room. While holding either Shift or Ctrl, scroll the mouse to increase/decrease the size. When building bridges, hold Shift/Ctrl and drag the mouse across lava/water to create a large bridge.
 
+##### Pick up strongest/weakest unit
+
+Hold 'Ctrl' when picking up a unit from the menu to pick up the strongest one. Hold 'Shift' when clicking to pick up the weakest units. Do this but right click instead to zoom towards the unit. Without a modifier it 'rotates' and gives you all units. Now works on any number/button in the menu.
+
 #### Precision sell
   Hold alt to sell a single trap on a slab with multiple traps. With a custom rule set it's possible to place multiple traps on a tile.
 
