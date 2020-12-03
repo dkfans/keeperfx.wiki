@@ -66,3 +66,20 @@ Hold Ctrl and scroll the mouse wheel to scroll the ingame objective messages and
 
 ##### Change menu page in possession
   During possession view the stat pages of the creature by scrolling the mouse wheel down or up. It's also possible to press the [Query] key (default: Q) or the [Toggle message]  key (default: E)
+
+##### Pick up gold pile
+  Hold Ctrl when picking up gold from the treasure room, to pick up the entire pile in one go.
+
+## Unreleased
+
+The commands below are possible in the latest code, but have not been included in the latest full release. Wait for the next full version, compile your own version of the game, or download a prototype/alpha build of the next version.
+
+#### One-Click-Build
+  Hold Shift when building a room to auto fill the entire space. Hold Ctrl to build/sell a large square room. While holding either Shift or Ctrl, scroll the mouse to increase/decrease the size. When building bridges, hold Shift/Ctrl and drag the mouse across lava/water to create a large bridge.
+
+#### Precision sell
+  Hold alt to sell a single trap on a slab with multiple traps. With a custom rule set it's possible to place multiple traps on a tile.
+
+#### Possession teleport
+  You can now press a zoom key (as defined in the define key menu, which moves the camera to a specific room or event) before teleporting as a possessed unit. For example, press W before teleporting and you'll teleport to the workshop.
+
