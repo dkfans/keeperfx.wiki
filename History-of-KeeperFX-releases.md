@@ -1,5 +1,17 @@
 # Changelog:
 
+## Version: 0.4.8 
+
+https://github.com/dkfans/keeperfx/commits/Release048
+
+## Version: 0.4.7 U
+
+https://github.com/Loobinex/keeperfx-unofficial/commits/v1913
+
+## Version: 0.4.6 U
+
+https://github.com/Loobinex/keeperfx-unofficial/commits/v1850
+
 ## Version: 0.4.6
 
   * Prepared trap placing algorithm for future improvements.
