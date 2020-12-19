@@ -185,13 +185,13 @@ ENDIF
 ### DISPLAY_INFORMATION
 Displays one of the text messages from language-specific strings banks in an Information Box. Each Information Box stacks over previous messages, and can be removed by right clicking. It disappears automatically some time after has been read.
 ```
-  DISPLAY_INFORMATION(​[a],​[place])
+  DISPLAY_INFORMATION(​[a],​[location])
 ```
   where:
 
   [a] - The number of the message, assigned to it in .po or .pot translation file.
 
-  [place] - Location where the view should be centered if the player clicks on the "zoom to" icon on the Message Panel. It can now have the following values:
+  [location] - Location where the view should be centered if the player clicks on the "zoom to" icon on the Message Panel. It can now have the following values:
   * PLAYERx - zoom to player's dungeon heart
   * positive integer - zoom to Action Point of given number
   * negative integer - zoom to Hero Gate of given number
@@ -200,13 +200,13 @@ Displays one of the text messages from language-specific strings banks in an Inf
 ### DISPLAY_OBJECTIVE
 Displays one of the text messages from language-specific strings banks in an Objective Box. Each Objective Box replaces previous one, and cannot be removed from the messages list. It removes itself only after level is won or lost.
 ```
-  DISPLAY_OBJECTIVE(​[a],​[place])
+  DISPLAY_OBJECTIVE(​[a],​[location])
 ```
   where:
 
   [a] - The number of the message, assigned to it in .po or .pot translation file.
 
-  [place] - Location where the view should be centered if the player clicks on the "zoom to" icon on the Message Panel. It can have the same values as in [DISPLAY_INFORMATION](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#display_information) command above.
+  [location] - Location where the view should be centered if the player clicks on the "zoom to" icon on the Message Panel. It can have the same values as in [DISPLAY_INFORMATION](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#display_information) command above.
 
 ### DRAWFROM
   Is not a command itself but may replace a parameter of most other commands.
@@ -475,7 +475,7 @@ PLAY_MESSAGE(PLAYER0,SPEECH,107)
 ### QUICK_INFORMATION
 Works like [DISPLAY_INFORMATION](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#display_information), but instead of using a string from translations, allows to type it directly.
 ```
-  QUICK_INFORMATION(​[a],​["message"],[place])
+  QUICK_INFORMATION(​[a],​["message"],[location])
 ```
   where:
 
@@ -484,7 +484,7 @@ Works like [DISPLAY_INFORMATION](https://github.com/dkfans/keeperfx/wiki/New-and
   ["message"] -  The message string to be shown in a box. Message
   length may be up to 1024 characters.
 
-  [place] - Location where the view should be centered if the player clicks on the "zoom to" icon on the Message Panel. It can have the same values as in DISPLAY_INFORMATION command.
+  [location] - Location where the view should be centered if the player clicks on the "zoom to" icon on the Message Panel. It can have the same values as in DISPLAY_INFORMATION command.
 
 ### QUICK_OBJECTIVE
 Works like DISPLAY_OBJECTIVE, but instead of using a string from translations, allows to type it directly.
@@ -771,12 +771,12 @@ The script commands below are possible in the latest code, but have not been inc
 ### ADD_OBJECT_TO_LEVEL
 Place any object at a specific place on the map
 ```
-ADD_OBJECT_TO_LEVEL[object],[action point],[property])
+ADD_OBJECT_TO_LEVEL[object],[location],[property])
 ```
 Where:
 [object] - The object name from fxdata\objects.cfg
 
-[action point] - The location you want to cast on. Works like [other commands](https://lubiki.keeperklan.com/dk1_docs/dk_scripting_ref.htm#scrpt_group_crtradd) and accepts action points, hero gates and players.
+[location] - The location you want to cast on. Works like [other commands](https://lubiki.keeperklan.com/dk1_docs/dk_scripting_ref.htm#scrpt_group_crtradd) and accepts action points, hero gates and players.
 
 [property] - If the objects has properties, set it. For Gold, it's the amount. If you use SPECBOX_CUSTOM to place the mystery box, it's the box number in the BOX#_ACTIVATED variable.
 
@@ -798,6 +798,19 @@ Where:
 
 [a] - The amount added. This may be a positive or negative value, e.g. -1
 
+### COMPUTER_DIG_TO_LOCATION
+Makes a computer player dig somewhere.
+```
+COMPUTER_DIG_TO_LOCATION([player],[origin],[destination])
+```
+Where:
+
+[player] - The player’s name, e.g. PLAYER1.
+
+[origin] - The origin location, e.g. PLAYER1 or 1 to go from an action point.
+
+[destination] - The location to dig to, e.g. PLAYER0.
+
 ### IF
 
 This is used to test the differences between two values ([name] and [a]). If those two values agree with the comparison, the script will continue. If the two values do not agree with the comparison, the script will find the next ENDIF and continue from there. New option values have been added to this command, and some original options were changed:
@@ -807,7 +820,7 @@ This is used to test the differences between two values ([name] and [a]). If tho
 
 ### Location
 
-There's a new location. Just like Action Points, Hero Gates and players, you can now spawn units at 'TRIGGERED_OBJECT', which is the location of the last triggered Custom Mystery box.
+There's a new location. Just like Action Points, Hero Gates and players, you can now spawn units at 'LAST_EVENT', which is the location of the last triggered Custom Mystery box.
 
 
 ### ROOM_AVAILABLE
