@@ -16,8 +16,8 @@ When you're entering a command, precede it with an exclamation point. So, type `
 | compuchat | scarce | Enables scarce compuchat |
 | compuchat  | frequent | Enables frequent compuchat |
 | compuchat  | none | Disables compuchat |
-| give.door | # | Gives you 1 door to place, type number #. So 1 is WOOD, from trapdoor.cfg |
-| give.trap | # | Gives you 1 trap to place, type number #. So 1 is BOULDER, from trapdoor.cfg |
+| give.door | # | Gives you one door to place, type number #. So 1 is WOOD, from trapdoor.cfg |
+| give.trap | # | Gives you one trap to place, type number #. So 1 is BOULDER, from trapdoor.cfg |
 | quit || Exit the game |
 | reveal || Displays the map |
 | stats || Shows playtime and FPS |
