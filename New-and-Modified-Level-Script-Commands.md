@@ -1,6 +1,6 @@
 ## Introduction
 
-KeeperFX has new and updated 'level script commands'. To use the new commands include the [LEVEL_VERSION](https://github.com/Loobinex/keeperfx-unofficial/wiki/New-and-Modified-Level-Script-Commands#level_version) command in your script, or KeeperFX will interpret the level as a classic DK map.
+KeeperFX has new and updated 'level script commands'. To use the new commands include the [LEVEL_VERSION](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#level_version) command in your script, or KeeperFX will interpret the level as a classic DK map.
 
 This page can be treated as an addendum to the [Dungeon Keeper Script Commands Reference](http://keeper.lubiki.pl/dk1_docs/dk_scripting_ref.htm).
 
@@ -278,7 +278,7 @@ ENDIF
 ```
   where:
 
-  [name] -  The name of a variable, timer, flag, creature, room, trap or door. In Unofficial, it's also possible to compare the campaign_flag.
+  [name] -  The name of a variable, timer, flag (all types), creature, room, trap or door. 
   * Checking variable returns its value at the moment. Variables are:
 
 | *name* | *description* |
@@ -427,8 +427,6 @@ MAX_CREATURES(PLAYER0,IMPORT(PLAYER1,CAMPAIGN_FLAG1))
 | ON_ENEMY_GROUND | Creature on enemy tile |  
 | ON_FRIENDLY_GROUND | Creature on friendly tile |  
 | ANYWHERE | Creature anywhere on the level |  
-
-The last 3 criteria are specific to KeeperFX Unofficial.
 
   [count] - Amount of creatures affected.
   
