@@ -864,19 +864,29 @@ Where:
 
 [player] - The player’s name, e.g. PLAYER1.
 
-[flag] - The flag’s name. There are eight flag names which can be used for multiple players:
+[flag] - The flag’s name. 
 
-| *Flags* | *Campaign Flags* | *Mystery box flags* |
+There's multiple Flag types: 
+| Type | *Range* | *Use* |
 |:------- |:------- |:------- |
-| FLAG0 | CAMPAIGN_FLAG0 | BOX0_ACTIVATED |
-| FLAG1 | CAMPAIGN_FLAG1 | BOX1_ACTIVATED |
-| FLAG2 | CAMPAIGN_FLAG2 | BOX2_ACTIVATED |
-| FLAG3 | CAMPAIGN_FLAG3 | BOX3_ACTIVATED |
-| FLAG4 | CAMPAIGN_FLAG4 | BOX4_ACTIVATED |
-| FLAG5 | CAMPAIGN_FLAG5 | BOX253_ACTIVATED |
-| FLAG6 | CAMPAIGN_FLAG6 | BOX254_ACTIVATED |
-| FLAG7 | CAMPAIGN_FLAG7 | BOX255_ACTIVATED |
+| FLAG | FLAG0 to FLAG7  | The classic flag. Will also be updated by custom sacrifice recipes. |
+| CAMPAIGN_FLAG | CAMPAIGN_FLAG0 to CAMPAIGN_FLAG 7 | Value is not forgotten at the end of a level. Accepts bigger numbers. |
+| BOX_ACTIVATED | BOX0_ACTIVATED to BOX255_ACTIVATED | Value is updated when you claim a custom special box with the respective number. |
+| SACRIFICED | SACRIFICED[creature] | Shows how many units of the type are currently in the temple pool. Example SACRIFICED[FLY]. |
+| REWARDED | REWARDED[creature] | Shows how many units of the type the player has received from the temple. |
 
+Example:
+```
+IF(PLAYER0,MONEY == 0)
+  REM All units get angry now.
+  SET_FLAG(PLAYER0,SACRIFICED[VAMPIRE],2)
+ENDIF
+
+REM When player found both boxes with number 3, set the campaign flag to reward him with a unit on the next level
+IF(BOX3_ACTIVATED >= 2)
+  SET_FLAG(CAMPAIGN_FLAG1,1)
+ENDIF
+```
 
 ### SET_SACRIFICE_RECIPE
 Creates or modifies a Temple recipe.
