@@ -882,9 +882,9 @@ IF(PLAYER0,MONEY == 0)
   SET_FLAG(PLAYER0,SACRIFICED[VAMPIRE],2)
 ENDIF
 
-REM When player found both boxes with number 3, set the campaign flag to reward him with a unit on the next level
+REM When player found both boxes with number 3, set the campaign flag give a unit on the next level
 IF(BOX3_ACTIVATED >= 2)
-  SET_FLAG(CAMPAIGN_FLAG1,1)
+  SET_FLAG(PLAYER0,CAMPAIGN_FLAG1,1)
 ENDIF
 ```
 
