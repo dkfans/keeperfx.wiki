@@ -778,10 +778,8 @@ Where:
 
 [property] - If the objects has properties, set it. For Gold, it's the amount. If you use SPECBOX_CUSTOM to place the mystery box, it's the box number in the BOX#_ACTIVATED variable.
 
-
 ### ADD_TO_CAMPAIGN_FLAG
 Script remains active but is to be considered deprecated. Function has been completely absorbed by ADD_TO_FLAG command which now accepts all Flag types, including campaign flags.
-
 
 ### ADD_TO_FLAG
 Adds a numeric value to the current flag value.
@@ -815,14 +813,13 @@ This is used to test the differences between two values ([name] and [a]). If tho
 
 * It can now be used to compare BOX#_ACTIVATED flags
 
-
 ### Location
 There's a new location. Just like Action Points, Hero Gates and players, you can now spawn units or look at 'LAST_EVENT', which is the location of the last triggered Custom Mystery box or sacrificed unit.
 
 ### REMOVE_SACRIFICE_RECIPE
 Removes a Temple recipe.
 ```
-REMOVE_SACRIFICE_RECIPE[creature1],[creature2].....[creature5]
+REMOVE_SACRIFICE_RECIPE([creature1],[creature2].....[creature5])
 ```
 Where [creature2] to [creature5] are only needed when they are used in the recipe.
 
@@ -833,8 +830,6 @@ IF(PLAYER0,REWARDED[BILE_DEMON] >= 2)
   REMOVE_SACRIFICE_RECIPE(SPIDER, SPIDER, SPIDER)
 ENDIF
 ```
-
-  REMOVE_SACRIFICE_RECIPE(SPIDER, SPIDER, SPIDER)
 
 ### ROOM_AVAILABLE
 This command tells the game that a specific room is available for the player to place down.
@@ -856,7 +851,6 @@ Where:
 4. The room becomes available for research after claimed on the map.
 
 [is available] - This value should either be 0 or 1. If it is 1 then the room is available straight away. If it is 0 then the room can not be build until the conditions of 'can be available' are met.
-
 
 ### SET_CAMPAIGN_FLAG
 Script command remains active but is to be considered deprecated. Function has been completely absorbed by SET_FLAG command which now accepts all Flag types, including campaign flags.
@@ -882,6 +876,35 @@ Where:
 | FLAG5 | CAMPAIGN_FLAG5 | BOX253_ACTIVATED |
 | FLAG6 | CAMPAIGN_FLAG6 | BOX254_ACTIVATED |
 | FLAG7 | CAMPAIGN_FLAG7 | BOX255_ACTIVATED |
+
+
+### SET_SACRIFICE_RECIPE
+Creates or modifies a Temple recipe.
+```
+SET_SACRIFICE_RECIPE([command],[reward],[creature1],[creature2].....[creature5])
+```
+Where:
+
+[command] - The possible commands as listed in the _sacrifices_ section in rules.cfg. Additionally, CUSTOMREWARD and CUSTOMPUNISH may be used. These play the respective sounds, and may increase the flag as configured for the _reward_ parameter.
+
+[reward] - The Creature, Spell or Unique function that is triggered when the Sacrifice completes, as seen in rules.cfg. Use FLAG0-FLAG7 to indicate which flag is raised when a player completes the sacrifice. 
+
+[creature1] to [creature5] are creature names, like HORNY. Only the first one is mandatory. 
+
+Example:
+```
+SET_SACRIFICE_RECIPE(CUSTOMREWARD, FLAG3, WIZARD, MONK)
+IF(PLAYER0,FLAG3 >= 1)
+  QUICK_INFORMATION(2, "If you give the dark gods wizards and monks, we'll give you gold", ALL_PLAYERS)
+  NEXT_COMMAND_REUSABLE
+  ADD_GOLD_TO_PLAYER(PLAYER0,666)
+  NEXT_COMMAND_REUSABLE
+  SET_FLAG(PLAYER0,FLAG3,0)
+ENDIF
+
+REM Sacrifice 5 heroes for the avatar to attack from the temple
+SET_SACRIFICE_RECIPE(MkGoodHero,AVATAR,KNIGHT,SAMURAI,WIZARD,GIANT,MONK)
+```
 
 ### USE_POWER
 Casts an untargeted keeper power through the level script.
