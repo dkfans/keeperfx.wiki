@@ -867,10 +867,10 @@ Where:
 [flag] - The flag’s name. 
 
 There's multiple Flag types: 
-| Type | *Range* | *Use* |
+| Type | *Flag names* | *Use* |
 |:------- |:------- |:------- |
 | FLAG | FLAG0 to FLAG7  | The classic flag. Will also be updated by custom sacrifice recipes. |
-| CAMPAIGN_FLAG | CAMPAIGN_FLAG0 to CAMPAIGN_FLAG 7 | Value is not forgotten at the end of a level. Accepts bigger numbers. |
+| CAMPAIGN_FLAG | CAMPAIGN_FLAG0 to CAMPAIGN_FLAG7 | Value is not forgotten at the end of a level. Accepts bigger numbers. |
 | BOX_ACTIVATED | BOX0_ACTIVATED to BOX255_ACTIVATED | Value is updated when you claim a custom special box with the respective number. |
 | SACRIFICED | SACRIFICED[creature] | Shows how many units of the type are currently in the temple pool. Example SACRIFICED[FLY]. |
 | REWARDED | REWARDED[creature] | Shows how many units of the type the player has received from the temple. |
@@ -915,6 +915,36 @@ ENDIF
 REM Sacrifice 5 heroes for the avatar to attack from the temple
 SET_SACRIFICE_RECIPE(MkGoodHero,AVATAR,KNIGHT,SAMURAI,WIZARD,GIANT,MONK)
 ```
+
+### SET_BOX_TOOLTIP
+Creates a custom tooltip for Custom special boxes.
+```
+SET_BOX_TOOLTIP([boxnumber],"[Custom tooltip]")
+```
+Where:
+
+[boxnumber] - The ID of the custom box. With a new ADiKtEd or the ADD_OBJECT_TO_LEVEL command you can set a number. Multiple boxes may have the same number, and they will get the same tooltip and functionality.
+
+[custom tooltip] - The text that will displayed when you hover your mouse over the Special box.
+
+Example:
+```
+SET_BOX_TOOLTIP(4, "Cast Rebound on your creatures.")
+
+REM Place a Special box with ID 4 on action point 2.
+ADD_OBJECT_TO_LEVEL(SPECBOX_CUSTOM, 2, 4)
+```
+
+### SET_BOX_TOOLTIP_ID
+Sets a Tooltip on a custom special box, with a text from the language files.
+```
+SET_BOX_TOOLTIP([boxnumber],[a])
+```
+Where:
+
+[boxnumber] - The ID of the custom box.
+
+[a] - The number of the message, assigned to it in .po or .pot translation file.
 
 ### USE_POWER
 Casts an untargeted keeper power through the level script.
