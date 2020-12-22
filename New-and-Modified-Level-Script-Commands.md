@@ -817,9 +817,24 @@ This is used to test the differences between two values ([name] and [a]). If tho
 
 
 ### Location
+There's a new location. Just like Action Points, Hero Gates and players, you can now spawn units or look at 'LAST_EVENT', which is the location of the last triggered Custom Mystery box or sacrificed unit.
 
-There's a new location. Just like Action Points, Hero Gates and players, you can now spawn units at 'LAST_EVENT', which is the location of the last triggered Custom Mystery box.
+### REMOVE_SACRIFICE_RECIPE
+Removes a Temple recipe.
+```
+REMOVE_SACRIFICE_RECIPE[creature1],[creature2].....[creature5]
+```
+Where [creature2] to [creature5] are only needed when they are used in the recipe.
 
+Example:
+```
+IF(PLAYER0,REWARDED[BILE_DEMON] >= 2)
+  QUICK_INFORMATION(1, "You have sacrificed enough spiders. No more.", LAST_EVENT)
+  REMOVE_SACRIFICE_RECIPE(SPIDER, SPIDER, SPIDER)
+ENDIF
+```
+
+  REMOVE_SACRIFICE_RECIPE(SPIDER, SPIDER, SPIDER)
 
 ### ROOM_AVAILABLE
 This command tells the game that a specific room is available for the player to place down.
