@@ -774,7 +774,7 @@ ADD_OBJECT_TO_LEVEL[object],[location],[property])
 Where:
 [object] - The object name from fxdata\objects.cfg
 
-[location] - The location you want to cast on. Works like [other commands](https://lubiki.keeperklan.com/dk1_docs/dk_scripting_ref.htm#scrpt_group_crtradd) and accepts action points, hero gates and players.
+[location] - The location you want the object to spawn. Works like [other commands](https://lubiki.keeperklan.com/dk1_docs/dk_scripting_ref.htm#scrpt_group_crtradd) and accepts action points, hero gates and players.
 
 [property] - If the objects has properties, set it. For Gold, it's the amount. If you use SPECBOX_CUSTOM to place the mystery box, it's the box number in the BOX#_ACTIVATED variable.
 
@@ -845,8 +845,8 @@ Where:
 [can be available] - This value can be set to 0, 1, 2, 3 or 4.
 
 0. It will not become available at all.
-1. The room may be researched at some point.
-2. The room may be researched or be found on map.
+1. The room becomes available through research.
+2. The room becomes available when researched or when found on the map.
 3. The room may not be researched but becomes available when claimed on the map.
 4. The room becomes available for research after claimed on the map.
 
@@ -952,7 +952,7 @@ Casts an untargeted keeper power through the level script.
 USE_POWER([caster_player],[power_name],[free])
 ```
 Where:  
-[caster_player] - The player who counts as the casting player.
+[caster_player] - The player who counts as the casting player. Most spells cannot be cast by PLAYER_GOOD.
   
 [power_name] - The name of the power to cast. E.g. POWER_HOLD_AUDIENCE. Get the names from fxdata\magic.cfg
   
