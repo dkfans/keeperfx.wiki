@@ -794,6 +794,27 @@ Where:
 
 [a] - The amount added. This may be a positive or negative value, e.g. -1
 
+### CHANGE_CREATURES_ANNOYANCE
+Can set, increase or decrease the happiness level of all your units.
+```
+CHANGE_CREATURES_ANNOYANCE([player],[operation],[annoyance])
+```
+Where:
+
+[player] - The player’s name, e.g. PLAYER1.  
+
+[operation] - Can be SET, INCREASE, DECREASE. SET replaces original value, the other two modify it.
+
+[annoyance] - The value to set/increase/decrease. Check the unit configs (like imp.cfg and horny.cfg) to see useful values.
+
+Example:
+```
+IF(PLAYER0,TOTAL_AREA > 80)
+  CHANGE_CREATURES_ANNOYANCE(PLAYER1,INCREASE,1000)
+  CHANGE_CREATURES_ANNOYANCE(PLAYER0,SET,0)
+ENDIF
+```
+
 ### COMPUTER_DIG_TO_LOCATION
 Makes a computer player dig somewhere.
 ```
