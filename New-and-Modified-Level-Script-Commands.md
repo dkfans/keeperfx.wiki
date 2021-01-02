@@ -828,6 +828,27 @@ Where:
 
 [destination] - The location to dig to, e.g. PLAYER0.
 
+### CREATE_EFFECTS_LINE
+Spawns an effect multiple times, forming a line.
+```
+CREATE_EFFECTS_LINE([origin],[destination],[curvature], [distance], [speed], [effect])
+```
+Where:
+
+[origin] - The origin location, where the first effect spawns. E.g. PLAYER1 or 1 to go from an action point.
+
+[destination] - The location where the line is drawn towards.
+
+[curvature] - 0 to go in a straight line, with bigger values to get a bigger curve. At 64 if you go from the the central top slab to the central bottom slab of a square room, it will go clockwise through the outer right slab. Use negative values to go counter-clockwise.
+
+[distance] - How far apart the effects forming the line are. Where 24 spawns effects a single slab apart
+
+[speed] - The delay between effects. With 80 being a second apart, and 0 is them all spawning at the same time.
+Max value is 127.
+
+[effect] - The effect to spawn. Can be any effect or effect element that is in game, like the hearts that appear when healing, or the red smoke when claiming a room.  
+Positive numbers are [Effects](https://github.com/dkfans/keeperfx/blob/master/src/thing_effects.c#L69), Negative numbers are [Effect Elements](https://github.com/dkfans/keeperfx/blob/master/src/thing_effects.c#L143)
+
 ### IF
 
 This is used to test the differences between two values ([name] and [a]). If those two values agree with the comparison, the script will continue. If the two values do not agree with the comparison, the script will find the next ENDIF and continue from there. New option values have been added to this command, and some original options were changed:
