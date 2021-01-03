@@ -54,7 +54,7 @@ CD image. The files installed on disk by original DK setup
 are not enough. In that case you must select the "keeper" folder from
 the CD content list. Selecting root folder of your CD, or
 selecting installation folder on disk, won't be enough.
-Pointing the launcher to the Dungeon Keeper GOG installation folder does work.
+Pointing the launcher to the Dungeon Keeper GOG or EA Origin installation folders does work.
 
 ## Available languages
 
