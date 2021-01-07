@@ -772,6 +772,7 @@ Place any object at a specific place on the map
 ADD_OBJECT_TO_LEVEL[object],[location],[property])
 ```
 Where:
+
 [object] - The object name from fxdata\objects.cfg
 
 [location] - The location you want the object to spawn. Works like [other commands](https://lubiki.keeperklan.com/dk1_docs/dk_scripting_ref.htm#scrpt_group_crtradd) and accepts action points, hero gates and players.
