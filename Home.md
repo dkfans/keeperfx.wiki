@@ -17,7 +17,7 @@ version and patch. You need a complete version to play the game;
 a patch is only an additional feature, which you can use by
 overwriting some files from complete version with new ones.
 Even with complete version, you still need original Dungeon
-Keeper CD (or gog/origin) to prepare the game for playing.
+Keeper CD (or gog/origin installation) to prepare the game for playing.
 
 To install KeeperFX, you have to unpack the archive to
 your desired target location, and then run "launcher.exe".
