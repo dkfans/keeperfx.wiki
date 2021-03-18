@@ -766,6 +766,19 @@ SET_TRAP_CONFIGURATION(POISON_GAS,5,200,845,3,5,5,1)
 
 The script commands below are possible in the latest code, but have not been included in the latest full release. Wait for the next full version, compile your own version of the game, or download a prototype/alpha build of the next version.
 
+### ADD_HEART_HEALTH
+Restores or drains health from a players Dungeon Heart.
+```
+ADD_HEART_HEALTH([player],[health],[warning])
+```
+Where:
+
+[player] - The player’s name, e.g. PLAYER1.
+
+[health] - The hitpoints to restore. Use negative values to take away health. Full heart is 30000 hitpoints.
+
+[warning] - Set to 1 to give a 'heart is under attack' warning when removing hitpoints. Keep it at 0 to do not. You want 0 when you use it against computer players.
+
 ### ADD_OBJECT_TO_LEVEL
 Place any object at a specific place on the map
 ```
@@ -929,6 +942,12 @@ REM When player found both boxes with number 3, set the campaign flag give a uni
 IF(BOX3_ACTIVATED >= 2)
   SET_FLAG(PLAYER0,CAMPAIGN_FLAG1,1)
 ENDIF
+```
+
+### SET_HEART_HEALTH
+Set the Dungeon Heart health to a specific value for a player.
+```
+ADD_HEART_HEALTH([player],[health])
 ```
 
 ### SET_SACRIFICE_RECIPE
