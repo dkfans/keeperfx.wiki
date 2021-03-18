@@ -1106,3 +1106,27 @@ Actives the effect of an 'Locate Hidden World' dungeon special.
 ```
 USE_SPECIAL_LOCATE_HIDDEN_WORLD
 ```
+
+### USE_SPELL_ON_CREATURE
+Casts a unit spell on a specific creature. Only abilities with actual spell effects can be used. So Freeze yes, Fireball, no.
+```
+USE_SPELL_ON_CREATURE([player],[creature],[criterion],[spell],[spell_level])
+```
+Where:  
+[player] - The name of the player who owns the creature, e.g. PLAYER1.
+
+[creature] - Creature model to be searched.
+
+[criterion] - Creature selection criterion. Same criteria as for KILL_CREATURE command.
+
+[spell] - The spell to cast, use the spell name from fxdata\magic.cfg. You can only use Freeze, Armour, Rebound, Heal, Invisibility, Teleport, Speed, Slow, Fly, Sight, Light, Disease and Chicken.
+
+[spell_level] - Higher level units cast some spells with more spell power. It's the spells keepers can cast too. For these spells, give the level of the creature, otherwise use 0.
+
+Example:
+```
+REM Freeze the blue dragon.
+IF(PLAYER1,FLAG1 == 1)
+  USE_SPELL_ON_CREATURE(PLAYER1,DRAGON,ANYWHERE,SPELL_FREEZE,0)
+ENDIF
+```
