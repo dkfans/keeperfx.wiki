@@ -470,8 +470,21 @@ ENDIF
 PLAY_MESSAGE(PLAYER0,SPEECH,107)
 ```
 
+### Players
+  The name PLAYER_NEUTRAL is added as a new possible player name, but it works only on some specific commands. Use it to place units or modify slabs. As Neutral players have no dungeon, you cannot query information relating to the neutral dungeon structure, for example how many neutral units there are.
+| *Player* | *Command* |  * Colour |
+|:------- |:---------------- |:-------- | 
+| Player 1 (single player) | PLAYER0 | red |
+| Player 2 (enemy) | PLAYER1 | blue | 
+| Player 3 (enemy) | PLAYER2 | green | 
+| Player 4 (enemy) | PLAYER3 | yellow | 
+| Hero Dungeon | PLAYER_GOOD | white | 
+| Neutral | PLAYER_NEUTRAL | no colour/​multicoloured | 
+| All Players | ALL_PLAYERS | |	
+
+
 ### QUICK_INFORMATION
-Works like [DISPLAY_INFORMATION](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#display_information), but instead of using a string from translations, allows to type it directly.
+  Works like [DISPLAY_INFORMATION](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#display_information), but instead of using a string from translations, allows to type it directly.
 ```
   QUICK_INFORMATION(​[a],​["message"],[location])
 ```
@@ -547,7 +560,7 @@ Parameters have the same meaning as in [QUICK_INFORMATION](https://github.com/dk
 
 
 ### RUN_AFTER_VICTORY
-Lets the game know the script should continue to run after the game is won. Normally everything stops as soon as the a player wins the map, but include `RUN_AFTER_VICTORY(1)` in the script to have the game continue normally until the player presses the space bar.
+  Lets the game know the script should continue to run after the game is won. Normally everything stops as soon as the a player wins the map, but include `RUN_AFTER_VICTORY(1)` in the script to have the game continue normally until the player presses the space bar.
 Useful if you want to give a player the chance to complete an optional objective you want to bring over to a next campaign level with SET_CAMPAIGN_FLAG or EXPORT_VARIABLE.
 
 
@@ -897,7 +910,7 @@ This is used to test the differences between two values ([name] and [a]). If tho
 There's a new location. Just like Action Points, Hero Gates and players, you can now spawn units or look at 'LAST_EVENT', which is the location of the last triggered Custom Mystery box or sacrificed unit.
 
 ### Player name
-You can now use alternate player names. RED, BLUE, GREEN, YELLOW and WHITE instead of PLAYER0, PLAYER1, PLAYER2, PLAYER3 and PLAYER_GOOD.
+You can now use alternate player names. RED, BLUE, GREEN, YELLOW and WHITE instead of PLAYER0, PLAYER1, PLAYER2, PLAYER3 and PLAYER_GOOD. PLAYER_NEUTRAL has no alternative name.
 
 ### REMOVE_SACRIFICE_RECIPE
 Removes a Temple recipe.
