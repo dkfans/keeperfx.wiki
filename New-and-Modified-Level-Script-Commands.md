@@ -923,8 +923,6 @@ There's a new location. Just like Action Points, Hero Gates and players, you can
 ### Player name
 You can now use alternate player names. RED, BLUE, GREEN, YELLOW and WHITE instead of PLAYER0, PLAYER1, PLAYER2, PLAYER3 and PLAYER_GOOD. PLAYER_NEUTRAL has no alternative name.
 
-
-
 ### QUICK_MESSAGE
   Works like [DISPLAY_MESSAGE](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#display_message), but instead of using a string from translations, allows to type it directly.
 ```
@@ -938,8 +936,6 @@ QUICK_MESSAGE([a], "[message]", [icon])
   length may be up to 1024 characters.
 
   [icon] - The name of the Creature or Player that is shown as the sender of the message. Accepts 'None' for no icon.
-
-```
 
 ### REMOVE_SACRIFICE_RECIPE
 Removes a Temple recipe.
