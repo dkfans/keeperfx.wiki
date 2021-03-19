@@ -811,11 +811,13 @@ Where:
 ### CHANGE_CREATURES_ANNOYANCE
 Can set, increase or decrease the happiness level of all your units.
 ```
-CHANGE_CREATURES_ANNOYANCE([player],[operation],[annoyance])
+CHANGE_CREATURES_ANNOYANCE([player],[creature],[operation],[annoyance])
 ```
 Where:
 
 [player] - The player’s name, e.g. PLAYER1.  
+
+[creature] - The creature name, e.g. BILE_DEMON. Includes ANY_CREATURE.
 
 [operation] - Can be SET, INCREASE, DECREASE. SET replaces original value, the other two modify it.
 
@@ -823,9 +825,10 @@ Where:
 
 Example:
 ```
-IF(PLAYER0,TOTAL_AREA > 80)
-  CHANGE_CREATURES_ANNOYANCE(PLAYER1,INCREASE,1000)
-  CHANGE_CREATURES_ANNOYANCE(PLAYER0,SET,0)
+REM
+IF(PLAYER0,SACRIFICED[VAMPIRE] >= 1)
+  CHANGE_CREATURES_ANNOYANCE(PLAYER0,VAMPIRE,INCREASE,1000)
+  CHANGE_CREATURES_ANNOYANCE(PLAYER0,SORCEROR,SET,0)
 ENDIF
 ```
 
