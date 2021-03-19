@@ -900,6 +900,17 @@ NEXT_COMMAND_REUSABLE
 CHANGE_CREATURE_OWNER(PLAYER0,ANY_CREATURE,AT_ACTION_POINT[3],PLAYER1)
 ```
 
+### DISPLAY_MESSAGE
+Displays one of the text messages from language-specific strings banks as a chat message, with a specific unit or player shown as the sender. It disappears automatically after some time.
+```
+  DISPLAY_MESSAGE([a], [icon])
+```
+  where:
+
+  [a] - The number of the message, assigned to it in .po or .pot translation file.
+
+  [icon] - The name of the Creature or Player that is shown as the sender of the message. Accepts 'None' for no icon.
+
 ### IF
 
 This is used to test the differences between two values ([name] and [a]). If those two values agree with the comparison, the script will continue. If the two values do not agree with the comparison, the script will find the next ENDIF and continue from there. New option values have been added to this command, and some original options were changed:
@@ -911,6 +922,24 @@ There's a new location. Just like Action Points, Hero Gates and players, you can
 
 ### Player name
 You can now use alternate player names. RED, BLUE, GREEN, YELLOW and WHITE instead of PLAYER0, PLAYER1, PLAYER2, PLAYER3 and PLAYER_GOOD. PLAYER_NEUTRAL has no alternative name.
+
+
+
+### QUICK_MESSAGE
+  Works like [DISPLAY_MESSAGE](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#display_message), but instead of using a string from translations, allows to type it directly.
+```
+QUICK_MESSAGE([a], "[message]", [icon])
+```
+  where:
+
+  [a] -  Message slot selection. There are 50 quick message slots, and each message you're making should use a different one. Using one message slot twice will lead to the first message being lost.
+
+  [message] -  The message string to be shown in a box. Message
+  length may be up to 1024 characters.
+
+  [icon] - The name of the Creature or Player that is shown as the sender of the message. Accepts 'None' for no icon.
+
+```
 
 ### REMOVE_SACRIFICE_RECIPE
 Removes a Temple recipe.
