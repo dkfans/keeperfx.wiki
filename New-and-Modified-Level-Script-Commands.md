@@ -863,6 +863,21 @@ Max value is 127.
 [effect] - The effect to spawn. Can be any effect or effect element that is in game, like the hearts that appear when healing, or the red smoke when claiming a room.  
 Positive numbers are [Effects](https://github.com/dkfans/keeperfx/blob/master/src/thing_effects.c#L69), Negative numbers are [Effect Elements](https://github.com/dkfans/keeperfx/blob/master/src/thing_effects.c#L143)
 
+### Creature
+
+Script commands that use the [creature] parameter to target a specific creature type, may now use ANY_CREATURE to select a random creature type.
+
+### Criterion
+
+There's a new Criterion, to be used on spells like LEVEL_UP_CREATURE. You can now use AT_ACTION_POINT[#]. See the other criteria at KILL_CREATURE.
+
+Example:
+```
+REM Red units that reach action point 3 turn blue
+NEXT_COMMAND_REUSABLE
+CHANGE_CREATURE_OWNER(PLAYER0,ANY_CREATURE,AT_ACTION_POINT[3],PLAYER1)
+```
+
 ### IF
 
 This is used to test the differences between two values ([name] and [a]). If those two values agree with the comparison, the script will continue. If the two values do not agree with the comparison, the script will find the next ENDIF and continue from there. New option values have been added to this command, and some original options were changed:
