@@ -500,7 +500,7 @@ PLAY_MESSAGE(PLAYER0,SPEECH,107)
 ### QUICK_OBJECTIVE
 Works like DISPLAY_OBJECTIVE, but instead of using a string from translations, allows to type it directly.
 ```
-  QUICK_OBJECTIVE(​[a],​["message"],[place])
+  QUICK_OBJECTIVE(​[a],​["message"],[location])
 ```
 Parameters have the same meaning as in [QUICK_INFORMATION](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#quick_information) command.
 
