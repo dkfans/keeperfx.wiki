@@ -472,7 +472,7 @@ PLAY_MESSAGE(PLAYER0,SPEECH,107)
 
 ### Players
   The name PLAYER_NEUTRAL is added as a new possible player name, but it works only on some specific commands. Use it to place units or modify slabs. As Neutral players have no dungeon, you cannot query information relating to the neutral dungeon structure, for example how many neutral units there are.
-| *Player* | *Command* |  * Colour |
+| *Player* | *Command* |  *Colour* |
 |:------- |:---------------- |:-------- | 
 | Player 1 (single player) | PLAYER0 | red |
 | Player 2 (enemy) | PLAYER1 | blue | 
