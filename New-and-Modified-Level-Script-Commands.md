@@ -866,6 +866,12 @@ Max value is 127.
 [effect] - The effect to spawn. Can be any effect or effect element that is in game, like the hearts that appear when healing, or the red smoke when claiming a room.  
 Positive numbers are [Effects](https://github.com/dkfans/keeperfx/blob/master/src/thing_effects.c#L69), Negative numbers are [Effect Elements](https://github.com/dkfans/keeperfx/blob/master/src/thing_effects.c#L143)
 
+### CREATURE_ENTRANCE_LEVEL
+Sets the level at which units come from the portal.
+```
+CREATURE_ENTRANCE_LEVEL ([player],[level])
+```
+
 ### Creature
 
 Script commands that use the [creature] parameter to target a specific creature type, may now use ANY_CREATURE to select a random creature type.
@@ -889,6 +895,9 @@ This is used to test the differences between two values ([name] and [a]). If tho
 
 ### Location
 There's a new location. Just like Action Points, Hero Gates and players, you can now spawn units or look at 'LAST_EVENT', which is the location of the last triggered Custom Mystery box or sacrificed unit.
+
+### Player name
+You can now use alternate player names. RED, BLUE, GREEN, YELLOW and WHITE instead of PLAYER0, PLAYER1, PLAYER2, PLAYER3 and PLAYER_GOOD.
 
 ### REMOVE_SACRIFICE_RECIPE
 Removes a Temple recipe.
