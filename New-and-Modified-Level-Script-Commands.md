@@ -1250,3 +1250,12 @@ IF(PLAYER1,FLAG1 == 1)
   USE_SPELL_ON_CREATURE(PLAYER1,DRAGON,ANYWHERE,SPELL_FREEZE,0)
 ENDIF
 ```
+
+### Variables
+
+There are new variables, which can be checked with an [IF statement](#if).
+
+| *name* | *description* |
+|:------- |:---------------- |
+| EVIL_CREATURES_CONVERTED | Number of creatures gained by the player through converting in the torture room, excluding heroes and imps |
+| GOOD_CREATURES_CONVERTED | Number of heroes gained by the player through converting in the torture room |
