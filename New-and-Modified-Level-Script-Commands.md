@@ -937,6 +937,42 @@ QUICK_MESSAGE([a], "[message]", [icon])
 
   [icon] - The name of the Creature or Player that is shown as the sender of the message. Accepts 'None' for no icon.
 
+### RANDOMISE_FLAG
+Gives a flag a true random value. Can be used to get truly random level scripts.
+```
+RANDOMISE_FLAG([player],[flag],[max value])
+```
+  where:
+  [player] - The player’s name, e.g. PLAYER1. See players section for more information.
+
+  [flag] - The flag’s name. 
+
+  [max value] - The flag will get a value ranging from 1 to this max value.
+
+  Example:
+```
+    REM Spawn a party from a random hero gate every 5 minutes
+    SET_TIMER(PLAYER_GOOD,TIMER3)
+    IF(PLAYER_GOOD,TIMER3 >= 6000)
+	NEXT_COMMAND_REUSABLE
+	RANDOMISE_FLAG(PLAYER_GOOD,FLAG3,3)
+	IF(PLAYER_GOOD,FLAG3 == 1)
+		NEXT_COMMAND_REUSABLE
+		ADD_PARTY_TO_LEVEL(PLAYER_GOOD,demo_party,-1,1)
+	ENDIF
+	IF(PLAYER_GOOD,FLAG3 == 2)
+		NEXT_COMMAND_REUSABLE
+		ADD_PARTY_TO_LEVEL(PLAYER_GOOD,demo_party,-2,1)
+	ENDIF
+	IF(PLAYER_GOOD,FLAG3 == 3)
+		NEXT_COMMAND_REUSABLE
+		ADD_PARTY_TO_LEVEL(PLAYER_GOOD,demo_party,-3,1)
+	ENDIF
+	NEXT_COMMAND_REUSABLE
+	SET_TIMER(PLAYER_GOOD,TIMER3)
+ENDIF
+```
+
 ### REMOVE_SACRIFICE_RECIPE
 Removes a Temple recipe.
 ```
@@ -957,21 +993,21 @@ This command tells the game that a specific room is available for the player to 
 ```
 ROOM_AVAILABLE(​[player],​[room],​[can be available],​[is available])
 ```
-Where:
+  Where:
 
-[player] - The player’s name, e.g. PLAYER1. See players section for more information.
+  [player] - The player’s name, e.g. PLAYER1. See players section for more information.
+  
+  [room] - The room’s name, e.g. TEMPLE. See room names section for more information.
+  
+  [can be available] - This value can be set to 0, 1, 2, 3 or 4.
 
-[room] - The room’s name, e.g. TEMPLE. See room names section for more information.
-
-[can be available] - This value can be set to 0, 1, 2, 3 or 4.
-
-0. It will not become available at all.
-1. The room becomes available through research.
-2. The room becomes available when researched or when found on the map.
-3. The room may not be researched but becomes available when claimed on the map.
-4. The room becomes available for research after claimed on the map.
-
-[is available] - This value should either be 0 or 1. If it is 1 then the room is available straight away. If it is 0 then the room can not be build until the conditions of 'can be available' are met.
+  0. It will not become available at all.
+  1. The room becomes available through research.
+  2. The room becomes available when researched or when found on the map.
+  3. The room may not be researched but becomes available when claimed on the map.
+  4. The room becomes available for research after claimed on the map.
+  
+  [is available] - This value should either be 0 or 1. If it is 1 then the room is available straight away. If it is 0 then the room can not be build until the conditions of 'can be available' are met.
 
 ### SET_CAMPAIGN_FLAG
 Script command remains active but is to be considered deprecated. Function has been completely absorbed by SET_FLAG command which now accepts all Flag types, including campaign flags.
