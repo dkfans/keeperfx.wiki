@@ -1235,7 +1235,7 @@ USE_SPELL_ON_CREATURE([player],[creature],[criterion],[spell],[spell_level])
 Where:  
 [player] - The name of the player who owns the creature, e.g. PLAYER1.
 
-[creature] - Creature model to be searched.
+[creature] - Creature model to be searched. Accepts 'ANY_CREATURE'.
 
 [criterion] - Creature selection criterion. Same criteria as for KILL_CREATURE command.
 
