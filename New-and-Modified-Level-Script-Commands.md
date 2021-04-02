@@ -832,7 +832,7 @@ Where:
 
 [creature] - The creature name, e.g. BILE_DEMON. Includes ANY_CREATURE.
 
-[operation] - Can be SET, INCREASE, DECREASE. SET replaces original value, the other two modify it.
+[operation] - Can be SET, INCREASE, DECREASE, MULTIPLY. SET replaces original value, the other three modify it.
 
 [annoyance] - The value to set/increase/decrease. Check the unit configs (like imp.cfg and horny.cfg) to see useful values.
 
@@ -843,6 +843,37 @@ IF(PLAYER0,SACRIFICED[VAMPIRE] >= 1)
   CHANGE_CREATURES_ANNOYANCE(PLAYER0,VAMPIRE,INCREASE,1000)
   CHANGE_CREATURES_ANNOYANCE(PLAYER0,SORCEROR,SET,0)
 ENDIF
+```
+
+### COMPUTE_FLAG
+Modifies flag's value based on variables or other flags and values.
+```
+COMPUTE_FLAG([player],[flag],[operation],[src_player],[src_flag],[alt])
+```
+  where:
+  
+  [player] - The player’s name, e.g. PLAYER1.
+
+  [flag] - The [flag’s name](#set_flag) to which you'll set the value.
+
+  [operation] - Can be SET, INCREASE, DECREASE, MULTIPLY. SET replaces original value, the other three modify it.
+
+  [src_player] - The arg/source player’s name, e.g. PLAYER1.
+
+  [src_flag] - Source flag which will be set/added/etc to [flag]
+
+  [alt] - If set to 1, creature flags will be interpreted as in IF_CONTROLS and rooms/doors/traps as in IF_AVAILABLE. Set it to 0 and it takes the value as IF uses it.
+
+  Example:
+```
+   REM PLAYER0 gets a skeleton for every bile demon he has
+   COMPUTE_FLAG(PLAYER0,FLAG1,SET,PLAYER0,BILE_DEMON,0)
+   IF(PLAYER0,FLAG1 > 1)
+	NEXT_COMMAND_REUSABLE
+	ADD_CREATURE_TO_LEVEL(PLAYER0,SKELETON,PLAYER0,1,1,0)
+	NEXT_COMMAND_REUSABLE
+	ADD_TO_FLAG(PLAYER0,FLAG1,-1)
+   ENDIF
 ```
 
 ### COMPUTER_DIG_TO_LOCATION
@@ -1175,20 +1206,20 @@ Casts a keeper power on a specific creature. It also accepts non-targeted powers
 ```
 USE_POWER_ON_CREATURE([player],[creature],[criterion],[caster_player],[power_name],[power_level],[free])
 ```
-Where:  
-[player] - The name of the player who owns the creature, e.g. PLAYER1.
-
-[creature] - Creature model to be searched.
-
-[criterion] - Creature selection criterion. Same criteria as for KILL_CREATURE command.
-
-[caster_player] - The player which counts as the casting player
-
-[power_name] - The name of the power to cast. E.g. POWER_HEAL. Get the names from fxdata\magic.cfg
-
-[power_level] - The charge level of the power. Range 1-9. Is ignored for powers that cannot be charged.
+  Where:  
+  [player] - The name of the player who owns the creature, e.g. PLAYER1.
   
-[free] - When at 0, the price of the power is deducted from the players gold reserves. At 1 the power is free.
+  [creature] - Creature model to be searched.
+  
+  [criterion] - Creature selection criterion. Same criteria as for KILL_CREATURE command.
+  
+  [caster_player] - The player which counts as the casting player
+  
+  [power_name] - The name of the power to cast. E.g. POWER_HEAL. Get the names from fxdata\magic.cfg  
+
+  [power_level] - The charge level of the power. Range 1-9. Is ignored for powers that cannot be charged.
+    
+  [free] - When at 0, the price of the power is deducted from the players gold reserves. At 1 the power is free.
 
 Example:
 ```
