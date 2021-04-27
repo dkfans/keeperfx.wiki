@@ -296,7 +296,7 @@ ENDIF
 | TOTAL_DOORS_USED| The amount of doors the player placed on the map |
 | TOTAL_TRAPS_MANUFACTURED| The amount of traps the player created in the workshop |
 | TOTAL_TRAPS_USED| The amount of traps the player placed on the map |
-| TOTAL_MANUFACTURED| The amount of traps ad doors the player created in the workshop |
+| TOTAL_MANUFACTURED| The amount of traps and doors the player created in the workshop |
 | TOTAL_AREA | The amount of tiles that player owns |
 | TOTAL_CREATURES_LEFT | The amount of creatures that have left that player's dungeon because they were annoyed |
 | TOTAL_SALARY | The amount of salary the player has payed up to this point |
