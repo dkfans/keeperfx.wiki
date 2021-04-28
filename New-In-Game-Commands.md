@@ -75,14 +75,16 @@ Hold Ctrl and scroll the mouse wheel to scroll the ingame objective messages and
 The commands below are possible in the latest code, but have not been included in the latest full release. Wait for the next full version, compile your own version of the game, or download a prototype/alpha build of the next version.
 
 #### One-Click-Build
-  Hold Shift when building a room to auto fill the entire space. Hold Ctrl to build/sell a large square room. While holding either Shift or Ctrl, scroll the mouse to increase/decrease the size. When building bridges, hold Shift/Ctrl and drag the mouse across lava/water to create a large bridge.
+  Holding shift while building will automatically fill the entire space, when selling to sell an entire room, and when marking it allows you to drag (in different ways when using Right or Left Mouse buttons). Hold Ctrl to build/sell a large square room, or mark a large square space. While holding either Shift or Ctrl, scroll the mouse to increase/decrease the size. When building bridges, hold Shift/Ctrl and drag the mouse across lava/water to create a large bridge. The keys can be changed in the define key menu.
 
 ##### Pick up strongest/weakest unit
-
-Hold 'Ctrl' when picking up a unit from the menu to pick up the strongest one. Hold 'Shift' when clicking to pick up the weakest units. Do this but right click instead to zoom towards the unit. Without a modifier it 'rotates' and gives you all units. Now works on any number/button in the menu.
+  Hold 'Ctrl' when picking up a unit from the menu to pick up the strongest one. Hold 'Shift' when clicking to pick up the weakest units. Do this but right click instead to zoom towards the unit. Without a modifier it 'rotates' and gives you all units. Now works on any number/button in the menu.
 
 #### Precision sell
   Hold alt to sell a single trap on a slab with multiple traps. With a custom rule set it's possible to place multiple traps on a tile.
+
+#### Possession alternate actions
+  Hold the possession shortcut in possession (default Shift) to reinforce instead of digging.
 
 #### Possession teleport
   You can now press a zoom key (as defined in the define key menu, which moves the camera to a specific room or event) before teleporting as a possessed unit. For example, press W before teleporting and you'll teleport to the workshop.
