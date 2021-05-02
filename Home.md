@@ -25,9 +25,9 @@ The [Launcher utility](Launcher-Application) will allow you to select source fol
 from which original DK files will be taken. To select the
 "keeper" folder and start copying files, press "Install" button.
 
-You must select the "keeper" folder from the CD content list.
-Selecting root folder of your CD, or selecting installation
-folder on disk, won't be enough.
+When using the disk version, you must select the "keeper" folder 
+from the CD content list. Selecting the root folder from your CD, 
+or selecting installation folder won't be enough. 
 
 If you wish to change language, click "Settings" in the launcher
 and select it from list. Remember to save your changes. You may
