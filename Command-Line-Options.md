@@ -71,8 +71,7 @@ Note that the [Launcher](https://github.com/dkfans/keeperfx/wiki/Launcher-Applic
   Pentium Pro polygons regardless of the CPU.
 
 **-altinput**  
-  Uses alternate mouse input method. This allows the mouse cursor to go outside of the game window. Ingame mouse sensitivity setting will be ignored. May be helpful if original method isn't working right
-  (ie. mouse stops).
+  Uses alternate mouse input method. This allows the mouse cursor to go outside of the game window. Ingame mouse sensitivity setting will be ignored. May be useful when you want to use other applications in a different window or screen while you play the game.
 
 **-packetsave \<filename\>**  
   Writes a packet file (replay file) when playing.
