@@ -889,6 +889,22 @@ Where:
 
 [destination] - The location to dig to, e.g. PLAYER0.
 
+### CONCEAL_MAP_RECT
+Conceals part of the map with fog of war, opposite to [REVEAL_MAP_RECT](#reveal_map_rect)
+```
+CONCEAL_MAP_RECT([Player], [x,y], [Width], [Height], [hide revealed*])
+```
+where:
+[player] - The player’s name, e.g. PLAYER1.
+
+[x,y] - Coordinates of area center point. In subtiles (range is 1..254).
+
+[width] - The width of the area in subtiles
+
+[height] - The height of the area in subtiles
+
+[hide revealed] is optional, but set to 1 or ALL also hides rocks, gems and gold
+
 ### CREATE_EFFECTS_LINE
 Spawns an effect multiple times, forming a line.
 ```
@@ -1144,12 +1160,12 @@ Where:
 ### SET_DOOR_CONFIGURATION
 Allows you to make changes to door values set in trapdoor.cfg. Look in that file for explanations on the numbers.
 ```
-SET_TRAP_CONFIGURATION([doorname],[property],[value],[second value*])
+SET_DOOR_CONFIGURATION([doorname],[property],[value],[second value*])
 ```
 Where:  
-[doorname] - The name of the trap as defined in trapdoor.cfg  
+[doorname] - The name of the door as defined in trapdoor.cfg  
   
-[property] - The name of the trap property you want to change, as found in trapdoor.cfg. E.g. ManufactureRequired.
+[property] - The name of the door property you want to change, as found in trapdoor.cfg. E.g. ManufactureRequired.
   
 [value] - The new value you want to set it to. If you want to set the 'Crate' property, use the number from objects.cfg, not the crate name.
   
