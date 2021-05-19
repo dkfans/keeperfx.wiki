@@ -1140,6 +1140,62 @@ Where:
 
 [a] - The number of the message, assigned to it in .po or .pot translation file.
 
+
+### SET_DOOR_CONFIGURATION
+Allows you to make changes to door values set in trapdoor.cfg. Look in that file for explanations on the numbers.
+```
+SET_TRAP_CONFIGURATION([doorname],[property],[value],[second value*])
+```
+Where:  
+[doorname] - The name of the trap as defined in trapdoor.cfg  
+  
+[property] - The name of the trap property you want to change, as found in trapdoor.cfg. E.g. ManufactureRequired.
+  
+[value] - The new value you want to set it to. If you want to set the 'Crate' property, use the number from objects.cfg, not the crate name.
+  
+[second value] - The SymbolSprites property has 2 values to set. For other properties, do not add this parameter.
+  
+Use it to tweak doors on a per map basis. Example:
+```
+REM On this level, magic and iron doors do not give much value after several have been sold or destroyed.
+IF(PLAYER0,DOORS_DESTROYED > 5)
+    SET_DOOR_CONFIGURATION(MAGIC,SellingValue,150)
+    SET_DOOR_CONFIGURATION(IRON,SellingValue,100)
+ENDIF
+```
+
+### SET_TRAP_CONFIGURATION
+Allows you to make changes to trap values set in trapdoor.cfg. Look in that file for explanations on the numbers.
+```
+SET_TRAP_CONFIGURATION([trapname],[property],[value],[second value*])
+```
+Where:  
+[trapname] - The name of the trap as defined in trapdoor.cfg  
+  
+[property] - The name of the trap property you want to change, as found in trapdoor.cfg. E.g. ManufactureLevel.
+  
+[value] - The new value you want to set it to. If you want to set the 'Crate' property, use the number from objects.cfg, not the crate name.
+  
+[second value] - The SymbolSprites property has 2 values to set. For other properties, do not add this parameter.
+  
+Use it to tweak traps on a per map basis. Example:
+```
+REM On this level, alarm traps are replaced by exploding barrels
+SET_TRAP_CONFIGURATION(ALARM,Shots,1)
+SET_TRAP_CONFIGURATION(ALARM,Model,931)
+SET_TRAP_CONFIGURATION(ALARM,TriggerType,2)
+SET_TRAP_CONFIGURATION(ALARM,ActivationType,5)
+SET_TRAP_CONFIGURATION(ALARM,EffectType,2)
+SET_TRAP_CONFIGURATION(ALARM,Hidden,0)
+
+REM And gas traps will hurt you from a distance.
+SET_TRAP_CONFIGURATION(POISON_GAS,Shots,5)
+SET_TRAP_CONFIGURATION(POISON_GAS,TimeBetweenShots,200)
+SET_TRAP_CONFIGURATION(POISON_GAS,TriggerType,3)
+SET_TRAP_CONFIGURATION(POISON_GAS,ActivationType,5)
+SET_TRAP_CONFIGURATION(POISON_GAS,EffectType,5)
+```
+
 ### USE_POWER
 Casts an untargeted keeper power through the level script.
 ```
