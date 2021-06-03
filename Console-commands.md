@@ -28,3 +28,7 @@ When you're entering a command, precede it with an exclamation point. So, type `
 | stats || Shows playtime and FPS |
 | turn | |Shows current game turn |
 
+Commands still to document:
+https://github.com/dkfans/keeperfx/pull/1040
+https://github.com/dkfans/keeperfx/pull/937
+
