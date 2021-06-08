@@ -665,6 +665,12 @@ Where:
 
 [enable] - Set this to 1 to enable the property, or 0 to disable to property.
 
+Example:
+```
+REM Make sure ghosts don't like farts and imps cannot be brought to the graveyard
+SET_CREATURE_PROPERTY(IMP,NO_CORPSE_ROTTING,1)
+SET_CREATURE_PROPERTY(GHOST,IMMUNE_TO_GAS,0_
+```
 
 ### SET_CREATURE_TENDENCIES
   Allows to set tendencies: IMPRISON and FLEE, for a player's
