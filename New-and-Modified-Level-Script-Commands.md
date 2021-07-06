@@ -1192,6 +1192,32 @@ IF(PLAYER0,DOORS_DESTROYED > 5)
 ENDIF
 ```
 
+### SET_OBJECT_CONFIGURATION
+Allows you to make changes to object values set in objects.cfg.
+```
+SET_OBJECT_CONFIGURATION([objectname],[property],[value])
+```
+Where:  
+[objectname] - The name of the object as defined in objects.cfg  
+  
+[property] - The name of the object property you want to change, as found in objects.cfg. E.g. DestroyOnLava.
+  
+[value] - The new value you want to set it to. If you want to set the value of the property named 'Properties', use a number you get by adding up these values:
+
+| *number* | *property* |
+|:------- |:---------------- |
+| 1 | EXISTS_ONLY_IN_ROOM |
+| 2 | DESTROYED_ON_ROOM_CLAIM |
+| 4 | CHOWNED_ON_ROOM_CLAIM |
+| 8 | DESTROYED_ON_ROOM_PLACE |
+  
+Use it to tweak objects on a per map basis. Example:
+```
+REM On this level gold pots look like gold bags and they can be found at the bottom of water
+SET_OBJECT_CONFIGURATION(GOLD,AnimationID,933)
+SET_OBJECT_CONFIGURATION(GOLD,DestroyOnLiquid,0)
+```
+
 ### SET_TRAP_CONFIGURATION
 Allows you to make changes to trap values set in trapdoor.cfg. Look in that file for explanations on the numbers.
 ```
