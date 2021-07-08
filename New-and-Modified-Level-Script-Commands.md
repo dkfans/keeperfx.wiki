@@ -750,6 +750,8 @@ Where:
 | 128 | AlwaysTunnelToRed |
 | 256 | FullyHappyWithGold |
 | 512 | FaintedImmuneToBoulder |
+| 1024 | RebirthKeepsSpells |
+| 2048 | StunFriendlyUnits |
 
 ### SET_TRAP_CONFIGURATION
 Allows you to make changes to trap values set in trapdoor.cfg. Look in that file for explanations on the numbers.
