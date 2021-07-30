@@ -19,6 +19,7 @@ When you're entering a command, precede it with an exclamation point. So, type `
 | create.object | [name] | Spawns an object with the specified name from objects.cfg. |
 | create.thing | [class#] [model#] | Takes 2 numbers to spawn whatever. |
 | game.load | [saveslot][#] | Loads a save slot, starting at 0. Second number to 1 loads it paused. |
+| game.save | [saveslot] | Saves the game, use '0' as a save slot to get first save. More save slots available. |
 | give.door | # | Gives you one door to place, type number #. So 1 is WOOD, from trapdoor.cfg |
 | give.trap | # | Gives you one trap to place, type number #. So 1 is BOULDER, from trapdoor.cfg |
 | magic.instance | [creature] [slot] [instance] | Gives a creature a spell in a specific slot. Or some other slot. |
@@ -27,7 +28,8 @@ When you're entering a command, precede it with an exclamation point. So, type `
 | quit || Exit the game |
 | reveal || Displays the map |
 | stats || Shows playtime and FPS |
-| turn | |Shows current game turn |
+| turn || Shows current game turn |
+| ver || Shows game version number |
 
 Commands still to document:
 https://github.com/dkfans/keeperfx/pull/1040
