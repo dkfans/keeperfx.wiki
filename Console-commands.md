@@ -18,6 +18,7 @@ When you're entering a command, precede it with an exclamation point. So, type `
 | create.gold | [amount] | Spawns gold. |
 | create.object | [name] | Spawns an object with the specified name from objects.cfg. |
 | create.thing | [class#] [model#] | Takes 2 numbers to spawn whatever. |
+| game.load | [saveslot][#] | Loads a save slot, starting at 0. Second number to 1 loads it paused. |
 | give.door | # | Gives you one door to place, type number #. So 1 is WOOD, from trapdoor.cfg |
 | give.trap | # | Gives you one trap to place, type number #. So 1 is BOULDER, from trapdoor.cfg |
 | magic.instance | [creature] [slot] [instance] | Gives a creature a spell in a specific slot. Or some other slot. |
