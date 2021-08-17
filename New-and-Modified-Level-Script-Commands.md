@@ -735,6 +735,8 @@ Where:
 | PayDayGap | Game turns between pay days, normally this is 10000 turns, so 500 seconds |
 | PayDaySpeed | The normal speed is 100%, set it to 200 to get twice as much time between pay days |
 | PayDayProgress | Sets how far along you are to payday |
+| DoorSellValuePercent | The percentage of gold the player gets for selling doors |
+| TrapSellValuePercent | The percentage of gold the player gets for selling traps |
 
   * To set PreserveClassicBugs, add up the numbers of the bugs you want to enable
 
@@ -1405,4 +1407,5 @@ There are new variables, which can be checked with an [IF statement](#if).
 | GOOD_CREATURES_CONVERTED | Number of heroes gained by the player through converting in the torture room |
 | MANUFACTURE_GOLD | How much gold the player gained through selling traps and doors |
 | MANUFACTURED_SOLD | How many traps and doors the player sold |
+| TOTAL_SCORE | The level score, based on quality of the dungeon and number of creatures |
 | TRAPS_SOLD | How many traps the player sold |
