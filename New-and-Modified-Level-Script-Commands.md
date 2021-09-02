@@ -831,6 +831,9 @@ Where:
 
 [a] - The amount added. This may be a positive or negative value, e.g. -1
 
+### ADD_TO_PARTY
+Can now be used within an IF-statement, to only add units to a party if a specific condition is met.
+
 ### CHANGE_CREATURES_ANNOYANCE
 Can set, increase or decrease the happiness level of all your units.
 ```
@@ -956,6 +959,19 @@ REM Red units that reach action point 3 turn blue
 NEXT_COMMAND_REUSABLE
 CHANGE_CREATURE_OWNER(PLAYER0,ANY_CREATURE,AT_ACTION_POINT[3],PLAYER1)
 ```
+
+### DELETE_FROM_PARTY
+Removes a unit from a defined party. Use it before the party is added to the level. When two equal units are in the party, the one that was first added will be deleted.
+```
+DELETE_FROM_PARTY([party_name], [creature], [level])
+```
+where:
+
+  [party_name] - The name as defined with the CREATE_PARTY command
+
+  [creature] - Creature model to be searched.
+
+  [level] - The experience level of the unit that is to be removed.
 
 ### DISPLAY_MESSAGE
 Displays one of the text messages from language-specific strings banks as a chat message, with a specific unit or player shown as the sender. It disappears automatically after some time.
