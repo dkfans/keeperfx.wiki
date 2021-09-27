@@ -26,6 +26,7 @@ When you're entering a command, precede it with an exclamation point. So, type `
 | map.pool | [creature][#] | Sets how many creatures of that model name are in the pool |
 | place.slab | [name] | Spawns a slab with the name from terrain.cfg |
 | quit || Exit the game |
+| room.available | [roomname] | Makes the room available to build. Accepts 'All' to make all rooms available. |
 | reveal || Displays the map |
 | stats || Shows playtime and FPS |
 | turn || Shows current game turn |
