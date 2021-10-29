@@ -789,6 +789,12 @@ SET_TRAP_CONFIGURATION(POISON_GAS,5,200,845,3,5,5,1)
 
 The script commands below are possible in the latest code, but have not been included in the latest full release. Wait for the next full version, compile your own version of the game, or download a prototype/alpha build of the next version.
 
+### ADD_BONUS_TIME
+  Add or remove turns to the Bonus Level timer. Allows negative values.
+```
+ADD_BONUS_TIME([turns])
+```
+
 ### ADD_HEART_HEALTH
 Restores or drains health from a players Dungeon Heart.
 ```
@@ -834,6 +840,12 @@ Where:
 ### ADD_TO_PARTY
 Can now be used within an IF-statement, to only add units to a party if a specific condition is met.
 
+### ADD_TO_TIMER
+  Add or remove turns to the Script timer. Allows negative values.
+```
+ADD_TO_TIMER([player],[timer],[turns])
+```
+
 ### CHANGE_CREATURES_ANNOYANCE
 Can set, increase or decrease the happiness level of all your units.
 ```
@@ -876,7 +888,6 @@ Where:
 ```
 BONUS_LEVEL_TIME(12000)
 ```
-
 
 ### COMPUTE_FLAG
 Modifies flag's value based on variables or other flags and values.
