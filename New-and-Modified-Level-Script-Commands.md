@@ -1510,6 +1510,7 @@ There are new variables, which can be checked with an [IF statement](#if).
 
 | *name* | *description* |
 |:------- |:---------------- |
+| BONUS_TIME | The current value of the BONUS_LEVEL_TIME timer |
 | DOORS_SOLD | How many doors the player sold |
 | EVIL_CREATURES_CONVERTED | Number of creatures gained by the player through converting in the torture room, excluding heroes and imps |
 | GOOD_CREATURES_CONVERTED | Number of heroes gained by the player through converting in the torture room |
