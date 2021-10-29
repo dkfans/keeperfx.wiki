@@ -19,6 +19,48 @@ The custom sprites do not need to be merged into these .dat files, but can be bu
 
 ### Using a Custom sprite on a map
 
-#### Setting the sprite on an Object
+#### Modifying an Object for a campaign or mappack
+
+Objects in KeeperFX by default use sprites from the .dat file, defined on the AnimationID field for every object in objects.cfg. The default objects.cfg file can be found in the \fxdata folder, but if the campaign or map pack you want to use it on has custom configuration files defined, the settings in the campaign/pack specific objects.cfg will overwrite the default ones.
+
+The objects.cfg file - like all .cfg bundled with KeeperFX can be edited with any text editor, like notepad++.
+
+When for example you want to make the placeholder statue look like a banner, look for the object in object.cfg:
+`[object132]`
+`Name = STATUE5`
+`Genre = DECORATION`
+`AnimationID = 958`
+
+Then update the AnimationID with the name of the Custom Sprite. If this name is not known to you, open the zip file of the custom sprite, open the json file inside with a text editor, and take the value after "name".
+It should look something like this:
+
+`[object132]`
+`Name = STATUE5`
+`Genre = DECORATION`
+`AnimationID = BANNER`
+
+When the sprite is rotatable, you could also set the wind direction of the object. Possible values here are: NORTH, NORTHEAST, EAST, SOUTHEAST, SOUTH, SOUTHWEST, WEST and NORTHWEST.
+Add this direction with a colon attached to the AnimationID. This would look like this:
+
+`[object132]`
+`Name = STATUE5`
+`Genre = DECORATION`
+`AnimationID = BANNER:SOUTHWEST`
+
+#### Changing an object with the Level Script on a single map
+
+Using the [SET_OBJECT_CONFIGURATION](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#set_object_configuration) script command it is possible to change the AnimationID as well. You can make this conditional on map progress. Define the AnimationID as described in the previous chapter.
+
+An example level script:
+```
+REM We should have banners facing south
+SET_OBJECT_CONFIGURATION(STATUE5, AnimationID, BANNER:SOUTH)
+REM If the heroes are defeated, the banner should face north.
+IF(PLAYER1,DUNGEON_DESTROYED >= 1)
+  SET_OBJECT_CONFIGURATION(STATUE5, AnimationID, BANNER:NORTH)
+ENDIF
+```
+
+You can change between different Custom and default sprites, and wind directions as often as you want, provided you remain within the regular script limits.
 
 #### Bundled custom sprites
