@@ -208,6 +208,20 @@ Displays one of the text messages from language-specific strings banks in an Obj
 
   [location] - Location where the view should be centered if the player clicks on the "zoom to" icon on the Message Panel. It can have the same values as in [DISPLAY_INFORMATION](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#display_information) command above.
 
+### DISPLAY_TIMER
+Displays a script timer on screen.
+```
+  DISPLAY_TIMER([player], [timer], [clocktime*])
+```
+
+Where:
+
+[player] - The player’s name, e.g. PLAYER1.
+
+[timer] - The timer’s name. Each player has their own set of eight timers you can trigger
+
+[clocktime] - Set to 1 to display the countdown in hours/minutes/seconds. Set to 0 or don't add the param to display turns.
+
 ### DRAWFROM
   Is not a command itself but may replace a parameter of most other commands.
   Replaces the old RANDOM() command.
