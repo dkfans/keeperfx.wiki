@@ -1330,6 +1330,12 @@ SET_OBJECT_CONFIGURATION(GOLD,AnimationID,933)
 SET_OBJECT_CONFIGURATION(GOLD,DestroyOnLiquid,0)
 ```
 
+If you have custom sprites, you can use this command to set a custom sprite for an object. If it is rotatable, you could even set the direction. Use the custom sprite name and the wind direction for that.
+Example:
+```
+SET_OBJECT_CONFIGURATION(GOLD,AnimationID,BANNER:NORTHWEST)
+```
+
 ### SET_TRAP_CONFIGURATION
 Allows you to make changes to trap values set in trapdoor.cfg. Look in that file for explanations on the numbers.
 ```
