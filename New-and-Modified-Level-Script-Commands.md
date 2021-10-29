@@ -222,6 +222,23 @@ Where:
 
 [clocktime] - Set to 1 to display the countdown in hours/minutes/seconds. Set to 0 or don't add the param to display turns.
 
+
+### DISPLAY_VARIABLE
+Displays a script variable on screen.
+```
+  DISPLAY_VARIABLE([player], [variable], [target*], [target_type*])
+```
+
+Where:
+
+[player] - The player’s name, e.g. PLAYER1.
+
+[variable] - The variable that is to be exported, e.g. SKELETONS_RAISED
+
+[target] - If set, it would show the difference between the current amount, and the target amount.
+
+[target_type*] - Can be set to 0, 1 or 2. Set to 0 it displays how much more you need to reach the target, 1 displays how many you need to lose to reach the target, 2 is like 0 but shows negative values too.
+
 ### DRAWFROM
   Is not a command itself but may replace a parameter of most other commands.
   Replaces the old RANDOM() command.
