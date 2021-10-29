@@ -1064,6 +1064,18 @@ Displays one of the text messages from language-specific strings banks as a chat
 
   [icon] - The name of the Creature or Player that is shown as the sender of the message. Accepts 'None' for no icon.
 
+### HIDE_TIMER
+Hides the timer that has been made visible with DISPLAY_TIMER
+```
+  HIDE_TIMER 
+```
+
+### HIDE_VARIABLE
+Hides the variable that has been made visible with DISPLAY_VARIABLE
+```
+  HIDE_VARIABLE
+```
+
 ### IF
 
 This is used to test the differences between two values ([name] and [a]). If those two values agree with the comparison, the script will continue. If the two values do not agree with the comparison, the script will find the next ENDIF and continue from there. New option values have been added to this command, and some original options were changed:
