@@ -182,6 +182,24 @@ ENDIF
       have rooms required by that creature). Originally
       there was no possibility to skip attraction conditions.
 
+
+### DISPLAY_COUNTDOWN
+Displays on screen how long a specific script timer reaches the target turn.
+```
+  DISPLAY_COUNTDOWN([player], [timer], [target], [clocktime]*)
+```
+
+Where:
+
+[player] - The player’s name, e.g. PLAYER1.
+
+[timer] - The timer’s name. Each player has their own set of eight timers to choose from.
+
+[target] - Show the difference between the current timer value, and the target timer value.
+
+[clocktime] - Set to 1 to display the countdown in hours/minutes/seconds. Set to 0 or don't add the param to display turns.
+
+
 ### DISPLAY_INFORMATION
 Displays one of the text messages from language-specific strings banks in an Information Box. Each Information Box stacks over previous messages, and can be removed by right clicking. It disappears automatically some time after has been read.
 ```
