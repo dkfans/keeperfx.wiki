@@ -26,27 +26,31 @@ Objects in KeeperFX by default use sprites from the .dat file, defined on the An
 The objects.cfg file - like all .cfg bundled with KeeperFX can be edited with any text editor, like notepad++.
 
 When for example you want to make the placeholder statue look like a banner, look for the object in object.cfg:
-`[object132]`
-`Name = STATUE5`
-`Genre = DECORATION`
-`AnimationID = 958`
-
+```
+[object132]
+Name = STATUE5
+Genre = DECORATION
+AnimationID = 958
+```
 Then update the AnimationID with the name of the Custom Sprite. If this name is not known to you, open the zip file of the custom sprite, open the json file inside with a text editor, and take the value after "name".
 It should look something like this:
 
-`[object132]`
-`Name = STATUE5`
-`Genre = DECORATION`
-`AnimationID = BANNER`
+```
+[object132]
+Name = STATUE5
+Genre = DECORATION
+AnimationID = BANNER
+```
 
 When the sprite is rotatable, you could also set the wind direction of the object. Possible values here are: NORTH, NORTHEAST, EAST, SOUTHEAST, SOUTH, SOUTHWEST, WEST and NORTHWEST.
 Add this direction with a colon attached to the AnimationID. This would look like this:
 
-`[object132]`
-`Name = STATUE5`
-`Genre = DECORATION`
-`AnimationID = BANNER:SOUTHWEST`
-
+```
+[object132]
+Name = STATUE5
+Genre = DECORATION
+AnimationID = BANNER:SOUTHWEST
+```
 #### Changing an object with the Level Script on a single map
 
 Using the [SET_OBJECT_CONFIGURATION](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#set_object_configuration) script command it is possible to change the AnimationID as well. You can make this conditional on map progress. Define the AnimationID as described in the previous chapter.
