@@ -858,6 +858,26 @@ IF(PLAYER0,SACRIFICED[VAMPIRE] >= 1)
 ENDIF
 ```
 
+### BONUS_LEVEL_TIME
+  Sets time to be displayed on "bonus timer" - on-screen
+  time field, used mostly for bonus levels.
+```
+BONUS_LEVEL_TIME([turns],[clocktime*])
+```
+Where:
+
+[turns] - The amount of game turns the timer will count down from. That's 20 per second.  
+
+[clocktime] - Set to 1 to display the countdown in hours/minutes/seconds. Set to 0 or don't add the param to display turns.
+
+  Unlike in original DK, this command can be used to show bonus 
+  timer in any level. Setting game turns to 0 will hide the timer.
+  Example:
+```
+BONUS_LEVEL_TIME(12000)
+```
+
+
 ### COMPUTE_FLAG
 Modifies flag's value based on variables or other flags and values.
 ```
