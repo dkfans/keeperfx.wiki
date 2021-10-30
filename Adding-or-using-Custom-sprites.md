@@ -21,7 +21,7 @@ A JSON file needs to be created to explain to the game how the different png ima
 
 Enter all the filenames of the images making up the sprite into the json file, following this format:
 
-```json
+```json5
 [ // opening square bracket, for the entire file, needs closing up.
 { // opening curley bracket for each sprite you put in the zip. A comma after each one except the final one.
   "name": "CUSTOM_SPRITE_NAME", //The name given here will be used to assign the sprite to an object.
