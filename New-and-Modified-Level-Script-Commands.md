@@ -1405,10 +1405,10 @@ Where:
 [free] - When at 0, the price of the power is deducted from the player's gold reserves. At 1 the power is free.
 
 
-### USE_POWER_AT_SUBTILE
+### USE_POWER_AT_POS
 Casts a keeper power somewhere at the map through the level script.
 ```
-USE_POWER_AT_SUBTILE([caster_player],[subtile_x],[subtile_y],[power_name],[power_level],[free])
+USE_POWER_AT_POS([caster_player],[subtile_x],[subtile_y],[power_name],[power_level],[free])
 ```
 Where:  
 [caster_player] - The player who counts as the casting player.
