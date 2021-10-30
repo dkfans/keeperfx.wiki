@@ -23,42 +23,43 @@ Enter all the filenames of the images making up the sprite into the json file, f
 
 ```json
 [ // opening square bracket, for the entire file, needs closing up.
-	{ // opening curley bracket for each sprite you put in the zip. A comma after each one except the final one.
-		"name": "CUSTOM_SPRITE_NAME", //The name given here will be used to assign the sprite to an object.
-		"rotatable": [false],  //Set to either true or false, when set to false the first direction is the only one to ever be shown.
-		"fp_offset_x": 24, // set these values to find the exact point where the sprite is set the object. Usually you want the bottom middle of the image.
-		"fp_offset_y": 95, // The offset can be set per sprite, but also per file. Then add these lines at the "file" level.
-		"td_offset_x": 23,
-		"td_offset_y": 83,
-		"fp": [ // After the configuration settings, add all the directions of first person sprites. The 'fp' name is required, and the square bracket needs closing and a comma.
-			[ // Square bracket for each direction. Front, Front Right, Right, Back Right, and Back in that order. A comma after each one except the last one. Non-rotatable sprites need only one direction.
-				{ // The list of the files for this direction, each file is an animation frame. If there's just one, the object does not animate. Again close each curly bracket with a comma except the last one.
-					"file": "banner3fpfront0001.png"
-				},
-				{
-					"file": "banner3fpfront0002.png"
-				},
-				{
-					"file": "banner3fpfront0003.png"
-				}
-			] //final direction, so no comma.
-		], // next view is comming, so you need a comma.
-		"td": [ //The top down files added the same way as the fist person ones, but with unique file names.
-			[
-				{
-					"file": "banner3tdfront0001.png"
-				},
-				{
-					"file": "banner3tdfront0002.png"
-				},
-				{
-					"file": "banner3tdfront0003.png"
-				}
-			]
-		] //closing the final view.
-	} // End of the sprite. Add a comma here if a second one follows.
+{ // opening curley bracket for each sprite you put in the zip. A comma after each one except the final one.
+  "name": "CUSTOM_SPRITE_NAME", //The name given here will be used to assign the sprite to an object.
+  "rotatable": [false],  //Set to either true or false, when set to false the first direction is the only one to ever be shown.
+  "fp_offset_x": 24, // set these values to find the exact point where the sprite is set the object. Usually you want the bottom middle of the image.
+  "fp_offset_y": 95, // The offset can be set per sprite, but also per file. Then add these lines at the "file" level.
+  "td_offset_x": 23,
+  "td_offset_y": 83,
+  "fp": [ // After the configuration settings, add all the directions of first person sprites. The 'fp' name is required, and the square bracket needs closing and a comma.
+    [ // Square bracket for each direction. Front, Front Right, Right, Back Right, and Back in that order. A comma after each one except the last one. Non-rotatable sprites need only one direction.
+      { // The list of the files for this direction, each file is an animation frame. If there's just one, the object does not animate. Again close each curly bracket with a comma except the last one.
+        "file": "banner3fpfront0001.png"
+      },
+      {
+        "file": "banner3fpfront0002.png"
+      },
+      {
+        "file": "banner3fpfront0003.png"
+      }
+    ] //final direction, so no comma.
+  ], // next view is comming, so you need a comma.
+  "td": [ //The top down files added the same way as the fist person ones, but with unique file names.
+    [
+      {
+        "file": "banner3tdfront0001.png"
+      },
+      {
+        "file": "banner3tdfront0002.png"
+      },
+      {
+        "file": "banner3tdfront0003.png"
+      }
+    ]
+  ] //closing the final view.
+} // End of the sprite. Add a comma here if a second one follows.
 ] // Closing the file
 ```
+The json file gets zipped in with the image files, and now the sprite file is ready to be used.
 
 ### Using a Custom sprite on a map
 
