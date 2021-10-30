@@ -998,6 +998,25 @@ where:
 
 [hide revealed] is optional, but set to 1 or ALL also hides rocks, gems and gold
 
+### CREATE_EFFECT
+Create an Effect at a location.
+```
+CREATE_EFFECT([effect],[location])
+```
+  [effect] - The effect to spawn. Can be any effect or effect element that is in game, like the hearts that appear when healing, or the red smoke when claiming a room.  
+Positive numbers are [Effects](https://github.com/dkfans/keeperfx/blob/master/src/thing_effects.c#L69), Negative numbers are [Effect Elements](https://github.com/dkfans/keeperfx/blob/master/src/thing_effects.c#L143). Also accepts the names as provided in effects.cfg
+
+  [location] - Location where the view should be centered if the player clicks on the "zoom to" icon on the Message Panel. It can have the same values as in DISPLAY_INFORMATION command.
+
+### CREATE_EFFECT_AT_POS
+Create an Effect at a subtile.
+```
+CREATE_EFFECT_AT_POS([effect],[x],[y])
+```
+  [effect] - The effect to spawn. Can be any effect or effect element that is in game, like the hearts that appear when healing, or the red smoke when claiming a room.  
+
+ [x,y] - Coordinates of area center point. In subtiles (range is 1..254).
+
 ### CREATE_EFFECTS_LINE
 Spawns an effect multiple times, forming a line.
 ```
@@ -1016,8 +1035,7 @@ Where:
 [speed] - The delay between effects. With 80 being a second apart, and 0 is them all spawning at the same time.
 Max value is 127.
 
-[effect] - The effect to spawn. Can be any effect or effect element that is in game, like the hearts that appear when healing, or the red smoke when claiming a room.  
-Positive numbers are [Effects](https://github.com/dkfans/keeperfx/blob/master/src/thing_effects.c#L69), Negative numbers are [Effect Elements](https://github.com/dkfans/keeperfx/blob/master/src/thing_effects.c#L143)
+[effect] - The effect to spawn. Can be any effect or effect element that is in game, like the hearts that appear when healing, or the red smoke when claiming a room.
 
 ### CREATURE_ENTRANCE_LEVEL
 Sets the level at which units come from the portal.
