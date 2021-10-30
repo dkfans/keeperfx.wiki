@@ -69,7 +69,7 @@ You can change between different Custom and default sprites, and wind directions
 
 #### Bundled custom sprites
 
-| *name* | *file* | thumbnail | rotatable | animated |
+| *name* | *file* | *thumbnail* | *rotatable* | *animated* |
 |:------- |:---------------- |:---------------- |:---------------- |:---------------- |
 | BANNER <br> BANNER_NR | [banner.zip](https://keeperfx-loobinex.keeperklan.com/customsprites/banner.zip) | ![banner thumbnail](https://keeperfx-loobinex.keeperklan.com/customsprites/banner_thumb.png) | 5 sides <br> No | No |
 | GIMLY <br> GIMLY_NR | [gimly.zip](https://keeperfx-loobinex.keeperklan.com/customsprites/gimly.zip) | ![gimly thumbnail](https://keeperfx-loobinex.keeperklan.com/customsprites/gimly_thumb.png) | 5 sides <br> No | No |
