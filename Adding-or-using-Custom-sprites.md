@@ -19,6 +19,9 @@ The custom sprites do not need to be merged into these .dat files, but can be bu
 
 ### Using a Custom sprite on a map
 
+When using a Custom sprite, first be sure it is installed properly. Do this by placing the zip file with the sprite in the \FXDATA to use it game wide, in the CONFIGS_LOCATION as specified in the campaign/mappack config file to use it campaign/mappack wide, or name the zip file e.g. map00440.zip and place it with the other files of map 440 to use it on that map only.
+When the sprite is available for KeeperFX, the next step is to configure an object to use the new sprite instead of the default sprite.
+
 #### Modifying an Object for a campaign or mappack
 
 Objects in KeeperFX by default use sprites from the .dat file, defined on the AnimationID field for every object in objects.cfg. The default objects.cfg file can be found in the \fxdata folder, but if the campaign or map pack you want to use it on has custom configuration files defined, the settings in the campaign/pack specific objects.cfg will overwrite the default ones.
