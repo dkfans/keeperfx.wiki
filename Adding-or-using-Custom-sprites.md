@@ -68,3 +68,11 @@ ENDIF
 You can change between different Custom and default sprites, and wind directions as often as you want, provided you remain within the regular script limits.
 
 #### Bundled custom sprites
+
+| *name* | *file* | thumbnail | rotatable | animated |
+|:------- |:---------------- |:---------------- |:---------------- |:---------------- |
+| BANNER <br> BANNER_NR | [banner.zip](https://keeperfx-loobinex.keeperklan.com/customsprites/banner.zip) | ![banner thumbnail](https://keeperfx-loobinex.keeperklan.com/customsprites/banner_thumb.png) | 5 sides <br> No | No |
+| GIMLY <br> GIMLY_NR | [gimly.zip](https://keeperfx-loobinex.keeperklan.com/customsprites/gimly.zip) | ![gimly thumbnail](https://keeperfx-loobinex.keeperklan.com/customsprites/gimly_thumb.png) | 5 sides <br> No | No |
+| GOLDEN_ARMOR <br> GOLDEN_ARMOR_NR | [goldenarmor.zip](https://keeperfx-loobinex.keeperklan.com/customsprites/goldenarmor.zip) | ![goldenarmor thumbnail](https://keeperfx-loobinex.keeperklan.com/customsprites/goldenarmor_thumb.png) | 5 sides <br> No  | No |
+| WHITE_FLAG | [whiteflag.zip](https://keeperfx-loobinex.keeperklan.com/customsprites/whiteflag.zip) | ![whiteflag thumbnail](https://keeperfx-loobinex.keeperklan.com/customsprites/whiteflag_thumb.png) | No | Yes |
+| WIND_BANNER <br> WIND_BANNER_NR | [windbanner.zip](https://keeperfx-loobinex.keeperklan.com/customsprites/windbanner.zip) | ![windbanner thumbnail](https://keeperfx-loobinex.keeperklan.com/customsprites/windbanner_thumb.png) | 5 sides <br> No | Yes |
