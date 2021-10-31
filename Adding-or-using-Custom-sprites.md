@@ -24,7 +24,7 @@ Enter all the filenames of the images making up the sprite into the json file, f
 ```json5
 [ // opening square bracket, for the entire file, needs closing up.
 { // opening curley bracket for each sprite you put in the zip. A comma after each one except the final one.
-  "name": "CUSTOM_SPRITE_NAME", //The name given here will be used to assign the sprite to an object.
+  "name": "CUSTOM_SPRITE_NAME", //The name given here will be used to assign the sprite to an object. May only use capitals.
   "rotatable": [false],  //Set to either true or false, when set to false the first direction is the only one to ever be shown.
   "fp_offset_x": 24, // set these values to find the exact point where the sprite is set the object. Usually you want the bottom middle of the image.
   "fp_offset_y": 95, // The offset can be set per sprite, but also per file. Then add these lines at the "file" level.
