@@ -80,8 +80,8 @@ The commands below are possible in the latest code, but have not been included i
 ##### Pick up strongest/weakest unit
   Hold 'Ctrl' when picking up a unit from the menu to pick up the strongest one. Hold 'Shift' when clicking to pick up the weakest units. Do this but right click instead to zoom towards the unit. Without a modifier it 'rotates' and gives you all units. Now works on any number/button in the menu.
 
-#### Precision sell
-  Hold alt to sell a single trap on a slab with multiple traps. With a custom rule set it's possible to place multiple traps on a tile.
+#### Precision drop/sell
+  Hold alt to see a small boundbox that shows exactly where to drop units. This mode also enables you to sell a single trap on a slab with multiple traps. With a custom rule set it's possible to place multiple traps on a tile.
 
 #### Possession alternate actions
   Hold the possession shortcut in possession (default Shift) to reinforce instead of digging.
