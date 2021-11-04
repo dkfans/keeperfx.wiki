@@ -18,8 +18,7 @@ Aim at roughly this target resolution when exporting your individual images.
 
 PNGs will automatically be converted to Dungeon Keeper's limited palette.  
 Try to stay within Dungeon Keeper's limited range of colours. Otherwise, smooth gradients may turn into harsh cut-offs, or rogue pixels may stick out.  
-If there are issues, programs such as GIMP let you convert and clean up images manually.  
-(DK PALETTE DOWNLOAD LINK?)
+If there are issues, programs such as GIMP let you convert and clean up images manually. To import the DK palette into GIMP, use [this file](https://keeperfx-loobinex.keeperklan.com/customsprites/keeper.gpl).
 
 You should have images for both perspectives (top down and first person).  
 When not possessing a creature, players look down at the game world at a ~45 degree angle.  
@@ -60,7 +59,7 @@ Dungeon Keeper sprites are sharp, with distinct outlines. Consider lowering "Fil
 
 #### Blender template:
 
-(DOWNLOAD LINK)
+Download an example file [here](https://keeperfx-loobinex.keeperklan.com/customsprites/dk_lever_blender_example.7z)
 
 It has 10 cameras set up: 1 for each angle, 5 for each perspective.
 
