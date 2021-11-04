@@ -11,9 +11,66 @@ The custom sprites do not need to be merged into these .dat files, but can be bu
 
 ### Creating a Custom Sprite
 
+#### Exporting the PNG files
+
+Sprites in Dungeon Keeper can be as small as 32x32 (wooden barrel) or up to 128x128 pixels large (Hero Gate, big lairs).  
+Aim at roughly this target resolution when exporting your individual images.
+
+PNGs will automatically be converted to Dungeon Keeper's limited palette.  
+Try to stay within Dungeon Keeper's limited range of colours. Otherwise, smooth gradients may turn into harsh cut-offs, or rogue pixels may stick out.  
+If there are issues, programs such as GIMP let you convert and clean up images manually.  
+(DK PALETTE DOWNLOAD LINK?)
+
+You should have images for both perspectives (top down and first person).  
+When not possessing a creature, players look down at the game world at a ~45 degree angle.  
+(This is easier by making a 3D model and rendering it from different cameras.)
+
+Simple sprites like the barrel have only 1 rotation.  
+Their image will act as a billboard and always face the player.
+
+But optionally, sprites can have multiple rotations. They change their image as you rotate your view, faking a 3D appearance.  
+You'll need 5 rotations: a view from the Front, Right Front, Right, Right Back, Back.  
+The naming convention is "front", "rf", "right", "rb", "back".  
+The left side is mirrored automatically.
+
+For animations, the number of frames should be somewhere between 4 (basic lairs) to 12 (Dungeon Heart) or even 16 (spinning spell books and door keys).
+
 #### Finding or Creating a Model
 
-#### Exporting the PNG files
+3D modelling programs like Blender can be used to take a 3D model to then render into images.
+
+Dungeon Keeper's limitations make it simpler than it would be for a modern game:
+
+Details (and small mistakes) will get lost when rendering at such small resolutions.  
+Texturing is very simple and flat colours will often do the trick.  
+Simple shaders (e.g. Blender's Toon BSDF, Glossy BSDF) fit better than modern realistic standards.  
+Light bounces should be set to (near) zero to emulate 3D rendering from 1997.
+
+If you can't make one yourself, many websites such as [https://opengameart.org/](https://opengameart.org/) offer models for free.
+
+In Blender:
+
+Change "Output Properties -> Output" to define the folder your rendered images will go in.  
+Keep 8-bit color depth checked.
+
+Check "Render Properties -> Film -> Transparent" to export the sprite with no background.
+
+In the Compositing tab, round transparent pixels. That way, pixels with at least 50% transparency are removed.  
+Dungeon Keeper sprites are sharp, with distinct outlines. Consider lowering "Film -> Pixel Filter -> Width" to limit blurring further.
+
+**Blender template:**
+
+(DOWNLOAD LINK)
+
+It has 10 cameras set up: 1 for each angle, 5 for each perspective.
+
+I use the [Multiple Camera Render](https://github.com/BlenderHQ/multiple_camera_render) plugin to select them all and render all 10 at the same time.
+
+The Pixelate node group in the Compositing tab does 2 things:
+
+1) Limit the number of colours slightly (to 256) - for more noticeable bands of colours, and easier conversion later.  
+Change the first Value in the node group to tweak this.  
+2) Round transparent pixels
 
 #### Creating the JSON file
 
