@@ -58,7 +58,7 @@ Check "Render Properties -> Film -> Transparent" to export the sprite with no ba
 In the Compositing tab, round transparent pixels. That way, pixels with at least 50% transparency are removed.  
 Dungeon Keeper sprites are sharp, with distinct outlines. Consider lowering "Film -> Pixel Filter -> Width" to limit blurring further.
 
-**Blender template:**
+#### Blender template:
 
 (DOWNLOAD LINK)
 
