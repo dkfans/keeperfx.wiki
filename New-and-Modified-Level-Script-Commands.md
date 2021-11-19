@@ -718,7 +718,7 @@ Example:
 ```
 REM Make sure ghosts don't like farts and imps cannot be brought to the graveyard
 SET_CREATURE_PROPERTY(IMP,NO_CORPSE_ROTTING,1)
-SET_CREATURE_PROPERTY(GHOST,IMMUNE_TO_GAS,0_
+SET_CREATURE_PROPERTY(GHOST,IMMUNE_TO_GAS,0)
 ```
 
 ### SET_CREATURE_TENDENCIES
