@@ -1237,7 +1237,7 @@ ENDIF
 ### SET_HEART_HEALTH
 Set the Dungeon Heart health to a specific value for a player.
 ```
-ADD_HEART_HEALTH([player],[health])
+SET_HEART_HEALTH([player],[health])
 ```
 
 ### SET_SACRIFICE_RECIPE
