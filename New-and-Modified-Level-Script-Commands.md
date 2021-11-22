@@ -1235,7 +1235,7 @@ ENDIF
 ```
 
 ### SET_HEART_HEALTH
-Set the Dungeon Heart health to a specific value for a player.
+Set the Dungeon Heart health to a specific value for a player. Can't be more than 32767.
 ```
 SET_HEART_HEALTH([player],[health])
 ```
