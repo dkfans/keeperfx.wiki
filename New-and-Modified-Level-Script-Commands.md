@@ -1301,14 +1301,15 @@ Where:
 
 
 ### SET_CREATURE_CONFIGURATION
-Allows you to make changes to attribute values set in the unit configuration files. E.G. Imp.cfg.
+Allows you to make changes to attribute values set in the unit configuration files. E.g. Imp.cfg.
 ```
 SET_CREATURE_CONFIGURATION([creature],[attribute],[value])
 ```
 Where:  
-[creature] - Creature model to be searched.
+[creature] - Creature model to be modified.
   
-[attribute] - The name of the object property you want to change, as found in the [attributes] block in the unit configs. E.g. SlapsToKill.
+[attribute] - The name of the creature property you want to change, as found in the [attributes] block in the unit configs.
+  E.g. SlapsToKill.
   
 [value] - The new value you want to set it to. It accepts the values as used in the config files.
   
