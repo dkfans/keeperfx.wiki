@@ -776,6 +776,7 @@ Where:
 | StunGoodEnemyChance | The chance to stun a creature when imprisonment is on |
 | BodyRemainsFor | Time before a body disappears and cannot be used for vampires anymore |
 | FightHateKillValue | How much an enemy will hate you for killing a unit. Negative values for love |
+| DungeonHeartHealth | The max health of a heart. Cannot exceed the short game limit of 32767 |
 | DungeonHeartHealHealth | How much health dungeon hearts will heal (or lose) per 8 game turns |
 | PreserveClassicBugs | Re-enable bugs long fixed in KeeperFX. Useful for old maps |
 | ImpWorkExperience | Sets experience gain for doing worker tasks |
@@ -845,7 +846,7 @@ ADD_BONUS_TIME([turns])
 ```
 
 ### ADD_HEART_HEALTH
-Restores or drains health from a players Dungeon Heart.
+Restores or drains health from a players Dungeon Heart. Can't exceed the standard max health value.
 ```
 ADD_HEART_HEALTH([player],[health],[warning])
 ```
@@ -1235,7 +1236,7 @@ ENDIF
 ```
 
 ### SET_HEART_HEALTH
-Set the Dungeon Heart health to a specific value for a player. Can't be more than 32767.
+Set the Dungeon Heart health to a specific value for a player. Must be below the max health of the player.
 ```
 SET_HEART_HEALTH([player],[health])
 ```
