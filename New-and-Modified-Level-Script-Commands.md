@@ -1300,6 +1300,25 @@ Where:
 [a] - The number of the message, assigned to it in .po or .pot translation file.
 
 
+### SET_CREATURE_CONFIGURATION
+Allows you to make changes to attribute values set in the unit configuration files. E.G. Imp.cfg.
+```
+SET_CREATURE_CONFIGURATION([creature],[attribute],[value])
+```
+Where:  
+[creature] - Creature model to be searched.
+  
+[attribute] - The name of the object property you want to change, as found in the [attributes] block in the unit configs. E.g. SlapsToKill.
+  
+[value] - The new value you want to set it to. It accepts the values as used in the config files.
+  
+Use it to tweak creatures on a per map basis. Example:
+```
+REM On this level, Bile Demons costs lots of gold and would like to sit back.
+SET_CREATURE_CONFIGURATION(BILE_DEMON,Pay,200)
+SET_CREATURE_CONFIGURATION(BILE_DEMON,AttackPreference,RANGED)
+```
+
 ### SET_DOOR_CONFIGURATION
 Allows you to make changes to door values set in trapdoor.cfg. Look in that file for explanations on the numbers.
 ```
