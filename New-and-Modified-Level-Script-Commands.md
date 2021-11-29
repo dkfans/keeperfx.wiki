@@ -942,7 +942,7 @@ BONUS_LEVEL_TIME(12000)
 ### COMPUTE_FLAG
 Modifies flag's value based on variables or other flags and values.
 ```
-COMPUTE_FLAG([player],[flag],[operation],[src_player],[src_flag],[alt])
+COMPUTE_FLAG([player],[flag],[operation],[src_player],[src_var],[alt])
 ```
   where:
   
@@ -954,7 +954,7 @@ COMPUTE_FLAG([player],[flag],[operation],[src_player],[src_flag],[alt])
 
   [src_player] - The arg/source player’s name, e.g. PLAYER1.
 
-  [src_flag] - Source flag which will be set/added/etc to [flag]
+  [src_var] - Source variable which will be set/added/etc to [flag]
 
   [alt] - If set to 1, creature flags will be interpreted as in IF_CONTROLS and rooms/doors/traps as in IF_AVAILABLE. Set it to 0 and it takes the value as IF uses it.
 
