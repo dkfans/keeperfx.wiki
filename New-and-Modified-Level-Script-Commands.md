@@ -1230,7 +1230,7 @@ IF(PLAYER0,MONEY == 0)
 ENDIF
 
 REM When player found both boxes with number 3, set the campaign flag give a unit on the next level
-IF(BOX3_ACTIVATED >= 2)
+IF(PLAYER0,BOX3_ACTIVATED >= 2)
   SET_FLAG(PLAYER0,CAMPAIGN_FLAG1,1)
 ENDIF
 ```
