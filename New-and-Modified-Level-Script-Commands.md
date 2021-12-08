@@ -1083,6 +1083,18 @@ Displays one of the text messages from language-specific strings banks as a chat
 
   [icon] - The name of the Creature or Player that is shown as the sender of the message. Accepts 'None' for no icon.
 
+### HEART_LOST_OBJECTIVE
+Displays an Objective message when the player lost his Dungeon Heart. Works like [DISPLAY_OBJECTIVE](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#display_objective).
+```
+HEART_LOST_OBJECTIVE(​[a],​[location])
+```
+
+### HEART_LOST_QUICK_OBJECTIVE
+Displays an Objective message when the player lost his Dungeon Heart. Works like [QUICK_OBJECTIVE](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#quick_objective).
+```
+HEART_LOST_QUICK_OBJECTIVE(​[a],​["message"],[location])
+```
+
 ### HIDE_TIMER
 Hides the timer that has been made visible with DISPLAY_TIMER
 ```
