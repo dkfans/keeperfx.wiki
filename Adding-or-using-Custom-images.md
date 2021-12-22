@@ -1,0 +1,41 @@
+## Introduction
+
+It's possible for users to add custom images to KeeperFX, which could be used instead of icons, cursors and the like.
+Currently this is an unreleased feature and only available on development/alpha builds.
+
+## Overview
+
+Dungeon Keeper and KeeperFX use images from .dat files for all things in game. For sprites, see [here](https://github.com/dkfans/keeperfx/wiki/Adding-or-using-Custom-sprites).
+
+The custom images do not need to be merged into these .dat files, but can be bundled in .zip files, along with a json file that describe which png files are available and under what name.
+
+### Creating a Custom Image
+
+You can make images in any image editing software, like Paint, Photoshop or GIMP. It is smart that when you replace an image with a custom one, you replace it with one of the same size.
+
+KeeperFX has a limited color palette. The game will automatically convert colors in the custom PNG files to the nearest one in the palette, but to get a reliable result you could use the palette when creating your image.
+To import the DK palette into GIMP, use [this file](https://keeperfx-loobinex.keeperklan.com/customsprites/keeper.gpl).
+
+Keep in mind that KeeperFX can be played in high res (480p and above) mode and low res(200p) mode. In low res mode, smaller sprites are selected, so consider making images in both sizes. Some images also have an 'enabled' and 'disabled' variant, so make a greyscale version of your image in those cases too.
+
+A smart approach would be to use the regular KeeperFX source images as a basis for your custom ones. They are included in the [KeeperFX GFX Source Data](https://lubiki.keeperklan.com/html/dk_keeperfx_devel.php).
+
+### Creating the JSON file
+
+A JSON file needs to be created to allow the game to use the images. A json file can be made with any text editor, but using an application that can validate them is recommended, as it's easy to miss a bracket or comma and have the entire file not work.
+
+Enter all the filenames of the images, following this format:
+
+```json5
+[ // todo
+```
+The json file gets zipped in with the image files, and now the image file is ready to be used.
+
+### Using a Custom images on a map
+
+When using a Custom images, first be sure it is installed properly. Do this by placing the zip file with the sprite in the \FXDATA to use it game wide, in the CONFIGS_LOCATION as specified in the campaign/mappack config file to use it campaign/mappack wide, or name the zip file e.g. map00440.zip and place it with the other files of map 440 to use it on that map only. It's possible to have both images and sprites in a single zip.
+When the sprite is available for KeeperFX, the next step is to configure to be used in game.
+
+#### TODO
+
+todo
