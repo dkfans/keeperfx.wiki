@@ -986,7 +986,7 @@ Where:
 ### CONCEAL_MAP_RECT
 Conceals part of the map with fog of war, opposite to [REVEAL_MAP_RECT](#reveal_map_rect)
 ```
-CONCEAL_MAP_RECT([Player], [x,y], [Width], [Height], [hide revealed*])
+CONCEAL_MAP_RECT([Player], [x], [y], [Width], [Height], [hide revealed*])
 ```
 where:
 [player] - The player’s name, e.g. PLAYER1.
