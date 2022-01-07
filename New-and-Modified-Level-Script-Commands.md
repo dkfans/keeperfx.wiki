@@ -1005,7 +1005,7 @@ Create an Effect at a location.
 CREATE_EFFECT([effect],[location])
 ```
   [effect] - The effect to spawn. Can be any effect or effect element that is in game, like the hearts that appear when healing, or the red smoke when claiming a room.  
-Positive numbers are [Effects](https://github.com/dkfans/keeperfx/blob/master/src/thing_effects.c#L69), Negative numbers are [Effect Elements](https://github.com/dkfans/keeperfx/blob/master/src/thing_effects.c#L143). Also accepts the names as provided in effects.cfg
+Positive numbers are [Effects](https://github.com/dkfans/keeperfx/blob/master/src/thing_effects.h#L56), Negative numbers are [Effect Elements](https://github.com/dkfans/keeperfx/blob/master/src/thing_effects.h#L129). Also accepts the names as provided in effects.cfg
 
   [location] - Location where the view should be centered if the player clicks on the "zoom to" icon on the Message Panel. It can have the same values as in DISPLAY_INFORMATION command.
 
