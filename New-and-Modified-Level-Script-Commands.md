@@ -586,6 +586,9 @@ Parameters have the same meaning as in [QUICK_INFORMATION](https://github.com/dk
 
 ### REVEAL_MAP_LOCATION
   Reveals square area of subtiles around given location.
+```
+  REVEAL_MAP_LOCATION(​[player],[location],[range])
+```
   Location meaning is identical to the one in [DISPLAY_OBJECTIVE](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#display_objective).
   For example, to reveal Hero Gate no.1:
 ```
