@@ -1450,12 +1450,12 @@ ENDIF
 ### USE_POWER_AT_LOCATION
 Casts a keeper power at specific map location through the level script.
 ```
-USE_POWER_AT_LOCATION([caster_player],[action point],[power_name],[power_level],[free])
+USE_POWER_AT_LOCATION([caster_player],[location],[power_name],[power_level],[free])
 ```
 Where:  
 [caster_player] - The player who counts as the casting player.
 
-[action point] - The location you want to cast on. Works like [other commands](https://lubiki.keeperklan.com/dk1_docs/dk_scripting_ref.htm#scrpt_group_crtradd) and accepts action points, hero gates and players.
+[location] - The location you want to cast on. Works like [other commands](https://lubiki.keeperklan.com/dk1_docs/dk_scripting_ref.htm#scrpt_group_crtradd) and accepts action points, hero gates and players.
   
 [power_name] - The name of the power to cast. E.g. POWER_CAVE_IN. Get the names from fxdata\magic.cfg
 
