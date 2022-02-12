@@ -86,6 +86,11 @@ The commands below are possible in the latest code, but have not been included i
 #### Possession alternate actions
   Hold the possession shortcut in possession (default Shift) to reinforce instead of digging.
 
+#### Possession pick-up information
+  Use the Precision drop/sell key (default Alt) when looking at an object you can pick up in possession to get info about it.
+
 #### Possession teleport
   You can now press a zoom key (as defined in the define key menu, which moves the camera to a specific room or event) before teleporting as a possessed unit. For example, press W before teleporting and you'll teleport to the workshop.
 
+#### Zoom the zoombox on the map
+  You can - like always - press the +/- keys to change the zoom level of the minimap. Now, the zoom level of the zoombox on the minimap matches that zoom level. The +/- keys work on the map and during gameplay.
