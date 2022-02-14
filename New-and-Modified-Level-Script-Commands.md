@@ -1053,7 +1053,12 @@ Script commands that use the [creature] parameter to target a specific creature 
 
 ### Criterion
 
-There's a new Criterion, to be used on spells like LEVEL_UP_CREATURE. You can now use AT_ACTION_POINT[#]. See the other criteria at KILL_CREATURE.
+There's new Criterion, to be used on spells like LEVEL_UP_CREATURE. See the other criteria at KILL_CREATURE.
+
+| *criterion* | *description* |  
+|:------- |:---------------- |  
+| AT_ACTION_POINT[#] | Unit at specified action point |  
+| ON_NEUTRAL_GROUND | Unit on neutral ground, like dirt, water and neutral tiles. |
 
 Example:
 ```
