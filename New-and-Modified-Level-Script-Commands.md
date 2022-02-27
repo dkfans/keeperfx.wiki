@@ -1202,6 +1202,18 @@ IF(PLAYER0,SACRIFICED[IMP] >= 12)
 ENDIF
 ```
 
+### REVEAL_MAP_LOCATION
+  Reveals square area of subtiles around given location, or the entire open space around it.
+```
+  REVEAL_MAP_LOCATION(​[player],[location],[range])
+```
+  Location meaning is identical to the one in [DISPLAY_OBJECTIVE](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#display_objective).
+  For example, to reveal Hero Gate no.1:
+```
+  REVEAL_MAP_LOCATION(PLAYER0,-1,11)
+```
+Set the [range] to -1 will explore the entire open area from the location, as if your heart stood at that location start of level.
+
 ### ROOM_AVAILABLE
 This command tells the game that a specific room is available for the player to place down.
 ```
