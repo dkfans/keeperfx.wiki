@@ -128,7 +128,7 @@ ENDIF
   Changes the owner of a slab on the map to specified player. If it's part of a room, the entire room changes owner.
   Will change PATH to PRETTY_PATH.
 ```
-  CHANGE_SLAB_OWNER(​[slab x pos],​[slab y pos],​[player]])
+  CHANGE_SLAB_OWNER(​[slab x pos],​[slab y pos],​[player])
 ```
   where:
 
@@ -148,11 +148,11 @@ ENDIF
 ### CHANGE_SLAB_TYPE
   Changes a slab on the map to the specified new one. It will not change an entire room, just a single slab.
 ```
-  CHANGE_SLAB_TYPE(​[slab x pos],​[slab y pos],​[slab]])
+  CHANGE_SLAB_TYPE(​[slab x pos],​[slab y pos],​[slab])
 ```
   where:
 
-  [slab x pos][slab y pos] - The x and y coordinates of the slab. Range 0-85.
+  [slab x pos],[slab y pos] - The x and y coordinates of the slab. Range 0-85.
 
   [slab] - The name of the new slab. Take if from fxdata\terrain.cfg.
 
@@ -940,6 +940,55 @@ Where:
   Example:
 ```
 BONUS_LEVEL_TIME(12000)
+```
+
+
+### CHANGE_SLAB_OWNER
+  Changes the owner of a slab on the map to specified player. If it's part of a room, the entire room changes owner.
+  Will change PATH to PRETTY_PATH.
+```
+  CHANGE_SLAB_OWNER(​[slab x pos],​[slab y pos],​[player],[fill]*)
+```
+  where:
+
+  [slab x pos][slab y pos] - The x and y coordinates of the slab. Range 0-85.
+
+  [player] - The player’s name, e.g. PLAYER1, of the new owner of the slab/room
+
+  [fill]* - Optional value, which can be set to:
+* NONE   - The default, no matching of slabs, but will take entire room on ownership 
+* MATCH  - Replace only slabs of same type 
+* FLOOR  - Replace all slabs of the same type, and all adjacent attached floor slabs 
+* BRIDGE - Like Floor, but include bridges and floor attached by the bridges 
+
+Example:
+```
+REM If the player has stolen his allies room, just give it back.
+IF_SLAB_OWNER(30,65,PLAYER0)
+	NEXT_COMMAND_REUSABLE
+	CHANGE_SLAB_OWNER(30,65,PLAYER1)
+ENDIF
+```
+
+### CHANGE_SLAB_TYPE
+  Changes a slab on the map to the specified new one. It will not change an entire room, just a single slab.
+```
+  CHANGE_SLAB_TYPE(​[slab x pos],​[slab y pos],​[slab],[fill]*)
+```
+  where:
+
+  [slab x pos],[slab y pos] - The x and y coordinates of the slab. Range 0-85.
+
+  [slab] - The name of the new slab. Take if from fxdata\terrain.cfg.
+
+  [fill] - Optional value, same as on CHANGE_SLAB_OWNER
+
+Example:
+```
+REM Break open the unbreakable wall when the player reaches the first objective.
+IF_ACTION_POINT(1,PLAYER0)
+	CHANGE_SLAB_TYPE(13,44,PRETTY_PATH)
+ENDIF
 ```
 
 ### COMPUTE_FLAG
