@@ -14,12 +14,12 @@ When you're entering a command, precede it with an exclamation point. So, type `
 | comp.kill | PLAYER# | Destroy the Dungeon Hearth for the mentioned player | 
 | comp.me | # | Configures the computer player for the player to the number used as the parameter | 
 | comp.procs | PLAYER# | Activates a menu where you can enable/disable active processes for the mentioned player | 
-| compuchat | scarce/frequent/none | Set compuchat to scarce/frequent/off. Also 0/1/2 |
-| cursor.pos || Shows current cursor location |
+| compuchat | scarce/frequent/none | Set compuchat to scarce/frequent/off |
 | create.creature | [creature] [level] [amount]* [owner]*| Spawns a creature |
 | create.gold | [amount] | Spawns gold |
 | create.object | [name] | Spawns an object with the specified name from objects.cfg |
 | create.thing | [class#] [model#] | Takes 2 numbers to spawn whatever |
+| cursor.pos || Shows the subtile position of the cursor |
 | fps | # | Displays the framerate, or sets it to the specified value |
 | game.load | [saveslot][#] | Loads a save slot, starting at 0. Second number to 1 loads it paused |
 | game.save | [saveslot] | Saves the game, use '0' as a save slot to get first save. More save slots available |
@@ -27,7 +27,7 @@ When you're entering a command, precede it with an exclamation point. So, type `
 | give.trap | # | Gives you one trap to place, type number #. So 1 is BOULDER, from trapdoor.cfg |
 | magic.instance | [creature] [slot] [instance] | Gives a creature a spell in a specific slot. Or some other slot |
 | map.pool | [creature][#] | Sets how many creatures of that model name are in the pool |
-| mapwho.info | [stl_x stl_y] | Shows some info about some Subtile. Cursor coordinates are used as default |
+| mapwho.info || Displays the mapwho info from below the cursor |
 | place.slab | [name] | Spawns a slab with the name from terrain.cfg |
 | player.score | PLAYER# | Displays the score of the mentioned player | 
 | quit || Exit the game |
@@ -36,11 +36,10 @@ When you're entering a command, precede it with an exclamation point. So, type `
 | speech.test | # | Play any speech from the game 1 - 125, Messages can be found <a href="https://github.com/dkfans/keeperfx/blob/master/lang/speech_eng.pot">here</a> |
 | reveal || Displays the map |
 | stats || Shows playtime and FPS |
-| thing.get | [thing_id] | Make thing **selected** so it could be affected by other commands. First thing at cursor STL by default |
-| thing.move || Move **selected** thing to current location of a cursor |
-| thing.info || Print some info about **selected** thing |
+| thing.get | # | Get thing with id #, or when not entering number, the thing under cursor |
+| thing.move | # # # | Moves the thing gotten with thing.get to subtile x,y,z  |
 | time || Shows current playtime  |
-| timer.toogle || Sets game turn to be displayed on "bonus timer" - on-screen time field  |
+| timer.toggle || Sets game turn to be displayed on "bonus timer" - on-screen time field  |
 | timer.switch || Switch the on-screen time field to real time/game turn |
 | turn || Shows current game turn |
 | volume || Displays current volume values |
@@ -56,5 +55,5 @@ Commands still to document:
 
 https://github.com/dkfans/keeperfx/pull/942
 
-https://github.com/dkfans/keeperfx/pull/1381
+~~https://github.com/dkfans/keeperfx/pull/1381
 
