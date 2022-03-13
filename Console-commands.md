@@ -14,7 +14,7 @@ When you're entering a command, precede it with an exclamation point. So, type `
 | comp.kill | PLAYER# | Destroy the Dungeon Hearth for the mentioned player | 
 | comp.me | # | Configures the computer player for the player to the number used as the parameter | 
 | comp.procs | PLAYER# | Activates a menu where you can enable/disable active processes for the mentioned player | 
-| compuchat | scarce/frequent/none | Set compuchat to scarce/frequent/off |
+| compuchat | scarce/frequent/none | Set compuchat to scarce/frequent/off. Also 0/1/2 |
 | create.creature | [creature] [level] [amount]* [owner]*| Spawns a creature |
 | create.gold | [amount] | Spawns gold |
 | create.object | [name] | Spawns an object with the specified name from objects.cfg |
@@ -27,7 +27,7 @@ When you're entering a command, precede it with an exclamation point. So, type `
 | give.trap | # | Gives you one trap to place, type number #. So 1 is BOULDER, from trapdoor.cfg |
 | magic.instance | [creature] [slot] [instance] | Gives a creature a spell in a specific slot. Or some other slot |
 | map.pool | [creature][#] | Sets how many creatures of that model name are in the pool |
-| mapwho.info || Displays the mapwho info from below the cursor |
+| mapwho.info | [stl_x][stl_y] | Shows some info about Subtile. Cursor coordinates are used as default |
 | place.slab | [name] | Spawns a slab with the name from terrain.cfg |
 | player.score | PLAYER# | Displays the score of the mentioned player | 
 | quit || Exit the game |
@@ -36,8 +36,9 @@ When you're entering a command, precede it with an exclamation point. So, type `
 | speech.test | # | Play any speech from the game 1 - 125, Messages can be found <a href="https://github.com/dkfans/keeperfx/blob/master/lang/speech_eng.pot">here</a> |
 | reveal || Displays the map |
 | stats || Shows playtime and FPS |
-| thing.get | # | Get thing with id #, or when not entering number, the thing under cursor |
-| thing.move | # # # | Moves the thing gotten with thing.get to subtile x,y,z  |
+| thing.get | [thing_id] | Select thing # so it could be affected by other commands. Without ID grabs thing at mouse cursor |
+| thing.info || Print some info about **selected** thing |
+| thing.move | [stl_x][stl_y][stl_z] | Move **selected** thing to position, or when left empty to current location of a cursor |
 | time || Shows current playtime  |
 | timer.toggle || Sets game turn to be displayed on "bonus timer" - on-screen time field  |
 | timer.switch || Switch the on-screen time field to real time/game turn |
@@ -55,5 +56,5 @@ Commands still to document:
 
 https://github.com/dkfans/keeperfx/pull/942
 
-~~https://github.com/dkfans/keeperfx/pull/1381
+~~https://github.com/dkfans/keeperfx/pull/1381~~
 
