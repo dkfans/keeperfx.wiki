@@ -49,3 +49,7 @@ Commands still to document:
 
 ~~https://github.com/dkfans/keeperfx/pull/937~~
 
+https://github.com/dkfans/keeperfx/pull/942
+
+https://github.com/dkfans/keeperfx/pull/1381
+
