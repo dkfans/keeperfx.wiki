@@ -1406,6 +1406,17 @@ SET_CREATURE_CONFIGURATION(BILE_DEMON,AttackPreference,RANGED)
 ```
 Note that changing the Health will not take immediate action on creatures already on the map.
 
+### SET_DOOR
+Allows you to lock or unlock a door on a particular slab
+```
+SET_DOOR([lock state],​[slab x pos],​[slab y pos])
+```
+  where:
+
+  [lock state] - Either `LOCKED` or `UNLOCKED`
+
+  [slab x pos][slab y pos] - The x and y coordinates of the slab. Range 0-85.
+
 ### SET_DOOR_CONFIGURATION
 Allows you to make changes to door values set in trapdoor.cfg. Look in that file for explanations on the numbers.
 ```
