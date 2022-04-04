@@ -1171,7 +1171,7 @@ This is used to test the differences between two values ([name] and [a]). If tho
 * It can now be used to compare BOX#_ACTIVATED, SACRIFICED[creature] and REWARDED[creature] flags.
 
 ### Location
-There's a new location. Just like Action Points, Hero Gates and players, you can now spawn units or look at 'LAST_EVENT', which is the location of the last triggered Custom Mystery box or sacrificed unit.
+There are new locations. Just like Action Points, Hero Gates and players, you can now spawn units or look at 'LAST_EVENT', which is the location of the last triggered Custom Mystery box or sacrificed unit, or 'COMBAT', which is the location of the last battle.
 
 ### Player name
 You can now use alternate player names. RED, BLUE, GREEN, YELLOW and WHITE instead of PLAYER0, PLAYER1, PLAYER2, PLAYER3 and PLAYER_GOOD. PLAYER_NEUTRAL has no alternative name.
