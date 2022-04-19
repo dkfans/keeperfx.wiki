@@ -15,6 +15,13 @@ A: Select "Run in 256 colors" and "Run in 640x480" in the program properties, an
 A: The problem is that your drivers can't support 320x200 mode. Change the resolution config lines in KEEPERFX.CFG into those written in next answer. 
 
 
+#### Q: There is no game music.
+
+A: The game expects the original Dungeon Keeper CD in your disk drive. However, you can put .ogg music files in your keeperfx/music directory and play those instead. Use the launcher or command line for the game to know about them. Check /music/MusicReadme.txt for further instructions and getting the DK music files.
+
+You need to start a new campaign, or a free level, for it to work.
+
+
 #### Q: The game is pixelated/works in low resolution mode only. Can I make it work in higher resolutions? 
 
 A: To switch resolutions during the game, press Alt+R. If the screen blanks, but resolution doesn't change, then the video mode used for higher resolution is probably not supported by your video card/driver. In that case, change the resolution config line in KEEPERFX.CFG into: INGAME_RES=320x200x8 640x480x8 You may also try other resolutions, but those over 640x480 may be unstable. 
