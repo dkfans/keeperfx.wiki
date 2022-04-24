@@ -20,7 +20,8 @@ This guide will try to show you how to create all the elements of KeeperFX campa
 ## 2. Creating levels
 
 You can create levels in any of the [editors](http://keeper.lubiki.pl/html/dk1_tools_mapedit.php):  
-* Official DK Level Editor  
+* Unearth, most recent editor, recommended
+* Official DK Level Editor, hard to run on modern systems
 * ADiKtEd - Another DK Level Editor  
 * UnDED - A simple editor, not recommended  
 
