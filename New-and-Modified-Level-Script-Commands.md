@@ -1406,6 +1406,21 @@ SET_CREATURE_CONFIGURATION(BILE_DEMON,AttackPreference,RANGED)
 ```
 Note that changing the Health will not take immediate action on creatures already on the map.
 
+###SET_CREATURE_INSTANCE
+Allows you to change which instances creatures learn at which levels.
+```
+SET_CREATURE_INSTANCE([creature], [slot], [instance], [level gained])
+```
+Where:  
+[creature] - Creature model to be modified.
+
+[slot] - The spell slot to configure. 1~10.
+
+[instance] - The name of the ability, as listed in creature.cfg. Allows `NULL`.
+
+[level gained] - The level where the unit acquires the ability.
+
+
 ### SET_DOOR
 Allows you to lock or unlock a door on a particular slab
 ```
