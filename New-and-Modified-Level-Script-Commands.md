@@ -1406,7 +1406,7 @@ SET_CREATURE_CONFIGURATION(BILE_DEMON,AttackPreference,RANGED)
 ```
 Note that changing the Health will not take immediate action on creatures already on the map.
 
-###SET_CREATURE_INSTANCE
+### SET_CREATURE_INSTANCE
 Allows you to change which instances creatures learn at which levels.
 ```
 SET_CREATURE_INSTANCE([creature], [slot], [instance], [level gained])
