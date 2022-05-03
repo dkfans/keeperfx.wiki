@@ -23,16 +23,18 @@ Download or Clone the KeeperFX source code from this github repository. Using Gi
 Go to the directory of the makefile. WSL users type : cd "/mnt/[drive letter]/[directory]"
 
 ### Use a make command
-Next run a make command, for example type 'make standard'.
+Next run a make command, for example type `make standard`.
 
-`standard` - build binaries for 'standard release' of KeeperFX  
-`heavylog` - build binaries for 'heavylog release' of KeeperFX  
-`pkg-languages` - generate text strings DAT files from PO/POT translation sources  
-`pkg-gfx` - generate graphics DAT/TAB/RAW/PAL files from PNG bitmaps  
-`pkg-sfx` - generate sound DAT files from wave files.  
-`package` - compress binaries and other files into 7z archive  
-`all` - just an alias for 'standard'  
-`clean` - removes files created during previous builds  
+| *command* | *description* | 
+|:------- |:---------------- |
+| standard | build binaries for 'standard release' of KeeperFX |  
+| heavylog | build binaries for 'heavylog release' of KeeperFX  
+| pkg-languages | generate text strings DAT files from PO/POT translation sources  
+| pkg-gfx | generate graphics DAT/TAB/RAW/PAL files from PNG bitmaps  
+| pkg-sfx | generate sound DAT files from wave files.  
+| package | compress binaries and other files into 7z archive  
+| all | just an alias for 'standard'  
+| clean | removes files created during previous builds  
 
 ### Get binaries
 Having just the keeperfx.exe file does not allow you to run the game. The easiest way to get started is to install the latest alpha version first and replace files from that with your newly build version. See [here](https://github.com/dkfans/keeperfx/wiki/Download-and-Play-an-Alpha-version).
