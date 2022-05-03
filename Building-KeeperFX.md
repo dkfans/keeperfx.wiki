@@ -1,0 +1,35 @@
+KeeperFX can be build in Linux. Windows users can use WSL (Windows Subsystem for Linux).
+
+### To install WSL:
+1) Open a PowerShell as an admin
+2) Type `wsl --install`
+3) Reboot your PC
+
+### Used packages
+The following packages are needed. It is likely some or all packages come pre-installed with your Linux/WSL version:
+- make
+- unzip
+- gcc
+- g++
+- gcc-mingw-w64-i686
+- g++-mingw-w64-i686
+
+A package could be installed by typing `- sudo apt install [packetname]`
+
+### Get the source
+Download or Clone the KeeperFX source code from this github repository. Using Github desktop for this is an easy method, add the git link: https://github.com/dkfans/keeperfx.git
+
+### Navigate to the source directory from your shell
+Go to the directory of the makefile. WSL users type : cd "/mnt/[drive letter]/[directory]"
+
+### Use a make command
+The possibilities are listed in the make files. But some important ones are:
+- `make all`
+- `make standard`
+- `make clean`
+- `make package`
+
+### Get binaries
+Having just the keeperfx.exe file does not allow you to run the game. The easiest way to get started is to install the latest alpha version first and replace files from that with your newly build version. See [here](https://github.com/dkfans/keeperfx/wiki/Download-and-Play-an-Alpha-version).
+
+There's a development channel on the Keeperklan Discord, accessible for everybody who wants to join. Just ask [here](https://discord.gg/zKTjfDh).
