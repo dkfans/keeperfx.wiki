@@ -2,6 +2,7 @@
 * **[Where to download](https://github.com/dkfans/keeperfx/wiki/Where-to-download-KeeperFX)**  
 * **[[Launcher Application]]**  
 * **[[Troubleshooting]]**  
+* **[[Download and Play an Alpha version]]**  
 * **[KeeperFX Changelog](https://github.com/dkfans/keeperfx/wiki/History-of-KeeperFX-releases)**  
 
 ***
@@ -11,8 +12,12 @@
 * **[[Playing Custom Maps]]** 
 
 ***
- 
+
 * **[[Creating a new campaign]]**  
 * **[Game Texts & Translation](https://github.com/dkfans/keeperfx/wiki/Game-Texts-&-Translation)**  
 * **[[New and Modified Level Script Commands]]**  
 * **[[Adding or using Custom sprites]]**
+
+***
+
+* **[[Building KeeperFX]]**
