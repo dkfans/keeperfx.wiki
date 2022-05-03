@@ -2,7 +2,7 @@ In between full releases of KeeperFX, which can be found [here](https://github.c
 
 ## To install an Alpha build, complete these two steps:
 
-### 1. Download and Install the base version.
+### 1) Download and Install the base version.
 Download it from [here](https://keeperfx-loobinex.keeperklan.com/alphabuilds/keeperfx_0_4_9_alpha_2215.7z). More information and download mirrors [here](https://keeperklan.com/threads/7239).
 
 ### 2) Update the base version with the latest patch. 
