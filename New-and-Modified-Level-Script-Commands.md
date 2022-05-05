@@ -1054,21 +1054,25 @@ where:
 ### CREATE_EFFECT
 Create an Effect at a location.
 ```
-CREATE_EFFECT([effect],[location])
+CREATE_EFFECT([effect],[location],*[value])
 ```
   [effect] - The effect to spawn. Can be any effect or effect element that is in game, like the hearts that appear when healing, or the red smoke when claiming a room.  
 Positive numbers are [Effects](https://github.com/dkfans/keeperfx/blob/master/src/thing_effects.h#L56), Negative numbers are [Effect Elements](https://github.com/dkfans/keeperfx/blob/master/src/thing_effects.h#L129). Also accepts the names as provided in effects.cfg
 
   [location] - Location where the view should be centered if the player clicks on the "zoom to" icon on the Message Panel. It can have the same values as in DISPLAY_INFORMATION command.
 
+  [value]* - When using `-41` as the 'effect' parameter, this optional value is the gold amount displayed.
+
 ### CREATE_EFFECT_AT_POS
 Create an Effect at a subtile.
 ```
-CREATE_EFFECT_AT_POS([effect],[x],[y])
+CREATE_EFFECT_AT_POS([effect],[x],[y],[value]*)
 ```
   [effect] - The effect to spawn. Can be any effect or effect element that is in game, like the hearts that appear when healing, or the red smoke when claiming a room.  
 
  [x,y] - Coordinates of area center point. In subtiles (range is 1..254).
+
+ [value]* - When using `-41` as the 'effect' parameter, this optional value is the gold amount displayed.
 
 ### CREATE_EFFECTS_LINE
 Spawns an effect multiple times, forming a line.
