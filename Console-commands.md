@@ -30,6 +30,7 @@ When you're entering a command, precede it with an exclamation point. So, type `
 | mapwho.info | [stl_x][stl_y] | Shows some info about Subtile. Cursor coordinates are used as default |
 | place.slab | [name] | Spawns a slab with the name from terrain.cfg |
 | player.score | PLAYER# | Displays the score of the mentioned player | 
+| player.flag | PLAYER#, [#} | Displays the value of script flag # of the mentioned player | 
 | quit || Exit the game |
 | room.available | [roomname] | Makes the room available to build. Accepts 'All' to make all rooms available |
 | sound.test | # | Play any sound from the game 1 - 1034|
