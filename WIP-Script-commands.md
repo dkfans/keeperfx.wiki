@@ -7,7 +7,6 @@
 * 1.4 [LOSE_GAME](https://lubiki.keeperklan.com/dk1_docs/dk_scripting_ref.htm#scrpt_cmd_lose_game)
 * 1.5 SET_TIMER(​[player],​[timer])
 
-
 Setup Commands
 4.1 SET_GENERATE_SPEED(​[a])
 4.2 COMPUTER_PLAYER(​[player],​[a])
@@ -207,3 +206,4 @@ unknown
 9.9 SET_MUSIC(​[a])
 SET_HATE([a],[a],[a]) NNN
 SWAP_CREATURE([?],[?]) AA
+***
