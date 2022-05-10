@@ -14,196 +14,196 @@
   * ALLY_PLAYERS(​[player],​[player])
   * [ALLY_PLAYERS](#ALLY_PLAYERS)
 
-Creatures, Spells, Traps and Doors
-5.1 ADD_CREATURE_TO_POOL(​[creature],​[a])
-5.2 CREATURE_AVAILABLE(​[player],​[creature],​[can be available],​[is available])
-5.3 ROOM_AVAILABLE(​[player],​[room],​[can be available],​[is available])
-5.4 DOOR_AVAILABLE(​[player],​[door],​[can be available],​[number available])
-5.5 TRAP_AVAILABLE(​[player],​[trap],​[can be available],​[number available])
-5.6 MAGIC_AVAILABLE(​[player],​[spell],​[can be available],​[is available])
-5.7 DEAD_CREATURES_RETURN_TO_POOL(​[a])
+* Creatures, Spells, Traps and Doors
+  * 5.1 ADD_CREATURE_TO_POOL(​[creature],​[a])
+  * 5.2 CREATURE_AVAILABLE(​[player],​[creature],​[can be available],​[is available])
+  * 5.3 ROOM_AVAILABLE(​[player],​[room],​[can be available],​[is available])
+  * 5.4 DOOR_AVAILABLE(​[player],​[door],​[can be available],​[number available])
+  * 5.5 TRAP_AVAILABLE(​[player],​[trap],​[can be available],​[number available])
+  * 5.6 MAGIC_AVAILABLE(​[player],​[spell],​[can be available],​[is available])
+  * 5.7 DEAD_CREATURES_RETURN_TO_POOL(​[a])
 
-Manipulating Research
-7.1 DEFAULT RESEARCH VALUES
-7.2 RESEARCH(​[player],​[research type],​[room or spell],​[a])
-### RESEARCH
-### RESEARCH_ORDER
+* Manipulating Research
+  * 7.1 DEFAULT RESEARCH VALUES
+  * 7.2 RESEARCH(​[player],​[research type],​[room or spell],​[a])
+  * RESEARCH
+  * RESEARCH_ORDER
 
-Adding New Creatures and Parties to the Level
-8.1 ADD_CREATURE_TO_LEVEL(​[player],​[creature],​[action point],​[a],​[experience],​[gold])
-8.2 ADD_TUNNELLER_TO_LEVEL(​[player],​[action point],​[head for],​[action point/target player],​[experience],​[gold])
-8.3 CREATE_PARTY(​[party name])
-8.4 ADD_TO_PARTY(​[party name],​[creature],​[experience],​[gold],​[objective],​[countdown])
-8.5 ADD_TUNNELLER_PARTY_TO_LEVEL(​[player],​[party name],​[action point],​[head for],​[action point/target player],​[experience],​[gold])
-8.6 ADD_PARTY_TO_LEVEL(​[player],​[name],​[action point],​[a])
-### ADD_TO_PARTY
-### ADD_TO_PARTY
-### DELETE_FROM_PARTY
+* Adding New Creatures and Parties to the Level
+  * 8.1 ADD_CREATURE_TO_LEVEL(​[player],​[creature],​[action point],​[a],​[experience],​[gold])
+  * 8.2 ADD_TUNNELLER_TO_LEVEL(​[player],​[action point],​[head for],​[action point/target player],​[experience],​[gold])
+  * 8.3 CREATE_PARTY(​[party name])
+  * 8.4 ADD_TO_PARTY(​[party name],​[creature],​[experience],​[gold],​[objective],​[countdown])
+  * 8.5 ADD_TUNNELLER_PARTY_TO_LEVEL(​[player],​[party name],​[action point],​[head for],​[action point/target player],​[experience],​[gold])
+  * 8.6 ADD_PARTY_TO_LEVEL(​[player],​[name],​[action point],​[a])
+  * ADD_TO_PARTY
+  * ADD_TO_PARTY
+  * DELETE_FROM_PARTY
 
-### ADD_GOLD_TO_PLAYER
+  * ADD_GOLD_TO_PLAYER
 
-### BONUS_LEVEL_TIME
-### CHANGE_CREATURE_OWNER
-### CHANGE_SLAB_OWNER
-### CHANGE_SLAB_TYPE
-### CREATURE_AVAILABLE
+  * BONUS_LEVEL_TIME
+  * CHANGE_CREATURE_OWNER
+  * CHANGE_SLAB_OWNER
+  * CHANGE_SLAB_TYPE
+  * CREATURE_AVAILABLE
 
-Displaying information and affecting interface
-9.1 DISPLAY_OBJECTIVE(​[a],​[player])
-9.2 DISPLAY_OBJECTIVE_WITH_POS(​[a],​[x],​[y])
-9.3 DISPLAY_INFORMATION(​[a])
-9.4 DISPLAY_INFORMATION_WITH_POS(​[a],​[x],​[y])
-9.5 QUICK_OBJECTIVE(​[a],​["objective"],​[where])
-9.6 QUICK_INFORMATION(​[a],​["information"])
-9.7 TUTORIAL_FLASH_BUTTON(​[button],​[player])
-9.8 BONUS_LEVEL_TIME(​[a])
-### DISPLAY_COUNTDOWN
-### DISPLAY_INFORMATION
-### DISPLAY_OBJECTIVE
-SET_TIMER(​[player],​[timer])
-### DISPLAY_TIMER
-### DISPLAY_VARIABLE
-### HIDE_TIMER
-### HIDE_VARIABLE
-### PLAY_MESSAGE
-### QUICK_INFORMATION
-### QUICK_OBJECTIVE
-### QUICK_INFORMATION_WITH_POS, QUICK_OBJECTIVE_WITH_POS
-### QUICK_MESSAGE
-
-
-3.6 IF(​[player],​[variable][comparison][a])
-3.7 IF_ACTION_POINT(​[action point],​[player])
-3.8 IF_AVAILABLE(​[player],​[name]​[comparison]​[a])
-3.9 ENDIF
-### IF
-### IF_AVAILABLE
-### IF_CONTROLS
-### IF_SLAB_OWNER
-### IF_SLAB_TYPE
-### IF
-3.10 RESET_ACTION_POINT(​[action point])
-3.11 NEXT_COMMAND_REUSABLE
-### RUN_AFTER_VICTORY
-
-### KILL_CREATURE
-### LEVEL_UP_CREATURE
+* Displaying information and affecting interface
+  * 9.1 DISPLAY_OBJECTIVE(​[a],​[player])
+  * 9.2 DISPLAY_OBJECTIVE_WITH_POS(​[a],​[x],​[y])
+  * 9.3 DISPLAY_INFORMATION(​[a])
+  * 9.4 DISPLAY_INFORMATION_WITH_POS(​[a],​[x],​[y])
+  * 9.5 QUICK_OBJECTIVE(​[a],​["objective"],​[where])
+  * 9.6 QUICK_INFORMATION(​[a],​["information"])
+  * 9.7 TUTORIAL_FLASH_BUTTON(​[button],​[player])
+  * 9.8 BONUS_LEVEL_TIME(​[a])
+  *  DISPLAY_COUNTDOWN
+  *  DISPLAY_INFORMATION
+  *  DISPLAY_OBJECTIVE
+  * SET_TIMER(​[player],​[timer])
+  *  DISPLAY_TIMER
+  *  DISPLAY_VARIABLE
+  *  HIDE_TIMER
+  *  HIDE_VARIABLE
+  *  PLAY_MESSAGE
+  *  QUICK_INFORMATION
+  *  QUICK_OBJECTIVE
+  *  QUICK_INFORMATION_WITH_POS, QUICK_OBJECTIVE_WITH_POS
+  *  QUICK_MESSAGE
 
 
-### REVEAL_MAP_LOCATION
-### REVEAL_MAP_RECT
+  * 3.6 IF(​[player],​[variable][comparison][a])
+  * 3.7 IF_ACTION_POINT(​[action point],​[player])
+  * 3.8 IF_AVAILABLE(​[player],​[name]​[comparison]​[a])
+  * 3.9 ENDIF
+  * IF
+  * IF_AVAILABLE
+  * IF_CONTROLS
+  * IF_SLAB_OWNER
+  * IF_SLAB_TYPE
+  * IF
+  * 3.10 RESET_ACTION_POINT(​[action point])
+  * 3.11 NEXT_COMMAND_REUSABLE
+  * RUN_AFTER_VICTORY
 
-Manipulating Creatures
-6.1 SET_CREATURE_MAX_LEVEL(​[player],​[creature],​[max experience])
-6.2 SET_CREATURE_STRENGTH(​[creature],​[a])
-6.3 SET_CREATURE_HEALTH(​[creature],​[a])
-6.4 SET_CREATURE_ARMOUR(​[creature],​[a])
-6.5 SET_CREATURE_FEAR(​[creature],​[a])
-### SET_CREATURE_FEAR_STRONGER
-### SET_CREATURE_FEAR_WOUNDED
-### SET_CREATURE_FEARSOME_FACTOR
-### SET_CREATURE_PROPERTY
-### SET_CREATURE_TENDENCIES
-
-### ADD_BONUS_TIME
-### ADD_HEART_HEALTH
-### ADD_OBJECT_TO_LEVEL
-
-### ADD_TO_FLAG
-### ADD_TO_FLAG
-### COMPUTE_FLAG
-### SET_FLAG
-3.4 SET_FLAG(​[player],​[flag],​[a])
-### RANDOMISE_FLAG
-### EXPORT_VARIABLE
-
-Tweaking computer players
-10.1 COMPUTER PLAYER CONTROL PARAMETERS
-10.2 SET_COMPUTER_PROCESS(​[player],​["process name"],​[priority],​[data1],​[data2],​[data3],​[data4])
-10.3 SET_COMPUTER_CHECKS(​[player],​["checks name"],​[check every],​[data1],​[data2],​[data3],​[data4])
-10.4 SET_COMPUTER_EVENT(​[player],​["event name"],​[data1],​[data2])
-10.5 SET_COMPUTER_GLOBALS(​[player],​[a],​[a],​[a],​[a],​[a],​[a])
-### SET_COMPUTER_EVENT
-### COMPUTER_DIG_TO_LOCATION
-
-### ADD_TO_TIMER
-### CHANGE_CREATURES_ANNOYANCE
-### BONUS_LEVEL_TIME
-### CHANGE_SLAB_OWNER
-### CHANGE_SLAB_TYPE
-### CONCEAL_MAP_RECT
-
-### CREATE_EFFECT
-### CREATE_EFFECT_AT_POS
-### CREATE_EFFECTS_LINE
-
-### CREATURE_ENTRANCE_LEVEL
-### DISPLAY_MESSAGE
-### HEART_LOST_OBJECTIVE
-### HEART_LOST_QUICK_OBJECTIVE
+  * KILL_CREATURE
+  * LEVEL_UP_CREATURE
 
 
-### REMOVE_SACRIFICE_RECIPE
-### SET_SACRIFICE_RECIPE
+  * REVEAL_MAP_LOCATION
+  * REVEAL_MAP_RECT
 
-### REVEAL_MAP_LOCATION
-### ROOM_AVAILABLE
-### SET_HEART_HEALTH
-### SET_BOX_TOOLTIP
-### SET_BOX_TOOLTIP_ID
-### SET_CREATURE_INSTANCE
-### SET_DOOR
+* Manipulating Creatures
+  * 6.1 SET_CREATURE_MAX_LEVEL(​[player],​[creature],​[max experience])
+  * 6.2 SET_CREATURE_STRENGTH(​[creature],​[a])
+  * 6.3 SET_CREATURE_HEALTH(​[creature],​[a])
+  * 6.4 SET_CREATURE_ARMOUR(​[creature],​[a])
+  * 6.5 SET_CREATURE_FEAR(​[creature],​[a])
+  * SET_CREATURE_FEAR_STRONGER
+  * SET_CREATURE_FEAR_WOUNDED
+  * SET_CREATURE_FEARSOME_FACTOR
+  * SET_CREATURE_PROPERTY
+  * SET_CREATURE_TENDENCIES
 
-### SET_DOOR_CONFIGURATION
-### SET_OBJECT_CONFIGURATION
-### SET_TRAP_CONFIGURATION
-### SET_CREATURE_CONFIGURATION
-### SET_DOOR_CONFIGURATION
-### SET_TRAP_CONFIGURATION
-### SET_GAME_RULE
+  * ADD_BONUS_TIME
+  * ADD_HEART_HEALTH
+  * ADD_OBJECT_TO_LEVEL
 
-### USE_POWER
-### USE_POWER_AT_LOCATION
-### USE_POWER_AT_POS
-### USE_POWER_ON_CREATURE
+  * ADD_TO_FLAG
+  * ADD_TO_FLAG
+  * COMPUTE_FLAG
+  * SET_FLAG
+  * 3.4 SET_FLAG(​[player],​[flag],​[a])
+  * RANDOMISE_FLAG
+  * EXPORT_VARIABLE
 
-### USE_SPECIAL_INCREASE_LEVEL
-### USE_SPECIAL_MULTIPLY_CREATURES
-### USE_SPECIAL_MAKE_SAFE
-### USE_SPECIAL_LOCATE_HIDDEN_WORLD
+* Tweaking computer players
+  * 10.1 COMPUTER PLAYER CONTROL PARAMETERS
+  * 10.2 SET_COMPUTER_PROCESS(​[player],​["process name"],​[priority],​[data1],​[data2],​[data3],​[data4])
+  * 10.3 SET_COMPUTER_CHECKS(​[player],​["checks name"],​[check every],​[data1],​[data2],​[data3],​[data4])
+  * 10.4 SET_COMPUTER_EVENT(​[player],​["event name"],​[data1],​[data2])
+  * 10.5 SET_COMPUTER_GLOBALS(​[player],​[a],​[a],​[a],​[a],​[a],​[a])
+  * SET_COMPUTER_EVENT
+  * COMPUTER_DIG_TO_LOCATION
 
-### USE_SPELL_ON_CREATURE
+  * ADD_TO_TIMER
+  * CHANGE_CREATURES_ANNOYANCE
+  * BONUS_LEVEL_TIME
+  * CHANGE_SLAB_OWNER
+  * CHANGE_SLAB_TYPE
+  * CONCEAL_MAP_RECT
 
-Parameters
-### Variables
-### Location
-### Players
- ### Player name
-### Creature
-### Criterion
-2.1 GAME TURNS
-2.2 PLAYERS
-2.3 VARIABLES
-2.4 COMPARISONS
-2.5 ACTION POINTS
-2.6 CREATURE NAMES
-2.7 ROOM NAMES
-2.8 DOOR AND TRAP NAMES
-2.9 SPELL NAMES
+  * CREATE_EFFECT
+  * CREATE_EFFECT_AT_POS
+  * CREATE_EFFECTS_LINE
 
-functions
-### DRAWFROM
-### RANDOM
-### IMPORT
+  * CREATURE_ENTRANCE_LEVEL
+  * DISPLAY_MESSAGE
+  * HEART_LOST_OBJECTIVE
+  * HEART_LOST_QUICK_OBJECTIVE
 
-depricated
-### ADD_TO_CAMPAIGN_FLAG
-### ADD_TO_CAMPAIGN_FLAG
-### SET_CAMPAIGN_FLAG
-### SET_CAMPAIGN_FLAG
 
-unknown
-9.9 SET_MUSIC(​[a])
-SET_HATE([a],[a],[a]) NNN
-SWAP_CREATURE([?],[?]) AA
+  * REMOVE_SACRIFICE_RECIPE
+  * SET_SACRIFICE_RECIPE
+
+  * REVEAL_MAP_LOCATION
+  * ROOM_AVAILABLE
+  * SET_HEART_HEALTH
+  * SET_BOX_TOOLTIP
+  * SET_BOX_TOOLTIP_ID
+  * SET_CREATURE_INSTANCE
+  * SET_DOOR
+  
+  * SET_DOOR_CONFIGURATION
+  * SET_OBJECT_CONFIGURATION
+  * SET_TRAP_CONFIGURATION
+  * SET_CREATURE_CONFIGURATION
+  * SET_DOOR_CONFIGURATION
+  * SET_TRAP_CONFIGURATION
+  * SET_GAME_RULE
+  
+  * USE_POWER
+  * USE_POWER_AT_LOCATION
+  * USE_POWER_AT_POS
+  * USE_POWER_ON_CREATURE
+  
+  * USE_SPECIAL_INCREASE_LEVEL
+  * USE_SPECIAL_MULTIPLY_CREATURES
+  * USE_SPECIAL_MAKE_SAFE
+  * USE_SPECIAL_LOCATE_HIDDEN_WORLD
+  
+  * USE_SPELL_ON_CREATURE
+
+* Parameters
+  * Variables
+  * Location
+  * Players
+  * Player name
+  * Creature
+  * Criterion
+  * 2.1 GAME TURNS
+  * 2.2 PLAYERS
+  * 2.3 VARIABLES
+  * 2.4 COMPARISONS
+  * 2.5 ACTION POINTS
+  * 2.6 CREATURE NAMES
+  * 2.7 ROOM NAMES
+  * 2.8 DOOR AND TRAP NAMES
+  * 2.9 SPELL NAMES
+
+* functions
+  *  DRAWFROM
+  *  RANDOM
+  *  IMPORT
+
+* depricated
+  *  ADD_TO_CAMPAIGN_FLAG
+  *  ADD_TO_CAMPAIGN_FLAG
+  *  SET_CAMPAIGN_FLAG
+  *  SET_CAMPAIGN_FLAG
+
+* unknown
+  * 9.9 SET_MUSIC(​[a])
+  * SET_HATE([a],[a],[a]) NNN
+  * SWAP_CREATURE([?],[?]) AA
 ***
