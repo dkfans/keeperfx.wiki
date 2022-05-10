@@ -323,14 +323,14 @@ ENDIF
   This is used to test the differences between two values ([name] and [a]). If those two values agree with the comparison, the script will continue. If the two values do not agree with the comparison, the script will find the next ENDIF and continue from there. New option values have been added to this command, and some original options were changed:
 
 ```
-  IF(​[player],​[name]​[comparison]​[a])
+  IF(​[player],​[variable]​[comparison]​[a])
 ```
   where:
 
-  [name] -  The name of a variable, timer, flag (all types), creature, room, trap or door. 
+  [variable] -  The name of a variable, timer, flag (all types), creature, room, trap or door. 
   * Checking variable returns its value at the moment. Variables are:
 
-| *name* | *description* |
+| *variable* | *description* |
 |:------- |:---------------- |
 | MONEY | The amount of money the player has |
 | GAME_TURN | The current game turn (player independent) |
@@ -385,11 +385,11 @@ ENDIF
 ### IF_AVAILABLE
   Checks availability of an item for the player. New option values have been added to this command:
 ```
-  IF_AVAILABLE(​[player],​[name]​[comparison]​[a])
+  IF_AVAILABLE(​[player],​[variable]​[comparison]​[a])
 ```
   where:
 
-  [name] -  The name of a creature, room, spell, trap or door.
+  [variable] -  The name of a creature, room, spell, trap or door.
   * Checking creature availability returns how many creatures of that kind can come from portal to that player. The check includes creature pool, players creature limit and whether attraction criteria are met.
   * Checking room availability returns whether the room can be built by a player. Cost of the room is not considered.
   * Checking spell availability returns whether the spell can be cast by a player. Cost of the spell is not considered.
@@ -398,11 +398,11 @@ ENDIF
 ### IF_CONTROLS
   Allows to execute commands based on the items a player controls.
 ```
-  IF_CONTROLS(​[player],​[name]​[comparison]​[a])
+  IF_CONTROLS(​[player],​[variable]​[comparison]​[a])
 ```
   where:
 
-  [name] -  The name of a creature. Returns how many creatures of given kind the player owns, excluding these under enemy control (in custody). Also accepts TOTAL_CREATURES, TOTAL_DIGGERS, EVIL_CREATURES and GOOD_CREATURES.
+  [variable] -  The name of a creature. Returns how many creatures of given kind the player owns, excluding these under enemy control (in custody). Also accepts TOTAL_CREATURES, TOTAL_DIGGERS, EVIL_CREATURES and GOOD_CREATURES.
 
 ### IF_SLAB_OWNER
   Checks if a specific slab on the map belongs to specified player. 
@@ -1169,10 +1169,51 @@ Hides the variable that has been made visible with DISPLAY_VARIABLE
 ```
 
 ### IF
+```
+  IF(​[player],​[variable]​[comparison]​[a])
+  IF(​[player],​[variable]​[comparison]​​[player],​[variable])
+```
+This is used to test the differences between two values. This could either be a comparison between a variable and a number, or between two variables. If those two values agree with the comparison, the script will continue. If the two values do not agree with the comparison, the script will find the next ENDIF and continue from there.
 
-This is used to test the differences between two values ([name] and [a]). If those two values agree with the comparison, the script will continue. If the two values do not agree with the comparison, the script will find the next ENDIF and continue from there. New option values have been added to this command, and some original options were changed:
+  Example:
+```
+    IF(PLAYER1,VAMPIRE > PLAYER0,VAMPIRE)
+        QUICK_OBJECTIVE(1,"Blue has more vampires than you do. Attack him before scavenging starts")
+    ENDIF
+```
+
+New variables have been added to this command, and some original options were changed:
 
 * It can now be used to compare BOX#_ACTIVATED, SACRIFICED[creature] and REWARDED[creature] flags.
+
+### IF_AVAILABLE
+```
+  IF_AVAILABLE(​[player],​[variable]​[comparison]​[a])
+  IF_AVAILABLE(​[player],​[variable]​[comparison]​​[player],​[variable])
+```
+Checks availability of an item, and compares it to a second value. That value may be a number or variable.
+
+  Example:
+```
+    IF_AVAILABLE(PLAYER0,BOULDER > PLAYER_GOOD,TOTAL_CREATURES)
+        QUICK_OBJECTIVE(1,"You have more boulders than there are heroes left. Go make pizza.")
+        TRAP_AVAILABLE(PLAYER0,BOULDER,0,0)
+    ENDIF
+```
+
+### IF_CONTROLS
+```
+  IF_CONTROLS(​[player],​[variable]​[comparison]​[a])
+  IF_CONTROLS(​[player],​[variable]​[comparison]​​[player],​[variable])
+```
+Checks creatures controlled by a player and compares is to a second value. That value may be a number or variable. Units in an enemy prison are excluded here.
+
+  Example:
+```
+    IF_CONTROLS(PLAYER0,DRAGON < PLAYER0,DRAGON)
+        QUICK_OBJECTIVE(1,"Some of your Dragons are in enemy prison. Rescue them before they get converted.")
+    ENDIF
+```
 
 ### Location
 There are new locations. Just like Action Points, Hero Gates and players, you can now spawn units or look at 'LAST_EVENT', which is the location of the last triggered Custom Mystery box or sacrificed unit, or 'COMBAT', which is the location of the last battle.
