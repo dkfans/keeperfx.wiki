@@ -18,27 +18,24 @@
   * 5.1 ADD_CREATURE_TO_POOL(​[creature],​[a])
   * 5.2 CREATURE_AVAILABLE(​[player],​[creature],​[can be available],​[is available])
   * 5.3 ROOM_AVAILABLE(​[player],​[room],​[can be available],​[is available])
-  * 5.4 DOOR_AVAILABLE(​[player],​[door],​[can be available],​[number available])
-  * 5.5 TRAP_AVAILABLE(​[player],​[trap],​[can be available],​[number available])
-  * 5.6 MAGIC_AVAILABLE(​[player],​[spell],​[can be available],​[is available])
+  * 5.4 MAGIC_AVAILABLE(​[player],​[spell],​[can be available],​[is available])
+  * 5.5 DOOR_AVAILABLE(​[player],​[door],​[can be available],​[number available])
+  * 5.6 TRAP_AVAILABLE(​[player],​[trap],​[can be available],​[number available])
   * 5.7 DEAD_CREATURES_RETURN_TO_POOL(​[a])
 
 * Manipulating Research
-  * 7.1 DEFAULT RESEARCH VALUES
-  * 7.2 RESEARCH(​[player],​[research type],​[room or spell],​[a])
-  * RESEARCH
-  * RESEARCH_ORDER
+  * 7.1 RESEARCH(​[player],​[research type],​[room or spell],​[a])
+  * 7.1.1 DEFAULT RESEARCH VALUES
+  * 7.2 RESEARCH_ORDER
 
 * Adding New Creatures and Parties to the Level
   * 8.1 ADD_CREATURE_TO_LEVEL(​[player],​[creature],​[action point],​[a],​[experience],​[gold])
   * 8.2 ADD_TUNNELLER_TO_LEVEL(​[player],​[action point],​[head for],​[action point/target player],​[experience],​[gold])
   * 8.3 CREATE_PARTY(​[party name])
   * 8.4 ADD_TO_PARTY(​[party name],​[creature],​[experience],​[gold],​[objective],​[countdown])
-  * 8.5 ADD_TUNNELLER_PARTY_TO_LEVEL(​[player],​[party name],​[action point],​[head for],​[action point/target player],​[experience],​[gold])
+  * 8.5 DELETE_FROM_PARTY
   * 8.6 ADD_PARTY_TO_LEVEL(​[player],​[name],​[action point],​[a])
-  * ADD_TO_PARTY
-  * ADD_TO_PARTY
-  * DELETE_FROM_PARTY
+  * 8.7 ADD_TUNNELLER_PARTY_TO_LEVEL(​[player],​[party name],​[action point],​[head for],​[action point/target player],​[experience],​[gold])
 
   * ADD_GOLD_TO_PLAYER
 
