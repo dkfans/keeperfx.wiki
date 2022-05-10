@@ -13,6 +13,7 @@
   * MAX_CREATURES(​[player],​[a])
   * ALLY_PLAYERS(​[player],​[player])
   * [ALLY_PLAYERS](#ALLY_PLAYERS)
+  * 5.7 DEAD_CREATURES_RETURN_TO_POOL(​[a])
 
 * Creatures, Spells, Traps and Doors
   * 5.1 ADD_CREATURE_TO_POOL(​[creature],​[a])
@@ -21,7 +22,6 @@
   * 5.4 MAGIC_AVAILABLE(​[player],​[spell],​[can be available],​[is available])
   * 5.5 DOOR_AVAILABLE(​[player],​[door],​[can be available],​[number available])
   * 5.6 TRAP_AVAILABLE(​[player],​[trap],​[can be available],​[number available])
-  * 5.7 DEAD_CREATURES_RETURN_TO_POOL(​[a])
 
 * Manipulating Research
   * 7.1 RESEARCH(​[player],​[research type],​[room or spell],​[a])
@@ -68,7 +68,7 @@
   *  QUICK_INFORMATION_WITH_POS, QUICK_OBJECTIVE_WITH_POS
   *  QUICK_MESSAGE
 
-
+* script flow control
   * 3.6 IF(​[player],​[variable][comparison][a])
   * 3.7 IF_ACTION_POINT(​[action point],​[player])
   * 3.8 IF_AVAILABLE(​[player],​[name]​[comparison]​[a])
@@ -83,10 +83,11 @@
   * 3.11 NEXT_COMMAND_REUSABLE
   * RUN_AFTER_VICTORY
 
+
   * KILL_CREATURE
   * LEVEL_UP_CREATURE
 
-
+* Manipulating Map
   * REVEAL_MAP_LOCATION
   * REVEAL_MAP_RECT
 
@@ -106,6 +107,7 @@
   * ADD_HEART_HEALTH
   * ADD_OBJECT_TO_LEVEL
 
+* Manipulating Flags
   * ADD_TO_FLAG
   * ADD_TO_FLAG
   * COMPUTE_FLAG
@@ -150,7 +152,8 @@
   * SET_BOX_TOOLTIP_ID
   * SET_CREATURE_INSTANCE
   * SET_DOOR
-  
+
+* Manipulating Configs
   * SET_DOOR_CONFIGURATION
   * SET_OBJECT_CONFIGURATION
   * SET_TRAP_CONFIGURATION
