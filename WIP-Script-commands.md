@@ -6,13 +6,13 @@
   * [LOSE_GAME](https://lubiki.keeperklan.com/dk1_docs/dk_scripting_ref.htm#scrpt_cmd_lose_game)
  
 
-Setup Commands
-4.1 SET_GENERATE_SPEED(​[a])
-4.2 COMPUTER_PLAYER(​[player],​[a])
-4.3 START_MONEY(​[player],​[gold])
-4.4 MAX_CREATURES(​[player],​[a])
-4.5 ALLY_PLAYERS(​[player],​[player])
-### ALLY_PLAYERS
+* Setup Commands
+  * SET_GENERATE_SPEED(​[a])
+  * COMPUTER_PLAYER(​[player],​[a])
+  * START_MONEY(​[player],​[gold])
+  * MAX_CREATURES(​[player],​[a])
+  * ALLY_PLAYERS(​[player],​[player])
+  * [ALLY_PLAYERS](#ALLY_PLAYERS)
 
 Creatures, Spells, Traps and Doors
 5.1 ADD_CREATURE_TO_POOL(​[creature],​[a])
