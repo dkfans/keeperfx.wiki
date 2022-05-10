@@ -1182,9 +1182,9 @@ This is used to test the differences between two values. This could either be a 
     ENDIF
 ```
 
-New variables have been added to this command, and some original options were changed:
+There are also new [variables](#Variables).
 
-* It can now be used to compare BOX#_ACTIVATED, SACRIFICED[creature] and REWARDED[creature] flags.
+* It can now be used to compare 
 
 ### IF_AVAILABLE
 ```
@@ -1713,10 +1713,13 @@ There are new variables, which can be checked with an [IF statement](#if).
 | *name* | *description* |
 |:------- |:---------------- |
 | BONUS_TIME | The current value of the BONUS_LEVEL_TIME timer |
+| BOX#_ACTIVATED | How many times a custom special box with number # has been activated |
 | DOORS_SOLD | How many doors the player sold |
 | EVIL_CREATURES_CONVERTED | Number of creatures gained by the player through converting in the torture room, excluding heroes and imps |
 | GOOD_CREATURES_CONVERTED | Number of heroes gained by the player through converting in the torture room |
 | MANUFACTURE_GOLD | How much gold the player gained through selling traps and doors |
 | MANUFACTURED_SOLD | How many traps and doors the player sold |
+| REWARDED[creature] | How many times a specific creature type has been given as a reward from the temple |
+| SACRIFICED[creature] | How many time a creature of a specific type is currently inside the sacrificial pool. Rewards reset it to 0 |
 | TOTAL_SCORE | The level score, based on quality of the dungeon and number of creatures |
 | TRAPS_SOLD | How many traps the player sold |
