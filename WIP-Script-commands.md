@@ -1,6 +1,6 @@
 
 # Table of Contents
-1.0 Miscellaneous Commands
+## 1.0 Miscellaneous Commands
 * 1.1 [LEVEL_VERSION](#LEVEL_VERSION)
 * 1.2 [REM](https://lubiki.keeperklan.com/dk1_docs/dk_scripting_ref.htm#scrpt_cmd_rem)
 * 1.3 [WIN_GAME](https://lubiki.keeperklan.com/dk1_docs/dk_scripting_ref.htm#scrpt_cmd_win_game)
