@@ -4,7 +4,7 @@
   * [REM](https://lubiki.keeperklan.com/dk1_docs/dk_scripting_ref.htm#scrpt_cmd_rem)
   * [WIN_GAME](https://lubiki.keeperklan.com/dk1_docs/dk_scripting_ref.htm#scrpt_cmd_win_game)
   * [LOSE_GAME](https://lubiki.keeperklan.com/dk1_docs/dk_scripting_ref.htm#scrpt_cmd_lose_game)
-  * SET_TIMER(​[player],​[timer])
+ 
 
 Setup Commands
 4.1 SET_GENERATE_SPEED(​[a])
@@ -60,6 +60,7 @@ Displaying information and affecting interface
 ### DISPLAY_COUNTDOWN
 ### DISPLAY_INFORMATION
 ### DISPLAY_OBJECTIVE
+SET_TIMER(​[player],​[timer])
 ### DISPLAY_TIMER
 ### DISPLAY_VARIABLE
 ### HIDE_TIMER
