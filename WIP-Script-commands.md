@@ -1,9 +1,11 @@
-Miscellaneous Commands
-### LEVEL_VERSION
-3.1 REM
-3.2 WIN_GAME
-3.3 LOSE_GAME
-3.5 SET_TIMER(​[player],​[timer])
+
+
+1.0 Miscellaneous Commands
+1.1 [LEVEL_VERSION](#LEVEL_VERSION)
+1.2 [REM](https://lubiki.keeperklan.com/dk1_docs/dk_scripting_ref.htm#scrpt_cmd_rem)
+1.3 [WIN_GAME](https://lubiki.keeperklan.com/dk1_docs/dk_scripting_ref.htm#scrpt_cmd_win_game)
+1.4 [LOSE_GAME](https://lubiki.keeperklan.com/dk1_docs/dk_scripting_ref.htm#scrpt_cmd_lose_game)
+1.5 SET_TIMER(​[player],​[timer])
 
 
 Setup Commands
