@@ -14,10 +14,20 @@
   * [ALLY_PLAYERS](https://lubiki.keeperklan.com/dk1_docs/dk_scripting_ref.htm#scrpt_cmd_ally_players)
   * [ALLY_PLAYERS](#ALLY_PLAYERS)
   * [DEAD_CREATURES_RETURN_TO_POOL](https://lubiki.keeperklan.com/dk1_docs/dk_scripting_ref.htm#scrpt_cmd_dead_creatures_return_to_pool)
+  * 5.2 CREATURE_AVAILABLE(​[player],​[creature],​[can be available],​[is available])
+  * CREATURE_AVAILABLE
+
+* Manipulating Configs
+  * SET_DOOR_CONFIGURATION
+  * SET_OBJECT_CONFIGURATION
+  * SET_TRAP_CONFIGURATION
+  * SET_CREATURE_CONFIGURATION
+  * SET_DOOR_CONFIGURATION
+  * SET_TRAP_CONFIGURATION
+  * SET_GAME_RULE
 
 * Creatures, Spells, Traps and Doors
   * 5.1 ADD_CREATURE_TO_POOL(​[creature],​[a])
-  * 5.2 CREATURE_AVAILABLE(​[player],​[creature],​[can be available],​[is available])
   * 5.3 ROOM_AVAILABLE(​[player],​[room],​[can be available],​[is available])
   * 5.4 MAGIC_AVAILABLE(​[player],​[spell],​[can be available],​[is available])
   * 5.5 DOOR_AVAILABLE(​[player],​[door],​[can be available],​[number available])
@@ -89,6 +99,10 @@
   * REVEAL_MAP_RECT
   * CHANGE_SLAB_OWNER
   * CHANGE_SLAB_TYPE
+  * CHANGE_SLAB_OWNER
+  * CHANGE_SLAB_TYPE
+  * CONCEAL_MAP_RECT
+  * REVEAL_MAP_LOCATION
 
 * Manipulating Creatures
   * 6.1 SET_CREATURE_MAX_LEVEL(​[player],​[creature],​[max experience])
@@ -103,9 +117,10 @@
   * SET_CREATURE_TENDENCIES
   * KILL_CREATURE
   * LEVEL_UP_CREATURE
-  * CREATURE_AVAILABLE
+  * CHANGE_CREATURES_ANNOYANCE
 
   * ADD_BONUS_TIME
+  * BONUS_LEVEL_TIME
   * ADD_HEART_HEALTH
   * ADD_OBJECT_TO_LEVEL
 
@@ -127,11 +142,7 @@
   * SET_COMPUTER_EVENT
   * COMPUTER_DIG_TO_LOCATION
 
-  * CHANGE_CREATURES_ANNOYANCE
-  * BONUS_LEVEL_TIME
-  * CHANGE_SLAB_OWNER
-  * CHANGE_SLAB_TYPE
-  * CONCEAL_MAP_RECT
+
 
   * CREATE_EFFECT
   * CREATE_EFFECT_AT_POS
@@ -146,7 +157,6 @@
   * REMOVE_SACRIFICE_RECIPE
   * SET_SACRIFICE_RECIPE
 
-  * REVEAL_MAP_LOCATION
   * ROOM_AVAILABLE
   * SET_HEART_HEALTH
   * SET_BOX_TOOLTIP
@@ -154,14 +164,7 @@
   * SET_CREATURE_INSTANCE
   * SET_DOOR
 
-* Manipulating Configs
-  * SET_DOOR_CONFIGURATION
-  * SET_OBJECT_CONFIGURATION
-  * SET_TRAP_CONFIGURATION
-  * SET_CREATURE_CONFIGURATION
-  * SET_DOOR_CONFIGURATION
-  * SET_TRAP_CONFIGURATION
-  * SET_GAME_RULE
+
   
   * USE_POWER
   * USE_POWER_AT_LOCATION
