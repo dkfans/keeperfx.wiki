@@ -7,13 +7,13 @@
  
 
 * Setup Commands
-  * SET_GENERATE_SPEED(​[a])
-  * COMPUTER_PLAYER(​[player],​[a])
-  * START_MONEY(​[player],​[gold])
-  * MAX_CREATURES(​[player],​[a])
-  * ALLY_PLAYERS(​[player],​[player])
+  * [SET_GENERATE_SPEED](https://lubiki.keeperklan.com/dk1_docs/dk_scripting_ref.htm#scrpt_cmd_set_generate_speed)
+  * [COMPUTER_PLAYER](https://lubiki.keeperklan.com/dk1_docs/dk_scripting_ref.htm#scrpt_cmd_computer_player)
+  * [START_MONEY](https://lubiki.keeperklan.com/dk1_docs/dk_scripting_ref.htm#scrpt_cmd_start_money)
+  * [MAX_CREATURES](https://lubiki.keeperklan.com/dk1_docs/dk_scripting_ref.htm#scrpt_cmd_max_creatures)
+  * [ALLY_PLAYERS](https://lubiki.keeperklan.com/dk1_docs/dk_scripting_ref.htm#scrpt_cmd_ally_players)
   * [ALLY_PLAYERS](#ALLY_PLAYERS)
-  * 5.7 DEAD_CREATURES_RETURN_TO_POOL(​[a])
+  * [5.7 DEAD_CREATURES_RETURN_TO_POOL](https://lubiki.keeperklan.com/dk1_docs/dk_scripting_ref.htm#scrpt_cmd_dead_creatures_return_to_pool)
 
 * Creatures, Spells, Traps and Doors
   * 5.1 ADD_CREATURE_TO_POOL(​[creature],​[a])
@@ -41,9 +41,7 @@
 
   * BONUS_LEVEL_TIME
   * CHANGE_CREATURE_OWNER
-  * CHANGE_SLAB_OWNER
-  * CHANGE_SLAB_TYPE
-  * CREATURE_AVAILABLE
+
 
 * Displaying information and affecting interface
   * 9.1 DISPLAY_OBJECTIVE(​[a],​[player])
@@ -89,6 +87,8 @@
 * Manipulating Map
   * REVEAL_MAP_LOCATION
   * REVEAL_MAP_RECT
+  * CHANGE_SLAB_OWNER
+  * CHANGE_SLAB_TYPE
 
 * Manipulating Creatures
   * 6.1 SET_CREATURE_MAX_LEVEL(​[player],​[creature],​[max experience])
@@ -103,6 +103,7 @@
   * SET_CREATURE_TENDENCIES
   * KILL_CREATURE
   * LEVEL_UP_CREATURE
+  * CREATURE_AVAILABLE
 
   * ADD_BONUS_TIME
   * ADD_HEART_HEALTH
