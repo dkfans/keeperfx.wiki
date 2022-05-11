@@ -1714,6 +1714,7 @@ There are new variables, which can be checked with an [IF statement](#if).
 |:------- |:---------------- |
 | BONUS_TIME | The current value of the BONUS_LEVEL_TIME timer |
 | BOX#_ACTIVATED | How many times a custom special box with number # has been activated |
+| CREATURES_TRANSFERRED | How many creatures have been send to the next realm |
 | DOORS_SOLD | How many doors the player sold |
 | EVIL_CREATURES_CONVERTED | Number of creatures gained by the player through converting in the torture room, excluding heroes and imps |
 | GOOD_CREATURES_CONVERTED | Number of heroes gained by the player through converting in the torture room |
