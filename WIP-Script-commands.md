@@ -14,7 +14,6 @@
   * [ALLY_PLAYERS](https://lubiki.keeperklan.com/dk1_docs/dk_scripting_ref.htm#scrpt_cmd_ally_players)
   * [ALLY_PLAYERS](#ALLY_PLAYERS)
   * [DEAD_CREATURES_RETURN_TO_POOL](https://lubiki.keeperklan.com/dk1_docs/dk_scripting_ref.htm#scrpt_cmd_dead_creatures_return_to_pool)
-  * 5.2 CREATURE_AVAILABLE(​[player],​[creature],​[can be available],​[is available])
   * CREATURE_AVAILABLE
 
 * Manipulating Configs
@@ -28,7 +27,7 @@
 
 * Creatures, Spells, Traps and Doors
   * 5.1 ADD_CREATURE_TO_POOL(​[creature],​[a])
-  * 5.3 ROOM_AVAILABLE(​[player],​[room],​[can be available],​[is available])
+  * ROOM_AVAILABLE
   * 5.4 MAGIC_AVAILABLE(​[player],​[spell],​[can be available],​[is available])
   * 5.5 DOOR_AVAILABLE(​[player],​[door],​[can be available],​[number available])
   * 5.6 TRAP_AVAILABLE(​[player],​[trap],​[can be available],​[number available])
@@ -48,9 +47,7 @@
   * 8.7 ADD_TUNNELLER_PARTY_TO_LEVEL(​[player],​[party name],​[action point],​[head for],​[action point/target player],​[experience],​[gold])
 
   * ADD_GOLD_TO_PLAYER
-
   * BONUS_LEVEL_TIME
-  * CHANGE_CREATURE_OWNER
 
 
 * Displaying information and affecting interface
@@ -78,11 +75,8 @@
   * QUICK_MESSAGE
 
 * script flow control
-  * 3.6 IF(​[player],​[variable][comparison][a])
   * 3.7 IF_ACTION_POINT(​[action point],​[player])
-  * 3.8 IF_AVAILABLE(​[player],​[name]​[comparison]​[a])
   * 3.9 ENDIF
-  * IF
   * IF_AVAILABLE
   * IF_CONTROLS
   * IF_SLAB_OWNER
@@ -91,8 +85,6 @@
   * 3.10 RESET_ACTION_POINT(​[action point])
   * 3.11 NEXT_COMMAND_REUSABLE
   * RUN_AFTER_VICTORY
-
-
 
 * Manipulating Map
   * REVEAL_MAP_LOCATION
@@ -118,6 +110,7 @@
   * KILL_CREATURE
   * LEVEL_UP_CREATURE
   * CHANGE_CREATURES_ANNOYANCE
+  * CHANGE_CREATURE_OWNER
 
   * ADD_BONUS_TIME
   * BONUS_LEVEL_TIME
@@ -126,10 +119,8 @@
 
 * Manipulating Flags
   * ADD_TO_FLAG
-  * ADD_TO_FLAG
   * COMPUTE_FLAG
   * SET_FLAG
-  * 3.4 SET_FLAG(​[player],​[flag],​[a])
   * RANDOMISE_FLAG
   * EXPORT_VARIABLE
 
@@ -142,8 +133,6 @@
   * SET_COMPUTER_EVENT
   * COMPUTER_DIG_TO_LOCATION
 
-
-
   * CREATE_EFFECT
   * CREATE_EFFECT_AT_POS
   * CREATE_EFFECTS_LINE
@@ -153,19 +142,15 @@
   * HEART_LOST_OBJECTIVE
   * HEART_LOST_QUICK_OBJECTIVE
 
-
   * REMOVE_SACRIFICE_RECIPE
   * SET_SACRIFICE_RECIPE
 
-  * ROOM_AVAILABLE
   * SET_HEART_HEALTH
   * SET_BOX_TOOLTIP
   * SET_BOX_TOOLTIP_ID
   * SET_CREATURE_INSTANCE
   * SET_DOOR
 
-
-  
   * USE_POWER
   * USE_POWER_AT_LOCATION
   * USE_POWER_AT_POS
@@ -202,8 +187,6 @@
 
 * depricated
   *  ADD_TO_CAMPAIGN_FLAG
-  *  ADD_TO_CAMPAIGN_FLAG
-  *  SET_CAMPAIGN_FLAG
   *  SET_CAMPAIGN_FLAG
 
 * unknown
@@ -211,3 +194,16 @@
   * SET_HATE([a],[a],[a]) NNN
   * SWAP_CREATURE([?],[?]) AA
 ***
+
+
+duplicates
+  *  ADD_TO_CAMPAIGN_FLAG
+  *  SET_CAMPAIGN_FLAG
+  * 5.2 CREATURE_AVAILABLE(​[player],​[creature],​[can be available],​[is available])
+  * 3.6 IF(​[player],​[variable][comparison][a])
+  * IF
+  * 3.8 IF_AVAILABLE(​[player],​[name]​[comparison]​[a])
+  * 5.3 ROOM_AVAILABLE(​[player],​[room],​[can be available],​[is available])
+  * ADD_TO_FLAG
+  * 3.4 SET_FLAG(​[player],​[flag],​[a])
+
