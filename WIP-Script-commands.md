@@ -13,7 +13,7 @@
   * [MAX_CREATURES](https://lubiki.keeperklan.com/dk1_docs/dk_scripting_ref.htm#scrpt_cmd_max_creatures)
   * [ALLY_PLAYERS](https://lubiki.keeperklan.com/dk1_docs/dk_scripting_ref.htm#scrpt_cmd_ally_players)
   * [ALLY_PLAYERS](#ALLY_PLAYERS)
-  * [5.7 DEAD_CREATURES_RETURN_TO_POOL](https://lubiki.keeperklan.com/dk1_docs/dk_scripting_ref.htm#scrpt_cmd_dead_creatures_return_to_pool)
+  * [DEAD_CREATURES_RETURN_TO_POOL](https://lubiki.keeperklan.com/dk1_docs/dk_scripting_ref.htm#scrpt_cmd_dead_creatures_return_to_pool)
 
 * Creatures, Spells, Traps and Doors
   * 5.1 ADD_CREATURE_TO_POOL(​[creature],​[a])
