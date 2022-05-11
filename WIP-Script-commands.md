@@ -11,7 +11,6 @@
   * [COMPUTER_PLAYER](https://lubiki.keeperklan.com/dk1_docs/dk_scripting_ref.htm#scrpt_cmd_computer_player)
   * [START_MONEY](https://lubiki.keeperklan.com/dk1_docs/dk_scripting_ref.htm#scrpt_cmd_start_money)
   * [MAX_CREATURES](https://lubiki.keeperklan.com/dk1_docs/dk_scripting_ref.htm#scrpt_cmd_max_creatures)
-  * [ALLY_PLAYERS](https://lubiki.keeperklan.com/dk1_docs/dk_scripting_ref.htm#scrpt_cmd_ally_players)
   * [ALLY_PLAYERS](#ALLY_PLAYERS)
   * [DEAD_CREATURES_RETURN_TO_POOL](https://lubiki.keeperklan.com/dk1_docs/dk_scripting_ref.htm#scrpt_cmd_dead_creatures_return_to_pool)
   * CREATURE_AVAILABLE
@@ -206,4 +205,5 @@ duplicates
   * 5.3 ROOM_AVAILABLE(​[player],​[room],​[can be available],​[is available])
   * ADD_TO_FLAG
   * 3.4 SET_FLAG(​[player],​[flag],​[a])
+  * [ALLY_PLAYERS](https://lubiki.keeperklan.com/dk1_docs/dk_scripting_ref.htm#scrpt_cmd_ally_players)
 
