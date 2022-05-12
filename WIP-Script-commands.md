@@ -50,12 +50,8 @@
 
 
 * Displaying information and affecting interface
-  * 9.1 DISPLAY_OBJECTIVE(​[a],​[player])
   * 9.2 DISPLAY_OBJECTIVE_WITH_POS(​[a],​[x],​[y])
-  * 9.3 DISPLAY_INFORMATION(​[a])
   * 9.4 DISPLAY_INFORMATION_WITH_POS(​[a],​[x],​[y])
-  * 9.5 QUICK_OBJECTIVE(​[a],​["objective"],​[where])
-  * 9.6 QUICK_INFORMATION(​[a],​["information"])
   * 9.7 TUTORIAL_FLASH_BUTTON(​[button],​[player])
   * 9.8 BONUS_LEVEL_TIME(​[a])
   * DISPLAY_COUNTDOWN
@@ -72,6 +68,8 @@
   * QUICK_OBJECTIVE
   * QUICK_INFORMATION_WITH_POS, QUICK_OBJECTIVE_WITH_POS
   * QUICK_MESSAGE
+
+
 
 * script flow control
   * 3.7 IF_ACTION_POINT(​[action point],​[player])
@@ -206,4 +204,7 @@ duplicates
   * [ALLY_PLAYERS](https://lubiki.keeperklan.com/dk1_docs/dk_scripting_ref.htm#scrpt_cmd_ally_players)
   * CHANGE_SLAB_OWNER
   * CHANGE_SLAB_TYPE
-
+  * 9.5 QUICK_OBJECTIVE(​[a],​["objective"],​[where])
+  * 9.6 QUICK_INFORMATION(​[a],​["information"])
+  * 9.1 DISPLAY_OBJECTIVE(​[a],​[player])
+  * 9.3 DISPLAY_INFORMATION(​[a])
