@@ -790,6 +790,11 @@ Where:
 | PayDayProgress | Sets how far along you are to payday |
 | DoorSellValuePercent | The percentage of gold the player gets for selling doors |
 | TrapSellValuePercent | The percentage of gold the player gets for selling traps |
+| HungerHealthLoss | How much health units lose when hungry |
+| GameTurnsPerHungerHealthLoss | How often units lose health when hungry |
+| FoodHealthGain | How much health is gained from eating |
+| TortureHealthLoss | How much health is lost from torture |
+| GameTurnsPerTortureHealthLoss | How often health is lost from torture |
 
   * To set PreserveClassicBugs, add up the numbers of the bugs you want to enable
 
