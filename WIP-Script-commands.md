@@ -90,8 +90,6 @@
   * REVEAL_MAP_RECT
   * CHANGE_SLAB_OWNER
   * CHANGE_SLAB_TYPE
-  * CHANGE_SLAB_OWNER
-  * CHANGE_SLAB_TYPE
   * CONCEAL_MAP_RECT
   * REVEAL_MAP_LOCATION
 
@@ -206,4 +204,6 @@ duplicates
   * ADD_TO_FLAG
   * 3.4 SET_FLAG(​[player],​[flag],​[a])
   * [ALLY_PLAYERS](https://lubiki.keeperklan.com/dk1_docs/dk_scripting_ref.htm#scrpt_cmd_ally_players)
+  * CHANGE_SLAB_OWNER
+  * CHANGE_SLAB_TYPE
 
