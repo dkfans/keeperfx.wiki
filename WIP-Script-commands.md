@@ -166,8 +166,6 @@
   * Creature
   * Criterion
   * 2.1 GAME TURNS
-  * 2.2 PLAYERS
-  * 2.3 VARIABLES
   * 2.4 COMPARISONS
   * 2.5 ACTION POINTS
   * 2.6 CREATURE NAMES
@@ -208,3 +206,5 @@ duplicates
   * 9.6 QUICK_INFORMATION(​[a],​["information"])
   * 9.1 DISPLAY_OBJECTIVE(​[a],​[player])
   * 9.3 DISPLAY_INFORMATION(​[a])
+  * 2.2 PLAYERS
+  * 2.3 VARIABLES
