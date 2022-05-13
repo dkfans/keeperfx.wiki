@@ -5,7 +5,6 @@
   * [WIN_GAME](https://lubiki.keeperklan.com/dk1_docs/dk_scripting_ref.htm#scrpt_cmd_win_game)
   * [LOSE_GAME](https://lubiki.keeperklan.com/dk1_docs/dk_scripting_ref.htm#scrpt_cmd_lose_game)
  
-
 * Setup Commands
   * [SET_GENERATE_SPEED](https://lubiki.keeperklan.com/dk1_docs/dk_scripting_ref.htm#scrpt_cmd_set_generate_speed)
   * [COMPUTER_PLAYER](https://lubiki.keeperklan.com/dk1_docs/dk_scripting_ref.htm#scrpt_cmd_computer_player)
@@ -45,9 +44,6 @@
   * 8.6 ADD_PARTY_TO_LEVEL(​[player],​[name],​[action point],​[a])
   * 8.7 ADD_TUNNELLER_PARTY_TO_LEVEL(​[player],​[party name],​[action point],​[head for],​[action point/target player],​[experience],​[gold])
 
-
-
-
 * Displaying information and affecting interface
   * 9.2 DISPLAY_OBJECTIVE_WITH_POS(​[a],​[x],​[y])
   * 9.4 DISPLAY_INFORMATION_WITH_POS(​[a],​[x],​[y])
@@ -67,8 +63,6 @@
   * [QUICK_OBJECTIVE](#QUICK_OBJECTIVE)
   * QUICK_INFORMATION_WITH_POS, QUICK_OBJECTIVE_WITH_POS
   * [QUICK_MESSAGE](#QUICK_MESSAGE)
-
-
 
 * script flow control
   * 3.7 IF_ACTION_POINT(​[action point],​[player])
