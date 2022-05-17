@@ -33,9 +33,13 @@ The json file gets zipped in with the image files, and now the image file is rea
 
 ### Using a Custom images on a map
 
-When using a Custom images, first be sure it is installed properly. Do this by placing the zip file with the sprite in the \FXDATA to use it game wide, in the CONFIGS_LOCATION as specified in the campaign/mappack config file to use it campaign/mappack wide, or name the zip file e.g. map00440.zip and place it with the other files of map 440 to use it on that map only. It's possible to have both images and sprites in a single zip.
+When using a Custom images, first be sure it is installed properly. Do this by placing the zip file with the image in the \fxdata folder to use it game wide, in the CONFIGS_LOCATION as specified in the campaign/mappack config file to use it campaign/mappack wide, or name the zip file e.g. map00440.zip and place it with the other files of map 440 to use it on that map only. It's possible to have both images and sprites in a single zip.
 When the sprite is available for KeeperFX, the next step is to configure to be used in game.
 
-#### TODO
+#### Using the new image
 
-todo
+To replace an image in game, either change the configuration files or change it with a level script command. To change it in the configs, find where it is configured; If you are making a custom trap, a good chance you'll find your icon in trapdoor.cfg, but if you are modifying a bile demon, open bile_demon.cfg. Use common sense and a text editor.
+For the level script, find the corresponding script command, usually called SET_****_CONFIGURATION, which allows you to overwrite the values from the config files on a er map basis.
+In either case, replace the number of the original image, with the name of your new icon as defined in the .json file.
+
+//todo
