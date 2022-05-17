@@ -119,7 +119,7 @@ The json file gets zipped in with the image files, and now the sprite file is re
 
 ### Using a Custom sprite on a map
 
-When using a Custom sprite, first be sure it is installed properly. Do this by placing the zip file with the sprite in the \FXDATA to use it game wide, in the CONFIGS_LOCATION as specified in the campaign/mappack config file to use it campaign/mappack wide, or name the zip file e.g. map00440.zip and place it with the other files of map 440 to use it on that map only.
+When using a Custom sprite, first be sure it is installed properly. Do this by placing the zip file with the sprite in the \fxdata folder to use it game wide, in the CONFIGS_LOCATION as specified in the campaign/mappack config file to use it campaign/mappack wide, or name the zip file e.g. map00440.zip and place it with the other files of map 440 to use it on that map only.
 When the sprite is available for KeeperFX, the next step is to configure an object to use the new sprite instead of the default sprite.
 
 #### Modifying an Object for a campaign or mappack
