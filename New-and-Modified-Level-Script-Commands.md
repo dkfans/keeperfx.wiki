@@ -1348,11 +1348,13 @@ Where:
 
 [flag] - The flag’s name. 
 
+​[a] - The number assigned to the flag. Accepts very big or very negative numbers now, in the 'long' range, so a a bit over 2 million.
+
 There's multiple Flag types: 
 | Type | *Flag names* | *Use* |
 |:------- |:------- |:------- |
-| FLAG | FLAG0 to FLAG7  | The classic flag. Will also be updated by custom sacrifice recipes. |
-| CAMPAIGN_FLAG | CAMPAIGN_FLAG0 to CAMPAIGN_FLAG7 | Value is not forgotten at the end of a level. Accepts bigger numbers. |
+| FLAG | FLAG0 to FLAG7  | The classic flag. Will also be updated by custom sacrifice recipes. Accepts negative and very big numbers now. |
+| CAMPAIGN_FLAG | CAMPAIGN_FLAG0 to CAMPAIGN_FLAG7 | Value is not forgotten at the end of a level. |
 | BOX_ACTIVATED | BOX0_ACTIVATED to BOX255_ACTIVATED | Value is updated when you claim a custom special box with the respective number. |
 | SACRIFICED | SACRIFICED[creature] | Shows how many units of the type are currently in the temple pool. Example SACRIFICED[FLY]. |
 | REWARDED | REWARDED[creature] | Shows how many units of the type the player has received from the temple. |
@@ -1574,7 +1576,7 @@ Transfers specific creatures to the next realm.
 ```
 TRANSFER_CREATURE([player],[creature],[criterion],[count]*)
 ```
-Where: 
+Where:  
 [player] - The name of the player who owns the creature, e.g. PLAYER1.
 
 [creature] - Creature model to be searched. Accepts 'ANY_CREATURE'.
