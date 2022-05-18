@@ -1669,6 +1669,12 @@ Where:
 
 [count] - How many times the special is activated. 
 
+### USE_SPECIAL_LOCATE_HIDDEN_WORLD
+Actives the effect of an 'Locate Hidden World' dungeon special.
+```
+USE_SPECIAL_LOCATE_HIDDEN_WORLD
+```
+
 ### USE_SPECIAL_MULTIPLY_CREATURES
 Actives the effect of an 'Multiply Creatures' dungeon special.
 ```
@@ -1681,11 +1687,13 @@ Actives the effect of an 'Make Safe' dungeon special.
 USE_SPECIAL_MAKE_SAFE([player])
 ```
 
-### USE_SPECIAL_LOCATE_HIDDEN_WORLD
-Actives the effect of an 'Locate Hidden World' dungeon special.
+### USE_SPECIAL_TRANSFER_CREATURE
+Opens the transfer creature special menu for the player, allowing the transfer of a creature.
 ```
-USE_SPECIAL_LOCATE_HIDDEN_WORLD
+USE_SPECIAL_TRANSFER_CREATURE([player])
 ```
+
+Do note that the player could - on purpose or by accident - close the menu without transferring a creature. An updated objective will close the menu. Use the CREATURES_TRANSFERRED variable to be sure a creature is transferred.
 
 ### USE_SPELL_ON_CREATURE
 Casts a unit spell on a specific creature. Only abilities with actual spell effects can be used. So Freeze yes, Fireball, no.
