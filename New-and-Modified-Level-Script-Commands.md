@@ -1569,6 +1569,23 @@ SET_TRAP_CONFIGURATION(POISON_GAS,ActivationType,5)
 SET_TRAP_CONFIGURATION(POISON_GAS,EffectType,5)
 ```
 
+### TRANSFER_CREATURE
+Transfers specific creatures to the next realm.
+```
+TRANSFER_CREATURE([player],[creature],[criterion],[count]*)
+```
+Where: 
+[player] - The name of the player who owns the creature, e.g. PLAYER1.
+
+[creature] - Creature model to be searched. Accepts 'ANY_CREATURE'.
+
+[criterion] - Creature selection criterion. Same criteria as for KILL_CREATURE command.
+
+[count] - Amount of creatures transferred.
+
+Can transfer creatures for any player, including heroes. The player must be present on the next level, for units to spawn at the player heart.
+Heroes may also spawn at a hero gate if there is no hearth, it would use the hero gate with the lowest number.
+
 ### USE_POWER
 Casts an untargeted keeper power through the level script.
 ```
