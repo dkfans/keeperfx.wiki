@@ -644,7 +644,7 @@ Where:
 Use it to store information from one level and give this consequences in another level of the campaign. Example:
 ```
 REM See if the player has defeated the lord of the land of level 1
-IF_CONTROL(PLAYER_GOOD,KNIGHT >= 1)
+IF_CONTROLS(PLAYER_GOOD,KNIGHT >= 1)
 	SET_CAMPAIGN_FLAG(PLAYER_GOOD,CAMPAIGN_FLAG1,1)
 ENDIF
 ```
