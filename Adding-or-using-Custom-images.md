@@ -30,7 +30,7 @@ Enter all the filenames of the images, following this format:
 [// opening square bracket, for the entire file, needs closing up.
     {// opening curly bracket for each sprite you put in the zip. A comma after each one except the final one.
         "name": "FLAME_CURSOR", //The name given here will be used to assign the image. May only use capitals.
-        "file": ["flame_cursor.png" ] //The exact image file name as included in the .zip file, this is the file you'll see ingame.
+        "file": ["flame_cursor.png" ] //The exact image file name as included in the .zip file, this is the file you'll see ingame. Note the straight brackets.
     },
     {
         "name": "ARROW_ICON_MEDIUM",
