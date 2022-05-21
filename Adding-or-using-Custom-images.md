@@ -27,7 +27,16 @@ A JSON file needs to be created to allow the game to use the images. A json file
 Enter all the filenames of the images, following this format:
 
 ```json5
-[ // todo
+[// opening square bracket, for the entire file, needs closing up.
+    {// opening curly bracket for each sprite you put in the zip. A comma after each one except the final one.
+        "name": "FLAME_CURSOR", //The name given here will be used to assign the image. May only use capitals.
+        "file": ["flame_cursor.png" ] //The exact image file name as included in the .zip file, this is the file you'll see ingame.
+    },
+    {
+        "name": "ARROW_ICON_MEDIUM",
+        "file": ["arrow_icon_medium.png", "arrow_icon_medium_grey.png" ] //Some images use multiple variations, like an enabled and disabled one. Add them all with a comma in between.
+    }
+]
 ```
 The json file gets zipped in with the image files, and now the image file is ready to be used.
 
@@ -41,5 +50,3 @@ When the sprite is available for KeeperFX, the next step is to configure to be u
 To replace an image in game, either change the configuration files or change it with a level script command. To change it in the configs, find where it is configured; If you are making a custom trap, a good chance you'll find your icon in trapdoor.cfg, but if you are modifying a bile demon, open bile_demon.cfg. Use common sense and a text editor.
 For the level script, find the corresponding script command, usually called SET_****_CONFIGURATION, which allows you to overwrite the values from the config files on a er map basis.
 In either case, replace the number of the original image, with the name of your new icon as defined in the .json file.
-
-//todo
