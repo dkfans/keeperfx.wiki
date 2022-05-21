@@ -17,6 +17,7 @@
 * **[Game Texts & Translation](https://github.com/dkfans/keeperfx/wiki/Game-Texts-&-Translation)**  
 * **[[New and Modified Level Script Commands]]**  
 * **[[Adding or using Custom sprites]]**
+* **[[Adding or using Custom images]]**
 
 ***
 
