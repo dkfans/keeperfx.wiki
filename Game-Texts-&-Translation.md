@@ -152,7 +152,7 @@ So, it is best to use QUICK_INFORMATION() and QUICK_OBJECTIVE() for displaying m
 
 ### Creating new translation template
 
-To make a new translation template, it is best to start with an existing .pot file from another campaign, like [the one from Burdened Imp campaign](https://github.com/dkfans/keeperfx/raw/master/keeperfx/lang/burdnimp/text_eng.pot).
+To make a new translation template, it is best to start with an existing .pot file from another campaign, like [the one from Burdened Imp campaign](https://github.com/dkfans/keeperfx/blob/master/lang/campgns/burdnimp/text_eng.pot).
 
 Open the file in any text editor (ie. Notepad under Ms Windows) and replace strings with the ones from QUICK_*() commands in your script. Keep string 0 (marked guitext:0) intact - it's a message shown after winning a level. Use strings 1..200 for your objectives and infos, then strings 202..225 for your level names - that would keep the convention used in other levels. Group unused message numbers under the "Moo" string - there shouldn't be missing string other that guitext:201 (and leave this one missing - it is by purpose an empty string). Note that this part of work can be automated - see the next chapter for details.
 
