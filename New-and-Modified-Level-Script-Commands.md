@@ -373,7 +373,7 @@ ENDIF
 | BREAK_IN | Amount of break-ins |
 | GHOSTS_RAISED| Number of Ghosts created in torture room |
 | SKELETONS_RAISED| Number of Skeletons created in prison |
-| VAMPIRES_RAISED| Number of Skeletons created in graveyard |
+| VAMPIRES_RAISED| Number of Vampires created in graveyard |
 
   * Checking creature returns how many creatures of that kind a player owns. It doesn't matter if the player can controls them, or they're in custody.
   * Checking room returns how many slabs of that room the player owns.
