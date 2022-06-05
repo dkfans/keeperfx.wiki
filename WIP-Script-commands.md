@@ -117,7 +117,6 @@
   * 10.1 COMPUTER PLAYER CONTROL PARAMETERS
   * 10.2 SET_COMPUTER_PROCESS(​[player],​["process name"],​[priority],​[data1],​[data2],​[data3],​[data4])
   * 10.3 SET_COMPUTER_CHECKS(​[player],​["checks name"],​[check every],​[data1],​[data2],​[data3],​[data4])
-  * 10.4 SET_COMPUTER_EVENT(​[player],​["event name"],​[data1],​[data2])
   * 10.5 SET_COMPUTER_GLOBALS(​[player],​[a],​[a],​[a],​[a],​[a],​[a])
   * [SET_COMPUTER_EVENT](#SET_COMPUTER_EVENT)
   * [COMPUTER_DIG_TO_LOCATION](#COMPUTER_DIG_TO_LOCATION)
@@ -204,3 +203,4 @@ duplicates
   * 9.3 DISPLAY_INFORMATION(​[a])
   * 2.2 PLAYERS
   * 2.3 VARIABLES
+  * 10.4 SET_COMPUTER_EVENT(​[player],​["event name"],​[data1],​[data2])
