@@ -13,8 +13,7 @@ Note that the [Launcher](https://github.com/dkfans/keeperfx/wiki/Launcher-Applic
   The game music will play from OGG files in the '/music' subfolder instead of the CD Sound tracks. You can get the required OGG files from <a href="http://www.gog.com/game/dungeon_keeper">GOG release of DK</a>, or just download them from <a href="https://keeperklan.com/downloads.php?do=file&id=112">here</a>.
 
 **-1player**  
-  Allows playing multiplayer maps in skirmish mode.
-  This is normally ON, so the option has no effect.
+  Automatically assigns computer players to undefined keepers on a map. Use this when you've got a 1player or multiplayer map in a map pack and one to play against computers without having to change the level script.
 
 **-nosound** or **-s**  
   Disables all the sounds.
@@ -33,6 +32,10 @@ Note that the [Launcher](https://github.com/dkfans/keeperfx/wiki/Launcher-Applic
   After the level is finished, quits the game.
   Note that level number must be 1..65534.
 
+**-campaign \<filename\>** 
+  Works in conjunction with the -level command line option, to load a level from a specific campaign, or map pack.
+  Example: Use "keeperfx.exe -level 80 -campaign deepdngn" to load Morkardar.
+
 **-human \<num\>**  
   Changes human player to _num_. This option will
   work properly only in skirmish mode. Single player
@@ -49,11 +52,6 @@ Note that the [Launcher](https://github.com/dkfans/keeperfx/wiki/Launcher-Applic
 
 **-lightconvert**  
   Same thing, but for lights.
-
-**-vidriver \<driver\>**  
-  Set the video driver to be used by SDL library.
-  Valid options on Windows host are 'directx' and 'windib'.
-  Use this if your system is broken and most games do not work on it. Only available in KeeperFX versions 0.4.5 and before.
 
 **-vidsmooth**  
   Smoothes the 3D view using 1-pixel bilinear blur.
@@ -102,15 +100,4 @@ Note that the [Launcher](https://github.com/dkfans/keeperfx/wiki/Launcher-Applic
 
 **-dbgpathfind**  
   Debug pathfinding. Will show paths the creatures follow, as lines on screen. Path for specific creature is shown as long as the creature stays visible on screen.
-
-## Unreleased
-
-The command line options below are possible in the latest code, but have not been included in the latest full release. Wait for the next full version, compile your own version of the game, or download a prototype/alpha build of the next version.
-
-**-1player**  
-  Automatically assigns computer players to undefined keepers on a map. Use this when you've got a 1player or multiplayer map in a map pack and one to play against computers without having to change the level script.
-
-**-campaign \<filename\>** 
-  Works in conjunction with the -level command line option, to load a level from a specific campaign, or mappack.
-  Example: Use "keeperfx.exe -level 80 -campaign deepdngn" to load Morkardar.
  
