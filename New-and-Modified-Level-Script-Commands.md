@@ -6,6 +6,12 @@ This page can be treated as an addendum to the [Dungeon Keeper Script Commands R
 
 ## KeeperFX Command list
 
+### ADD_BONUS_TIME
+  Add or remove turns to the Bonus Level timer. Allows negative values.
+```
+ADD_BONUS_TIME([turns])
+```
+
 ### ADD_GOLD_TO_PLAYER
   Allows to add some off-map gold as a reward to a player.
   Example:
@@ -13,11 +19,31 @@ This page can be treated as an addendum to the [Dungeon Keeper Script Commands R
 ADD_GOLD_TO_PLAYER(PLAYER0,5000)
 ```
 
-### ADD_TO_CAMPAIGN_FLAG
-Adds a numeric value to the current campaign_flag value. Works exactly like the ADD_TO_FLAG command.
+### ADD_HEART_HEALTH
+Restores or drains health from a players Dungeon Heart. Can't exceed the standard max health value.
 ```
-ADD_TO_CAMPAIGN_FLAG(​[player],​[flag],​[a])
+ADD_HEART_HEALTH([player],[health],[warning])
 ```
+Where:
+
+[player] - The player’s name, e.g. PLAYER1.
+
+[health] - The hitpoints to restore. Use negative values to take away health. Full heart is 30000 hitpoints.
+
+[warning] - Set to 1 to give a 'heart is under attack' warning when removing hitpoints. Keep it at 0 to do not. You want 0 when you use it against computer players.
+
+### ADD_OBJECT_TO_LEVEL
+Place any object at a specific place on the map
+```
+ADD_OBJECT_TO_LEVEL[object],[location],[property])
+```
+Where:
+
+[object] - The object name from fxdata\objects.cfg
+
+[location] - The location you want the object to spawn. Works like [other commands](https://lubiki.keeperklan.com/dk1_docs/dk_scripting_ref.htm#scrpt_group_crtradd) and accepts action points, hero gates and players.
+
+[property] - If the objects has properties, set it. For Gold, it's the amount. If you use SPECBOX_CUSTOM to place the mystery box, it's the box number in the BOX#_ACTIVATED variable.
 
 ### ADD_TO_FLAG
   Adds a numeric value to the current flag value.
@@ -28,12 +54,12 @@ ADD_TO_FLAG(​[player],​[flag],​[a])
 
   [player] - The player’s name, e.g. PLAYER1.
 
-  [flag] - The flag’s name to which you'll add the value, e.g. FLAG1
+  [flag] - The flag’s name to which you'll add the value, e.g. FLAG1, CAMPAIGN_FLAG2, BOX0_ACTIVATED
 
   [a] - The amount added. This may be a positive or negative value, e.g. -1
 
 
-Can be used to count the amount of loops, or give different weights to certain events. The values will always be positive and never get bigger than 255. Example:
+Can be used to count the amount of loops, or give different weights to certain events. The values can be very large and may be negative. Example:
 ```
 REM Spawn troll 3 times.
 IF(PLAYER0,FLAG2 <= 3)
@@ -53,7 +79,7 @@ ENDIF
 ```
 
 ### ADD_TO_PARTY
-  This command adds a unit to a party, like it did in the original game. It comes with more objectives. The party leader - the unit with the highest level, or most power when equal - is the one which will follow an objective, the others will follow the leader.
+  This command adds a unit to a party, like it did in the original game. It comes with more objectives, and can now be used inside an IF-statement. The party leader - the unit with the highest level, or most power when equal - is the one which will follow an objective, the others will follow the leader.
 ```
 ADD_TO_PARTY(​[party name],​[creature],​[experience],​[gold],​[objective],​[countdown])
 ```
@@ -72,6 +98,12 @@ These are the possible objectives:
 | STEAL_SPELLS | Go to Library and steal one spell book. |
 
 
+### ADD_TO_TIMER
+  Add or remove turns to the Script timer. Allows negative values.
+```
+ADD_TO_TIMER([player],[timer],[turns])
+```
+
 ### ALLY_PLAYERS
   Marks two players as allied, or ends the alliance. The
   difference to original DK is that this command takes 3
@@ -88,16 +120,49 @@ ALLY_PLAYERS(PLAYER1,PLAYER2,1)
   old `ALLY_PLAYERS` commands (without the extra parameter)
   will no longer work. Add a '1' to fix this.
 
+
 ### BONUS_LEVEL_TIME
   Sets time to be displayed on "bonus timer" - on-screen
   time field, used mostly for bonus levels.
-  Like in original DK, this command accepts one parameter
-  - number of game turns to start the countdown from.
   But now this command can be used to show bonus timer in
-  any level. Setting game turns to 0 will hide the timer.
-  Example:
+  any level, and may show clocktime instead of turns.
+  Setting game turns to 0 will hide the timer.
+```
+BONUS_LEVEL_TIME([turns],[clocktime]*)
+```
+Where:
+
+[turns] - The amount of game turns the timer will count down from. That's 20 per second.  
+
+[clocktime]* - Set to 1 to display the countdown in hours/minutes/seconds. Set to 0 or don't add the param to display turns.
+
+Example:
 ```
 BONUS_LEVEL_TIME(12000)
+```
+
+### CHANGE_CREATURES_ANNOYANCE
+Can set, increase or decrease the happiness level of all your units.
+```
+CHANGE_CREATURES_ANNOYANCE([player],[creature],[operation],[annoyance])
+```
+Where:
+
+[player] - The player’s name, e.g. PLAYER1.  
+
+[creature] - The creature name, e.g. BILE_DEMON. Includes ANY_CREATURE.
+
+[operation] - Can be SET, INCREASE, DECREASE, MULTIPLY. SET replaces original value, the other three modify it.
+
+[annoyance] - The value to set/increase/decrease. Check the unit configs (like imp.cfg and horny.cfg) to see useful values.
+
+Example:
+```
+REM
+IF(PLAYER0,SACRIFICED[VAMPIRE] >= 1)
+  CHANGE_CREATURES_ANNOYANCE(PLAYER0,VAMPIRE,INCREASE,1000)
+  CHANGE_CREATURES_ANNOYANCE(PLAYER0,SORCEROR,SET,0)
+ENDIF
 ```
 
 ### CHANGE_CREATURE_OWNER
@@ -846,106 +911,6 @@ SET_TRAP_CONFIGURATION(POISON_GAS,5,200,845,3,5,5,1)
 ## Unreleased
 
 The script commands below are possible in the latest code, but have not been included in the latest full release. Wait for the next full version, compile your own version of the game, or download a prototype/alpha build of the next version.
-
-### ADD_BONUS_TIME
-  Add or remove turns to the Bonus Level timer. Allows negative values.
-```
-ADD_BONUS_TIME([turns])
-```
-
-### ADD_HEART_HEALTH
-Restores or drains health from a players Dungeon Heart. Can't exceed the standard max health value.
-```
-ADD_HEART_HEALTH([player],[health],[warning])
-```
-Where:
-
-[player] - The player’s name, e.g. PLAYER1.
-
-[health] - The hitpoints to restore. Use negative values to take away health. Full heart is 30000 hitpoints.
-
-[warning] - Set to 1 to give a 'heart is under attack' warning when removing hitpoints. Keep it at 0 to do not. You want 0 when you use it against computer players.
-
-### ADD_OBJECT_TO_LEVEL
-Place any object at a specific place on the map
-```
-ADD_OBJECT_TO_LEVEL[object],[location],[property])
-```
-Where:
-
-[object] - The object name from fxdata\objects.cfg
-
-[location] - The location you want the object to spawn. Works like [other commands](https://lubiki.keeperklan.com/dk1_docs/dk_scripting_ref.htm#scrpt_group_crtradd) and accepts action points, hero gates and players.
-
-[property] - If the objects has properties, set it. For Gold, it's the amount. If you use SPECBOX_CUSTOM to place the mystery box, it's the box number in the BOX#_ACTIVATED variable.
-
-### ADD_TO_CAMPAIGN_FLAG
-Script remains active but is to be considered deprecated. Function has been completely absorbed by ADD_TO_FLAG command which now accepts all Flag types, including campaign flags.
-
-### ADD_TO_FLAG
-Adds a numeric value to the current flag value.
-```
-ADD_TO_FLAG(​[player],​[flag],​[a])
-```
-Where:
-
-[player] - The player’s name, e.g. PLAYER1.
-
-[flag] - The flag’s name to which you'll add the value, e.g. FLAG1, CAMPAIGN_FLAG2, BOX0_ACTIVATED
-
-[a] - The amount added. This may be a positive or negative value, e.g. -1
-
-### ADD_TO_PARTY
-Can now be used within an IF-statement, to only add units to a party if a specific condition is met.
-
-### ADD_TO_TIMER
-  Add or remove turns to the Script timer. Allows negative values.
-```
-ADD_TO_TIMER([player],[timer],[turns])
-```
-
-### CHANGE_CREATURES_ANNOYANCE
-Can set, increase or decrease the happiness level of all your units.
-```
-CHANGE_CREATURES_ANNOYANCE([player],[creature],[operation],[annoyance])
-```
-Where:
-
-[player] - The player’s name, e.g. PLAYER1.  
-
-[creature] - The creature name, e.g. BILE_DEMON. Includes ANY_CREATURE.
-
-[operation] - Can be SET, INCREASE, DECREASE, MULTIPLY. SET replaces original value, the other three modify it.
-
-[annoyance] - The value to set/increase/decrease. Check the unit configs (like imp.cfg and horny.cfg) to see useful values.
-
-Example:
-```
-REM
-IF(PLAYER0,SACRIFICED[VAMPIRE] >= 1)
-  CHANGE_CREATURES_ANNOYANCE(PLAYER0,VAMPIRE,INCREASE,1000)
-  CHANGE_CREATURES_ANNOYANCE(PLAYER0,SORCEROR,SET,0)
-ENDIF
-```
-
-### BONUS_LEVEL_TIME
-  Sets time to be displayed on "bonus timer" - on-screen
-  time field, used mostly for bonus levels.
-```
-BONUS_LEVEL_TIME([turns],[clocktime*])
-```
-Where:
-
-[turns] - The amount of game turns the timer will count down from. That's 20 per second.  
-
-[clocktime] - Set to 1 to display the countdown in hours/minutes/seconds. Set to 0 or don't add the param to display turns.
-
-  Unlike in original DK, this command can be used to show bonus 
-  timer in any level. Setting game turns to 0 will hide the timer.
-  Example:
-```
-BONUS_LEVEL_TIME(12000)
-```
 
 
 ### CHANGE_SLAB_OWNER
