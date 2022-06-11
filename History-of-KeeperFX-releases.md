@@ -1,5 +1,9 @@
 # Changelog:
 
+## Version: 0.4.9 
+
+https://github.com/dkfans/keeperfx/commits/Release049
+
 ## Version: 0.4.8 
 
 https://github.com/dkfans/keeperfx/commits/Release048
