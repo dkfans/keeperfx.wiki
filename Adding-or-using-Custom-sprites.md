@@ -1,7 +1,7 @@
 ## Introduction
 
 It's possible for users to add custom sprites (animations made from pictures) to KeeperFX.
-Currently this is an unreleased feature and only available on development/alpha builds. They can be set to Objects only.
+They do not work on creatures yet.
 
 ## Overview
 
