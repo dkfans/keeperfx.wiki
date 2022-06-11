@@ -1,11 +1,18 @@
 ## How to play user-created levels in KeeperFX
 
-* Download the map from [keeper.lubiki.pl](http://keeper.lubiki.pl/html/dk1_maps.php) or [Keeper Klan forum](https://keeperklan.com/)
-* Extract the map to "levels" folder inside KeeperFX.
-* Open KeeperFX, click "Free play levels" (this option may be called "Deeper Dungeons" in some languages.)
+* Download the map from [lubiki.keeperklan.com](https://lubiki.keeperklan.com/html/dk1_maps_list.php) or [Keeper Klan forum](https://keeperklan.com/)
+* Look inside the keeperfx/levels folder to see different sub folders. Examples are 'standard', 'classic', 'legacy' and 'personal'. Extract the map into one of these subfolders.
+* If the map you downloaded already comes with a folder, extract it directly to keeperfx/levels instead.
+* Open KeeperFX, click "Free play levels". Then open the map pack you extracted your level to to find your new level.
 * Select your map from the list, and play.
 
 ## TROUBLESHOOTING
+
+#### Q: How do I pick a subfolder?
+
+A: Old maps generally go into 'classic' to play out the way they would have played when they were made. Newer maps should go into 'standard' to benefit of the improved KeeperFX rule set, but older maps could go here as well if you don't mind the difference. The 'legacy' folder is for maps that specifically require very old bugs to function, and the 'personal' folder is for when you like to play maps with your own custom rule set where bile demons fly and dragons can punch.
+
+Maps made from 2021 onward may already come packed with an existing or new folder, so you can extract those directly into keeperfx/levels.
 
 #### Q: What does "extract" mean? What are these ZIP files?
 
@@ -23,6 +30,9 @@ A: I don't know. If you have KeeperFX, you must have extracted (or installed) it
 
 A: Make sure you're using KeeperFX, not original DK. Also, check if you have the latest version of KeeperFX.
 
+#### Q: I don't see any subfolders inside my KeeperFX/levels folder.
+
+A: Be sure you are not using an outdated version. KeeperFX 0.4.8 and earlier, as well as the original game, just dumped all levels into a single list in KeeperFX/levels, with no support for organization. Check the properties of keeperfx.exe or the first line of your keeperfx.log file, and if you are indeed using an old version it is recommended you update to the latest version.
 
 #### Q: The map does not appear in the "Free play levels" menu.
 
