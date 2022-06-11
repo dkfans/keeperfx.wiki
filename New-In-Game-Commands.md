@@ -28,24 +28,19 @@ Completely new commands added by KeeperFX.
   take over control by pressing Alt+T, or exit with Alt+X.
 
 ##### Pick up strongest/weakest unit
-
-Hold 'Ctrl' when picking up a unit from the menu to pick up the strongest one. Hold 'Ctrl+Shift' when clicking to pick up the weakest units.
+  Hold 'Ctrl' when picking up a unit from the menu to pick up the strongest one. Hold 'Shift' when clicking to pick up the weakest units. Do this but right click instead to zoom towards the unit. Without a modifier it 'rotates' and gives you all units. Now works on any number/button in the menu.
 
 ##### Toggle sidebar
-
-The menu can be hidden and unhidden by pressing 'Ctrl+TAB'.
+  The menu can be hidden and unhidden by pressing 'Ctrl+TAB'.
 
 ##### Zoom camera
-
-In addition to the default zoom controls ([zoom]+arrow up/down) it's possible to use [zoom]+W/S. The default [zoom] key is 'Ctrl'. It's also possible to scroll the mouse wheel.
+  In addition to the default zoom controls ([zoom]+arrow up/down) it's possible to use [zoom]+W/S. The default [zoom] key is 'Ctrl'. It's also possible to scroll the mouse wheel.
 
 ##### Scroll lists
-
-Use the mouse wheel to scroll up and down lists. Scrolling the creature list is done by holding 'Shift' while scrolling, as to not zoom the camera. Several lists can also be scrolled by using the arrow up/down keys.
+  Use the mouse wheel to scroll up and down lists. Scrolling the creature list is done by holding 'Shift' while scrolling, as to not zoom the camera. Several lists can also be scrolled by using the arrow up/down keys.
 
 ##### Scroll message
-
-Hold Ctrl and scroll the mouse wheel to scroll the ingame objective messages and battle menu.
+  Hold Ctrl and scroll the mouse wheel to scroll the ingame objective messages and battle menu.
 
 ##### Change game speed
   This function is also available in original DK, but here it's a bit enhanced. The engine displays 20 frames per second, and normally does one
@@ -58,6 +53,9 @@ Hold Ctrl and scroll the mouse wheel to scroll the ingame objective messages and
 ##### Snap camera to angle
   Pressing the middle mouse button will rotate the camera straight north. Unless the camera is already pointing either directly north, east, south or west, in which case the camera will do a 180 degree flip. Do it while holding 'Shift' to rotate 45 degrees clockwise or 'Ctrl' to rotate 45 degrees counter clockwise.
 
+#### One-Click-Build
+  Holding shift while building will automatically fill the entire space, when selling to sell an entire room, and when marking it allows you to drag (in different ways when using Right or Left Mouse buttons). Hold Ctrl to build/sell a large square room, or mark a large square space. While holding either Shift or Ctrl, scroll the mouse to increase/decrease the size. When building bridges, hold Shift/Ctrl and drag the mouse across lava/water to create a large bridge. The keys can be changed in the define key menu.
+
 ##### Toggle message
   A new key [toggle message] has been introduced, it has a default value of 'E' but can be configured from the 'define keys' menu. It deletes the message currently active, and if there's none active opens the most recent one instead.
 
@@ -69,16 +67,6 @@ Hold Ctrl and scroll the mouse wheel to scroll the ingame objective messages and
 
 ##### Pick up gold pile
   Hold Ctrl when picking up gold from the treasure room, to pick up the entire pile in one go.
-
-## Unreleased
-
-The commands below are possible in the latest code, but have not been included in the latest full release. Wait for the next full version, compile your own version of the game, or download a prototype/alpha build of the next version.
-
-#### One-Click-Build
-  Holding shift while building will automatically fill the entire space, when selling to sell an entire room, and when marking it allows you to drag (in different ways when using Right or Left Mouse buttons). Hold Ctrl to build/sell a large square room, or mark a large square space. While holding either Shift or Ctrl, scroll the mouse to increase/decrease the size. When building bridges, hold Shift/Ctrl and drag the mouse across lava/water to create a large bridge. The keys can be changed in the define key menu.
-
-##### Pick up strongest/weakest unit
-  Hold 'Ctrl' when picking up a unit from the menu to pick up the strongest one. Hold 'Shift' when clicking to pick up the weakest units. Do this but right click instead to zoom towards the unit. Without a modifier it 'rotates' and gives you all units. Now works on any number/button in the menu.
 
 #### Precision drop/sell
   Hold alt to see a small boundbox that shows exactly where to drop units. This mode also enables you to sell a single trap on a slab with multiple traps. With a custom rule set it's possible to place multiple traps on a tile.
