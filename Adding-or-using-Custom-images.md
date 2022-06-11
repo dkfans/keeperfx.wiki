@@ -1,7 +1,6 @@
 ## Introduction
 
 It's possible for users to add custom images to KeeperFX, which could be used instead of icons, cursors and the like.
-Currently this is an unreleased feature and only available on development/alpha builds.
 
 ## Overview
 
