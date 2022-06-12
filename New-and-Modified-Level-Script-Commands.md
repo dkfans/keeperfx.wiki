@@ -193,13 +193,19 @@ ENDIF
   Changes the owner of a slab on the map to specified player. If it's part of a room, the entire room changes owner.
   Will change PATH to PRETTY_PATH.
 ```
-  CHANGE_SLAB_OWNER(​[slab x pos],​[slab y pos],​[player])
+  CHANGE_SLAB_OWNER(​[slab x pos],​[slab y pos],​[player],[fill]*)
 ```
   where:
 
   [slab x pos][slab y pos] - The x and y coordinates of the slab. Range 0-85.
 
   [player] - The player’s name, e.g. PLAYER1, of the new owner of the slab/room
+
+  [fill]* - Optional value, which can be set to:
+* NONE   - The default, no matching of slabs, but will take entire room on ownership 
+* MATCH  - Replace only slabs of same type 
+* FLOOR  - Replace all slabs of the same type, and all adjacent attached floor slabs 
+* BRIDGE - Like Floor, but include bridges and floor attached by the bridges 
 
 Example:
 ```
@@ -213,13 +219,15 @@ ENDIF
 ### CHANGE_SLAB_TYPE
   Changes a slab on the map to the specified new one. It will not change an entire room, just a single slab.
 ```
-  CHANGE_SLAB_TYPE(​[slab x pos],​[slab y pos],​[slab])
+  CHANGE_SLAB_TYPE(​[slab x pos],​[slab y pos],​[slab],[fill]*)
 ```
   where:
 
   [slab x pos],[slab y pos] - The x and y coordinates of the slab. Range 0-85.
 
   [slab] - The name of the new slab. Take if from fxdata\terrain.cfg.
+
+  [fill]* - Optional value, same as on CHANGE_SLAB_OWNER
 
 Example:
 ```
@@ -228,6 +236,50 @@ IF_ACTION_POINT(1,PLAYER0)
 	CHANGE_SLAB_TYPE(13,44,PRETTY_PATH)
 ENDIF
 ```
+
+### COMPUTE_FLAG
+Modifies flag's value based on variables or other flags and values.
+```
+COMPUTE_FLAG([player],[flag],[operation],[src_player],[src_var],[alt])
+```
+  where:
+  
+  [player] - The player’s name, e.g. PLAYER1.
+
+  [flag] - The [flag’s name](#set_flag) to which you'll set the value.
+
+  [operation] - Can be SET, INCREASE, DECREASE, MULTIPLY. SET replaces original value, the other three modify it.
+
+  [src_player] - The arg/source player’s name, e.g. PLAYER1.
+
+  [src_var] - Source variable which will be set/added/etc to [flag]
+
+  [alt] - If set to 1, creature flags will be interpreted as in IF_CONTROLS and rooms/doors/traps as in IF_AVAILABLE. Set it to 0 and it takes the value as IF uses it.
+
+  Example:
+```
+   REM PLAYER0 gets a skeleton for every bile demon he has
+   COMPUTE_FLAG(PLAYER0,FLAG1,SET,PLAYER0,BILE_DEMON,0)
+   IF(PLAYER0,FLAG1 > 1)
+	NEXT_COMMAND_REUSABLE
+	ADD_CREATURE_TO_LEVEL(PLAYER0,SKELETON,PLAYER0,1,1,0)
+	NEXT_COMMAND_REUSABLE
+	ADD_TO_FLAG(PLAYER0,FLAG1,-1)
+   ENDIF
+```
+
+### COMPUTER_DIG_TO_LOCATION
+Makes a computer player dig somewhere.
+```
+COMPUTER_DIG_TO_LOCATION([player],[origin],[destination])
+```
+Where:
+
+[player] - The player’s name, e.g. PLAYER1.
+
+[origin] - The origin location, e.g. PLAYER1 or 1 to go from an action point.
+
+[destination] - The location to dig to, e.g. PLAYER0.
 
 ### CREATURE_AVAILABLE
   Tells the game whether a creature of specific kind can
@@ -911,99 +963,6 @@ SET_TRAP_CONFIGURATION(POISON_GAS,5,200,845,3,5,5,1)
 ## Unreleased
 
 The script commands below are possible in the latest code, but have not been included in the latest full release. Wait for the next full version, compile your own version of the game, or download a prototype/alpha build of the next version.
-
-
-### CHANGE_SLAB_OWNER
-  Changes the owner of a slab on the map to specified player. If it's part of a room, the entire room changes owner.
-  Will change PATH to PRETTY_PATH.
-```
-  CHANGE_SLAB_OWNER(​[slab x pos],​[slab y pos],​[player],[fill]*)
-```
-  where:
-
-  [slab x pos][slab y pos] - The x and y coordinates of the slab. Range 0-85.
-
-  [player] - The player’s name, e.g. PLAYER1, of the new owner of the slab/room
-
-  [fill]* - Optional value, which can be set to:
-* NONE   - The default, no matching of slabs, but will take entire room on ownership 
-* MATCH  - Replace only slabs of same type 
-* FLOOR  - Replace all slabs of the same type, and all adjacent attached floor slabs 
-* BRIDGE - Like Floor, but include bridges and floor attached by the bridges 
-
-Example:
-```
-REM If the player has stolen his allies room, just give it back.
-IF_SLAB_OWNER(30,65,PLAYER0)
-	NEXT_COMMAND_REUSABLE
-	CHANGE_SLAB_OWNER(30,65,PLAYER1)
-ENDIF
-```
-
-### CHANGE_SLAB_TYPE
-  Changes a slab on the map to the specified new one. It will not change an entire room, just a single slab.
-```
-  CHANGE_SLAB_TYPE(​[slab x pos],​[slab y pos],​[slab],[fill]*)
-```
-  where:
-
-  [slab x pos],[slab y pos] - The x and y coordinates of the slab. Range 0-85.
-
-  [slab] - The name of the new slab. Take if from fxdata\terrain.cfg.
-
-  [fill] - Optional value, same as on CHANGE_SLAB_OWNER
-
-Example:
-```
-REM Break open the unbreakable wall when the player reaches the first objective.
-IF_ACTION_POINT(1,PLAYER0)
-	CHANGE_SLAB_TYPE(13,44,PRETTY_PATH)
-ENDIF
-```
-
-### COMPUTE_FLAG
-Modifies flag's value based on variables or other flags and values.
-```
-COMPUTE_FLAG([player],[flag],[operation],[src_player],[src_var],[alt])
-```
-  where:
-  
-  [player] - The player’s name, e.g. PLAYER1.
-
-  [flag] - The [flag’s name](#set_flag) to which you'll set the value.
-
-  [operation] - Can be SET, INCREASE, DECREASE, MULTIPLY. SET replaces original value, the other three modify it.
-
-  [src_player] - The arg/source player’s name, e.g. PLAYER1.
-
-  [src_var] - Source variable which will be set/added/etc to [flag]
-
-  [alt] - If set to 1, creature flags will be interpreted as in IF_CONTROLS and rooms/doors/traps as in IF_AVAILABLE. Set it to 0 and it takes the value as IF uses it.
-
-  Example:
-```
-   REM PLAYER0 gets a skeleton for every bile demon he has
-   COMPUTE_FLAG(PLAYER0,FLAG1,SET,PLAYER0,BILE_DEMON,0)
-   IF(PLAYER0,FLAG1 > 1)
-	NEXT_COMMAND_REUSABLE
-	ADD_CREATURE_TO_LEVEL(PLAYER0,SKELETON,PLAYER0,1,1,0)
-	NEXT_COMMAND_REUSABLE
-	ADD_TO_FLAG(PLAYER0,FLAG1,-1)
-   ENDIF
-```
-
-### COMPUTER_DIG_TO_LOCATION
-Makes a computer player dig somewhere.
-```
-COMPUTER_DIG_TO_LOCATION([player],[origin],[destination])
-```
-Where:
-
-[player] - The player’s name, e.g. PLAYER1.
-
-[origin] - The origin location, e.g. PLAYER1 or 1 to go from an action point.
-
-[destination] - The location to dig to, e.g. PLAYER0.
 
 ### CONCEAL_MAP_RECT
 Conceals part of the map with fog of war, opposite to [REVEAL_MAP_RECT](#reveal_map_rect)
