@@ -834,316 +834,6 @@ Parameters have the same meaning as in [QUICK_INFORMATION](https://github.com/dk
   It is meant to be a function used in same way as DRAWFROM, but selecting
   value each time during gameplay instead of doing it once at start of the level.
 
-### RESEARCH
-  Changes amount of research points needed to discover an item
-  in library. It doesn't affect research order, only amount
-  of points. If the item never was in research list, it's added
-  at end. Example:
-```
-    RESEARCH(PLAYER1,MAGIC,POWER_CHICKEN,10000)
-```
-
-### RESEARCH_ORDER
-  When this command is first called, the research list for
-  specified players is cleared. Using it you may create
-  a research list from beginning. Note that if you won't place
-  an item on the list, it will not be possible to research it.
-  So if you're using this command, you must add all items
-  available on the level to the research list. Example:
-```
-   RESEARCH_ORDER(ALL_PLAYERS,ROOM,SCAVENGER,50000)
-   [...] - more RESEARCH_ORDER commands should follow.
-```
-
-### REVEAL_MAP_LOCATION
-  Reveals square area of subtiles around given location.
-```
-  REVEAL_MAP_LOCATION(​[player],[location],[range])
-```
-  Location meaning is identical to the one in [DISPLAY_OBJECTIVE](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#display_objective).
-  For example, to reveal Hero Gate no.1:
-```
-  REVEAL_MAP_LOCATION(PLAYER0,-1,11)
-```
-
-### REVEAL_MAP_RECT
-  Reveals rectangular map area for given player. 
-```
-  REVEAL_MAP_RECT(​[player],[x],​[y],[width],[height])
-```
-  where:
-
-  [player] - The player’s name, e.g. PLAYER1.
-
-  [x,y] - Coordinates of area center point. In subtiles (range is 1..254).
-
-  [width] - The width of the area in subtiles
-
-  [height] - The height of the area in subtiles
-
-
-### RUN_AFTER_VICTORY
-  Lets the game know the script should continue to run after the game is won. Normally everything stops as soon as the a player wins the map, but include `RUN_AFTER_VICTORY(1)` in the script to have the game continue normally until the player presses the space bar.
-Useful if you want to give a player the chance to complete an optional objective you want to bring over to a next campaign level with SET_CAMPAIGN_FLAG or EXPORT_VARIABLE.
-
-
-### SET_CAMPAIGN_FLAG
-Assign a numeric value to a campaign-wide persistent variable. Works like the SET_FLAG command, but the values set can be accessed throughout the campaign.
-```
-SET_CAMPAIGN_FLAG(​[player],​[flag],​[a])
-```
-
-Where: 
-
-[player] - The player’s name, e.g. PLAYER1.
-
-[flag] - The flag’s name. There are eight flag names which can be used for multiple players:
-
-| *Flag name* |
-|:------- |
-| CAMPAIGN_FLAG0 |
-| CAMPAIGN_FLAG1 |
-| CAMPAIGN_FLAG2 |
-| CAMPAIGN_FLAG3 |
-| CAMPAIGN_FLAG4 |
-| CAMPAIGN_FLAG5 |
-| CAMPAIGN_FLAG6 |
-| CAMPAIGN_FLAG7 |
-
-[a] - The number assigned to the flag. This can be between -2,147,483,648 and 2,147,483,647.
-
-Use it to store information from one level and give this consequences in another level of the campaign. Example:
-```
-REM See if the player has defeated the lord of the land of level 1
-IF_CONTROLS(PLAYER_GOOD,KNIGHT >= 1)
-	SET_CAMPAIGN_FLAG(PLAYER_GOOD,CAMPAIGN_FLAG1,1)
-ENDIF
-```
-```
-REM Spawn a knight if the player did not defeat the knight on the last level.
-IF(PLAYER_GOOD,CAMPAIGN_FLAG1 >= 1)
-	ADD_CREATURE_TO_LEVEL(PLAYER_GOOD,KNIGHT,-1,1,10,0)
-ENDIF
-```
-### SET_COMPUTER_EVENT
-```
-SET_COMPUTER_EVENT(​[player],​["event name"],​[value3],​[param1],​[param2]​,[param3],​[param4])
-```
-Where:  
-[player] - The computer player’s name, e.g. PLAYER1.  
-
-["event name"] - Text name of the event which is being altered. See fxdata\keepcompp.cfg  
-
-[value3] - Updates the third number listed at Values. (test_interval)  
-
-[param#] - Updates the four numbers listed at Params. The first 3 have different meanings for different event types, the 4th one is the gameturn the event has last been used.  
-  
-Use it to tweak computer player behavior on a per map basis. Example:
-```
-REM Blue should not add new rooms when at max capacity beyond 36 tiles
-SET_COMPUTER_EVENT(PLAYER1,"EVENT CHECK ROOMS FULL",400,0,0,36,0)
-```
-
-Note that without level_version(1) only Param1 and Param2 can be set.
-
-### SET_CREATURE_FEAR_STRONGER
-  Allows to define how many times stronger the enemy has to be
-  for our creature to escape from combat. The value is in %.
-  Example:
-```
-    REM Make Avatar fear any other creature which is twice as strong as him
-    SET_CREATURE_FEAR_STRONGER(AVATAR,200)
-```
-
-### SET_CREATURE_FEAR_WOUNDED
-  Replacements for SET_CREATURE_FEAR. The value taken by this
-  function is a percentage (0..100) and defines health drop
-  required for the creature to escape from combat. A special
-  value of 101 makes creature avoid any combat other than with
-  one creature of the same kind.
-  Example:
-```
-    REM Make Imp escape combat only when his health drops below half
-    SET_CREATURE_FEAR_WOUNDED(IMP,50)
-```
-
-### SET_CREATURE_FEARSOME_FACTOR
-Modifies this value from the creature config for a creature type. It determines how much more or less intimidating a unit is compared to what you would expect from looking at his Strength and Health values. Creatures with lots of spells tend to have a value above 100. Use this command when you've modified a unit type in the level script and need a fear response to match.
-```
-SET_CREATURE_FEARSOME_FACTOR([creature],[value])
-```
-Where:  
-[creature] - The creature name, e.g. BILE_DEMON.
-
-[value] - The new 'fearsome factor' for the creature type.
-
-### SET_CREATURE_PROPERTY
-```
-SET_CREATURE_PROPERTY([creature][property][enable])
-```
-Where:  
-[creature] - The creature name, e.g. BILE_DEMON.
-
-[property] - The name of the creature property you want to set, e.g. NEVER_CHICKENS. See imp.cfg for options.
-
-[enable] - Set this to 1 to enable the property, or 0 to disable to property.
-
-Example:
-```
-REM Make sure ghosts don't like farts and imps cannot be brought to the graveyard
-SET_CREATURE_PROPERTY(IMP,NO_CORPSE_ROTTING,1)
-SET_CREATURE_PROPERTY(GHOST,IMMUNE_TO_GAS,0)
-```
-
-### SET_CREATURE_TENDENCIES
-  Allows to set tendencies: IMPRISON and FLEE, for a player's
-  creatures. Example:
-```
-SET_CREATURE_TENDENCIES(PLAYER2,FLEE,1)
-```
-  Note that a player must have prison when IMPRISON command
-  is triggered; otherwise, it won't make any change.
-
-### SET_DOOR_CONFIGURATION
-Allows you to make changes to door values set in trapdoor.cfg
-```
-SET_DOOR_CONFIGURATION([doorname],[val1],[val2],[val3],[val4])
-```
-Where:  
-[doorname] - The name of the door as defined in trapdoor.cfg  
-
-[val1] - ManufactureLevel
-
-[val2] - ManufacturePoints
-
-[val3] - SellingValue
-
-[val4] - Health  
-  
-Use it to tweak doors on a per map basis. Example:
-```
-REM On this level, magic doors are cheaper and faster to build
-SET_DOOR_CONFIGURATION(MAGIC,2,25000,1000,800)
-```
-
-### SET_GAME_RULE
-Allows you to make changes to door values set in rules.cfg. You can make them conditional with IF statements.
-```
-SET_GAME_RULE([rulename],[val1])
-```
-Where:  
-[rulename] - The name of the variable you want to change.
-
-[val1] - The value you want to give it.
-
-  * Not all rules are configurable. Only these are:
-
-| *rulename* | *description* |
-|:------- |:---------------- |
-| BodiesForVampire | Number of bodies the graveyard needs to create a vampire |
-| PrisonSkeletonChance | The chance that a dying humanoid in prison creates a skeleton |
-| GhostConvertChance | The chance that a creature dying from torture creates a ghost |
-| TortureDeathChance | The chance a victim broken from torture dies |
-| TortureConvertChance | The chance that a victim that survives being broken, is converted |
-| FoodGenerationSpeed | The speed at which the hatchery produces chickens |
-| StunEvilEnemyChance | The chance to stun a hero when imprisonment is on |
-| StunGoodEnemyChance | The chance to stun a creature when imprisonment is on |
-| BodyRemainsFor | Time before a body disappears and cannot be used for vampires anymore |
-| FightHateKillValue | How much an enemy will hate you for killing a unit. Negative values for love |
-| DungeonHeartHealth | The max health of a heart. Cannot exceed the short game limit of 32767 |
-| DungeonHeartHealHealth | How much health dungeon hearts will heal (or lose) per 8 game turns |
-| PreserveClassicBugs | Re-enable bugs long fixed in KeeperFX. Useful for old maps |
-| ImpWorkExperience | Sets experience gain for doing worker tasks |
-| GemEffectiveness | Sets the percentage speed of mining gems instead of gold |
-| RoomSellGoldBackPercent | The percentage of the room price you get back when you sell it | 
-| PayDayGap | Game turns between pay days, normally this is 10000 turns, so 500 seconds |
-| PayDaySpeed | The normal speed is 100%, set it to 200 to get twice as much time between pay days |
-| PayDayProgress | Sets how far along you are to payday |
-| DoorSellValuePercent | The percentage of gold the player gets for selling doors |
-| TrapSellValuePercent | The percentage of gold the player gets for selling traps |
-| HungerHealthLoss | How much health units lose when hungry |
-| GameTurnsPerHungerHealthLoss | How often units lose health when hungry |
-| FoodHealthGain | How much health is gained from eating |
-| TortureHealthLoss | How much health is lost from torture |
-| GameTurnsPerTortureHealthLoss | How often health is lost from torture |
-
-  * To set PreserveClassicBugs, add up the numbers of the bugs you want to enable
-
-| *number* | *bug* |
-|:------- |:---------------- |
-| 1 | ResurrectForever |
-| 2 | Overflow8bitVal |
-| 4 | ClaimRoomAllThings |
-| 8 | ResurrectRemoved |
-| 16 | NoHandPurgeOnDefeat |
-| 32 | MustObeyKeepsNotDoJobs |
-| 64 | BreakNeutralWalls |
-| 128 | AlwaysTunnelToRed |
-| 256 | FullyHappyWithGold |
-| 512 | FaintedImmuneToBoulder |
-| 1024 | RebirthKeepsSpells |
-| 2048 | StunFriendlyUnits |
-
-### SET_TRAP_CONFIGURATION
-Allows you to make changes to trap values set in trapdoor.cfg. Look in that file for explanations on the numbers.
-```
-SET_TRAP_CONFIGURATION([trapname],[val1],[val2],[val3],[val4],[val5],[val6],[val7])
-```
-Where:  
-[trapname] - The name of the trap as defined in trapdoor.cfg  
-  
-[val1] - Shots: The number of times the trap can trigger before running out.
-  
-[val2] - TimeBetweenShots: Recharge time.
-  
-[val3] - Model: What the trap will look like.
-  
-[val4] - TriggerType: How to set off the trap.
-  
-[val5] - ActivationType: What the activated trap will do when activated.
-  
-[val6] - EffectType: The effect of the above activation.
-  
-[val7] - Hidden: Set to '1' will make the trap invisible until triggered.
-  
-Use it to tweak traps on a per map basis. Example:
-```
-REM On this level, alarm traps are replaced by exploding barrels
-SET_TRAP_CONFIGURATION(ALARM,1,0,931,2,5,2,0)
-REM And gas traps will hurt you from a distance.
-SET_TRAP_CONFIGURATION(POISON_GAS,5,200,845,3,5,5,1)
-```
-
-## Unreleased
-
-The script commands below are possible in the latest code, but have not been included in the latest full release. Wait for the next full version, compile your own version of the game, or download a prototype/alpha build of the next version.
-
-### Creature
-
-Script commands that use the [creature] parameter to target a specific creature type, may now use ANY_CREATURE to select a random creature type.
-
-### Criterion
-
-There's new Criterion, to be used on spells like LEVEL_UP_CREATURE. See the other criteria at KILL_CREATURE.
-
-| *criterion* | *description* |  
-|:------- |:---------------- |  
-| AT_ACTION_POINT[#] | Unit at specified action point |  
-| ON_NEUTRAL_GROUND | Unit on neutral ground, like dirt, water and neutral tiles. |
-
-Example:
-```
-REM Red units that reach action point 3 turn blue
-NEXT_COMMAND_REUSABLE
-CHANGE_CREATURE_OWNER(PLAYER0,ANY_CREATURE,AT_ACTION_POINT[3],PLAYER1)
-```
-
-### Location
-There are new locations. Just like Action Points, Hero Gates and players, you can now spawn units or look at 'LAST_EVENT', which is the location of the last triggered Custom Mystery box or sacrificed unit, or 'COMBAT', which is the location of the last battle.
-
-### Player name
-You can now use alternate player names. RED, BLUE, GREEN, YELLOW and WHITE instead of PLAYER0, PLAYER1, PLAYER2, PLAYER3 and PLAYER_GOOD. PLAYER_NEUTRAL has no alternative name.
-
 ### RANDOMISE_FLAG
 Gives a flag a true random value. Can be used to get truly random level scripts.
 ```
@@ -1205,17 +895,53 @@ IF(PLAYER0,SACRIFICED[IMP] >= 12)
 ENDIF
 ```
 
+### RESEARCH
+  Changes amount of research points needed to discover an item
+  in library. It doesn't affect research order, only amount
+  of points. If the item never was in research list, it's added
+  at end. Example:
+```
+    RESEARCH(PLAYER1,MAGIC,POWER_CHICKEN,10000)
+```
+
+### RESEARCH_ORDER
+  When this command is first called, the research list for
+  specified players is cleared. Using it you may create
+  a research list from beginning. Note that if you won't place
+  an item on the list, it will not be possible to research it.
+  So if you're using this command, you must add all items
+  available on the level to the research list. Example:
+```
+   RESEARCH_ORDER(ALL_PLAYERS,ROOM,SCAVENGER,50000)
+   [...] - more RESEARCH_ORDER commands should follow.
+```
+
 ### REVEAL_MAP_LOCATION
   Reveals square area of subtiles around given location, or the entire open space around it.
 ```
   REVEAL_MAP_LOCATION(​[player],[location],[range])
 ```
-  Location meaning is identical to the one in [DISPLAY_OBJECTIVE](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#display_objective).
+  Location meaning is identical to the one in [DISPLAY_OBJECTIVE](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#display_objective). Set the [range] to -1 will explore the entire open area from the location, as if your heart stood at that location start of level.
+
   For example, to reveal Hero Gate no.1:
 ```
   REVEAL_MAP_LOCATION(PLAYER0,-1,11)
 ```
-Set the [range] to -1 will explore the entire open area from the location, as if your heart stood at that location start of level.
+
+### REVEAL_MAP_RECT
+  Reveals rectangular map area for given player. 
+```
+  REVEAL_MAP_RECT(​[player],[x],​[y],[width],[height])
+```
+  where:
+
+  [player] - The player’s name, e.g. PLAYER1.
+
+  [x,y] - Coordinates of area center point. In subtiles (range is 1..254).
+
+  [width] - The width of the area in subtiles
+
+  [height] - The height of the area in subtiles
 
 ### ROOM_AVAILABLE
 This command tells the game that a specific room is available for the player to place down.
@@ -1238,77 +964,9 @@ ROOM_AVAILABLE(​[player],​[room],​[can be available],​[is available])
   
   [is available] - This value should either be 0 or 1. If it is 1 then the room is available straight away. If it is 0 then the room can not be build until the conditions of 'can be available' are met.
 
-### SET_CAMPAIGN_FLAG
-Script command remains active but is to be considered deprecated. Function has been completely absorbed by SET_FLAG command which now accepts all Flag types, including campaign flags.
-
-### SET_FLAG
-Sets up a flag that is assigned a number.
-```
-SET_FLAG(​[player],​[flag],​[a])
-```
-Where: 
-
-[player] - The player’s name, e.g. PLAYER1.
-
-[flag] - The flag’s name. 
-
-​[a] - The number assigned to the flag. Accepts very big or very negative numbers now, in the 'long' range, so a a bit over 2 million.
-
-There's multiple Flag types: 
-| Type | *Flag names* | *Use* |
-|:------- |:------- |:------- |
-| FLAG | FLAG0 to FLAG7  | The classic flag. Will also be updated by custom sacrifice recipes. Accepts negative and very big numbers now. |
-| CAMPAIGN_FLAG | CAMPAIGN_FLAG0 to CAMPAIGN_FLAG7 | Value is not forgotten at the end of a level. |
-| BOX_ACTIVATED | BOX0_ACTIVATED to BOX255_ACTIVATED | Value is updated when you claim a custom special box with the respective number. |
-| SACRIFICED | SACRIFICED[creature] | Shows how many units of the type are currently in the temple pool. Example SACRIFICED[FLY]. |
-| REWARDED | REWARDED[creature] | Shows how many units of the type the player has received from the temple. |
-
-Example:
-```
-IF(PLAYER0,MONEY == 0)
-  REM All units get angry now.
-  SET_FLAG(PLAYER0,SACRIFICED[VAMPIRE],2)
-ENDIF
-
-REM When player found both boxes with number 3, set the campaign flag give a unit on the next level
-IF(PLAYER0,BOX3_ACTIVATED >= 2)
-  SET_FLAG(PLAYER0,CAMPAIGN_FLAG1,1)
-ENDIF
-```
-
-### SET_HEART_HEALTH
-Set the Dungeon Heart health to a specific value for a player. Must be below the max health of the player.
-```
-SET_HEART_HEALTH([player],[health])
-```
-
-### SET_SACRIFICE_RECIPE
-Creates or modifies a Temple recipe.
-```
-SET_SACRIFICE_RECIPE([command],[reward],[creature1],[creature2].....[creature5])
-```
-Where:
-
-[command] - The possible commands as listed in the _sacrifices_ section in rules.cfg. Additionally, CUSTOMREWARD and CUSTOMPUNISH may be used. These play the respective sounds, and may increase the flag as configured for the _reward_ parameter.
-
-[reward] - The Creature, Spell or Unique function that is triggered when the Sacrifice completes, as seen in rules.cfg. Use FLAG0-FLAG7 to indicate which flag is raised when a player completes the sacrifice. 
-
-[creature1] to [creature5] are creature names, like HORNY. Only the first one is mandatory. 
-
-Example:
-```
-SET_SACRIFICE_RECIPE(CUSTOMREWARD, FLAG3, WIZARD, MONK)
-IF(PLAYER0,FLAG3 >= 1)
-  QUICK_INFORMATION(2, "If you give the dark gods wizards and monks, we'll give you gold", ALL_PLAYERS)
-  NEXT_COMMAND_REUSABLE
-  ADD_GOLD_TO_PLAYER(PLAYER0,666)
-  NEXT_COMMAND_REUSABLE
-  SET_FLAG(PLAYER0,FLAG3,0)
-ENDIF
-
-REM Sacrifice 5 heroes for the avatar to attack from the temple
-SET_SACRIFICE_RECIPE(MkGoodHero,AVATAR,KNIGHT,SAMURAI,WIZARD,GIANT,MONK)
-```
+### RUN_AFTER_VICTORY
+  Lets the game know the script should continue to run after the game is won. Normally everything stops as soon as the a player wins the map, but include `RUN_AFTER_VICTORY(1)` in the script to have the game continue normally until the player presses the space bar.
+Useful if you want to give a player the chance to complete an optional objective you want to bring over to a next campaign level with a CAMPAIGN_FLAG or EXPORT_VARIABLE.
 
 ### SET_BOX_TOOLTIP
 Creates a custom tooltip for Custom special boxes.
@@ -1340,6 +998,27 @@ Where:
 
 [a] - The number of the message, assigned to it in .po or .pot translation file.
 
+
+### SET_COMPUTER_EVENT
+```
+SET_COMPUTER_EVENT(​[player],​["event name"],​[value3],​[param1],​[param2]​,[param3],​[param4])
+```
+Where:  
+[player] - The computer player’s name, e.g. PLAYER1.  
+
+["event name"] - Text name of the event which is being altered. See fxdata\keepcompp.cfg  
+
+[value3] - Updates the third number listed at Values. (test_interval)  
+
+[param#] - Updates the four numbers listed at Params. The first 3 have different meanings for different event types, the 4th one is the gameturn the event has last been used.  
+  
+Use it to tweak computer player behavior on a per map basis. Example:
+```
+REM Blue should not add new rooms when at max capacity beyond 36 tiles
+SET_COMPUTER_EVENT(PLAYER1,"EVENT CHECK ROOMS FULL",400,0,0,36,0)
+```
+
+Note that without level_version(1) only Param1 and Param2 can be set.
 
 ### SET_CREATURE_CONFIGURATION
 Allows you to make changes to attribute values set in the unit configuration files. E.g. Imp.cfg.
@@ -1376,6 +1055,63 @@ Where:
 
 [level gained] - The level where the unit acquires the ability.
 
+### SET_CREATURE_FEAR_STRONGER
+  Allows to define how many times stronger the enemy has to be
+  for our creature to escape from combat. The value is in %.
+  Example:
+```
+    REM Make Avatar fear any other creature which is twice as strong as him
+    SET_CREATURE_FEAR_STRONGER(AVATAR,200)
+```
+
+### SET_CREATURE_FEAR_WOUNDED
+  Replacements for SET_CREATURE_FEAR. The value taken by this
+  function is a percentage (0..100) and defines health drop
+  required for the creature to escape from combat. A special
+  value of 101 makes creature avoid any combat other than with
+  one creature of the same kind.
+  Example:
+```
+    REM Make Imp escape combat only when his health drops below half
+    SET_CREATURE_FEAR_WOUNDED(IMP,50)
+```
+
+### SET_CREATURE_FEARSOME_FACTOR
+Modifies this value from the creature config for a creature type. It determines how much more or less intimidating a unit is compared to what you would expect from looking at his Strength and Health values. Creatures with lots of spells tend to have a value above 100. Use this command when you've modified a unit type in the level script and need a fear response to match.
+```
+SET_CREATURE_FEARSOME_FACTOR([creature],[value])
+```
+Where:  
+[creature] - The creature name, e.g. BILE_DEMON.
+
+[value] - The new 'fearsome factor' for the creature type.
+
+### SET_CREATURE_PROPERTY
+```
+SET_CREATURE_PROPERTY([creature][property][enable])
+```
+Where:  
+[creature] - The creature name, e.g. BILE_DEMON.
+
+[property] - The name of the creature property you want to set, e.g. NEVER_CHICKENS. See imp.cfg for options.
+
+[enable] - Set this to 1 to enable the property, or 0 to disable to property.
+
+Example:
+```
+REM Make sure ghosts don't like farts and imps cannot be brought to the graveyard
+SET_CREATURE_PROPERTY(IMP,NO_CORPSE_ROTTING,1)
+SET_CREATURE_PROPERTY(GHOST,IMMUNE_TO_GAS,0)
+```
+
+### SET_CREATURE_TENDENCIES
+  Allows to set tendencies: IMPRISON and FLEE, for a player's
+  creatures. Example:
+```
+SET_CREATURE_TENDENCIES(PLAYER2,FLEE,1)
+```
+  Note that a player must have prison when IMPRISON command
+  is triggered; otherwise, it won't make any change.
 
 ### SET_DOOR
 Allows you to lock or unlock a door on a particular slab
@@ -1411,6 +1147,106 @@ IF(PLAYER0,DOORS_DESTROYED > 5)
 ENDIF
 ```
 
+### SET_FLAG
+Sets up a flag that is assigned a number.
+```
+SET_FLAG(​[player],​[flag],​[a])
+```
+Where: 
+
+[player] - The player’s name, e.g. PLAYER1.
+
+[flag] - The flag’s name. 
+
+​[a] - The number assigned to the flag. This can be between -2,147,483,648 and 2,147,483,647.
+
+There's multiple Flag types: 
+| Type | *Flag names* | *Use* |
+|:------- |:------- |:------- |
+| FLAG | FLAG0 to FLAG7  | The classic flag. Will also be updated by custom sacrifice recipes. Accepts negative and very big numbers now. |
+| CAMPAIGN_FLAG | CAMPAIGN_FLAG0 to CAMPAIGN_FLAG7 | Value is not forgotten at the end of a level. |
+| BOX_ACTIVATED | BOX0_ACTIVATED to BOX255_ACTIVATED | Value is updated when you claim a custom special box with the respective number. |
+| SACRIFICED | SACRIFICED[creature] | Shows how many units of the type are currently in the temple pool. Example SACRIFICED[FLY]. |
+| REWARDED | REWARDED[creature] | Shows how many units of the type the player has received from the temple. |
+
+Example:
+```
+IF(PLAYER0,MONEY == 0)
+  REM All units get angry now.
+  SET_FLAG(PLAYER0,SACRIFICED[VAMPIRE],2)
+ENDIF
+
+REM When player found both boxes with number 3, set the campaign flag give a unit on the next level
+IF(PLAYER0,BOX3_ACTIVATED >= 2)
+  SET_FLAG(PLAYER0,CAMPAIGN_FLAG1,1)
+ENDIF
+```
+
+### SET_GAME_RULE
+Allows you to make changes to door values set in rules.cfg. You can make them conditional with IF statements.
+```
+SET_GAME_RULE([rulename],[val1])
+```
+Where:  
+[rulename] - The name of the variable you want to change.
+
+[val1] - The value you want to give it.
+
+  * Not all rules are configurable. Only these are:
+
+| *rulename* | *description* |
+|:------- |:---------------- |
+| BodiesForVampire | Number of bodies the graveyard needs to create a vampire |
+| PrisonSkeletonChance | The chance that a dying humanoid in prison creates a skeleton |
+| GhostConvertChance | The chance that a creature dying from torture creates a ghost |
+| TortureDeathChance | The chance a victim broken from torture dies |
+| TortureConvertChance | The chance that a victim that survives being broken, is converted |
+| FoodGenerationSpeed | The speed at which the hatchery produces chickens |
+| StunEvilEnemyChance | The chance to stun a hero when imprisonment is on |
+| StunGoodEnemyChance | The chance to stun a creature when imprisonment is on |
+| BodyRemainsFor | Time before a body disappears and cannot be used for vampires anymore |
+| FightHateKillValue | How much an enemy will hate you for killing a unit. Negative values for love |
+| DungeonHeartHealth | The max health of a heart. Cannot exceed the short game limit of 32767 |
+| DungeonHeartHealHealth | How much health dungeon hearts will heal (or lose) per 8 game turns |
+| PreserveClassicBugs | Re-enable bugs long fixed in KeeperFX. Useful for old maps |
+| ImpWorkExperience | Sets experience gain for doing worker tasks |
+| GemEffectiveness | Sets the percentage speed of mining gems instead of gold |
+| RoomSellGoldBackPercent | The percentage of the room price you get back when you sell it | 
+| PayDayGap | Game turns between pay days, normally this is 10000 turns, so 500 seconds |
+| PayDaySpeed | The normal speed is 100%, set it to 200 to get twice as much time between pay days |
+| PayDayProgress | Sets how far along you are to payday |
+| DoorSellValuePercent | The percentage of gold the player gets for selling doors |
+| TrapSellValuePercent | The percentage of gold the player gets for selling traps |
+| HungerHealthLoss | How much health units lose when hungry |
+| GameTurnsPerHungerHealthLoss | How often units lose health when hungry |
+| FoodHealthGain | How much health is gained from eating |
+| TortureHealthLoss | How much health is lost from torture |
+| GameTurnsPerTortureHealthLoss | How often health is lost from torture |
+
+  * To set PreserveClassicBugs, add up the numbers of the bugs you want to enable
+
+| *number* | *bug* |
+|:------- |:---------------- |
+| 1 | ResurrectForever |
+| 2 | Overflow8bitVal |
+| 4 | ClaimRoomAllThings |
+| 8 | ResurrectRemoved |
+| 16 | NoHandPurgeOnDefeat |
+| 32 | MustObeyKeepsNotDoJobs |
+| 64 | BreakNeutralWalls |
+| 128 | AlwaysTunnelToRed |
+| 256 | FullyHappyWithGold |
+| 512 | FaintedImmuneToBoulder |
+| 1024 | RebirthKeepsSpells |
+| 2048 | StunFriendlyUnits |
+
+
+### SET_HEART_HEALTH
+Set the Dungeon Heart health to a specific value for a player. Must be below the max health of the player.
+```
+SET_HEART_HEALTH([player],[health])
+```
+
 ### SET_OBJECT_CONFIGURATION
 Allows you to make changes to object values set in objects.cfg.
 ```
@@ -1441,6 +1277,35 @@ If you have custom sprites, you can use this command to set a [custom sprite](ht
 Example:
 ```
 SET_OBJECT_CONFIGURATION(STATUE5,AnimationID,BANNER:NORTHWEST)
+```
+
+
+### SET_SACRIFICE_RECIPE
+Creates or modifies a Temple recipe.
+```
+SET_SACRIFICE_RECIPE([command],[reward],[creature1],[creature2].....[creature5])
+```
+Where:
+
+[command] - The possible commands as listed in the _sacrifices_ section in rules.cfg. Additionally, CUSTOMREWARD and CUSTOMPUNISH may be used. These play the respective sounds, and may increase the flag as configured for the _reward_ parameter.
+
+[reward] - The Creature, Spell or Unique function that is triggered when the Sacrifice completes, as seen in rules.cfg. Use FLAG0-FLAG7 to indicate which flag is raised when a player completes the sacrifice. 
+
+[creature1] to [creature5] are creature names, like HORNY. Only the first one is mandatory. 
+
+Example:
+```
+SET_SACRIFICE_RECIPE(CUSTOMREWARD, FLAG3, WIZARD, MONK)
+IF(PLAYER0,FLAG3 >= 1)
+  QUICK_INFORMATION(2, "If you give the dark gods wizards and monks, we'll give you gold", ALL_PLAYERS)
+  NEXT_COMMAND_REUSABLE
+  ADD_GOLD_TO_PLAYER(PLAYER0,666)
+  NEXT_COMMAND_REUSABLE
+  SET_FLAG(PLAYER0,FLAG3,0)
+ENDIF
+
+REM Sacrifice 5 heroes for the avatar to attack from the temple
+SET_SACRIFICE_RECIPE(MkGoodHero,AVATAR,KNIGHT,SAMURAI,WIZARD,GIANT,MONK)
 ```
 
 ### SET_TRAP_CONFIGURATION
@@ -1641,6 +1506,37 @@ IF(PLAYER1,FLAG1 == 1)
   USE_SPELL_ON_CREATURE(PLAYER1,DRAGON,ANYWHERE,SPELL_FREEZE,0)
 ENDIF
 ```
+
+## Unreleased
+
+The script commands below are possible in the latest code, but have not been included in the latest full release. Wait for the next full version, compile your own version of the game, or download a prototype/alpha build of the next version.
+
+### Creature
+
+Script commands that use the [creature] parameter to target a specific creature type, may now use ANY_CREATURE to select a random creature type.
+
+### Criterion
+
+There's new Criterion, to be used on spells like LEVEL_UP_CREATURE. See the other criteria at KILL_CREATURE.
+
+| *criterion* | *description* |  
+|:------- |:---------------- |  
+| AT_ACTION_POINT[#] | Unit at specified action point |  
+| ON_NEUTRAL_GROUND | Unit on neutral ground, like dirt, water and neutral tiles. |
+
+Example:
+```
+REM Red units that reach action point 3 turn blue
+NEXT_COMMAND_REUSABLE
+CHANGE_CREATURE_OWNER(PLAYER0,ANY_CREATURE,AT_ACTION_POINT[3],PLAYER1)
+```
+
+### Location
+There are new locations. Just like Action Points, Hero Gates and players, you can now spawn units or look at 'LAST_EVENT', which is the location of the last triggered Custom Mystery box or sacrificed unit, or 'COMBAT', which is the location of the last battle.
+
+### Player name
+You can now use alternate player names. RED, BLUE, GREEN, YELLOW and WHITE instead of PLAYER0, PLAYER1, PLAYER2, PLAYER3 and PLAYER_GOOD. PLAYER_NEUTRAL has no alternative name.
+
 
 ### Variables
 
