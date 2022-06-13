@@ -6,7 +6,8 @@ This page can be treated as an addendum to the [Dungeon Keeper Script Commands R
 
 ## KeeperFX Script Parameters and Variables
 
-### Players
+<details>
+  <summary>Players</summary>
 
 There are six players in the game. Each has a number and colour.
 
@@ -29,6 +30,7 @@ unclaimed Portals and bonus creatures hidden on the level.
 The player numbers start at 0 and not 1. The [target player] variables found in the script take the number. Other commands accept the 'player command' or 'colour'.
 
 The main (red) player is player 0 and the one you will almost always use for single player games. KeeperFX allows campaigns played from a different perspective, and multiplayer games will have the client players have non-red colours too.
+</details>
 
 ### Creatures
 
