@@ -4,6 +4,127 @@ KeeperFX has new and updated 'level script commands'. To use the new commands in
 
 This page can be treated as an addendum to the [Dungeon Keeper Script Commands Reference](https://lubiki.keeperklan.com/dk1_docs/dk_scripting_ref.htm).
 
+## KeeperFX Script Parameters and Variables
+
+### Players
+
+There are six players in the game. Each has a number and colour.
+
+Player | Player Command | Colour | Number
+-- | -- | -- | --
+Player 1 (single player) | PLAYER0 | RED | 0
+Player 2 (enemy) | PLAYER1 | BLUE | 1
+Player 3 (enemy) | PLAYER2 | GREEN | 2
+Player 4 (enemy) | PLAYER3 | YELLOW | 3
+Hero Dungeon | PLAYER_GOOD | WHITE | 4
+  |   |  | 
+Neutral |   | no colour/​multicoloured | | 
+  |   |  | | 
+All Players | ALL_PLAYERS |  
+
+Neutral is used for creatures and rooms
+that have not been claimed by any players, e.g.
+unclaimed Portals and bonus creatures hidden on the level.
+
+The player numbers start at 0 and not 1. The [target player] variables found in the script take the number. Other commands accept the 'player command' or 'colour'.
+
+The main (red) player is player 0 and the one you will almost always use for single player games. KeeperFX allows campaigns played from a different perspective, and multiplayer games will have the client players have non-red colours too.
+
+### Creatures
+
+All the creatures in the Dungeon Keeper have special names which you have to use when referring to them in the script.
+The following list shows you their proper name and the script name you should use.
+
+<table>
+<tr><th>Creatures </th><th>Heroes</th></tr>
+<tr><td>
+
+Name | Command
+-- | --
+Imp | IMP
+Horned Reaper | HORNY
+Skeleton | SKELETON
+Troll | TROLL
+Dragon | DRAGON
+Demonspawn | DEMONSPAWN
+Fly | FLY
+Dark Mistress | DARK_MISTRESS
+Warlock | SORCEROR
+Bile Demon | BILE_DEMON
+Beetle | BUG
+Vampire | VAMPIRE
+Spider | SPIDER
+Hellhound | HELL_HOUND
+Ghost | GHOST
+Tentacle | TENTACLE
+Orc | ORC
+
+</td><td>
+
+Name| Command
+-- | --
+Wizard | WIZARD
+Barbarian | BARBARIAN
+Archer | ARCHER
+Monk | MONK
+Dwarf | DWARFA
+Knight | KNIGHT
+Avatar | AVATAR
+Tunneller Dwarf | TUNNELLER
+Witch | WITCH
+Giant | GIANT
+Fairy | FAIRY
+Thief | THIEF
+Samurai | SAMURAI
+ -- | -- 
+ -- | -- 
+-- | --  
+ -- | -- 
+</td></tr> </table>
+
+The ANY_CREATURE command may be used on [creature] parameters to target a random creature type.
+
+### Criterion
+
+There's criteria, to be used on spells like LEVEL_UP_CREATURE, that select a specific creature.
+
+| *criterion* | *description* |  
+|:------- |:---------------- | 
+| ANYWHERE | Creature anywhere on the level | 
+| AT_ACTION_POINT[#] | Unit at specified action point |  
+| MOST_EXPERIENCED | Highest level creature |  
+| MOST_EXP_WANDERING | Highest level idle creature |  
+| MOST_EXP_WORKING | Highest level working creature |  
+| MOST_EXP_FIGHTING | Highest level creature in combat |  
+| LEAST_EXPERIENCED | Lowest level creature|  
+| LEAST_EXP_WANDERING | Lowest level idle creature |  
+| LEAST_EXP_WORKING | Lowest level working creature |  
+| LEAST_EXP_FIGHTING |Lowest level creature in combat |  
+| NEAR_OWN_HEART | Creature close to friendly dungeon heart |  
+| NEAR_ENEMY_HEART | Creature close to enemy dungeon heart |  
+| ON_ENEMY_GROUND | Creature on enemy tile |  
+| ON_FRIENDLY_GROUND | Creature on friendly tile |  
+| ON_NEUTRAL_GROUND | Unit on neutral ground, like dirt, water and neutral tiles. |
+
+Example:
+```
+REM Red units that reach action point 3 turn blue
+NEXT_COMMAND_REUSABLE
+CHANGE_CREATURE_OWNER(PLAYER0,ANY_CREATURE,AT_ACTION_POINT[3],PLAYER1)
+```
+
+### Location
+
+Script commands with the [​location] variable, called [where] in the old documentation, accepts the following commands:
+
+Command | Description
+-- | --
+Positive number | Action Point of that number
+Negative number | Hero Gate with that number
+Player name | Dungeon Heart of the player
+LAST_EVENT | Last triggered Custom Mystery box or sacrificed unit
+COMBAT | The location of the last battle
+
 ## KeeperFX Command list
 
 ### ADD_BONUS_TIME
@@ -41,7 +162,7 @@ Where:
 
 [object] - The object name from fxdata\objects.cfg
 
-[location] - The location you want the object to spawn. Works like [other commands](https://lubiki.keeperklan.com/dk1_docs/dk_scripting_ref.htm#scrpt_group_crtradd) and accepts action points, hero gates and players.
+[location] - The [location](Location) you want the object to spawn. Works like [other commands](https://lubiki.keeperklan.com/dk1_docs/dk_scripting_ref.htm#scrpt_group_crtradd) and accepts action points, hero gates and players.
 
 [property] - If the objects has properties, set it. For Gold, it's the amount. If you use SPECBOX_CUSTOM to place the mystery box, it's the box number in the BOX#_ACTIVATED variable.
 
@@ -176,7 +297,7 @@ ENDIF
 
   [creature] - Creature model to be searched.
 
-  [criterion] - Creature selection criterion. Same criteria as for KILL_CREATURE command.
+  [criterion] - Creature selection [criterion](Criterion).
 
   [player_to] - The player who will receive the creature.
 
@@ -578,6 +699,10 @@ Hides the variable that has been made visible with DISPLAY_VARIABLE
 | TOTAL_TRAPS_MANUFACTURED| The amount of traps the player created in the workshop |
 | TOTAL_TRAPS_USED| The amount of traps the player placed on the map |
 | TOTAL_MANUFACTURED| The amount of traps and doors the player created in the workshop |
+| DOORS_SOLD | How many doors the player sold |
+| TRAPS_SOLD | How many traps the player sold |
+| MANUFACTURE_GOLD | How much gold the player gained through selling traps and doors |
+| MANUFACTURED_SOLD | How many traps and doors the player sold |
 | TOTAL_AREA | The amount of tiles that player owns |
 | TOTAL_CREATURES_LEFT | The amount of creatures that have left that player's dungeon because they were annoyed |
 | TOTAL_SALARY | The amount of salary the player has payed up to this point |
@@ -597,6 +722,8 @@ Hides the variable that has been made visible with DISPLAY_VARIABLE
 | CREATURES_SACRIFICED| Number of creatures sacrificed in the temple |
 | CREATURES_FROM_SACRIFICE| Number of creatures gained by the player through the temple |
 | CREATURES_CONVERTED| Number of creatures gained by the player through converting in the torture room |
+| EVIL_CREATURES_CONVERTED | Number of creatures gained by the player through converting in the torture room, excluding heroes and imps |
+| GOOD_CREATURES_CONVERTED | Number of heroes gained by the player through converting in the torture room |
 | ALL_DUNGEONS_DESTROYED | Whether all the players Dungeon Hearts has been destroyed (0 if still active, 1 if destroyed) (player independent) |
 | KEEPERS_DESTROYED| The amount of dungeon hearts destroyed by this player |
 | DOORS_DESTROYED | The number of doors belonging to the player which were sold or destroyed |
@@ -606,6 +733,12 @@ Hides the variable that has been made visible with DISPLAY_VARIABLE
 | GHOSTS_RAISED| Number of Ghosts created in torture room |
 | SKELETONS_RAISED| Number of Skeletons created in prison |
 | VAMPIRES_RAISED| Number of Vampires created in graveyard |
+| BONUS_TIME | The current value of the BONUS_LEVEL_TIME timer |
+| BOX#_ACTIVATED | How many times a custom special box with number # has been activated |
+| CREATURES_TRANSFERRED | How many creatures have been send to the next realm |
+| REWARDED[creature] | How many times a specific creature type has been given as a reward from the temple |
+| SACRIFICED[creature] | How many time a creature of a specific type is currently inside the sacrificial pool. Rewards reset it to 0 |
+| TOTAL_SCORE | The level score, based on quality of the dungeon and number of creatures |
 
   * Checking creature returns how many creatures of that kind a player owns. It doesn't matter if the player can controls them, or they're in custody.
   * Checking room returns how many slabs of that room the player owns.
@@ -716,24 +849,8 @@ MAX_CREATURES(PLAYER0,IMPORT(PLAYER1,CAMPAIGN_FLAG1))
 
   [creature] - Creature model to be searched.
 
-  [criterion] - Creature selection criterion.  
+  [criterion] - Creature selection [criterion](criterion).
   
-| *criterion* | *description* |  
-|:------- |:---------------- |  
-| MOST_EXPERIENCED | Highest level creature |  
-| MOST_EXP_WANDERING | Highest level idle creature |  
-| MOST_EXP_WORKING | Highest level working creature |  
-| MOST_EXP_FIGHTING | Highest level creature in combat |  
-| LEAST_EXPERIENCED | Lowest level creature|  
-| LEAST_EXP_WANDERING | Lowest level idle creature |  
-| LEAST_EXP_WORKING | Lowest level working creature |  
-| LEAST_EXP_FIGHTING |Lowest level creature in combat |  
-| NEAR_OWN_HEART | Creature close to friendly dungeon heart |  
-| NEAR_ENEMY_HEART | Creature close to enemy dungeon heart |  
-| ON_ENEMY_GROUND | Creature on enemy tile |  
-| ON_FRIENDLY_GROUND | Creature on friendly tile |  
-| ANYWHERE | Creature anywhere on the level |  
-
   [count] - Amount of creatures affected.
   
 ### LEVEL_UP_CREATURE
@@ -1506,53 +1623,3 @@ IF(PLAYER1,FLAG1 == 1)
   USE_SPELL_ON_CREATURE(PLAYER1,DRAGON,ANYWHERE,SPELL_FREEZE,0)
 ENDIF
 ```
-
-## Unreleased
-
-The script commands below are possible in the latest code, but have not been included in the latest full release. Wait for the next full version, compile your own version of the game, or download a prototype/alpha build of the next version.
-
-### Creature
-
-Script commands that use the [creature] parameter to target a specific creature type, may now use ANY_CREATURE to select a random creature type.
-
-### Criterion
-
-There's new Criterion, to be used on spells like LEVEL_UP_CREATURE. See the other criteria at KILL_CREATURE.
-
-| *criterion* | *description* |  
-|:------- |:---------------- |  
-| AT_ACTION_POINT[#] | Unit at specified action point |  
-| ON_NEUTRAL_GROUND | Unit on neutral ground, like dirt, water and neutral tiles. |
-
-Example:
-```
-REM Red units that reach action point 3 turn blue
-NEXT_COMMAND_REUSABLE
-CHANGE_CREATURE_OWNER(PLAYER0,ANY_CREATURE,AT_ACTION_POINT[3],PLAYER1)
-```
-
-### Location
-There are new locations. Just like Action Points, Hero Gates and players, you can now spawn units or look at 'LAST_EVENT', which is the location of the last triggered Custom Mystery box or sacrificed unit, or 'COMBAT', which is the location of the last battle.
-
-### Player name
-You can now use alternate player names. RED, BLUE, GREEN, YELLOW and WHITE instead of PLAYER0, PLAYER1, PLAYER2, PLAYER3 and PLAYER_GOOD. PLAYER_NEUTRAL has no alternative name.
-
-
-### Variables
-
-There are new variables, which can be checked with an [IF statement](#if).
-
-| *name* | *description* |
-|:------- |:---------------- |
-| BONUS_TIME | The current value of the BONUS_LEVEL_TIME timer |
-| BOX#_ACTIVATED | How many times a custom special box with number # has been activated |
-| CREATURES_TRANSFERRED | How many creatures have been send to the next realm |
-| DOORS_SOLD | How many doors the player sold |
-| EVIL_CREATURES_CONVERTED | Number of creatures gained by the player through converting in the torture room, excluding heroes and imps |
-| GOOD_CREATURES_CONVERTED | Number of heroes gained by the player through converting in the torture room |
-| MANUFACTURE_GOLD | How much gold the player gained through selling traps and doors |
-| MANUFACTURED_SOLD | How many traps and doors the player sold |
-| REWARDED[creature] | How many times a specific creature type has been given as a reward from the temple |
-| SACRIFICED[creature] | How many time a creature of a specific type is currently inside the sacrificial pool. Rewards reset it to 0 |
-| TOTAL_SCORE | The level score, based on quality of the dungeon and number of creatures |
-| TRAPS_SOLD | How many traps the player sold |
