@@ -281,6 +281,66 @@ Where:
 
 [destination] - The location to dig to, e.g. PLAYER0.
 
+
+### CONCEAL_MAP_RECT
+Conceals part of the map with fog of war, opposite to [REVEAL_MAP_RECT](#reveal_map_rect)
+```
+CONCEAL_MAP_RECT([Player], [x], [y], [Width], [Height], [hide revealed*])
+```
+where:
+[player] - The player’s name, e.g. PLAYER1.
+
+[x,y] - Coordinates of area center point. In subtiles (range is 1..254).
+
+[width] - The width of the area in subtiles
+
+[height] - The height of the area in subtiles
+
+[hide revealed] is optional, but set to 1 or ALL also hides rocks, gems and gold
+
+### CREATE_EFFECT
+Create an Effect at a location.
+```
+CREATE_EFFECT([effect],[location],*[value])
+```
+  [effect] - The effect to spawn. Can be any effect or effect element that is in game, like the hearts that appear when healing, or the red smoke when claiming a room.  
+Positive numbers are [Effects](https://github.com/dkfans/keeperfx/blob/master/src/thing_effects.h#L56), Negative numbers are [Effect Elements](https://github.com/dkfans/keeperfx/blob/master/src/thing_effects.h#L129). Also accepts the names as provided in effects.cfg
+
+  [location] - Location where the view should be centered if the player clicks on the "zoom to" icon on the Message Panel. It can have the same values as in DISPLAY_INFORMATION command.
+
+  [value]* - When using `-41` as the 'effect' parameter, this optional value is the gold amount displayed.
+
+### CREATE_EFFECT_AT_POS
+Create an Effect at a subtile.
+```
+CREATE_EFFECT_AT_POS([effect],[x],[y],[value]*)
+```
+  [effect] - The effect to spawn. Can be any effect or effect element that is in game, like the hearts that appear when healing, or the red smoke when claiming a room.  
+
+ [x,y] - Coordinates of area center point. In subtiles (range is 1..254).
+
+ [value]* - When using `-41` as the 'effect' parameter, this optional value is the gold amount displayed.
+
+### CREATE_EFFECTS_LINE
+Spawns an effect multiple times, forming a line.
+```
+CREATE_EFFECTS_LINE([origin],[destination],[curvature], [distance], [speed], [effect])
+```
+Where:
+
+[origin] - The origin location, where the first effect spawns. E.g. PLAYER1 or 1 to go from an action point.
+
+[destination] - The location where the line is drawn towards.
+
+[curvature] - 0 to go in a straight line, with bigger values to get a bigger curve. At 64 if you go from the the central top slab to the central bottom slab of a square room, it will go clockwise through the outer right slab. Use negative values to go counter-clockwise.
+
+[distance] - How far apart the effects forming the line are. Where 24 spawns effects a single slab apart
+
+[speed] - The delay between effects. With 80 being a second apart, and 0 is them all spawning at the same time.
+Max value is 127.
+
+[effect] - The effect to spawn. Can be any effect or effect element that is in game, like the hearts that appear when healing, or the red smoke when claiming a room.
+
 ### CREATURE_AVAILABLE
   Tells the game whether a creature of specific kind can
   come through that player's Portal. Parameters of this
@@ -299,6 +359,24 @@ Where:
       have rooms required by that creature). Originally
       there was no possibility to skip attraction conditions.
 
+### CREATURE_ENTRANCE_LEVEL
+Sets the level at which units come from the portal.
+```
+CREATURE_ENTRANCE_LEVEL ([player],[level])
+```
+
+### DELETE_FROM_PARTY
+Removes a unit from a defined party. Use it before the party is added to the level. When two equal units are in the party, the one that was first added will be deleted.
+```
+DELETE_FROM_PARTY([party_name], [creature], [level])
+```
+where:
+
+  [party_name] - The name as defined with the CREATE_PARTY command
+
+  [creature] - Creature model to be searched.
+
+  [level] - The experience level of the unit that is to be removed.
 
 ### DISPLAY_COUNTDOWN
 Displays on screen how long a specific script timer reaches the target turn.
@@ -331,6 +409,17 @@ Displays one of the text messages from language-specific strings banks in an Inf
   * positive integer - zoom to Action Point of given number
   * negative integer - zoom to Hero Gate of given number
   * ALL_PLAYERS - zoom button will be inactive
+
+### DISPLAY_MESSAGE
+Displays one of the text messages from language-specific strings banks as a chat message, with a specific unit or player shown as the sender. It disappears automatically after some time.
+```
+  DISPLAY_MESSAGE([a], [icon])
+```
+  where:
+
+  [a] - The number of the message, assigned to it in .po or .pot translation file.
+
+  [icon] - The name of the Creature or Player that is shown as the sender of the message. Accepts 'None' for no icon.
 
 ### DISPLAY_OBJECTIVE
 Displays one of the text messages from language-specific strings banks in an Objective Box. Each Objective Box replaces previous one, and cannot be removed from the messages list. It removes itself only after level is won or lost.
@@ -964,71 +1053,6 @@ SET_TRAP_CONFIGURATION(POISON_GAS,5,200,845,3,5,5,1)
 
 The script commands below are possible in the latest code, but have not been included in the latest full release. Wait for the next full version, compile your own version of the game, or download a prototype/alpha build of the next version.
 
-### CONCEAL_MAP_RECT
-Conceals part of the map with fog of war, opposite to [REVEAL_MAP_RECT](#reveal_map_rect)
-```
-CONCEAL_MAP_RECT([Player], [x], [y], [Width], [Height], [hide revealed*])
-```
-where:
-[player] - The player’s name, e.g. PLAYER1.
-
-[x,y] - Coordinates of area center point. In subtiles (range is 1..254).
-
-[width] - The width of the area in subtiles
-
-[height] - The height of the area in subtiles
-
-[hide revealed] is optional, but set to 1 or ALL also hides rocks, gems and gold
-
-### CREATE_EFFECT
-Create an Effect at a location.
-```
-CREATE_EFFECT([effect],[location],*[value])
-```
-  [effect] - The effect to spawn. Can be any effect or effect element that is in game, like the hearts that appear when healing, or the red smoke when claiming a room.  
-Positive numbers are [Effects](https://github.com/dkfans/keeperfx/blob/master/src/thing_effects.h#L56), Negative numbers are [Effect Elements](https://github.com/dkfans/keeperfx/blob/master/src/thing_effects.h#L129). Also accepts the names as provided in effects.cfg
-
-  [location] - Location where the view should be centered if the player clicks on the "zoom to" icon on the Message Panel. It can have the same values as in DISPLAY_INFORMATION command.
-
-  [value]* - When using `-41` as the 'effect' parameter, this optional value is the gold amount displayed.
-
-### CREATE_EFFECT_AT_POS
-Create an Effect at a subtile.
-```
-CREATE_EFFECT_AT_POS([effect],[x],[y],[value]*)
-```
-  [effect] - The effect to spawn. Can be any effect or effect element that is in game, like the hearts that appear when healing, or the red smoke when claiming a room.  
-
- [x,y] - Coordinates of area center point. In subtiles (range is 1..254).
-
- [value]* - When using `-41` as the 'effect' parameter, this optional value is the gold amount displayed.
-
-### CREATE_EFFECTS_LINE
-Spawns an effect multiple times, forming a line.
-```
-CREATE_EFFECTS_LINE([origin],[destination],[curvature], [distance], [speed], [effect])
-```
-Where:
-
-[origin] - The origin location, where the first effect spawns. E.g. PLAYER1 or 1 to go from an action point.
-
-[destination] - The location where the line is drawn towards.
-
-[curvature] - 0 to go in a straight line, with bigger values to get a bigger curve. At 64 if you go from the the central top slab to the central bottom slab of a square room, it will go clockwise through the outer right slab. Use negative values to go counter-clockwise.
-
-[distance] - How far apart the effects forming the line are. Where 24 spawns effects a single slab apart
-
-[speed] - The delay between effects. With 80 being a second apart, and 0 is them all spawning at the same time.
-Max value is 127.
-
-[effect] - The effect to spawn. Can be any effect or effect element that is in game, like the hearts that appear when healing, or the red smoke when claiming a room.
-
-### CREATURE_ENTRANCE_LEVEL
-Sets the level at which units come from the portal.
-```
-CREATURE_ENTRANCE_LEVEL ([player],[level])
-```
-
 ### Creature
 
 Script commands that use the [creature] parameter to target a specific creature type, may now use ANY_CREATURE to select a random creature type.
@@ -1048,30 +1072,6 @@ REM Red units that reach action point 3 turn blue
 NEXT_COMMAND_REUSABLE
 CHANGE_CREATURE_OWNER(PLAYER0,ANY_CREATURE,AT_ACTION_POINT[3],PLAYER1)
 ```
-
-### DELETE_FROM_PARTY
-Removes a unit from a defined party. Use it before the party is added to the level. When two equal units are in the party, the one that was first added will be deleted.
-```
-DELETE_FROM_PARTY([party_name], [creature], [level])
-```
-where:
-
-  [party_name] - The name as defined with the CREATE_PARTY command
-
-  [creature] - Creature model to be searched.
-
-  [level] - The experience level of the unit that is to be removed.
-
-### DISPLAY_MESSAGE
-Displays one of the text messages from language-specific strings banks as a chat message, with a specific unit or player shown as the sender. It disappears automatically after some time.
-```
-  DISPLAY_MESSAGE([a], [icon])
-```
-  where:
-
-  [a] - The number of the message, assigned to it in .po or .pot translation file.
-
-  [icon] - The name of the Creature or Player that is shown as the sender of the message. Accepts 'None' for no icon.
 
 ### HEART_LOST_OBJECTIVE
 Displays an Objective message when the player lost his Dungeon Heart. Works like [DISPLAY_OBJECTIVE](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#display_objective).
