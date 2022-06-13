@@ -5,12 +5,9 @@ KeeperFX has new and updated 'level script commands'. To use the new commands in
 This page can be treated as an addendum to the [Dungeon Keeper Script Commands Reference](https://lubiki.keeperklan.com/dk1_docs/dk_scripting_ref.htm).
 
 ## KeeperFX Script Parameters and Variables
-
-<details>
-  <summary>Players</summary>
-
-There are six players in the game. Each has a number and colour.
-
+<details><summary><h3>Players</h3></summary>
+There are six players in the game. Each has a number and colour. &nslb
+  
 Player | Player Command | Colour | Number
 -- | -- | -- | --
 Player 1 (single player) | PLAYER0 | RED | 0
@@ -18,9 +15,7 @@ Player 2 (enemy) | PLAYER1 | BLUE | 1
 Player 3 (enemy) | PLAYER2 | GREEN | 2
 Player 4 (enemy) | PLAYER3 | YELLOW | 3
 Hero Dungeon | PLAYER_GOOD | WHITE | 4
-  |   |  | 
 Neutral |   | no colour/​multicoloured | | 
-  |   |  | | 
 All Players | ALL_PLAYERS |  
 
 Neutral is used for creatures and rooms
@@ -29,10 +24,9 @@ unclaimed Portals and bonus creatures hidden on the level.
 
 The player numbers start at 0 and not 1. The [target player] variables found in the script take the number. Other commands accept the 'player command' or 'colour'.
 
-The main (red) player is player 0 and the one you will almost always use for single player games. KeeperFX allows campaigns played from a different perspective, and multiplayer games will have the client players have non-red colours too.
-</details>
+The main (red) player is player 0 and the one you will almost always use for single player games. KeeperFX allows campaigns played from a different perspective, and multiplayer games will have the client players have non-red colours too.</details>
 
-### Creatures
+<details><summary><h3>Creatures</h3></summary>
 
 All the creatures in the Dungeon Keeper have special names which you have to use when referring to them in the script.
 The following list shows you their proper name and the script name you should use.
@@ -84,9 +78,9 @@ Samurai | SAMURAI
  -- | -- 
 </td></tr> </table>
 
-The ANY_CREATURE command may be used on [creature] parameters to target a random creature type.
+The ANY_CREATURE command may be used on [creature] parameters to target a random creature type.</details>
 
-### Criterion
+<details><summary><h3>Criterion</h3></summary>
 
 There's criteria, to be used on spells like LEVEL_UP_CREATURE, that select a specific creature.
 
@@ -114,8 +108,9 @@ REM Red units that reach action point 3 turn blue
 NEXT_COMMAND_REUSABLE
 CHANGE_CREATURE_OWNER(PLAYER0,ANY_CREATURE,AT_ACTION_POINT[3],PLAYER1)
 ```
+</details>
 
-### Location
+<details><summary><h3>Location</h3></summary>
 
 Script commands with the [​location] variable, called [where] in the old documentation, accepts the following commands:
 
@@ -126,6 +121,7 @@ Negative number | Hero Gate with that number
 Player name | Dungeon Heart of the player
 LAST_EVENT | Last triggered Custom Mystery box or sacrificed unit
 COMBAT | The location of the last battle
+</details>
 
 ## KeeperFX Command list
 
