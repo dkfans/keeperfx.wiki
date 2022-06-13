@@ -297,7 +297,7 @@ ENDIF
 
   [creature] - Creature model to be searched.
 
-  [criterion] - Creature selection [criterion](Criterion).
+  [criterion] - Creature selection [criterion](#criterion).
 
   [player_to] - The player who will receive the creature.
 
@@ -849,7 +849,7 @@ MAX_CREATURES(PLAYER0,IMPORT(PLAYER1,CAMPAIGN_FLAG1))
 
   [creature] - Creature model to be searched.
 
-  [criterion] - Creature selection [criterion](criterion).
+  [criterion] - Creature selection [criterion](#criterion).
   
   [count] - Amount of creatures affected.
   
@@ -864,7 +864,7 @@ MAX_CREATURES(PLAYER0,IMPORT(PLAYER1,CAMPAIGN_FLAG1))
 
   [creature] - Creature model to be searched.
 
-  [criterion] - Creature selection criterion. Same criteria as for KILL_CREATURE command.
+  [criterion] - Creature selection [criterion](#criterion).
 
   [levels] - Number of times the unit levels up.
 
@@ -1467,7 +1467,7 @@ Where:
 
 [creature] - Creature model to be searched. Accepts 'ANY_CREATURE'.
 
-[criterion] - Creature selection criterion. Same criteria as for KILL_CREATURE command.
+[criterion] - Creature selection [criterion](#criterion).
 
 [count] - Amount of creatures transferred.
 
@@ -1545,7 +1545,7 @@ USE_POWER_ON_CREATURE([player],[creature],[criterion],[caster_player],[power_nam
   
   [creature] - Creature model to be searched.
   
-  [criterion] - Creature selection criterion. Same criteria as for KILL_CREATURE command.
+  [criterion] - Creature selection [criterion](#criterion).
   
   [caster_player] - The player which counts as the casting player
   
@@ -1610,7 +1610,7 @@ Where:
 
 [creature] - Creature model to be searched. Accepts 'ANY_CREATURE'.
 
-[criterion] - Creature selection criterion. Same criteria as for KILL_CREATURE command.
+[criterion] - Creature selection [criterion](#criterion).
 
 [spell] - The spell to cast, use the spell name from fxdata\magic.cfg. You can only use Freeze, Armour, Rebound, Heal, Invisibility, Teleport, Speed, Slow, Fly, Sight, Light, Disease and Chicken.
 
