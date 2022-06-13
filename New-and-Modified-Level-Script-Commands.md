@@ -6,7 +6,7 @@ This page can be treated as an addendum to the [Dungeon Keeper Script Commands R
 
 ## KeeperFX Script Parameters and Variables
 <details><summary><h3>Players</h3></summary>
-There are six players in the game. Each has a number and colour. &nslb
+There are six players in the game. Each has a number and colour.  
   
 Player | Player Command | Colour | Number
 -- | -- | -- | --
