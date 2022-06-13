@@ -524,12 +524,38 @@ IF(PLAYER0,ALL_DUNGEONS_DESTROYED == 1)
 ENDIF
 ```
 
+
+### HEART_LOST_OBJECTIVE
+Displays an Objective message when the player lost his Dungeon Heart. Works like [DISPLAY_OBJECTIVE](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#display_objective).
+```
+HEART_LOST_OBJECTIVE(​[a],​[location])
+```
+
+### HEART_LOST_QUICK_OBJECTIVE
+Displays an Objective message when the player lost his Dungeon Heart. Works like [QUICK_OBJECTIVE](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#quick_objective).
+```
+HEART_LOST_QUICK_OBJECTIVE(​[a],​["message"],[location])
+```
+
+### HIDE_TIMER
+Hides the timer that has been made visible with DISPLAY_TIMER
+```
+  HIDE_TIMER 
+```
+
+### HIDE_VARIABLE
+Hides the variable that has been made visible with DISPLAY_VARIABLE
+```
+  HIDE_VARIABLE
+```
+
 ### IF
 
-  This is used to test the differences between two values ([name] and [a]). If those two values agree with the comparison, the script will continue. If the two values do not agree with the comparison, the script will find the next ENDIF and continue from there. New option values have been added to this command, and some original options were changed:
+  This is used to test the differences between two values. This could either be a comparison between a variable and a number, or between two variables. If those two values agree with the comparison, the script will continue. If the two values do not agree with the comparison, the script will find the next ENDIF and continue from there.
 
 ```
   IF(​[player],​[variable]​[comparison]​[a])
+  IF(​[player],​[variable]​[comparison]​​[player],​[variable])
 ```
   where:
 
@@ -588,10 +614,20 @@ ENDIF
 
   [player] - The player’s name, e.g. PLAYER1. If ALL_PLAYERS is used, then the condition has to be met for all of the players in order for the commands inside to be executed.
 
+  Example:
+```
+    IF(PLAYER1,VAMPIRE > PLAYER0,VAMPIRE)
+        IF(PLAYER0,VAMPIRE >= 1)
+            QUICK_OBJECTIVE(1,"Blue has more vampires than you do. Attack him before scavenging starts")
+        ENDIF
+    ENDIF
+```
+
 ### IF_AVAILABLE
-  Checks availability of an item for the player. New option values have been added to this command:
+  Checks availability of an item, and compares it to a second value. That value may be a number or variable. New option values have been added to this command:
 ```
   IF_AVAILABLE(​[player],​[variable]​[comparison]​[a])
+  IF_AVAILABLE(​[player],​[variable]​[comparison]​​[player],​[variable])
 ```
   where:
 
@@ -601,14 +637,29 @@ ENDIF
   * Checking spell availability returns whether the spell can be cast by a player. Cost of the spell is not considered.
   * Checking trap or door availability returns amount of traps and doors a player has stored, either in workshop or in off-map storage.
 
+  Example:
+```
+    IF_AVAILABLE(PLAYER0,BOULDER > PLAYER_GOOD,TOTAL_CREATURES)
+        QUICK_OBJECTIVE(1,"You have more boulders than there are heroes left. Go make pizza.")
+        TRAP_AVAILABLE(PLAYER0,BOULDER,0,0)
+    ENDIF
+```
+
 ### IF_CONTROLS
-  Allows to execute commands based on the items a player controls.
+  Checks creatures controlled by a player and compares is to a second value. That value may be a number or variable. Units in an enemy prison are excluded here.
 ```
   IF_CONTROLS(​[player],​[variable]​[comparison]​[a])
+  IF_CONTROLS(​[player],​[variable]​[comparison]​​[player],​[variable])
 ```
   where:
 
   [variable] -  The name of a creature. Returns how many creatures of given kind the player owns, excluding these under enemy control (in custody). Also accepts TOTAL_CREATURES, TOTAL_DIGGERS, EVIL_CREATURES and GOOD_CREATURES.
+  Example:
+```
+    IF_CONTROLS(PLAYER0,DRAGON < PLAYER0,DRAGON)
+        QUICK_OBJECTIVE(1,"Some of your Dragons are in enemy prison. Rescue them before they get converted.")
+    ENDIF
+```
 
 ### IF_SLAB_OWNER
   Checks if a specific slab on the map belongs to specified player. 
@@ -751,6 +802,20 @@ PLAY_MESSAGE(PLAYER0,SPEECH,107)
   length may be up to 1024 characters.
 
   [location] - Location where the view should be centered if the player clicks on the "zoom to" icon on the Message Panel. It can have the same values as in DISPLAY_INFORMATION command.
+
+### QUICK_MESSAGE
+  Works like [DISPLAY_MESSAGE](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#display_message), but instead of using a string from translations, allows to type it directly.
+```
+QUICK_MESSAGE([a], "[message]", [icon])
+```
+  where:
+
+  [a] -  Message slot selection. There are 50 quick message slots, and each message you're making should use a different one. Using one message slot twice will lead to the first message being lost.
+
+  [message] -  The message string to be shown in a box. Message
+  length may be up to 1024 characters.
+
+  [icon] - The name of the Creature or Player that is shown as the sender of the message. Accepts 'None' for no icon.
 
 ### QUICK_OBJECTIVE
 Works like DISPLAY_OBJECTIVE, but instead of using a string from translations, allows to type it directly.
@@ -1073,96 +1138,11 @@ NEXT_COMMAND_REUSABLE
 CHANGE_CREATURE_OWNER(PLAYER0,ANY_CREATURE,AT_ACTION_POINT[3],PLAYER1)
 ```
 
-### HEART_LOST_OBJECTIVE
-Displays an Objective message when the player lost his Dungeon Heart. Works like [DISPLAY_OBJECTIVE](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#display_objective).
-```
-HEART_LOST_OBJECTIVE(​[a],​[location])
-```
-
-### HEART_LOST_QUICK_OBJECTIVE
-Displays an Objective message when the player lost his Dungeon Heart. Works like [QUICK_OBJECTIVE](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#quick_objective).
-```
-HEART_LOST_QUICK_OBJECTIVE(​[a],​["message"],[location])
-```
-
-### HIDE_TIMER
-Hides the timer that has been made visible with DISPLAY_TIMER
-```
-  HIDE_TIMER 
-```
-
-### HIDE_VARIABLE
-Hides the variable that has been made visible with DISPLAY_VARIABLE
-```
-  HIDE_VARIABLE
-```
-
-### IF
-```
-  IF(​[player],​[variable]​[comparison]​[a])
-  IF(​[player],​[variable]​[comparison]​​[player],​[variable])
-```
-This is used to test the differences between two values. This could either be a comparison between a variable and a number, or between two variables. If those two values agree with the comparison, the script will continue. If the two values do not agree with the comparison, the script will find the next ENDIF and continue from there.
-
-  Example:
-```
-    IF(PLAYER1,VAMPIRE > PLAYER0,VAMPIRE)
-        QUICK_OBJECTIVE(1,"Blue has more vampires than you do. Attack him before scavenging starts")
-    ENDIF
-```
-
-There are also new [variables](#Variables).
-
-* It can now be used to compare 
-
-### IF_AVAILABLE
-```
-  IF_AVAILABLE(​[player],​[variable]​[comparison]​[a])
-  IF_AVAILABLE(​[player],​[variable]​[comparison]​​[player],​[variable])
-```
-Checks availability of an item, and compares it to a second value. That value may be a number or variable.
-
-  Example:
-```
-    IF_AVAILABLE(PLAYER0,BOULDER > PLAYER_GOOD,TOTAL_CREATURES)
-        QUICK_OBJECTIVE(1,"You have more boulders than there are heroes left. Go make pizza.")
-        TRAP_AVAILABLE(PLAYER0,BOULDER,0,0)
-    ENDIF
-```
-
-### IF_CONTROLS
-```
-  IF_CONTROLS(​[player],​[variable]​[comparison]​[a])
-  IF_CONTROLS(​[player],​[variable]​[comparison]​​[player],​[variable])
-```
-Checks creatures controlled by a player and compares is to a second value. That value may be a number or variable. Units in an enemy prison are excluded here.
-
-  Example:
-```
-    IF_CONTROLS(PLAYER0,DRAGON < PLAYER0,DRAGON)
-        QUICK_OBJECTIVE(1,"Some of your Dragons are in enemy prison. Rescue them before they get converted.")
-    ENDIF
-```
-
 ### Location
 There are new locations. Just like Action Points, Hero Gates and players, you can now spawn units or look at 'LAST_EVENT', which is the location of the last triggered Custom Mystery box or sacrificed unit, or 'COMBAT', which is the location of the last battle.
 
 ### Player name
 You can now use alternate player names. RED, BLUE, GREEN, YELLOW and WHITE instead of PLAYER0, PLAYER1, PLAYER2, PLAYER3 and PLAYER_GOOD. PLAYER_NEUTRAL has no alternative name.
-
-### QUICK_MESSAGE
-  Works like [DISPLAY_MESSAGE](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#display_message), but instead of using a string from translations, allows to type it directly.
-```
-QUICK_MESSAGE([a], "[message]", [icon])
-```
-  where:
-
-  [a] -  Message slot selection. There are 50 quick message slots, and each message you're making should use a different one. Using one message slot twice will lead to the first message being lost.
-
-  [message] -  The message string to be shown in a box. Message
-  length may be up to 1024 characters.
-
-  [icon] - The name of the Creature or Player that is shown as the sender of the message. Accepts 'None' for no icon.
 
 ### RANDOMISE_FLAG
 Gives a flag a true random value. Can be used to get truly random level scripts.
