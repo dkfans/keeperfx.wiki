@@ -17,7 +17,7 @@ The following packages are needed. It is likely some or all packages come pre-in
 A package could be installed by typing `- sudo apt install [packetname]`
 
 ### Get the source
-Download or Clone the KeeperFX source code from this github repository. Using Github desktop for this is an easy method, add the git link: https://github.com/dkfans/keeperfx.git
+Download or Clone the KeeperFX source code from this github repository. Using [Github Desktop](https://desktop.github.com/) for this is an easy method, add the git link: https://github.com/dkfans/keeperfx.git
 
 ### Navigate to the source directory from your shell
 Go to the directory of the makefile. WSL users type : cd "/mnt/[drive letter]/[directory]"
