@@ -1,1 +1,3 @@
 In between full releases of KeeperFX, which can be found [here](https://github.com/dkfans/keeperfx/releases) and [here](https://lubiki.keeperklan.com/html/dk_keeperfx_dwnld.php), you could play the most up to date version to enjoy the latest features, fixes and bugs. Be sure to inform the development team of any issues and bugs you encounter by listing an [issue](https://github.com/dkfans/keeperfx/issues) or posting on [keeperklan](https://keeperklan.com/forums/52-KeeperFX) or on the [discord](https://discord.gg/zKTjfDh).
+
+More info to follow. Topic on Keeperklan: https://keeperklan.com/threads/7375
