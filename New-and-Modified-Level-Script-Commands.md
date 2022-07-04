@@ -1621,3 +1621,28 @@ IF(PLAYER1,FLAG1 == 1)
   USE_SPELL_ON_CREATURE(PLAYER1,DRAGON,ANYWHERE,SPELL_FREEZE,0)
 ENDIF
 ```
+
+## Unreleased
+
+The script commands below are possible in the latest code, but have not been included in the latest full release. Wait for the next full version, compile your own version of the game, or download a prototype/alpha build of the next version.
+
+### SWAP_CREATURE
+Replaces a creature with custom creature. Allows you to replaces for example 'FLY', all preplaced ones and all that will spawn on the level, with a 'SWAMP_RAT', provided 'SWAMP_RAT' was added to 'SwapCreatures' in 'creature.cfg' and a file called 'swamp_rat.cfg' is placed in the creatures folder.
+
+It cannot be used inside IF statements and will do the swap before the level is loaded.
+
+```SWAP_CREATURE("new_creature",[creature])```
+
+Multiple different new creature types can be added to the creature.cfg file, and any number of existing units can be swapped out, this guarantees there are never more than 32 different kinds on a map, but allows for many more over the course of a campaign. At this point, only sprites (how the creature looks) that are already in the game can be used when making a swap creature config.
+
+Example:
+```
+REM Since there are no beetles on the map, swap in a super knight to be used as a landlord
+SWAP_CREATURE(LORD,BUG)
+SET_CREATURE_PROPERTY(KNIGHT,LORD,0)
+
+REM Spawn the powered up knight as the lord of the land
+IF_ACTION_POINT(1,PLAYER0)
+	ADD_CREATURE_TO_LEVEL(PLAYER_GOOD,BUG,-1,1,10,0)
+ENDIF
+```
