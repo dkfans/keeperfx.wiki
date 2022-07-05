@@ -1631,7 +1631,7 @@ Replaces a creature with custom creature. Allows you to replaces for example 'FL
 
 It cannot be used inside IF statements and will do the swap before the level is loaded.
 
-```SWAP_CREATURE("new_creature",[creature])```
+```SWAP_CREATURE([new_creature],[creature])```
 
 Multiple different new creature types can be added to the creature.cfg file, and any number of existing units can be swapped out, this guarantees there are never more than 32 different kinds on a map, but allows for many more over the course of a campaign. At this point, only sprites (how the creature looks) that are already in the game can be used when making a swap creature config.
 
