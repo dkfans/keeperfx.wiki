@@ -82,3 +82,8 @@ Completely new commands added by KeeperFX.
 
 #### Zoom the zoombox on the map
   You can - like always - press the +/- keys to change the zoom level of the minimap. Now, the zoom level of the zoombox on the minimap matches that zoom level. The +/- keys work on the map and during gameplay.
+
+## Unreleased
+
+#### Drag build and drag sell
+  When building or selling rooms, simply drag the mouse across the room to mark an entire rectangle which will be filled with room or sold.
