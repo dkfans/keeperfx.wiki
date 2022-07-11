@@ -19,7 +19,7 @@ In your Dungeon Keeper `/data/` directory each texture map file (`/data/tmapa000
 <img width="311" alt="1l" src="https://user-images.githubusercontent.com/15337628/178173563-be127af4-2579-42f7-87b2-3260e63b3068.png">
 <br><img width="334" alt="2l" src="https://user-images.githubusercontent.com/15337628/178173573-04f51520-4944-4dd5-a22b-a2fb2e03aabf.png">
 
-Click the first button `Convert tmapa*.dat file to filelist pack` and select `tmapa000.dat` in your DK's `/data/` directory to use as a base for editing. A list of .PNG files will be extracted into a folder on your hard drive (to: `/Unearth/textures/pack000/`), you can now edit them like this.
+Click the first button `Convert tmapa*.dat file to filelist pack` and select `tmapa000.dat` in your DK's `/data/` directory to use as a base for editing. A list of .PNG files will be extracted into a folder on your hard drive (to: `/Unearth/textures/pack000/`), you can now edit them like this in your favourite image editor.
 
 Click the second button `Load filelist pack` and find the `filelist_tmapa000.txt` file that was extracted (`/Unearth/textures/filelist_tmapa000.txt`). Load this .txt file as a filelist pack and your window will now look like this:
 
