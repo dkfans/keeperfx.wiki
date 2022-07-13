@@ -1626,6 +1626,21 @@ ENDIF
 
 The script commands below are possible in the latest code, but have not been included in the latest full release. Wait for the next full version, compile your own version of the game, or download a prototype/alpha build of the next version.
 
+### ADD_OBJECT_TO_LEVEL
+Place any object at a specific place on the map
+```
+ADD_OBJECT_TO_LEVEL[object],[location],[property],[player]*)
+```
+Where:
+
+[object] - The object name from fxdata\objects.cfg
+
+[location] - The [location](Location) you want the object to spawn. Works like [other commands](https://lubiki.keeperklan.com/dk1_docs/dk_scripting_ref.htm#scrpt_group_crtradd) and accepts action points, hero gates and players.
+
+[property] - If the objects has properties, set it. For Gold, it's the amount. If you use SPECBOX_CUSTOM to place the mystery box, it's the box number in the BOX#_ACTIVATED variable.
+
+[player]* - When used it sets the owner of the object. Leave empty or set to PLAYER_NEUTRAL to get unowned object.
+
 ### SWAP_CREATURE
 Replaces a creature with custom creature. Allows you to replaces for example 'FLY', all preplaced ones and all that will spawn on the level, with a 'SWAMP_RAT', provided 'SWAMP_RAT' was added to 'SwapCreatures' in 'creature.cfg' and a file called 'swamp_rat.cfg' is placed in the creatures folder.
 
