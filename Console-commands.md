@@ -21,6 +21,8 @@ When you're entering a command, precede it with an exclamation point. So, type `
 | create.thing | [class#] [model#] | Takes 2 numbers to spawn whatever |
 | cursor.pos || Shows the subtile position of the cursor |
 | fps | # | Displays the framerate, or sets it to the specified value |
+| frametime || Displays how long the game needs to draw one frame. Can be used to visualize slowdowns |
+| frametime.max || Same as frametime, but shows the max value over the past second, to more easily detect temporary slowdowns |
 | game.load | [saveslot][#] | Loads a save slot, starting at 0. Second number to 1 loads it paused |
 | game.save | [saveslot] | Saves the game, use '0' as a save slot to get first save. More save slots available |
 | give.door | # | Gives you one door to place, type number #. So 1 is WOOD, from trapdoor.cfg |
