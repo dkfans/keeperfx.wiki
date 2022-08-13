@@ -31,6 +31,9 @@ A: To switch resolutions during the game, press Alt+R. If the screen blanks, but
 
 A: The problem is that your drivers can't support 640x400 mode. Change the resolution config lines in KEEPERFX.CFG into: FRONTEND_RES=640x480x8 640x480x8 640x480x8 INGAME_RES=640x480x8 
 
+#### Q: The game is unable to create a Save file.
+
+A: The problem is either you failed to extract the empty 'save' folder that comes with KeeperFX, or you have installed KeeperFX in a place without write access. Create a folder inside your KeeperFX directory called 'save' if it does not exist. If it does, move your KeeperFX game directory to a different location.
 
 #### Q: The game starts up to main menu, but when I try to load a level, it exits back to desktop.
 
