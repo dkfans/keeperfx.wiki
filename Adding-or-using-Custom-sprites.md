@@ -1,11 +1,11 @@
 ## Introduction
 
 It's possible for users to add custom sprites (animations made from pictures) to KeeperFX.
-They do not work on creatures yet.
+On the 0.4.9 version they do not work on creatures yet, on the alpha's for the next version they do.
 
 ## Overview
 
-Dungeon Keeper and KeeperFX use sprites from .dat files for all things in game, like Creatures, Objects, Traps and Projectiles. These are PNG images for every frame of animation, and when available, for each view direction too.
+Dungeon Keeper and KeeperFX use sprites from .dat files for all things in game, like Creatures, Objects, Traps and Projectiles. These are PNG images for every frame of animation, and when available, for each view direction too. The extracted images can be found [here](https://github.com/dkfans/FXGraphics).
 
 The custom sprites do not need to be merged into these .dat files, but can be bundled in .zip files, along with a json file that describe how these .png files make up the sprites.
 
