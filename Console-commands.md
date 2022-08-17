@@ -15,6 +15,7 @@ When you're entering a command, precede it with an exclamation point. So, type `
 | comp.me | # | Configures the computer player for the player to the number used as the parameter | 
 | comp.procs | PLAYER# | Activates a menu where you can enable/disable active processes for the mentioned player | 
 | compuchat | scarce/frequent/none | Set compuchat to scarce/frequent/off. Also 0/1/2 |
+| conceal | # | Conceals the map. Optional param to be subtile range from cursor instead |
 | create.creature | [creature] [level] [amount]* [owner]*| Spawns a creature |
 | create.gold | [amount] | Spawns gold |
 | create.object | [name] | Spawns an object with the specified name from objects.cfg |
@@ -37,7 +38,7 @@ When you're entering a command, precede it with an exclamation point. So, type `
 | room.available | [roomname] | Makes the room available to build. Accepts 'All' to make all rooms available |
 | sound.test | # | Play any sound from the game 1 - 1034|
 | speech.test | # | Play any speech from the game 1 - 125, Messages can be found <a href="https://github.com/dkfans/keeperfx/blob/master/lang/speech_eng.pot">here</a> |
-| reveal || Displays the map |
+| reveal | # | Displays the map. Optional param to be subtile range from cursor instead |
 | stats || Shows playtime and FPS |
 | thing.get | [thing_id] | Select thing # so it could be affected by other commands. Without ID grabs thing at mouse cursor |
 | thing.info || Print some info about **selected** thing |
