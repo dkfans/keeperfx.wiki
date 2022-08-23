@@ -21,7 +21,7 @@ Try to stay within Dungeon Keeper's limited range of colours. Otherwise, smooth 
 If there are issues, programs such as GIMP let you convert and clean up images manually. To import the DK palette into GIMP, use [this file](https://keeperfx-loobinex.keeperklan.com/customsprites/keeper.gpl).
 
 You should have images for both perspectives (top down and first person).  
-When not possessing a creature, players look down at the game world at a ~45 degree angle.  
+When not possessing a creature, players look down at the game world at a ~45 degree angle. Top down sprites need to be displayed at this angle too, the exact value is (360 * 266 / 2048).
 (This is easier by making a 3D model and rendering it from different cameras.)
 
 Simple sprites like the barrel have only 1 rotation.  
