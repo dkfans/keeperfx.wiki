@@ -30,7 +30,10 @@ Next run a make command, for example type `make standard`.
 | standard | build binaries for 'standard release' of KeeperFX |  
 | heavylog | build binaries for 'heavylog release' of KeeperFX  
 | pkg-languages | generate text strings DAT files from PO/POT translation sources  
-| pkg-gfx* | generate graphics DAT/TAB/RAW/PAL files from PNG bitmaps  
+| pkg-gfx* | generate all graphics DAT/TAB/RAW/PAL files from PNG bitmaps 
+| pkg-landviews* | generate only landview graphics
+| pkg-menugfx* | generate only menu graphics 
+| pkg-enginegfx* | generate only engine graphics 
 | pkg-sfx* | generate sound DAT files from wave files.  
 | package | compress binaries and other files into 7z archive  
 | all | just an alias for 'standard'  
