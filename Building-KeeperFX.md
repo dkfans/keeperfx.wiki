@@ -14,7 +14,7 @@ The following packages are needed. It is likely some or all packages come pre-in
 - gcc-mingw-w64-i686
 - g++-mingw-w64-i686
 
-A package could be installed by typing `- sudo apt install [packetname]`
+A package could be installed by typing `sudo apt install [packetname]`
 
 ### Get the source
 Download or Clone the KeeperFX source code from this github repository. Using [Github Desktop](https://desktop.github.com/) for this is an easy method, add the git link: https://github.com/dkfans/keeperfx.git
