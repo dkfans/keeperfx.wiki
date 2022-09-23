@@ -31,7 +31,7 @@ Then, you have to prepare scripts for the levels. Scripts are TXT files which st
 
 There are also some helper tools for creating scripts - visit [keeper.lubiki.pl](http://keeper.lubiki.pl/index.php) for details.  
 
-Objectives and Messages can be placed in the script with with QUICK_OBJECTIVE and QUICK_INFORMATION commands. If you want to make your campaign multilingual you can make a [translation template](Game-Texts-&-Translation#making-a-translation-template-for-a-new-campaign). The best time to do this is when the entire campaign is finished.
+Objectives and Messages can be placed in the script with QUICK_OBJECTIVE and QUICK_INFORMATION commands. If you want to make your campaign multilingual you can make a [translation template](Game-Texts-&-Translation#making-a-translation-template-for-a-new-campaign). The best time to do this is when the entire campaign is finished.
 
 Remember to playtest every level to make sure it is fun and balanced, isn't too hard and it is possible
 to win. You don't need a campaign to play a single level - just put it into "levels" folder,
@@ -169,7 +169,7 @@ You may use any recording software and hardware you want. You don't need a studi
 
 #### 4.3. Converting to KeeperFX format
 
-After the speeches are recorder, you may try normalizing them or applying dynamic
+After the speeches are recorded, you may try normalizing them or applying dynamic
  compression - most audio tools have such options. This will make sure the sound are
  not too silent. Forcing users to turn up their volume is a very bad practice.
 
