@@ -13,7 +13,7 @@ Note that the [Launcher](https://github.com/dkfans/keeperfx/wiki/Launcher-Applic
   The game music will play from OGG files in the '/music' subfolder instead of the CD Sound tracks. You can get the required OGG files from <a href="http://www.gog.com/game/dungeon_keeper">GOG release of DK</a>, or just download them from <a href="https://keeperklan.com/downloads.php?do=file&id=112">here</a>.
 
 **-1player**  
-  Automatically assigns computer players to undefined keepers on a map. Use this when you've got a 1player or multiplayer map in a map pack and one to play against computers without having to change the level script.
+  Automatically assigns computer players to undefined keepers on a map. Use this when you've got a 1player or multiplayer map in a map pack and want to play against computers without having to change the level script.
 
 **-nosound** or **-s**  
   Disables all the sounds.
