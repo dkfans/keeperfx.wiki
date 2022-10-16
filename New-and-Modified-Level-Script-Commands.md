@@ -795,7 +795,7 @@ Hides the variable that has been made visible with DISPLAY_VARIABLE
 ### IF_SLAB_OWNER
   Checks if a specific slab on the map belongs to specified player. 
 ```
-  IF_SLAB_OWNER(​[slab x pos],​[slab y pos],​[player]])
+  IF_SLAB_OWNER(​[slab x pos],​[slab y pos],​[player])
 ```
   where:
 
@@ -806,7 +806,7 @@ Hides the variable that has been made visible with DISPLAY_VARIABLE
 ### IF_SLAB_TYPE
   Checks if a specific slab is of a specific type. 
 ```
-  IF_SLAB_TYPE(​[slab x pos],​[slab y pos],​[slab]])
+  IF_SLAB_TYPE(​[slab x pos],​[slab y pos],​[slab])
 ```
   where:
 
@@ -1640,6 +1640,21 @@ Where:
 [property] - If the objects has properties, set it. For Gold, it's the amount. If you use SPECBOX_CUSTOM to place the mystery box, it's the box number in the BOX#_ACTIVATED variable.
 
 [player]* - When used it sets the owner of the object. Leave empty or set to PLAYER_NEUTRAL to get unowned object.
+
+### COUNT_CREATURES_AT_ACTION_POINT
+Saves the number of creatures of a specific player to a flag. Best used in a loop to keep track and trigger a condition when a certain min or max amount is reached.
+```
+COUNT_CREATURES_AT_ACTION_POINT([action_point],[player],[creature],[player],[flag])
+```
+Where:
+
+[action_point] - Action point number.
+
+[player] - The player’s name, e.g. PLAYER1, who owns the creature.
+
+[creature] - The creature name, e.g. BILE_DEMON. Includes ANY_CREATURE.
+
+[player],[flag] - The flag’s name to which you'll add the value, e.g. FLAG1, CAMPAIGN_FLAG2, BOX0_ACTIVATED
 
 ### SWAP_CREATURE
 Replaces a creature with custom creature. Allows you to replaces for example 'FLY', all preplaced ones and all that will spawn on the level, with a 'SWAMP_RAT', provided 'SWAMP_RAT' was added to 'SwapCreatures' in 'creature.cfg' and a file called 'swamp_rat.cfg' is placed in the creatures folder.
