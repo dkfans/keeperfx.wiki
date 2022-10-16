@@ -160,7 +160,7 @@ Where:
 
 [object] - The object name from fxdata\objects.cfg
 
-[location] - The [location](Location) you want the object to spawn. Works like [other commands](https://lubiki.keeperklan.com/dk1_docs/dk_scripting_ref.htm#scrpt_group_crtradd) and accepts action points, hero gates and players.
+[location] - The [location](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#location)] you want the object to spawn. Works like [other commands](https://lubiki.keeperklan.com/dk1_docs/dk_scripting_ref.htm#scrpt_group_crtradd) and accepts action points, hero gates and players.
 
 [property] - If the objects has properties, set it. For Gold, it's the amount. If you use SPECBOX_CUSTOM to place the mystery box, it's the box number in the BOX#_ACTIVATED variable.
 
@@ -425,7 +425,7 @@ CREATE_EFFECT([effect],[location],*[value])
   [effect] - The effect to spawn. Can be any effect or effect element that is in game, like the hearts that appear when healing, or the red smoke when claiming a room.  
 Positive numbers are [Effects](https://github.com/dkfans/keeperfx/blob/master/src/thing_effects.h#L56), Negative numbers are [Effect Elements](https://github.com/dkfans/keeperfx/blob/master/src/thing_effects.h#L129). Also accepts the names as provided in effects.cfg
 
-  [location] - Location where the view should be centered if the player clicks on the "zoom to" icon on the Message Panel. It can have the same values as in DISPLAY_INFORMATION command.
+  [location] - The [location](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#location)] where the view should be centered if the player clicks on the "zoom to" icon on the Message Panel. It can have the same values as in DISPLAY_INFORMATION command.
 
   [value]* - When using `-41` as the 'effect' parameter, this optional value is the gold amount displayed.
 
@@ -1500,7 +1500,7 @@ USE_POWER_AT_LOCATION([caster_player],[location],[power_name],[power_level],[fre
 Where:  
 [caster_player] - The player who counts as the casting player.
 
-[location] - The location you want to cast on. Works like [other commands](https://lubiki.keeperklan.com/dk1_docs/dk_scripting_ref.htm#scrpt_group_crtradd) and accepts action points, hero gates and players.
+[location] - The location you want to cast on. Works like [other commands](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#display_information) and accepts action points, hero gates and players.
   
 [power_name] - The name of the power to cast. E.g. POWER_CAVE_IN. Get the names from fxdata\magic.cfg
 
@@ -1635,7 +1635,7 @@ Where:
 
 [object] - The object name from fxdata\objects.cfg
 
-[location] - The [location](Location) you want the object to spawn. Works like [other commands](https://lubiki.keeperklan.com/dk1_docs/dk_scripting_ref.htm#scrpt_group_crtradd) and accepts action points, hero gates and players.
+[location] - The [location](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#display_information) you want the object to spawn. Works like [other commands](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#display_information) and accepts action points, hero gates and players.
 
 [property] - If the objects has properties, set it. For Gold, it's the amount. If you use SPECBOX_CUSTOM to place the mystery box, it's the box number in the BOX#_ACTIVATED variable.
 
@@ -1656,12 +1656,34 @@ Where:
 
 [player],[flag] - The flag’s name to which you'll add the value, e.g. FLAG1, CAMPAIGN_FLAG2, BOX0_ACTIVATED
 
+### MOVE_CREATURE
+Moves given amount of creatures to location based on given criterion.
+```
+MOVE_CREATURE([player],[creature],[criterion],[count],[location],[effect]*)
+```
+Where:
+
+[player] - The player’s name, e.g. PLAYER1, who owns the creature.
+
+[creature] - The creature name, e.g. BILE_DEMON. Includes ANY_CREATURE.
+
+[criterion] - Creature selection [criterion](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#criterion).
+
+[count] - Amount of creatures affected.
+
+[location] - The [location](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#location) you want the creature to be teleported to. Works like [other commands](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#quick_information) and accepts action points, hero gates and players.
+
+[effect]* - The effect to spawn. Can be any effect or effect element that is in game, like the hearts that appear when healing, or the red smoke when claiming a room. When set to 0 it shows no effect, left empty it takes a standard player color specific puff.
+Positive numbers are [Effects](https://github.com/dkfans/keeperfx/blob/master/src/thing_effects.h#L56), Negative numbers are [Effect Elements](https://github.com/dkfans/keeperfx/blob/master/src/thing_effects.h#L129). Also accepts the names as provided in effects.cfg
+
 ### SWAP_CREATURE
 Replaces a creature with custom creature. Allows you to replaces for example 'FLY', all preplaced ones and all that will spawn on the level, with a 'SWAMP_RAT', provided 'SWAMP_RAT' was added to 'SwapCreatures' in 'creature.cfg' and a file called 'swamp_rat.cfg' is placed in the creatures folder.
 
 It cannot be used inside IF statements and will do the swap before the level is loaded.
 
-```SWAP_CREATURE([new_creature],[creature])```
+```
+SWAP_CREATURE([new_creature],[creature])
+```
 
 Multiple different new creature types can be added to the creature.cfg file, and any number of existing units can be swapped out, this guarantees there are never more than 32 different kinds on a map, but allows for many more over the course of a campaign. At this point, only sprites (how the creature looks) that are already in the game can be used when making a swap creature config.
 
