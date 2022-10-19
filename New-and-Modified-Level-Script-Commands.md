@@ -154,7 +154,7 @@ Where:
 ### ADD_OBJECT_TO_LEVEL
 Place any object at a specific place on the map
 ```
-ADD_OBJECT_TO_LEVEL[object],[location],[property])
+ADD_OBJECT_TO_LEVEL[object],[location],[property],[owner]*)
 ```
 Where:
 
@@ -163,6 +163,8 @@ Where:
 [location] - The [location](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#location)] you want the object to spawn. Works like [other commands](https://lubiki.keeperklan.com/dk1_docs/dk_scripting_ref.htm#scrpt_group_crtradd) and accepts action points, hero gates and players.
 
 [property] - If the objects has properties, set it. For Gold, it's the amount. If you use SPECBOX_CUSTOM to place the mystery box, it's the box number in the BOX#_ACTIVATED variable.
+
+[owner]* - Optional, Could for example be used to place backup soul-containers on the map.
 
 ### ADD_TO_FLAG
   Adds a numeric value to the current flag value.
