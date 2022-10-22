@@ -175,6 +175,7 @@ You can change between different Custom and default sprites, and wind directions
 | *name* | *file* | *thumbnail* | *rotatable* | *animated* |
 |:------- |:---------------- |:---------------- |:---------------- |:---------------- |
 | BANNER <br> BANNER_NR | [banner.zip](https://keeperfx-loobinex.keeperklan.com/customsprites/banner.zip) | ![banner thumbnail](https://keeperfx-loobinex.keeperklan.com/customsprites/banner_thumb.png) | 5 sides <br> No | No |
+| DRUID### | [druid.zip](https://keeperfx-loobinex.keeperklan.com/customsprites/druid.zip) | ![banner thumbnail](https://keeperfx-loobinex.keeperklan.com/customsprites/creatr_portrt_druid.png) | 5 sides | Yes |
 | FERN <br> FERN_SMALL <br> FERN_BROWN <br> FERN_BROWN_SMALL | [fern.zip](https://keeperfx-loobinex.keeperklan.com/customsprites/fern.zip) | ![fern thumbnail](https://keeperfx-loobinex.keeperklan.com/customsprites/fern.png) | No  | No |
 | TRAP_GEM_RED<br> TRAP_GEM_GREEN<br> TRAP_GEM_BLUE<br> TRAP_GEM_YELLOW | [gemtraps.zip](https://keeperfx-loobinex.keeperklan.com/customsprites/gemtraps.zip) | ![gemtrap thumbnail](https://keeperfx-loobinex.keeperklan.com/customsprites/gemtrap.png) |  No  | Yes |
 | GIMLY <br> GIMLY_NR | [gimly.zip](https://keeperfx-loobinex.keeperklan.com/customsprites/gimly.zip) | ![gimly thumbnail](https://keeperfx-loobinex.keeperklan.com/customsprites/gimly_thumb.png) | 5 sides <br> No | No |
