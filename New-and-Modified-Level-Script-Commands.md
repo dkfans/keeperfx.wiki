@@ -1644,18 +1644,25 @@ Where:
 [player]* - When used it sets the owner of the object. Leave empty or set to PLAYER_NEUTRAL to get unowned object.
 
 ### ALLY_PLAYERS
-  Marks two players as allied, or ends the alliance. The
-  difference to original DK is that this command takes 3
-  parameters - 2 are players, and third one is the status
-  of the alliance.
-  Note that computer players will not break the alliance
-  by themselves, but human player may do so. 
+  Sets up an alliance between two players. The difference to original DK 
+  is that this command takes 3 parameters - 2 are players, and third one 
+  is the status of the alliance.
 ```
 ALLY_PLAYERS([player],[player],[state])
 ```
 Where:
-  [player] - The player’s name, e.g. PLAYER1, to check against.
+
+[player] - The player’s name, e.g. PLAYER1, which gets the alliance set.
+
+[state] - What happens to the alliance, it can have the following values:
+- 0: Players are enemies, but may change that. Computer Players never will.
+- 1: Players are allied, but may change that. Computer Players never will.
+- 2: Players are enemies, and cannot change this.
+- 3: Players are allied, and cannot change this.
+
+Example:
 ```
+REM The Blue and Green keepers will not attack each other.
 ALLY_PLAYERS(PLAYER1,PLAYER2,1)
 ```
   Note: if you enable KeeperFX commands with `LEVEL_VERSION`,
