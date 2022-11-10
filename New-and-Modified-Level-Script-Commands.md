@@ -1643,6 +1643,25 @@ Where:
 
 [player]* - When used it sets the owner of the object. Leave empty or set to PLAYER_NEUTRAL to get unowned object.
 
+### ALLY_PLAYERS
+  Marks two players as allied, or ends the alliance. The
+  difference to original DK is that this command takes 3
+  parameters - 2 are players, and third one is the status
+  of the alliance.
+  Note that computer players will not break the alliance
+  by themselves, but human player may do so. 
+```
+ALLY_PLAYERS([player],[player],[state])
+```
+Where:
+  [player] - The player’s name, e.g. PLAYER1, to check against.
+```
+ALLY_PLAYERS(PLAYER1,PLAYER2,1)
+```
+  Note: if you enable KeeperFX commands with `LEVEL_VERSION`,
+  old `ALLY_PLAYERS` commands (without the extra parameter)
+  will no longer work. Add a '1' to fix this.
+
 ### COUNT_CREATURES_AT_ACTION_POINT
 Saves the number of creatures of a specific player to a flag. Best used in a loop to keep track and trigger a condition when a certain min or max amount is reached.
 ```
