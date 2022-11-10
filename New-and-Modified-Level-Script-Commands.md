@@ -237,7 +237,7 @@ ADD_TO_TIMER([player],[timer],[turns])
 ```
 ALLY_PLAYERS(PLAYER1,PLAYER2,1)
 ```
-  Note: if you enable KeeperFX commands with `LEVEL_VERSION`,
+  Note that if you enable KeeperFX commands with `LEVEL_VERSION`,
   old `ALLY_PLAYERS` commands (without the extra parameter)
   will no longer work. Add a '1' to fix this.
 
@@ -1598,7 +1598,7 @@ Opens the transfer creature special menu for the player, allowing the transfer o
 USE_SPECIAL_TRANSFER_CREATURE([player])
 ```
 
-Do note that the player could - on purpose or by accident - close the menu without transferring a creature. An updated objective will close the menu. Use the CREATURES_TRANSFERRED variable to be sure a creature is transferred.
+Note that the player could - on purpose or by accident - close the menu without transferring a creature. An updated objective will close the menu. Use the CREATURES_TRANSFERRED variable to be sure a creature is transferred.
 
 ### USE_SPELL_ON_CREATURE
 Casts a unit spell on a specific creature. Only abilities with actual spell effects can be used. So Freeze yes, Fireball, no.
@@ -1665,7 +1665,7 @@ Example:
 REM The Blue and Green keepers will not attack each other.
 ALLY_PLAYERS(PLAYER1,PLAYER2,1)
 ```
-  Note: if you enable KeeperFX commands with `LEVEL_VERSION`,
+  Note that if you enable KeeperFX commands with `LEVEL_VERSION`,
   old `ALLY_PLAYERS` commands (without the extra parameter)
   will no longer work. Add a '1' to fix this.
 
@@ -1683,6 +1683,51 @@ Where:
 [creature] - The creature name, e.g. BILE_DEMON. Includes ANY_CREATURE.
 
 [player],[flag] - The flag’s name to which you'll add the value, e.g. FLAG1, CAMPAIGN_FLAG2, BOX0_ACTIVATED
+
+### IF_ALLIED
+Checks if a player is allied to another player, or tries to be.
+```
+IF_ALLIED([player],[target_player][comparison][a])
+```
+Where:
+
+[player] - The player’s name, e.g. PLAYER1, who may or may not have an alliance.
+
+[target_player] - The player name that's subject to alliance. 
+
+[a] - The value to compare against. Where '0' is not allied and '1' is.
+
+Note that if the Red player clicks the Ally-button of Blue, comparing PLAYER0 to PLAYER1 already evaluates as true, even when blue has not done the same yet. Comparing PLAYER1 to PLAYER0 would still be false. For multiplayer games, check both sides.
+
+Example:
+```
+SET_TIMER(PLAYER0,TIMER1)
+ALLY_PLAYERS(PLAYER0,PLAYER1,1)
+
+IF_ALLIED(PLAYER0,PLAYER1 == 0)
+    QUICK_OBJECTIVE(1,"Blue will not accept this betrayal, prepare for battle.",PLAYER1)
+    REM no going back now, lock as enemies
+    ALLY_PLAYERS(PLAYER0,PLAYER1,2)
+ENDIF
+IF_ALLIED(PLAYER0,PLAYER2 == 1)
+    IF_ALLIED(PLAYER0,PLAYER1 == 1)
+        QUICK_OBJECTIVE(2,"Blue will not accept your alliance with Green, prepare for battle.",PLAYER1)
+        REM lock blue as enemy
+        NEXT_COMMAND_REUSABLE
+        SET_TIMER(PLAYER0,TIMER1)
+        ALLY_PLAYERS(PLAYER0,PLAYER1,2)
+    ENDIF
+    REM lock green as ally
+    ALLY_PLAYERS(PLAYER0,PLAYER2,3)
+ENDIF
+
+IF(PLAYER0,ALL_DUNGEONS_DESTROYED == 1)
+    REM Set on a timer to not win while switching allies.
+    IF(PLAYER0,TIMER1 > 60)
+        WIN_GAME
+    ENDIF
+ENDIF
+```
 
 ### MOVE_CREATURE
 Moves given amount of creatures to location based on given criterion.
