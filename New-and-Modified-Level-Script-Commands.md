@@ -1338,6 +1338,8 @@ Where:
 | GameTurnsPerHungerHealthLoss | How often units lose health when hungry |
 | FoodHealthGain | How much health is gained from eating |
 | TortureHealthLoss | How much health is lost from torture |
+| DiseaseHPTemplePercentage | Maximum health percentage when creatures are considered to be put to temple to cure of disease |
+| PlaceTrapsOnSubtiles | Players can fit 9 traps per slab instead of just one |
 | GameTurnsPerTortureHealthLoss | How often health is lost from torture |
 
   * To set PreserveClassicBugs, add up the numbers of the bugs you want to enable
@@ -1748,6 +1750,15 @@ Where:
 
 [effect]* - The effect to spawn. Can be any effect or effect element that is in game, like the hearts that appear when healing, or the red smoke when claiming a room. When set to 0 it shows no effect, left empty it takes a standard player color specific puff.
 Positive numbers are [Effects](https://github.com/dkfans/keeperfx/blob/master/src/thing_effects.h#L56), Negative numbers are [Effect Elements](https://github.com/dkfans/keeperfx/blob/master/src/thing_effects.h#L129). Also accepts the names as provided in effects.cfg
+
+### SET_GAME_RULE
+Allows you to make changes to door values set in rules.cfg. You can make them conditional with IF statements.
+
+| *rulename* | *description* |
+|:------- |:---------------- |
+| AlliesShareCta | Players can cast Call to Arms for free on their allies land |
+| AlliesShareDrop | Players can drop creatures on land belonging to their allies |
+| AlliesShareVision | Players gain the vision of their allies |
 
 ### SWAP_CREATURE
 Replaces a creature with custom creature. Allows you to replaces for example 'FLY', all preplaced ones and all that will spawn on the level, with a 'SWAMP_RAT', provided 'SWAMP_RAT' was added to 'SwapCreatures' in 'creature.cfg' and a file called 'swamp_rat.cfg' is placed in the creatures folder.
