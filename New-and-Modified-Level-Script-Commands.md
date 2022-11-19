@@ -1760,6 +1760,34 @@ Allows you to make changes to door values set in rules.cfg. You can make them co
 | AlliesShareDrop | Players can drop creatures on land belonging to their allies |
 | AlliesShareVision | Players gain the vision of their allies |
 
+### SET_HAND_RULE
+Specifies advanced rules to limit picking up units.
+```
+SET_HAND_RULE([player],[creature],[rule_slot],[rule_action],[rule*],[param*])
+```
+
+Where:
+
+[player] - The player’s name, e.g. PLAYER1.
+
+[creature] - The creature name, e.g. BILE_DEMON. Includes ANY_CREATURE.
+
+[rule_slot] - Rule slot a rule will be assigned to. There are 8 available slots per player's creature type: RULE0, RULE1, ..., RULE7
+
+[rule_action] - ALLOW or DENY. Whether creatures that match the rule should be allowed/denied from being picked up. If you just want to disable or re-enable rule already stored in a slot, use DISABLE or ENABLE and leave the last two params (rule, param) empty.
+
+[rule*] - only specify if rule_action is ALLOW/DENY. One of the following:
+ALWAYS - all creatures match this rule until it is disabled or overridden
+AGE_LOWER/AGE_HIGHER - only creatures whose time in dungeon (age) is lower/higher than [param] match this rule
+LEVEL_LOWER/LEVEL_HIGHER - only creatures of level lower/higher than [param] match this rule
+AT_ACTION_POINT - only creatures within action point [param] radius match this rule
+AFFECTED_BY - only creatures affected by the spell in [param] match this rule
+WANDERING/WORKING/FIGHTING - only creatures with these jobs match this rule
+
+[param*] - rule parameter. See [rule] for usage info. Leave blank if rule does not use any param.
+
+Rule checks are evaluated from the highest rule index (RULE7) to lowest (RULE0) and lower rules are ignored once a match is found.
+
 ### SWAP_CREATURE
 Replaces a creature with custom creature. Allows you to replaces for example 'FLY', all preplaced ones and all that will spawn on the level, with a 'SWAMP_RAT', provided 'SWAMP_RAT' was added to 'SwapCreatures' in 'creature.cfg' and a file called 'swamp_rat.cfg' is placed in the creatures folder.
 
