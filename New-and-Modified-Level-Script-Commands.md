@@ -1776,13 +1776,13 @@ Where:
 
 [rule_action] - ALLOW or DENY. Whether creatures that match the rule should be allowed/denied from being picked up. If you just want to disable or re-enable rule already stored in a slot, use DISABLE or ENABLE and leave the last two params (rule, param) empty.
 
-[rule*] - only specify if rule_action is ALLOW/DENY. One of the following:
-ALWAYS - all creatures match this rule until it is disabled or overridden
-AGE_LOWER/AGE_HIGHER - only creatures whose time in dungeon (age) is lower/higher than [param] match this rule
-LEVEL_LOWER/LEVEL_HIGHER - only creatures of level lower/higher than [param] match this rule
-AT_ACTION_POINT - only creatures within action point [param] radius match this rule
-AFFECTED_BY - only creatures affected by the spell in [param] match this rule
-WANDERING/WORKING/FIGHTING - only creatures with these jobs match this rule
+[rule*] - only specify if rule_action is ALLOW/DENY. One of the following: 
+- ALWAYS - all creatures match this rule until it is disabled or overridden  
+- AGE_LOWER/AGE_HIGHER - only creatures whose time in dungeon (age) is lower/higher than [param] match this rule  
+- LEVEL_LOWER/LEVEL_HIGHER - only creatures of level lower/higher than [param] match this rule  
+- AT_ACTION_POINT - only creatures within action point [param] radius match this rule  
+- AFFECTED_BY - only creatures affected by the spell in [param] match this rule  
+- WANDERING/WORKING/FIGHTING - only creatures with these jobs match this rule  
 
 [param*] - rule parameter. See [rule] for usage info. Leave blank if rule does not use any param.
 
