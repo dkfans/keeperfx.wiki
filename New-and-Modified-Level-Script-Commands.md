@@ -1788,6 +1788,22 @@ Where:
 
 Rule checks are evaluated from the highest rule index (RULE7) to lowest (RULE0) and lower rules are ignored once a match is found.
 
+Example:
+```
+IF_ACTION_POINT(4,PLAYER0)
+    QUICK_INFORMATION(6,"This is a battle to the death, destroy these units before you proceed",4)
+    SET_HAND_RULE(PLAYER0,HORNY,RULE1,DENY,AT_ACTION_POINT,4)
+    ADD_CREATURE_TO_LEVEL(PLAYER_GOOD,DWARFA,4,6,5,250)
+    SET_FLAG(PLAYER_GOOD,FLAG6,1)
+ENDIF
+IF(PLAYER_GOOD,FLAG6 == 1)
+    IF(PLAYER_GOOD,DWARFA == 0)
+        QUICK_INFORMATION(7,"With the dwarves destroyed, pick up horny and prepare for the next battle",4)
+        SET_HAND_RULE(PLAYER0,HORNY,RULE1,DISABLE)
+    ENDIF
+ENDIF
+```
+
 ### SWAP_CREATURE
 Replaces a creature with custom creature. Allows you to replaces for example 'FLY', all preplaced ones and all that will spawn on the level, with a 'SWAMP_RAT', provided 'SWAMP_RAT' was added to 'SwapCreatures' in 'creature.cfg' and a file called 'swamp_rat.cfg' is placed in the creatures folder.
 
