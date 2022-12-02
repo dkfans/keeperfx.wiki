@@ -924,46 +924,8 @@ originally not supported by the game, such as Graffiti or Custom Columns.</p>
 
 <h1><a name="mapfl_group_unusedfiles">6.0 Misellanous/unused files</a></h1>
 
-<p class="std">Here you can find description of files which are unused because of
-various reasons.</p>
-
-<br clear="all"/>
-
-<h2><a name="mapfl_eff">6.1 Effects .EFF files</a></h2>
-
-<ul>
-<li class="std"><b>Size:</b> 4804</li>
-<li class="std"><b>Required?:</b> No. Present for 21/58 levels.</li>
-<li class="std"><b>Compressed?:</b> Never.</li>
-<li class="std"><b>Description:</b> Unknown effects.</li>
-<li class="std"><b>Format:</b> Always the same - first 5 bytes are C8 00 00 00 04,
-rest are zeros.</li>
-<li class="std"><b>Notes:</b> None.</li>
-</ul>
-
-<p class="std">These&nbsp;were planned to be one of <a href="#mapfl_group_objlists">Object lists files</a>.
-Unfortunately, they were never finished. The&nbsp;game never even tries to load the .EFF files.
-They&nbsp;are completely unused.</p>
-
-<br clear="all"/>
-
-<h2><a name="mapfl_doc">6.2 Description word .DOC files</a></h2>
-
-<p class="std">These&nbsp;files are Microsoft Word documents, which were made
-as a text description of the map. Using&nbsp;a commercial program to
-write map descriptions wasn't very good idea, so the descriptions were abandoned.</p>
-
-<p class="std">Descriptions of the original maps in DOC files are inaccurate,
-incomplete and sometimes they are only templates without any information.</p>
-
-<p class="std">If you wish to create description of your map, you should use text files
-(ie.&nbsp;call it .NFO), HTML documents (.HTM), or Rich Text Format (.RTF).
-Using Ms&nbsp;Word format is not recommended.</p>
-
-<br clear="all"/>
 
 <h2><a name="mapfl_flg">6.3 Tile flags .FLG files</a></h2>
-
 <ul>
 <li><b>Size:</b> 131072</li>
 <li><b>Required?:</b> Probably - doesn't exist for map 80.</li>
@@ -981,56 +943,11 @@ in the bottom right corner. Could this be an old slab format?</li>
 
 <br clear="all"/>
 
-<h2><a name="mapfl_ori">6.4 Room origin .ORI files</a></h2>
 
-<ul>
-<li><b>Size:</b> 65536</li>
-<li><b>Required?:</b> Probably not.</li>
-<li><b>Compressed?:</b> Always.</li>
-<li><b>Description:</b> Unknown.</li>
-<li><b>Format:</b> Always just zeros.</li>
-<li><b>Notes:</b> Obsolete file?</li>
-</ul>
 
-<p class="std">.</p>
 
-<br clear="all"/>
 
-<h2><a name="mapfl_vsn">6.5 Version .VSN files</a></h2>
 
-<ul>
-<li class="std"><b>Size:</b> 1</li>
-<li class="std"><b>Required?:</b> No.</li>
-<li class="std"><b>Compressed?:</b> Never.</li>
-<li class="std"><b>Description:</b> Versioning system.</li>
-<li class="std"><b>Format:</b> Single byte, 01 in every case.</li>
-<li class="std"><b>Notes:</b> None.</li>
-</ul>
-
-<p class="std">These&nbsp;files were supposed to create versioning system.
-The&nbsp;file contains one byte, which is always 01 in original maps.</p>
-
-<p class="std">The&nbsp;game engine isn't loading these files, neither any
-of the level editors.</p>
-
-<br clear="all"/>
-
-<h2><a name="mapfl_tmn">6.6 .TMN files</a></h2>
-
-<ul>
-<li class="std"><b>Size:</b> 1</li>
-<li class="std"><b>Required?:</b> No.</li>
-<li class="std"><b>Compressed?:</b> Never.</li>
-<li class="std"><b>Description:</b> The function of these files is not known.</li>
-<li class="std"><b>Format:</b> Always 1 byte, which is a 0.</li>
-<li class="std"><b>Notes:</b> none.</li>
-</ul>
-
-<p class="std">These files, similar to INF, consists on only one byte.
-But it is not certain if they always have size of 1 - maybe the first byte
-defines number of entries.</p>
-
-<br clear="all"/>
 
 <h1><a name="mapfl_credits">7.0 Credits</a></h1>
 
