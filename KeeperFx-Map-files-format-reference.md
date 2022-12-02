@@ -25,7 +25,6 @@
 
 <p class="toc1"><a href="#mapfl_group_scriptfiles">5.0 Script files</a></p>
 <p class="toc2"><a href="#mapfl_txt">5.1 Level script .TXT files</a></p>
-<p class="toc2"><a href="#mapfl_old">5.2 Script backup .OLD files</a></p>
 <p class="toc2"><a href="#mapfl_adi">5.3 Adikted script .ADI files</a></p>
 
 <p class="toc1"><a href="#mapfl_group_unusedfiles">6.0 Misellanous/unused files</a></p>
@@ -905,20 +904,29 @@ All conditions are checked at regular intervals.</p>
 
 <br clear="all"/>
 
-<h2><a name="mapfl_old">5.2 Script backup .OLD files</a></h2>
+<h1><a name="mapfl_group_scriptfiles">6.0 Editor files</a></h1>
 
-<p class="std">This&nbsp;file contains just a previous version of the level script
-(.TXT file). The&nbsp;.OLD files are created by some text editors as a backup.</p>
+<p class="std">.</p>
 
 <br clear="all"/>
 
-<h2><a name="mapfl_adi">5.3 Adikted script .ADI files</a></h2>
+<h2><a name="mapfl_adi">6.1 Adikted script .ADI files</a></h2>
 
 <p class="std">This is a text file which contains ADiKtEd script for
 levels which were edited using ADiKtEd. The&nbsp;script stores commands
 which are specific to ADiKtEd and cannot be used by the game or any other editor.
 Using&nbsp;this file, ADiKtEd can support some special functions, which were
 originally not supported by the game, such as Graffiti or Custom Columns.</p>
+
+<br clear="all"/>
+
+<h2><a name="mapfl_adi">6.2 UNE</a></h2>
+
+<p class="std">This is a binary file which contains Unearth data script for
+levels which were edited using Unearth . The file stores data
+which is specific to Unearth and cannot be used by the game or any other editor.
+Using this file, Unearth can support some special functions, which were
+originally not supported by the game, such as Custom Columns.</p>
 
 <br clear="all"/>
 
