@@ -1,20 +1,3 @@
-
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN">
-<html>
-<head>
-  <meta http-equiv="Content-Type" content="text/html; charset=us-ascii" />
-  <title>Dungeon Keeper Map Files Format Reference</title>
-  <link rel="stylesheet" type="text/css" href="dk_docs_style.css" />
-</head>
-
-<body lang="EN">
-
-<p class="main_title">Dungeon Keeper Map&nbsp;Files Format Reference v1.1</p>
-
-<p class="main_subtitle">Created by fans</p>
-
-<br clear="all"/>
-
 <h1><a name="manual_toc">Contents</a></h1>
 
 <p class="toc1">Contents</p>
