@@ -906,7 +906,9 @@ All conditions are checked at regular intervals.</p>
 
 <h1><a name="mapfl_group_scriptfiles">6.0 Editor files</a></h1>
 
-<p class="std">.</p>
+<p class="std">These are files specific to 1 editor and cannot be used by the game or any other editor.
+Using these file, these generally contain stuff not stored in the other files but that the editor needs
+ to make sense of it such as Custom Columns.</p>
 
 <br clear="all"/>
 
@@ -922,11 +924,7 @@ originally not supported by the game, such as Graffiti or Custom Columns.</p>
 
 <h2><a name="mapfl_une">6.2 Unearth .UNE files</a></h2>
 
-<p class="std">This is a binary file which contains Unearth data script for
-levels which were edited using Unearth . The file stores data
-which is specific to Unearth and cannot be used by the game or any other editor.
-Using this file, Unearth can support some special functions, which were
-originally not supported by the game, such as Custom Columns.</p>
+<p class="std">For unearth this is a binary file</p>
 
 <br clear="all"/>
 
