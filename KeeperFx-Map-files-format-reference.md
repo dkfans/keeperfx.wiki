@@ -920,7 +920,7 @@ originally not supported by the game, such as Graffiti or Custom Columns.</p>
 
 <br clear="all"/>
 
-<h2><a name="mapfl_adi">6.2 UNE</a></h2>
+<h2><a name="mapfl_une">6.2 Unearth .UNE files</a></h2>
 
 <p class="std">This is a binary file which contains Unearth data script for
 levels which were edited using Unearth . The file stores data
