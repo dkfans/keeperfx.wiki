@@ -1,46 +1,3 @@
-<h1><a name="manual_toc">Contents</a></h1>
-
-<p class="toc1">Contents</p>
-<p class="toc1"><a href="#mapfl_group_introduction">1.0 Introduction to map files</a></p>
-<p class="toc2"><a href="#mapfl_intro_overview">1.1 Overview of map files</a></p>
-<p class="toc2"><a href="#mapfl_rnc">1.2 RNC compression</a></p>
-
-<p class="toc1"><a href="#mapfl_group_maplayout">2.0 Map layout files</a></p>
-<p class="toc2"><a href="#mapfl_tiles">2.1 Tiles and subtiles</a></p>
-<p class="toc2"><a href="#mapfl_slb">2.2 Slab .SLB files</a></p>
-<p class="toc2"><a href="#mapfl_own">2.3 Ownership .OWN files</a></p>
-
-<p class="toc1"><a href="#mapfl_group_objlists">3.0 Object lists files</a></p>
-<p class="toc2"><a href="#mapfl_tng">3.1 Thing .TNG files</a></p>
-<p class="toc2"><a href="#mapfl_apt">3.2 Action point .APT files</a></p>
-<p class="toc2"><a href="#mapfl_lgt">3.3 Static light .LGT files</a></p>
-
-<p class="toc1"><a href="#mapfl_group_levgraphics">4.0 Level graphics files</a></p>
-<p class="toc2"><a href="#mapfl_cube">4.1 Making a world using cubes</a></p>
-<p class="toc2"><a href="#mapfl_inf">4.2 Level style .INF files</a></p>
-<p class="toc2"><a href="#mapfl_clm">4.3 Column .CLM files</a></p>
-<p class="toc2"><a href="#mapfl_dat">4.4 Column position data .DAT files</a></p>
-<p class="toc2"><a href="#mapfl_wib">4.5 Wibble .WIB files</a></p>
-<p class="toc2"><a href="#mapfl_wlb">4.6 Water/Lava Block .WLB files</a></p>
-
-<p class="toc1"><a href="#mapfl_group_scriptfiles">5.0 Script files</a></p>
-<p class="toc2"><a href="#mapfl_txt">5.1 Level script .TXT files</a></p>
-<p class="toc2"><a href="#mapfl_adi">5.3 Adikted script .ADI files</a></p>
-
-<p class="toc1"><a href="#mapfl_group_unusedfiles">6.0 Misellanous/unused files</a></p>
-<p class="toc2"><a href="#mapfl_eff">6.1 Effects .EFF files</a></p>
-<p class="toc2"><a href="#mapfl_doc">6.2 Description word .DOC files</a></p>
-<p class="toc2"><a href="#mapfl_flg">6.3 Tile flags .FLG files</a></p>
-<p class="toc2"><a href="#mapfl_ori">6.4 Room origin .ORI files</a></p>
-<p class="toc2"><a href="#mapfl_vsn">6.5 Version .VSN files</a></p>
-<p class="toc2"><a href="#mapfl_tmn">6.6 .TMN files</a></p>
-
-<p class="toc1"><a href="#mapfl_credits">7.0 Credits</a></p>
-<p class="toc1"><a href="#mapfl_changelog">8.0 Changes log</a></p>
-<p class="toc1"><a href="#mapfl_refs">9.0 References</a></p>
-
-<br clear="all"/>
-
 <h1><a name="mapfl_group_introduction">1.0 Introduction to map files</a></h1>
 
 <p class="std">Levels in Dungeon Keeper are written in multiple files.
@@ -827,6 +784,21 @@ All conditions are checked at regular intervals.</p>
 
 <br clear="all"/>
 
+
+<h1><a name="mapfl_group_levinfo">6.0 Level Info files</a></h1>
+
+<h2><a name="mapfl_lif">6.1 .LIF</a></h2>
+
+<p class="std">contains the map number (bit redundant given that this is already in the filename) followed by a semicolon and then the name of the map</p>
+
+<br clear="all"/>
+
+<h2><a name="mapfl_lof">6.2 .LOF</a></h2>
+
+<p class="std">this is an FX specific alternative for the lif file which can contain more info then just the mapname</p>
+
+<br clear="all"/>
+
 <h1><a name="mapfl_group_scriptfiles">6.0 Editor files</a></h1>
 
 <p class="std">These are files specific to 1 editor and cannot be used by the game or any other editor.
@@ -871,9 +843,6 @@ in the bottom right corner. Could this be an old slab format?</li>
 <p class="std">.</p>
 
 <br clear="all"/>
-
-
-
 
 
 
