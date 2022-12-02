@@ -795,9 +795,26 @@ All conditions are checked at regular intervals.</p>
 
 <h2><a name="mapfl_lof">6.2 .LOF</a></h2>
 
-<p class="std">this is an FX specific alternative for the lif file which can contain more info then just the mapname</p>
+this is an FX specific alternative for the lif file which can contain more info then just the mapname
 
-<br clear="all"/>
+* NAME_TEXT: the name of the level
+* NAME_ID: translatable id of the level name which can overwrite NAME_TEXT in the language of the game
+* ENSIGN_POS: position of the flag on the overview map
+* ENSIGN_ZOOM
+* PLAYERS: number of player the map supports for multiplayer maps
+* OPTIONS
+* SPEECH: the speech before and after the map for campaigns
+* LAND_VIEW
+* KIND
+  SINGLE
+  MULTI
+  BONUS
+  EXTRA
+  FREE
+* AUTHOR
+* DESCRIPTION
+* DATE
+* MAPSIZE: size of the map in tiles, default is 85 85
 
 <h1><a name="mapfl_group_scriptfiles">6.0 Editor files</a></h1>
 
