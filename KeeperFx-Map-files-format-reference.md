@@ -752,6 +752,20 @@ is stored here.</p>
 
 <br clear="all"/>
 
+<h2><a name="mapfl_slx">4.7 map style .SLX files</a></h2>
+
+<ul>
+<li class="std"><b>Size:</b> 85*85=7225</li>
+<li class="std"><b>Required?:</b> No.</li>
+<li class="std"><b>Description:</b> Determines type of liquid each tile is.</li>
+<li class="std"><b>Format:</b> 85 lines of 85 tiles, each having one byte entry.</li>
+<li class="std"><b>Notes:</b> Fx specific</li>
+</ul>
+
+<p class="std">contains the tileset used for individual slabs, overwrites what's in the .INF, same data but 1 byte for each slab instead of for whole map </p>
+
+<br clear="all"/>
+
 <h1><a name="mapfl_group_scriptfiles">5.0 Script files</a></h1>
 
 <p class="std">.</p>
