@@ -757,7 +757,7 @@ is stored here.</p>
 <ul>
 <li class="std"><b>Size:</b> 85*85=7225</li>
 <li class="std"><b>Required?:</b> No.</li>
-<li class="std"><b>Description:</b> Determines type of liquid each tile is.</li>
+<li class="std"><b>Description:</b> Determines type of mapstyle each tile is.</li>
 <li class="std"><b>Format:</b> 85 lines of 85 tiles, each having one byte entry.</li>
 <li class="std"><b>Notes:</b> Fx specific</li>
 </ul>
@@ -830,7 +830,7 @@ this is an FX specific alternative for the lif file which can contain more info 
 * DATE
 * MAPSIZE: size of the map in tiles, default is 85 85
 
-<h1><a name="mapfl_group_scriptfiles">6.0 Editor files</a></h1>
+<h1><a name="mapfl_group_scriptfiles">7.0 Editor files</a></h1>
 
 <p class="std">These are files specific to 1 editor and cannot be used by the game or any other editor.
 Using these file, these generally contain stuff not stored in the other files but that the editor needs
@@ -838,7 +838,7 @@ Using these file, these generally contain stuff not stored in the other files bu
 
 <br clear="all"/>
 
-<h2><a name="mapfl_adi">6.1 Adikted script .ADI files</a></h2>
+<h2><a name="mapfl_adi">7.1 Adikted script .ADI files</a></h2>
 
 <p class="std">This is a text file which contains ADiKtEd script for
 levels which were edited using ADiKtEd. The&nbsp;script stores commands
@@ -848,16 +848,16 @@ originally not supported by the game, such as Graffiti or Custom Columns.</p>
 
 <br clear="all"/>
 
-<h2><a name="mapfl_une">6.2 Unearth .UNE files</a></h2>
+<h2><a name="mapfl_une">7.2 Unearth .UNE files</a></h2>
 
 <p class="std">For unearth this is a binary file</p>
 
 <br clear="all"/>
 
-<h1><a name="mapfl_group_unusedfiles">6.0 Misellanous/unused files</a></h1>
+<h1><a name="mapfl_group_unusedfiles">8.0 Misellanous/unused files</a></h1>
 
 
-<h2><a name="mapfl_flg">6.3 Tile flags .FLG files</a></h2>
+<h2><a name="mapfl_flg">8.3 Tile flags .FLG files</a></h2>
 <ul>
 <li><b>Size:</b> 131072</li>
 <li><b>Required?:</b> Probably - doesn't exist for map 80.</li>
@@ -878,7 +878,7 @@ in the bottom right corner. Could this be an old slab format?</li>
 
 
 
-<h1><a name="mapfl_credits">7.0 Credits</a></h1>
+<h1><a name="mapfl_credits">9.0 Credits</a></h1>
 
 <p class="std"><b>Documentation creator:</b> Tomasz Lis</p>
 
@@ -886,7 +886,7 @@ in the bottom right corner. Could this be an old slab format?</li>
 
 <br clear="all"/>
 
-<h1><a name="mapfl_changelog">8.0 Changes log</a></h1>
+<h1><a name="mapfl_changelog">10.0 Changes log</a></h1>
 
 <h4>Version 1.1</h4>
 <ul>
