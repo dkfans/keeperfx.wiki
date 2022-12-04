@@ -101,7 +101,6 @@ extensively, be sure you understand what I mean.</p>
 <ul>
 <li class="std"><b>Size:</b> 2*85*85=14450</li>
 <li class="std"><b>Required?:</b> Yes.</li>
-<li class="std"><b>Compressed?:</b> Sometimes (22/58).</li>
 <li class="std"><b>Description:</b> Determines type of "room" each tile is.</li>
 <li class="std"><b>Format:</b> 85 lines of 85 tiles, each having a two byte entry.
 Each entry only uses the first byte, the second byte being 0.</li>
@@ -123,7 +122,6 @@ The exact slabs can be found in [terrain.cfg](https://github.com/dkfans/keeperfx
 <ul>
 <li class="std"><b>Size:</b> (85*3+1)*(85*3+1)=65536</li>
 <li class="std"><b>Required?:</b> Yes.</li>
-<li class="std"><b>Compressed?:</b> All but the first map.</li>
 <li class="std"><b>Description:</b> Determine ownership of tiles.</li>
 <li class="std"><b>Notes:</b> I can't see why this is in subtile format when
 only one byte (or 3 bits, in fact) is needed per tile.</li>
@@ -178,7 +176,6 @@ by the same player.</p>
 <ul>
 <li class="std"><b>Size:</b> 2+(21*number of entries)</li>
 <li class="std"><b>Required?:</b> Yes.</li>
-<li class="std"><b>Compressed?:</b> Sometimes (18/58).</li>
 <li class="std"><b>Description:</b> List of "things" in the dungeon.</li>
 <li class="std"><b>Format:</b></li>
 <li class="std">2 bytes: Number of 21 byte entries</li>
@@ -365,7 +362,6 @@ Here&nbsp;is a list of known types as C defines:</p>
 <ul>
 <li class="std"><b>Size:</b> 4+8*(number of entries)
 <li class="std"><b>Required?:</b> Yes.
-<li class="std"><b>Compressed?:</b> Never.
 <li class="std"><b>Description:</b> Gives location of action points for
 reference in <a href="#mapfl_txt">script (.txt)</a> files.</li>
 <li class="std"><b>Format:</b><ul>
@@ -390,7 +386,6 @@ there comes a list of 8-byte action points.</p>
 <ul>
 <li class="std"><b>Size:</b>4+(20*number of entries)</li>
 <li class="std"><b>Required?:</b> Yes.</li>
-<li class="std"><b>Compressed?:</b> Not usually (2/58).</li>
 <li class="std"><b>Description:</b> Provides extra lighting.</li>
 <li class="std"><b>Format:</b><ul>
 <li class="std">4 bytes: Number of 20 byte entries.</li>
@@ -429,7 +424,6 @@ and a base block (which is the lowest cube).</p>
 <ul>
 <li class="std"><b>Size:</b> 1</li>
 <li class="std"><b>Required?:</b> Yes.</li>
-<li class="std"><b>Compressed?:</b> Never.</li>
 <li class="std"><b>Description:</b> Specifies the landscape style, or in other words,
 texture file number (making the dungeon icy, for instance).</li>
 <li class="std"><b>Format:</b> Always 1 byte, which is a 0 for all but the
@@ -501,7 +495,6 @@ representing skulls of various size.
 <ul>
 <li class="std"><b>Size:</b> 49160</li>
 <li class="std"><b>Required?:</b> Yes.</li>
-<li class="std"><b>Compressed?:</b> Sometimes (22/58).</li>
 <li class="std"><b>Description:</b>Along with the <a href="#mapfl_dat">.dat</a>
  file, this determines the graphics for the level. Each entry gives
  the data for a subtile.</li>
@@ -683,7 +676,6 @@ rotated).</p>
 <ul>
 <li class="std"><b>Size:</b> 2*(85*3+1)*(85*3+1)=131072</li>
 <li class="std"><b>Required?:</b> Yes.</li>
-<li class="std"><b>Compressed?:</b> Always.</li>
 <li class="std"><b>Description:</b> Determines the graphics at the start of 
 the game. When new areas are dug out or rooms are changed, 
 computer automatically generates different graphics for these 
@@ -714,7 +706,6 @@ dungeon heart without going through walls.</p>
 <ul>
 <li class="std"><b>Size:</b> 65536</li>
 <li class="std"><b>Required?:</b> Yes.</li>
-<li class="std"><b>Compressed?:</b> Always.</li>
 <li class="std"><b>Description:</b> Determines which subtiles are animated.</li>
 <li class="std"><b>Format:</b> Subtile map with single byte entries.
 Each byte is 00, 01, or 02:<ul>
@@ -738,7 +729,6 @@ so they are indexed 0 and 255.</p>
 <ul>
 <li class="std"><b>Size:</b> 85*85=7225</li>
 <li class="std"><b>Required?:</b> No.</li>
-<li class="std"><b>Compressed?:</b> Unknown.</li>
 <li class="std"><b>Description:</b> Determines type of liquid each tile is.</li>
 <li class="std"><b>Format:</b> 85 lines of 85 tiles, each having one byte entry.</li>
 <li class="std"><b>Notes:</b> None.</li>
@@ -777,7 +767,6 @@ is stored here.</p>
 <ul>
 <li class="std"><b>Size:</b> Varies.</li>
 <li class="std"><b>Required?:</b> Yes.</li>
-<li class="std"><b>Compressed?:</b> Never.</li>
 <li class="std"><b>Description:</b> Level script which determines victory
 conditions, enemy keepers actions, training mode, etc.</li>
 <li class="std"><b>Format:</b> Text file.</li>
@@ -861,7 +850,6 @@ originally not supported by the game, such as Graffiti or Custom Columns.</p>
 <ul>
 <li><b>Size:</b> 131072</li>
 <li><b>Required?:</b> Probably - doesn't exist for map 80.</li>
-<li><b>Compressed?:</b> Always</li>
 <li><b>Description:</b> Unknown.</li>
 <li><b>Format:</b> Subtile map with 2 byte entries. High byte of each entry is 0.</li>
 <li><b>Notes:</b> No idea what it does yet. On first map, seems to
