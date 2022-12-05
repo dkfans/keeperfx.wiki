@@ -805,7 +805,7 @@ this is an FX specific alternative for the lif file which can contain more info 
 * ENSIGN_POS: position of the flag on the overview map
 * ENSIGN_ZOOM
 * PLAYERS: number of player the map supports for multiplayer maps
-* OPTIONS
+* OPTIONS: currently ony option is TUTORIAL to change the ensign to one with a T
 * SPEECH: the speech before and after the map for campaigns
 * LAND_VIEW
 * KIND
