@@ -416,6 +416,39 @@ there comes a list of 8-byte action points.</p>
 <p class="std">The LGT file defines lights which, unlike torches, cannot
 be destroyed. It should be put in centre of large rooms and on lava.</p>
 
+
+<h2><a name="mapfl_fxtng">3.4 Extended Thing .FXTNG files</a></h2>
+
+<ul>
+<li class="std"><b>Size: </b>4+4+4+(256*number of TNG entries)+(256*number of LGT entries)+(256*number of APT entries)</li>
+<li class="std"><b>Required?:</b> For KeeperFX features.</li>
+<li class="std"><b>Description:</b> Extends existing TNG, LGT, APT files.</li>
+<li class="std"><b>Format:</b><ul>
+<li class="std">4 bytes [0-3]: Number of 256 byte TNG entries.</li>
+<li class="std">4 bytes [4-7]: Number of 256 byte LGT entries.</li>
+<li class="std">4 bytes [8-11]: Number of 256 byte APT entries.</li>
+<li class="std">Each TNG entry:<ul>
+<li class="std">[0-3] 4 bytes: Subtile X</li>
+<li class="std">[4-7] 4 bytes: Subtile Y</li>
+<li class="std">[8-11] 4 bytes: Subtile Z</li>
+<li class="std">[12-16] 4 bytes: Sensitive tile</li>
+<li class="std">[17-255] 240 bytes: Unused</li>
+</ul>
+<li class="std">Each LGT entry:<ul>
+<li class="std">[0-3] 4 bytes: Subtile X</li>
+<li class="std">[4-7] 4 bytes: Subtile Y</li>
+<li class="std">[8-11] 4 bytes: Subtile Z</li>
+<li class="std">[12-16] 4 bytes: Sensitive tile</li>
+<li class="std">[17-255] 240 bytes: Unused</li>
+</ul>
+<li class="std">Each APT entry:<ul>
+<li class="std">[0-3] 4 bytes: Subtile X</li>
+<li class="std">[4-7] 4 bytes: Subtile Y</li>
+<li class="std">[8-11] 4 bytes: Sensitive tile</li>
+<li class="std">[12-255] 244 bytes: Unused</li>
+</ul></li></ul></li>
+</ul>
+
 <br clear="all"/>
 
 <h1><a name="mapfl_group_levgraphics">4.0 Level graphics files</a></h1>
