@@ -417,35 +417,54 @@ there comes a list of 8-byte action points.</p>
 be destroyed. It should be put in centre of large rooms and on lava.</p>
 
 
-<h2><a name="mapfl_fxtng">3.4 Extended Thing .FXTNG files</a></h2>
+<h2><a name="mapfl_ofx">3.4 Object KeeperFX .OFX files</a></h2>
 
 <ul>
-<li class="std"><b>Size: </b>4+4+4+(256*number of TNG entries)+(256*number of LGT entries)+(256*number of APT entries)</li>
+<li class="std"><b>Dynamic size: </b>4+4+4+4+4+4+(TngEntrySize*Number of TNG entries)+(LgtEntrySize*Number of LGT entries)+(AptEntrySize*Number of APT entries)</li>
 <li class="std"><b>Required?:</b> For KeeperFX features.</li>
-<li class="std"><b>Description:</b> Extends existing TNG, LGT, APT files.</li>
+<li class="std"><b>Description:</b> A more powerful alternative to TNG, LGT, APT files.</li>
 <li class="std"><b>Format:</b><ul>
-<li class="std">4 bytes [0-3]: Number of 256 byte TNG entries.</li>
-<li class="std">4 bytes [4-7]: Number of 256 byte LGT entries.</li>
-<li class="std">4 bytes [8-11]: Number of 256 byte APT entries.</li>
+<li class="std">4 bytes [0-3]: TngEntrySize</li>
+<li class="std">4 bytes [4-7]: LgtEntrySize</li>
+<li class="std">4 bytes [8-11]: AptEntrySize</li>
+<li class="std">4 bytes [12-15]: Number of (TngEntrySize) byte TNG entries.</li>
+<li class="std">4 bytes [16-19]: Number of (LgtEntrySize) byte LGT entries.</li>
+<li class="std">4 bytes [20-23]: Number of (AptEntrySize) byte APT entries.</li>
 <li class="std">Each TNG entry:<ul>
-<li class="std">[0-3] 4 bytes: Subtile X</li>
-<li class="std">[4-7] 4 bytes: Subtile Y</li>
-<li class="std">[8-11] 4 bytes: Subtile Z</li>
-<li class="std">[12-16] 4 bytes: Sensitive tile</li>
-<li class="std">[17-255] 240 bytes: Unused</li>
+<li class="std">[0]: Location inner-subtile X</li>
+<li class="std">[1-4] 4 bytes: Location subtile X</li>
+<li class="std">[5]: Location inner-subtile Y</li>
+<li class="std">[6-9] 4 bytes: Location subtile Y</li>
+<li class="std">[10]: Location inner-subtile Z</li>
+<li class="std">[11-14] 4 bytes: Location subtile Z</li>
+<li class="std">[15]: Thing type</li>
+<li class="std">[16]: Thing subtype (eg creature race, trap type)</li>
+<li class="std">[17]: Ownership</li>
+<li class="std">[18]: Effect range inner-subtile</li>
+<li class="std">[19]: Effect range subtiles</li>
+<li class="std">[20-23] 4 bytes: Sensitive tile / Index</li>
+(Sensitive tile is y*85+x, y and x being the tile co-ordinates, not subtile. Value -1 [0xffff] means none.)
+<li class="std">[24]: Door orientation. 0=door in N/S passage, 1=door in E/W passage</li>
+<li class="std">[25]: Herogate number / Mysterious Box number / Creature level / Door lock state.</li>
+(Door lock state is 0=unlocked, 1=locked, note the spinning key above the door needs to be added as a .tng entry.)
 </ul>
 <li class="std">Each LGT entry:<ul>
-<li class="std">[0-3] 4 bytes: Subtile X</li>
-<li class="std">[4-7] 4 bytes: Subtile Y</li>
-<li class="std">[8-11] 4 bytes: Subtile Z</li>
-<li class="std">[12-16] 4 bytes: Sensitive tile</li>
-<li class="std">[17-255] 240 bytes: Unused</li>
+<li class="std">[0]: Location inner-subtile X</li>
+<li class="std">[1-4] 4 bytes: Location subtile X</li>
+<li class="std">[5]: Location inner-subtile Y</li>
+<li class="std">[6-9] 4 bytes: Location subtile Y</li>
+<li class="std">[10]: Location inner-subtile Z</li>
+<li class="std">[11-14] 4 bytes: Location subtile Z</li>
+<li class="std">[15-16] 2 bytes: Range</li>
+<li class="std">[17]: Light intensity</li>
 </ul>
 <li class="std">Each APT entry:<ul>
-<li class="std">[0-3] 4 bytes: Subtile X</li>
-<li class="std">[4-7] 4 bytes: Subtile Y</li>
-<li class="std">[8-11] 4 bytes: Sensitive tile</li>
-<li class="std">[12-255] 244 bytes: Unused</li>
+<li class="std">[0]: Location inner-subtile X</li>
+<li class="std">[1-4] 4 bytes: Location subtile X</li>
+<li class="std">[5]: Location inner-subtile Y</li>
+<li class="std">[6-9] 4 bytes: Location subtile Y</li>
+<li class="std">[10-11] 2 bytes: Action point range</li>
+<li class="std">[12-13] 2 bytes: Action point number</li>
 </ul></li></ul></li>
 </ul>
 
