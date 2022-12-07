@@ -440,6 +440,9 @@ be destroyed. It should be put in centre of large rooms and on lava.</p>
 <li class="std">[15]: Thing type</li>
 <li class="std">[16]: Thing subtype (eg creature race, trap type)</li>
 <li class="std">[17]: Ownership</li>
+</ul>
+--- Type specific data ---
+<ul>
 <li class="std">[18]: Effect range inner-subtile</li>
 <li class="std">[19]: Effect range subtiles</li>
 <li class="std">[20-23] 4 bytes: Sensitive tile / Index</li>
