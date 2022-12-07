@@ -177,15 +177,21 @@ by the same player.</p>
 <li class="std"><b>Size:</b> 2+(21*number of entries)</li>
 <li class="std"><b>Required?:</b> Yes.</li>
 <li class="std"><b>Description:</b> List of "things" in the dungeon.</li>
-<li class="std"><b>Format:</b></li>
+<li class="std"><b>Format:</b><ul>
 <li class="std">2 bytes: Number of 21 byte entries</li>
-<li class="std">Each entry:</li>
-<li class="std">0-5: Location</li>
-<li class="std">6: Thing type</li>
-<li class="std">7: Thing subtype (eg creature race, trap type)</li>
-<li class="std">8: Owner</li>
-<li class="std">9-20: Type specific data</li>
-</ul>
+<li class="std">Each entry:
+<ul>
+<li class="std">[0]: Location inner-subtile X</li>
+<li class="std">[1]: Location subtile X</li>
+<li class="std">[2]: Location inner-subtile Y</li>
+<li class="std">[3]: Location subtile Y</li>
+<li class="std">[4]: Location inner-subtile Z</li>
+<li class="std">[5]: Location subtile Z</li>
+<li class="std">[6]: Thing type</li>
+<li class="std">[7]: Thing subtype (eg creature race, trap type)</li>
+<li class="std">[8]: Owner</li>
+<li class="std">[9-20] 12 bytes: Type specific data</li>
+</ul></ul>
 <p class="std"><b>Notes:</b> A table of known values is below.</p>
 
 <p class="std">Most of objects in Dungeon Keeper are things.
@@ -368,10 +374,13 @@ reference in <a href="#mapfl_txt">script (.txt)</a> files.</li>
 <li class="std">4 bytes: Number of 8 byte entries.</li>
 <li class="std">Each entry:
 <ul>
-<li class="std">4 bytes: XY Location</li>
-<li class="std">2 bytes: Range</li>
-<li class="std">2 bytes: Action point number (points are usually in order, but
-they don't have to be.</li>
+<li class="std">[0]: Location inner-subtile X</li>
+<li class="std">[1]: Location subtile X</li>
+<li class="std">[2]: Location inner-subtile Y</li>
+<li class="std">[3]: Location subtile Y</li>
+<li class="std">[4-5] 2 bytes: Range</li>
+<li class="std">[6-7] 2 bytes: Action point number (points are usually in order, but
+they don't have to be).</li>
 </ul></ul>
 <li class="std"><b>Notes:</b> None.</li>
 </ul>
@@ -390,12 +399,17 @@ there comes a list of 8-byte action points.</p>
 <li class="std"><b>Format:</b><ul>
 <li class="std">4 bytes: Number of 20 byte entries.</li>
 <li class="std">Each entry:<ul>
-<li class="std">2 bytes: Range</li>
-<li class="std">1 byte: Light intensivity</li>
-<li class="std">7 bytes: unknown</li>
-<li class="std">6 bytes: XYZ Location</li>
-<li class="std">2 bytes: unknown.</li>
-<li class="std">2 bytes: always -1 (0xffff).</li>
+<li class="std">[0-1] 2 bytes: Range</li>
+<li class="std">[2]: Light intensity</li>
+<li class="std">[3-9] 7 bytes: Unknown</li>
+<li class="std">[10]: Location inner-subtile X</li>
+<li class="std">[11]: Location subtile X</li>
+<li class="std">[12]: Location inner-subtile Y</li>
+<li class="std">[13]: Location subtile Y</li>
+<li class="std">[14]: Location inner-subtile Z</li>
+<li class="std">[15]: Location subtile Z</li>
+<li class="std">[16-17] 2 bytes: Unknown.</li>
+<li class="std">[18-19] 2 bytes: Always -1 (0xffff).</li>
 </ul></li></ul></li>
 </ul>
 
