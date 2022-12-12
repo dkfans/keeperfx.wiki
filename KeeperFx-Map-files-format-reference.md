@@ -870,18 +870,19 @@ All conditions are checked at regular intervals.</p>
 
 <br clear="all"/>
 
-<h2><a name="mapfl_lua">5.1 Level script .LUA files</a></h2>
-
+<h2><a name="mapfl_lua">5.2 Level script .LUA files</a></h2>
 
 * **Size:** Varies.
 * **Required?:** No.
-* **Description:** More advanced .
+* **Description:** More advanced script
 * **Format:** Text file.
 * **Notes:** KeeperFx specific.
 
 This is a more advanced scripting language and supports all stuff a full programing language
 harder to use, but also more powerfull then the .txt scripts
 both can be used together on the same map
+the specific dialect used by keeperFx is luau about wich more info can be found here https://luau-lang.org/
+wich is based on lua 5.1 for wich documentation can be found here http://www.lua.org/manual/5.1/manual.html
 
 <br clear="all"/>
 
