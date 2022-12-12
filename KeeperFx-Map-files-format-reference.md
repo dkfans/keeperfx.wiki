@@ -883,6 +883,7 @@ harder to use, but also more powerfull then the .txt scripts
 both can be used together on the same map
 the specific dialect used by keeperFx is luau about wich more info can be found here https://luau-lang.org/
 wich is based on lua 5.1 for wich documentation can be found here http://www.lua.org/manual/5.1/manual.html
+currently in early stages, documentation coming when more mature
 
 <br clear="all"/>
 
