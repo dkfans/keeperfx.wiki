@@ -843,21 +843,19 @@ is stored here.</p>
 
 <h1><a name="mapfl_group_scriptfiles">5.0 Script files</a></h1>
 
-<p class="std">.</p>
-
 <br clear="all"/>
 
 <h2><a name="mapfl_txt">5.1 Level script .TXT files</a></h2>
 
-<ul>
-<li class="std"><b>Size:</b> Varies.</li>
-<li class="std"><b>Required?:</b> Yes.</li>
-<li class="std"><b>Description:</b> Level script which determines victory
-conditions, enemy keepers actions, training mode, etc.</li>
-<li class="std"><b>Format:</b> Text file.</li>
-<li class="std"><b>Notes:</b> Description of the language can be found in
-<a href="dk_scripting_ref.htm">Script&nbsp;Commands Reference</a>.</li>
-</ul>
+
+* <b>Size:</b> Varies.
+* <b>Required?:</b> Yes.
+* <b>Description:</b> Level script which determines victory
+ conditions, enemy keepers actions, training mode, etc.
+* <b>Format:</b> Text file.
+* <b>Notes:</b> Description of the language can be found in
+* <a href="dk_scripting_ref.htm">Script&nbsp;Commands Reference</a>.
+
 
 <p class="std">This is a pretty simple scripting language.
 There&nbsp;are no loops or jumps, and condition testing is very basic.
@@ -869,6 +867,21 @@ spaces and tabs is ignored. Comments begin with <b>REM</b>.
 All unconditional commands (ie&nbsp;ones outside any condition statements) are executed
 at the beginning of the game, then ignored.
 All conditions are checked at regular intervals.</p>
+
+<br clear="all"/>
+
+<h2><a name="mapfl_lua">5.1 Level script .LUA files</a></h2>
+
+
+* **Size:** Varies.
+* **Required?:** No.
+* **Description:** More advanced .
+* **Format:** Text file.
+* **Notes:** KeeperFx specific.
+
+This is a more advanced scripting language and supports all stuff a full programing language
+harder to use, but also more powerfull then the .txt scripts
+both can be used together on the same map
 
 <br clear="all"/>
 
