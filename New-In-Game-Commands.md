@@ -56,6 +56,9 @@ Completely new commands added by KeeperFX.
 #### One-Click-Build
   Holding shift while building will automatically fill the entire space, when selling to sell an entire room, and when marking it allows you to drag (in different ways when using Right or Left Mouse buttons). Hold Ctrl to build/sell a large square room, or mark a large square space. While holding either Shift or Ctrl, scroll the mouse to increase/decrease the size. When building bridges, hold Shift/Ctrl and drag the mouse across lava/water to create a large bridge. The keys can be changed in the define key menu.
 
+#### Drag build
+  When building or selling rooms, simply drag the mouse across the room to mark an entire rectangle which will be filled with room or sold. Works for bridges too in an L-shape.
+
 ##### Toggle message
   A new key [toggle message] has been introduced, it has a default value of 'E' but can be configured from the 'define keys' menu. It deletes the message currently active, and if there's none active opens the most recent one instead.
 
@@ -82,8 +85,3 @@ Completely new commands added by KeeperFX.
 
 #### Zoom the zoombox on the map
   You can - like always - press the +/- keys to change the zoom level of the minimap. Now, the zoom level of the zoombox on the minimap matches that zoom level. The +/- keys work on the map and during gameplay.
-
-## Unreleased
-
-#### Drag build and drag sell
-  When building or selling rooms, simply drag the mouse across the room to mark an entire rectangle which will be filled with room or sold.
