@@ -154,17 +154,17 @@ Where:
 ### ADD_OBJECT_TO_LEVEL
 Place any object at a specific place on the map
 ```
-ADD_OBJECT_TO_LEVEL[object],[location],[property],[owner]*)
+ADD_OBJECT_TO_LEVEL[object],[location],[property],[player]*)
 ```
 Where:
 
 [object] - The object name from fxdata\objects.cfg
 
-[location] - The [location](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#location)] you want the object to spawn. Works like [other commands](https://lubiki.keeperklan.com/dk1_docs/dk_scripting_ref.htm#scrpt_group_crtradd) and accepts action points, hero gates and players.
+[location] - The [location](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#display_information) you want the object to spawn. Works like [other commands](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#display_information) and accepts action points, hero gates and players.
 
 [property] - If the objects has properties, set it. For Gold, it's the amount. If you use SPECBOX_CUSTOM to place the mystery box, it's the box number in the BOX#_ACTIVATED variable.
 
-[owner]* - Optional, Could for example be used to place backup soul-containers on the map.
+[player]* - When used it sets the owner of the object. Leave empty or set to PLAYER_NEUTRAL to get unowned object.
 
 ### ADD_TO_FLAG
   Adds a numeric value to the current flag value.
@@ -226,15 +226,28 @@ ADD_TO_TIMER([player],[timer],[turns])
 ```
 
 ### ALLY_PLAYERS
-  Marks two players as allied, or ends the alliance. The
-  difference to original DK is that this command takes 3
-  parameters - 2 are players, and third one is 1 if the
-  alliance is being created, and 0 if it is being broken.
-  Note that computer players will not break the alliance
-  by themselves, but human player may do so. So this command
+  Sets up an alliance between two players. The difference to original DK 
+  is that this command takes 3 parameters - 2 are players, and third one 
+  is the status of the alliance. Note that computer players will not break
+  the alliance by themselves, but human player may do so. So this command
   is mostly for controlling the computer players behavior.
   Example:
 ```
+ALLY_PLAYERS([player],[player],[state])
+```
+Where:
+
+[player] - The player’s name, e.g. PLAYER1, which gets the alliance set.
+
+[state] - What happens to the alliance, it can have the following values:
+- 0: Players are enemies, but may change that. Computer Players never will.
+- 1: Players are allied, but may change that. Computer Players never will.
+- 2: Players are enemies, and cannot change this.
+- 3: Players are allied, and cannot change this.
+
+Example:
+```
+REM The Blue and Green keepers will not attack each other.
 ALLY_PLAYERS(PLAYER1,PLAYER2,1)
 ```
   Note that if you enable KeeperFX commands with `LEVEL_VERSION`,
@@ -418,6 +431,21 @@ where:
 [height] - The height of the area in subtiles
 
 [hide revealed] is optional, but set to 1 or ALL also hides rocks, gems and gold
+
+### COUNT_CREATURES_AT_ACTION_POINT
+Saves the number of creatures of a specific player to a flag. Best used in a loop to keep track and trigger a condition when a certain min or max amount is reached.
+```
+COUNT_CREATURES_AT_ACTION_POINT([action_point],[player],[creature],[player],[flag])
+```
+Where:
+
+[action_point] - Action point number.
+
+[player] - The player’s name, e.g. PLAYER1, who owns the creature.
+
+[creature] - The creature name, e.g. BILE_DEMON. Includes ANY_CREATURE.
+
+[player],[flag] - The flag’s name to which you'll add the value, e.g. FLAG1, CAMPAIGN_FLAG2, BOX0_ACTIVATED
 
 ### CREATE_EFFECT
 Create an Effect at a location.
@@ -756,6 +784,51 @@ Hides the variable that has been made visible with DISPLAY_VARIABLE
     ENDIF
 ```
 
+### IF_ALLIED
+Checks if a player is allied to another player, or tries to be.
+```
+IF_ALLIED([player],[target_player][comparison][a])
+```
+Where:
+
+[player] - The player’s name, e.g. PLAYER1, who may or may not have an alliance.
+
+[target_player] - The player name that's subject to alliance. 
+
+[a] - The value to compare against. Where '0' is not allied and '1' is.
+
+Note that if the Red player clicks the Ally-button of Blue, comparing PLAYER0 to PLAYER1 already evaluates as true, even when blue has not done the same yet. Comparing PLAYER1 to PLAYER0 would still be false. For multiplayer games, check both sides.
+
+Example:
+```
+SET_TIMER(PLAYER0,TIMER1)
+ALLY_PLAYERS(PLAYER0,PLAYER1,1)
+
+IF_ALLIED(PLAYER0,PLAYER1 == 0)
+    QUICK_OBJECTIVE(1,"Blue will not accept this betrayal, prepare for battle.",PLAYER1)
+    REM no going back now, lock as enemies
+    ALLY_PLAYERS(PLAYER0,PLAYER1,2)
+ENDIF
+IF_ALLIED(PLAYER0,PLAYER2 == 1)
+    IF_ALLIED(PLAYER0,PLAYER1 == 1)
+        QUICK_OBJECTIVE(2,"Blue will not accept your alliance with Green, prepare for battle.",PLAYER1)
+        REM lock blue as enemy
+        NEXT_COMMAND_REUSABLE
+        SET_TIMER(PLAYER0,TIMER1)
+        ALLY_PLAYERS(PLAYER0,PLAYER1,2)
+    ENDIF
+    REM lock green as ally
+    ALLY_PLAYERS(PLAYER0,PLAYER2,3)
+ENDIF
+
+IF(PLAYER0,ALL_DUNGEONS_DESTROYED == 1)
+    REM Set on a timer to not win while switching allies.
+    IF(PLAYER0,TIMER1 > 60)
+        WIN_GAME
+    ENDIF
+ENDIF
+```
+
 ### IF_AVAILABLE
   Checks availability of an item, and compares it to a second value. That value may be a number or variable. New option values have been added to this command:
 ```
@@ -885,6 +958,26 @@ ENDIF
   script with `LEVEL_VERSION(1)`. Without it, the new commands
   will not work properly, and the game will try to emulate old
   behavior of commands which were modified.
+
+### MOVE_CREATURE
+Moves given amount of creatures to location based on given criterion.
+```
+MOVE_CREATURE([player],[creature],[criterion],[count],[location],[effect]*)
+```
+Where:
+
+[player] - The player’s name, e.g. PLAYER1, who owns the creature.
+
+[creature] - The creature name, e.g. BILE_DEMON. Includes ANY_CREATURE.
+
+[criterion] - Creature selection [criterion](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#criterion).
+
+[count] - Amount of creatures affected.
+
+[location] - The [location](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#location) you want the creature to be teleported to. Works like [other commands](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#quick_information) and accepts action points, hero gates and players.
+
+[effect]* - The effect to spawn. Can be any effect or effect element that is in game, like the hearts that appear when healing, or the red smoke when claiming a room. When set to 0 it shows no effect, left empty it takes a standard player color specific puff.
+Positive numbers are [Effects](https://github.com/dkfans/keeperfx/blob/master/src/thing_effects.h#L56), Negative numbers are [Effect Elements](https://github.com/dkfans/keeperfx/blob/master/src/thing_effects.h#L129). Also accepts the names as provided in effects.cfg
 
 ### PLAY_MESSAGE
   Allows to play any `SOUND` or `SPEECH` from the game. Messages can be found <a href="https://github.com/dkfans/keeperfx/blob/master/lang/speech_eng.pot">here</a>. To hear which sounds are available use the DKSound utility from the [DKtools pack](https://keeperklan.com/downloads.php?do=file&id=116).
@@ -1341,6 +1434,9 @@ Where:
 | DiseaseHPTemplePercentage | Maximum health percentage when creatures are considered to be put to temple to cure of disease |
 | PlaceTrapsOnSubtiles | Players can fit 9 traps per slab instead of just one |
 | GameTurnsPerTortureHealthLoss | How often health is lost from torture |
+| AlliesShareCta | Players can cast Call to Arms for free on their allies land |
+| AlliesShareDrop | Players can drop creatures on land belonging to their allies |
+| AlliesShareVision | Players gain the vision of their allies |
 
   * To set PreserveClassicBugs, add up the numbers of the bugs you want to enable
 
@@ -1359,6 +1455,49 @@ Where:
 | 1024 | RebirthKeepsSpells |
 | 2048 | StunFriendlyUnits |
 
+### SET_HAND_RULE
+Specifies advanced rules to limit picking up units.
+```
+SET_HAND_RULE([player],[creature],[rule_slot],[rule_action],[rule*],[param*])
+```
+
+Where:
+
+[player] - The player’s name, e.g. PLAYER1.
+
+[creature] - The creature name, e.g. BILE_DEMON. Includes ANY_CREATURE.
+
+[rule_slot] - Rule slot a rule will be assigned to. There are 8 available slots per player's creature type: RULE0, RULE1, ..., RULE7
+
+[rule_action] - ALLOW or DENY. Whether creatures that match the rule should be allowed/denied from being picked up. If you just want to disable or re-enable rule already stored in a slot, use DISABLE or ENABLE and leave the last two params (rule, param) empty.
+
+[rule*] - only specify if rule_action is ALLOW/DENY. One of the following: 
+- ALWAYS - all creatures match this rule until it is disabled or overridden  
+- AGE_LOWER/AGE_HIGHER - only creatures whose time in dungeon (age) is lower/higher than [param] match this rule  
+- LEVEL_LOWER/LEVEL_HIGHER - only creatures of level lower/higher than [param] match this rule  
+- AT_ACTION_POINT - only creatures within action point [param] radius match this rule  
+- AFFECTED_BY - only creatures affected by the spell in [param] match this rule  
+- WANDERING/WORKING/FIGHTING - only creatures with these jobs match this rule  
+
+[param*] - rule parameter. See [rule] for usage info. Leave blank if rule does not use any param.
+
+Rule checks are evaluated from the highest rule index (RULE7) to lowest (RULE0) and lower rules are ignored once a match is found.
+
+Example:
+```
+IF_ACTION_POINT(4,PLAYER0)
+    QUICK_INFORMATION(6,"This is a battle to the death, destroy these units before you proceed",4)
+    SET_HAND_RULE(PLAYER0,HORNY,RULE1,DENY,AT_ACTION_POINT,4)
+    ADD_CREATURE_TO_LEVEL(PLAYER_GOOD,DWARFA,4,6,5,250)
+    SET_FLAG(PLAYER_GOOD,FLAG6,1)
+ENDIF
+IF(PLAYER_GOOD,FLAG6 == 1)
+    IF(PLAYER_GOOD,DWARFA == 0)
+        QUICK_INFORMATION(7,"With the dwarves destroyed, pick up horny and prepare for the next battle",4)
+        SET_HAND_RULE(PLAYER0,HORNY,RULE1,DISABLE)
+    ENDIF
+ENDIF
+```
 
 ### SET_HEART_HEALTH
 Set the Dungeon Heart health to a specific value for a player. Must be below the max health of the player.
@@ -1457,6 +1596,28 @@ SET_TRAP_CONFIGURATION(POISON_GAS,TimeBetweenShots,200)
 SET_TRAP_CONFIGURATION(POISON_GAS,TriggerType,3)
 SET_TRAP_CONFIGURATION(POISON_GAS,ActivationType,5)
 SET_TRAP_CONFIGURATION(POISON_GAS,EffectType,5)
+```
+
+### SWAP_CREATURE
+Replaces a creature with custom creature. Allows you to replaces for example 'FLY', all preplaced ones and all that will spawn on the level, with a 'SWAMP_RAT', provided 'SWAMP_RAT' was added to 'SwapCreatures' in 'creature.cfg' and a file called 'swamp_rat.cfg' is placed in the creatures folder.
+
+It cannot be used inside IF statements and will do the swap before the level is loaded.
+```
+SWAP_CREATURE([new_creature],[creature])
+```
+
+Multiple different new creature types can be added to the creature.cfg file, and any number of existing units can be swapped out, this guarantees there are never more than 32 different kinds on a map, but allows for many more over the course of a campaign. At this point, only sprites (how the creature looks) that are already in the game can be used when making a swap creature config.
+
+Example:
+```
+REM Since there are no beetles on the map, swap in a super knight to be used as a landlord
+SWAP_CREATURE(LORD,BUG)
+SET_CREATURE_PROPERTY(KNIGHT,LORD,0)
+
+REM Spawn the powered up knight as the lord of the land
+IF_ACTION_POINT(1,PLAYER0)
+	ADD_CREATURE_TO_LEVEL(PLAYER_GOOD,BUG,-1,1,10,0)
+ENDIF
 ```
 
 ### TRANSFER_CREATURE
@@ -1623,206 +1784,5 @@ Example:
 REM Freeze the blue dragon.
 IF(PLAYER1,FLAG1 == 1)
   USE_SPELL_ON_CREATURE(PLAYER1,DRAGON,ANYWHERE,SPELL_FREEZE,0)
-ENDIF
-```
-
-## Unreleased
-
-The script commands below are possible in the latest code, but have not been included in the latest full release. Wait for the next full version, compile your own version of the game, or download a prototype/alpha build of the next version.
-
-### ADD_OBJECT_TO_LEVEL
-Place any object at a specific place on the map
-```
-ADD_OBJECT_TO_LEVEL[object],[location],[property],[player]*)
-```
-Where:
-
-[object] - The object name from fxdata\objects.cfg
-
-[location] - The [location](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#display_information) you want the object to spawn. Works like [other commands](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#display_information) and accepts action points, hero gates and players.
-
-[property] - If the objects has properties, set it. For Gold, it's the amount. If you use SPECBOX_CUSTOM to place the mystery box, it's the box number in the BOX#_ACTIVATED variable.
-
-[player]* - When used it sets the owner of the object. Leave empty or set to PLAYER_NEUTRAL to get unowned object.
-
-### ALLY_PLAYERS
-  Sets up an alliance between two players. The difference to original DK 
-  is that this command takes 3 parameters - 2 are players, and third one 
-  is the status of the alliance.
-```
-ALLY_PLAYERS([player],[player],[state])
-```
-Where:
-
-[player] - The player’s name, e.g. PLAYER1, which gets the alliance set.
-
-[state] - What happens to the alliance, it can have the following values:
-- 0: Players are enemies, but may change that. Computer Players never will.
-- 1: Players are allied, but may change that. Computer Players never will.
-- 2: Players are enemies, and cannot change this.
-- 3: Players are allied, and cannot change this.
-
-Example:
-```
-REM The Blue and Green keepers will not attack each other.
-ALLY_PLAYERS(PLAYER1,PLAYER2,1)
-```
-  Note that if you enable KeeperFX commands with `LEVEL_VERSION`,
-  old `ALLY_PLAYERS` commands (without the extra parameter)
-  will no longer work. Add a '1' to fix this.
-
-### COUNT_CREATURES_AT_ACTION_POINT
-Saves the number of creatures of a specific player to a flag. Best used in a loop to keep track and trigger a condition when a certain min or max amount is reached.
-```
-COUNT_CREATURES_AT_ACTION_POINT([action_point],[player],[creature],[player],[flag])
-```
-Where:
-
-[action_point] - Action point number.
-
-[player] - The player’s name, e.g. PLAYER1, who owns the creature.
-
-[creature] - The creature name, e.g. BILE_DEMON. Includes ANY_CREATURE.
-
-[player],[flag] - The flag’s name to which you'll add the value, e.g. FLAG1, CAMPAIGN_FLAG2, BOX0_ACTIVATED
-
-### IF_ALLIED
-Checks if a player is allied to another player, or tries to be.
-```
-IF_ALLIED([player],[target_player][comparison][a])
-```
-Where:
-
-[player] - The player’s name, e.g. PLAYER1, who may or may not have an alliance.
-
-[target_player] - The player name that's subject to alliance. 
-
-[a] - The value to compare against. Where '0' is not allied and '1' is.
-
-Note that if the Red player clicks the Ally-button of Blue, comparing PLAYER0 to PLAYER1 already evaluates as true, even when blue has not done the same yet. Comparing PLAYER1 to PLAYER0 would still be false. For multiplayer games, check both sides.
-
-Example:
-```
-SET_TIMER(PLAYER0,TIMER1)
-ALLY_PLAYERS(PLAYER0,PLAYER1,1)
-
-IF_ALLIED(PLAYER0,PLAYER1 == 0)
-    QUICK_OBJECTIVE(1,"Blue will not accept this betrayal, prepare for battle.",PLAYER1)
-    REM no going back now, lock as enemies
-    ALLY_PLAYERS(PLAYER0,PLAYER1,2)
-ENDIF
-IF_ALLIED(PLAYER0,PLAYER2 == 1)
-    IF_ALLIED(PLAYER0,PLAYER1 == 1)
-        QUICK_OBJECTIVE(2,"Blue will not accept your alliance with Green, prepare for battle.",PLAYER1)
-        REM lock blue as enemy
-        NEXT_COMMAND_REUSABLE
-        SET_TIMER(PLAYER0,TIMER1)
-        ALLY_PLAYERS(PLAYER0,PLAYER1,2)
-    ENDIF
-    REM lock green as ally
-    ALLY_PLAYERS(PLAYER0,PLAYER2,3)
-ENDIF
-
-IF(PLAYER0,ALL_DUNGEONS_DESTROYED == 1)
-    REM Set on a timer to not win while switching allies.
-    IF(PLAYER0,TIMER1 > 60)
-        WIN_GAME
-    ENDIF
-ENDIF
-```
-
-### MOVE_CREATURE
-Moves given amount of creatures to location based on given criterion.
-```
-MOVE_CREATURE([player],[creature],[criterion],[count],[location],[effect]*)
-```
-Where:
-
-[player] - The player’s name, e.g. PLAYER1, who owns the creature.
-
-[creature] - The creature name, e.g. BILE_DEMON. Includes ANY_CREATURE.
-
-[criterion] - Creature selection [criterion](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#criterion).
-
-[count] - Amount of creatures affected.
-
-[location] - The [location](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#location) you want the creature to be teleported to. Works like [other commands](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#quick_information) and accepts action points, hero gates and players.
-
-[effect]* - The effect to spawn. Can be any effect or effect element that is in game, like the hearts that appear when healing, or the red smoke when claiming a room. When set to 0 it shows no effect, left empty it takes a standard player color specific puff.
-Positive numbers are [Effects](https://github.com/dkfans/keeperfx/blob/master/src/thing_effects.h#L56), Negative numbers are [Effect Elements](https://github.com/dkfans/keeperfx/blob/master/src/thing_effects.h#L129). Also accepts the names as provided in effects.cfg
-
-### SET_GAME_RULE
-Allows you to make changes to door values set in rules.cfg. You can make them conditional with IF statements.
-
-| *rulename* | *description* |
-|:------- |:---------------- |
-| AlliesShareCta | Players can cast Call to Arms for free on their allies land |
-| AlliesShareDrop | Players can drop creatures on land belonging to their allies |
-| AlliesShareVision | Players gain the vision of their allies |
-
-### SET_HAND_RULE
-Specifies advanced rules to limit picking up units.
-```
-SET_HAND_RULE([player],[creature],[rule_slot],[rule_action],[rule*],[param*])
-```
-
-Where:
-
-[player] - The player’s name, e.g. PLAYER1.
-
-[creature] - The creature name, e.g. BILE_DEMON. Includes ANY_CREATURE.
-
-[rule_slot] - Rule slot a rule will be assigned to. There are 8 available slots per player's creature type: RULE0, RULE1, ..., RULE7
-
-[rule_action] - ALLOW or DENY. Whether creatures that match the rule should be allowed/denied from being picked up. If you just want to disable or re-enable rule already stored in a slot, use DISABLE or ENABLE and leave the last two params (rule, param) empty.
-
-[rule*] - only specify if rule_action is ALLOW/DENY. One of the following: 
-- ALWAYS - all creatures match this rule until it is disabled or overridden  
-- AGE_LOWER/AGE_HIGHER - only creatures whose time in dungeon (age) is lower/higher than [param] match this rule  
-- LEVEL_LOWER/LEVEL_HIGHER - only creatures of level lower/higher than [param] match this rule  
-- AT_ACTION_POINT - only creatures within action point [param] radius match this rule  
-- AFFECTED_BY - only creatures affected by the spell in [param] match this rule  
-- WANDERING/WORKING/FIGHTING - only creatures with these jobs match this rule  
-
-[param*] - rule parameter. See [rule] for usage info. Leave blank if rule does not use any param.
-
-Rule checks are evaluated from the highest rule index (RULE7) to lowest (RULE0) and lower rules are ignored once a match is found.
-
-Example:
-```
-IF_ACTION_POINT(4,PLAYER0)
-    QUICK_INFORMATION(6,"This is a battle to the death, destroy these units before you proceed",4)
-    SET_HAND_RULE(PLAYER0,HORNY,RULE1,DENY,AT_ACTION_POINT,4)
-    ADD_CREATURE_TO_LEVEL(PLAYER_GOOD,DWARFA,4,6,5,250)
-    SET_FLAG(PLAYER_GOOD,FLAG6,1)
-ENDIF
-IF(PLAYER_GOOD,FLAG6 == 1)
-    IF(PLAYER_GOOD,DWARFA == 0)
-        QUICK_INFORMATION(7,"With the dwarves destroyed, pick up horny and prepare for the next battle",4)
-        SET_HAND_RULE(PLAYER0,HORNY,RULE1,DISABLE)
-    ENDIF
-ENDIF
-```
-
-### SWAP_CREATURE
-Replaces a creature with custom creature. Allows you to replaces for example 'FLY', all preplaced ones and all that will spawn on the level, with a 'SWAMP_RAT', provided 'SWAMP_RAT' was added to 'SwapCreatures' in 'creature.cfg' and a file called 'swamp_rat.cfg' is placed in the creatures folder.
-
-It cannot be used inside IF statements and will do the swap before the level is loaded.
-
-```
-SWAP_CREATURE([new_creature],[creature])
-```
-
-Multiple different new creature types can be added to the creature.cfg file, and any number of existing units can be swapped out, this guarantees there are never more than 32 different kinds on a map, but allows for many more over the course of a campaign. At this point, only sprites (how the creature looks) that are already in the game can be used when making a swap creature config.
-
-Example:
-```
-REM Since there are no beetles on the map, swap in a super knight to be used as a landlord
-SWAP_CREATURE(LORD,BUG)
-SET_CREATURE_PROPERTY(KNIGHT,LORD,0)
-
-REM Spawn the powered up knight as the lord of the land
-IF_ACTION_POINT(1,PLAYER0)
-	ADD_CREATURE_TO_LEVEL(PLAYER_GOOD,BUG,-1,1,10,0)
 ENDIF
 ```
