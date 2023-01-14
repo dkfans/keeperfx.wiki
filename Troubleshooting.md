@@ -58,7 +58,7 @@ A: Try the '-altinput' command line switch.
 
 #### Q: I get a message 'Cannot initialize' when I try to enter network game. 
 
-A: KeeperFX does not support serial cable, modem and IPX multiplayer. Use standard, retail version of DK if you wish to play serial or modem game. Use standard DK with IPX fix (or DK Gold) if you wish to play IPX game. KeeperFX supports only TCP/IP & UDP/IP protocols. 
+A: KeeperFX does not support serial cable, modem and IPX multiplayer. Use standard, retail version of DK if you wish to play serial or modem game. Use standard DK with IPX fix (or DK Gold) if you wish to play IPX game. KeeperFX supports only TCP/IP protocol. 
 
 
 #### Q: My screen flashes when in possession I use lots of lightning spells and I do not like that one bit and/or I am getting seizures.
