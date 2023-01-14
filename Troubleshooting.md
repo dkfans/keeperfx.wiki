@@ -66,9 +66,9 @@ A: KeeperFX does not support serial cable, modem and IPX multiplayer. Use standa
 A: Go to your KeeperFX folder and delete the file data/lightng.pal. Then, make a copy of the file data/dogpal.pal and give that copy the data/lightng.pal name. Now, when you hit a lightning strike, you'll have a cool red screen instead of a bright white screen.
   
 
-#### Q: I'm having problems with TCP/IP multiplayer. 
+#### Q: I'm having problems with multiplayer games. 
 
-A: See [tcp_readme.txt](https://github.com/dkfans/keeperfx/blob/master/keeperfx/docs/tcp_readme.txt) for more information about multiplayer. 
+A: See [(multiplayer_readme.txt)](https://github.com/dkfans/keeperfx/blob/master/docs/multiplayer_readme.txt) for more information about multiplayer. 
 
 
 #### Q: There are no special eye effects when I possess Beetle, Fly, Dragon, Tentacle etc.! 
