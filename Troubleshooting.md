@@ -3,16 +3,16 @@
 
 #### Q: I downloaded KeeperFX but I cannot open that file.
 
-A: It's a 7z file, which can be opened by the 7zip application. Download it [here](https://www.7-zip.org/).
+A: It's a zip archive, which can be opened by many different archive managers. We recommend the 7zip application. Download it [here](https://www.7-zip.org/).
 
 #### Q: Colors are changed in menu or during gameplay, but no problem is mentioned in "keeperfx.log". 
 
-A: Select "Run in 256 colors" and "Run in 640x480" in the program properties, and change lines in KEEPERFX.CFG into those written in next answer. 
+A: Select "Run in 256 colors" and "Run in 640x480" in the program properties, and change lines in `keeperfx.cfg` into those written in the answer below. 
 
 
 #### Q: Intro doesn't play. LOG file says: 'Error: setup_game: Can't enter movies screen mode to play intro' 
 
-A: The problem is that your drivers can't support 320x200 mode. Change the resolution config lines in KEEPERFX.CFG into those written in next answer. 
+A: The problem is that your drivers can't support 320x200 mode. Change the resolution config lines in `keeperfx.cfg` into those written in next answer. 
 
 
 #### Q: There is no game music.
@@ -24,12 +24,12 @@ You need to start a new campaign, or a free level, for it to work.
 
 #### Q: The game is pixelated/works in low resolution mode only. Can I make it work in higher resolutions? 
 
-A: To switch resolutions during the game, press Alt+R. If the screen blanks, but resolution doesn't change, then the video mode used for higher resolution is probably not supported by your video card/driver. In that case, change the resolution config line in KEEPERFX.CFG into: INGAME_RES=320x200x8 640x480x8 You may also try other resolutions, but those over 640x480 may be unstable. 
+A: To switch resolutions during the game, press Alt+R. If the screen blanks, but resolution doesn't change, then the video mode used for higher resolution is probably not supported by your video card/driver. In that case, change the resolution config line in `keeperfx.cfg` into: INGAME_RES=320x200x8 640x480x8 You may also try other resolutions, but those over 640x480 may be unstable. 
 
 
 #### Q: Game stops when loading a map. LOG file says: 'Error: setup_screen_mode: Unable to setup screen resolution 640x400x8 (mode 10)' 
 
-A: The problem is that your drivers can't support 640x400 mode. Change the resolution config lines in KEEPERFX.CFG into: FRONTEND_RES=640x480x8 640x480x8 640x480x8 INGAME_RES=640x480x8 
+A: The problem is that your drivers can't support 640x400 mode. Change the resolution config lines in `keeperfx.cfg` into: FRONTEND_RES=640x480x8 640x480x8 640x480x8 INGAME_RES=640x480x8 
 
 #### Q: The game is unable to create a Save file.
 
@@ -37,33 +37,33 @@ A: The problem is either you failed to extract the empty 'save' folder that come
 
 #### Q: The game starts up to main menu, but when I try to load a level, it exits back to desktop.
 
-A: There may be many reasons for that. Try checking your LOG file.   
-Also, try adding keeperfx.exe and Keeperfx_hvlog.exe to DEP list in Windows - that's the solution to most common problem. DEP is a Data Execution prevention mechanism; search the net for details about it.  
+A: There may be many reasons for that. Try checking your `keeperfx.log` file.   
+Also, try adding `keeperfx.exe` and `keeperfx_hvlog.exe` to the DEP list in Windows - that's the solution to most common problems. DEP is a Data Execution Prevention mechanism; search the net for details about it.  
 
 
-#### Q: In Windows 8, 8.1 or 10 the game doesn't start up at all. I get a message 'The application was unable to start correctly (0xc0000022). Click OK to close the application.' 
+#### Q: On Windows 8, 8.1 or 10 the game doesn't start up at all. I get a message 'The application was unable to start correctly (0xc0000022). Click OK to close the application.' 
 
 A: You need to have 'DirectPlay' enabled. In the Windows start menu, type "Turn Windows features on or off" and select "DirectPlay" under "Legacy Components". 
 
 
 #### Q: The game doesn't run. LOG file says: 'Error: setup_strings_data: Strings file couldn't be loaded or is too small' 
 
-A: Check if there's a language file in 'FXDATA' folder for the language which you've selected in KEEPERFX.CFG. 
+A: Check if there's a language file in the `fxdata' folder for the language which you've selected in `keeperfx.cfg`. 
 
 
 #### Q: Mouse stops/teleports/moves incorrectly during the game. 
 
-A: Try the '-altinput' command line switch. 
+A: Try the `-altinput` command line switch. 
 
 
 #### Q: I get a message 'Cannot initialize' when I try to enter network game. 
 
-A: KeeperFX does not support serial cable, modem and IPX multiplayer. Use standard, retail version of DK if you wish to play serial or modem game. Use standard DK with IPX fix (or DK Gold) if you wish to play IPX game. KeeperFX supports only TCP/IP protocol. 
+A: KeeperFX does not support serial cable, modem and IPX multiplayer. Use standard, retail version of DK if you wish to play serial or modem game. Use standard DK with the IPX fix (or DK Gold) if you wish to play a multiplayer game using IPX. KeeperFX supports only the TCP/IP and ENET/UDP protocol. 
 
 
 #### Q: My screen flashes when in possession I use lots of lightning spells and I do not like that one bit and/or I am getting seizures.
 
-A: Go to your KeeperFX folder and delete the file data/lightng.pal. Then, make a copy of the file data/dogpal.pal and give that copy the data/lightng.pal name. Now, when you hit a lightning strike, you'll have a cool red screen instead of a bright white screen.
+A: Go to your KeeperFX folder and delete the file `data/lightng.pal`. Then, make a copy of the file `data/dogpal.pal` and rename the copy to `data/lightng.pal` . Now, when you hit a lightning strike, you'll have a cool red screen instead of a bright white screen.
   
 
 #### Q: I'm having problems with multiplayer games. 
@@ -86,9 +86,9 @@ A: The game has a limit for amount of 'things' - these 'things' are all the obje
 A: You ran into the yet unsolved ['Pathfinding crash'](https://github.com/dkfans/keeperfx/issues/391). It happens when the terrain on the map you're playing is too complex for the game to handle, with many pathways or many changes between lava/path/water. You may have caused this by making a large maze-like dungeon, but most likely the only solution is to play a different maps until this bug is fixed. If you are the mapmaker, simplify the layout of your map. What also makes a very big difference, is to make sure the map has 'filled columns'. Edit the map.ini file in your ADiKtEd folder and set these settings: "FRAIL_COLUMNS=0 UNAFFECTED_GEMS=1 UNAFFECTED_ROCK=1". Then edit your map in ADiKtEd and press 'U' to update to the new settings and the map should play out fine.
 
 
-#### Q: What's the difference between 'keeperfx.exe' and 'keeperfx_dbg.exe'? 
+#### Q: What's the difference between 'keeperfx.exe' and 'keeperfx_hvlog.exe'? 
 
-A: These files are identical except of one thing: 'keeperfx_dbg.exe' writes A LOT of messages into 'keeperfx.log', allowing to trace any bugs and problems during the game. Because of the amount of data being written, the debug version, 'keeperfx_dbg.exe', is a few times slower than standard version, 'keeperfx.exe'. If you're not planning to report any bugs, you should use 'keeperfx.exe'. 
+A: These files are identical except of one thing: 'keeperfx_hvlog.exe' writes A LOT of messages into 'keeperfx.log', allowing to trace any bugs and problems during the game. Because of the amount of data being written, the debug version, 'keeperfx_dbg.exe', is a few times slower than standard version, 'keeperfx.exe'. If you're not planning to report any bugs, you should use 'keeperfx.exe'. 
 
 
 #### Q: I've bought the GOG.com edition of Dungeon Keeper. Where can I find the 'Keeper' folder to finalize KeeperFX installation?
@@ -101,7 +101,7 @@ A: You might have a problem with your sound card. Play the game with ['-nosound'
 
 #### Q: I can't change the resolution with the KeeperFX Launcher 
 
-A: The launcher will not show all options when your monitor has a really high screen resolution. Reduce it temporarily or edit keeperfx.cfg with a text-editor like notepad instead.
+A: The launcher will not show all resolution options when your monitor has a very high screen resolution. Choose a different resolution or directly edit `keeperfx.cfg` with a text-editor like notepad.
 
 #### Q: I've found a cheat menu, but it doesn't work! 
 
@@ -110,5 +110,5 @@ A: The three cheat menus are only partially functional.
 
 #### Q: My problem is not in this list, what do I do now?
 
-A: Ask for help on the [Keeper Klan forum](https://keeperklan.com/) or [Discord](https://discord.gg/zKTjfDh) or report an issue on GitHub. Be sure to include your LOG file. If it is possible to reproduce the error by loading a specific saved game and
+A: Ask for help on the [Keeper Klan forum](https://keeperklan.com/) or [Discord](https://discord.gg/zKTjfDh) or report an issue on GitHub. Be sure to include your `keeperfx.log` file. If it is possible to reproduce the error by loading a specific saved game and
 doing a few simple actions, then attach the saved game.
