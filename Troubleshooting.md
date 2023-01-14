@@ -5,7 +5,7 @@
 
 A: It's a zip archive, which can be opened by many different archive managers. We recommend the 7zip application. Download it [here](https://www.7-zip.org/).
 
-#### Q: Colors are changed in menu or during gameplay, but no problem is mentioned in "keeperfx.log". 
+#### Q: Colors are changed in menu or during gameplay, but no problem is mentioned in `keeperfx.log`. 
 
 A: Select "Run in 256 colors" and "Run in 640x480" in the program properties, and change lines in `keeperfx.cfg` into those written in the answer below. 
 
@@ -33,7 +33,7 @@ A: The problem is that your drivers can't support 640x400 mode. Change the resol
 
 #### Q: The game is unable to create a Save file.
 
-A: The problem is either you failed to extract the empty 'save' folder that comes with KeeperFX, or you have installed KeeperFX in a place without write access. Create a folder inside your KeeperFX directory called 'save' if it does not exist. If it does, move your KeeperFX game directory to a different location.
+A: The problem is either you failed to extract the empty `save` folder that comes with KeeperFX, or you have installed KeeperFX in a place without write access. Create a folder inside your KeeperFX directory called `save` if it does not exist. If it does, move your KeeperFX game directory to a different location.
 
 #### Q: The game starts up to main menu, but when I try to load a level, it exits back to desktop.
 
@@ -48,7 +48,7 @@ A: You need to have 'DirectPlay' enabled. In the Windows start menu, type "Turn 
 
 #### Q: The game doesn't run. LOG file says: 'Error: setup_strings_data: Strings file couldn't be loaded or is too small' 
 
-A: Check if there's a language file in the `fxdata' folder for the language which you've selected in `keeperfx.cfg`. 
+A: Check if there's a language file in the `fxdata` folder for the language which you've selected in `keeperfx.cfg`. 
 
 
 #### Q: Mouse stops/teleports/moves incorrectly during the game. 
@@ -73,7 +73,7 @@ A: See [(multiplayer_readme.txt)](https://github.com/dkfans/keeperfx/blob/master
 
 #### Q: There are no special eye effects when I possess Beetle, Fly, Dragon, Tentacle etc.! 
 
-A: Lens effect only work if the game detects over 16MB RAM. Also, make sure that "fxdata/lenses.cfg" is present and not damaged. 
+A: Lens effect only work if the game detects over 16MB RAM. Also, make sure that `fxdata/lenses.cfg` is present and not damaged. 
 
 
 #### Q: After some time of gameplay, many in-game elements stops working. Creature spells and some keeper spells (ie. Create Imp spell) ain't working. Same with placing traps/doors, and creating gold piles. 
@@ -86,18 +86,18 @@ A: The game has a limit for amount of 'things' - these 'things' are all the obje
 A: You ran into the yet unsolved ['Pathfinding crash'](https://github.com/dkfans/keeperfx/issues/391). It happens when the terrain on the map you're playing is too complex for the game to handle, with many pathways or many changes between lava/path/water. You may have caused this by making a large maze-like dungeon, but most likely the only solution is to play a different maps until this bug is fixed. If you are the mapmaker, simplify the layout of your map. What also makes a very big difference, is to make sure the map has 'filled columns'. Edit the map.ini file in your ADiKtEd folder and set these settings: "FRAIL_COLUMNS=0 UNAFFECTED_GEMS=1 UNAFFECTED_ROCK=1". Then edit your map in ADiKtEd and press 'U' to update to the new settings and the map should play out fine.
 
 
-#### Q: What's the difference between 'keeperfx.exe' and 'keeperfx_hvlog.exe'? 
+#### Q: What's the difference between `keeperfx.exe` and `keeperfx_hvlog.exe`? 
 
-A: These files are identical except of one thing: 'keeperfx_hvlog.exe' writes A LOT of messages into 'keeperfx.log', allowing to trace any bugs and problems during the game. Because of the amount of data being written, the debug version, 'keeperfx_dbg.exe', is a few times slower than standard version, 'keeperfx.exe'. If you're not planning to report any bugs, you should use 'keeperfx.exe'. 
+A: These files are identical except of one thing: `keeperfx_hvlog.exe` writes A LOT of messages into `keeperfx.log`, allowing to trace any bugs and problems during the game. Because of the amount of data being written, the debug version, `keeperfx_hvlog.exe`, is a few times slower than standard version, `keeperfx.exe`. If you're not planning to report any bugs, you should use `keeperfx.exe`. 
 
 
-#### Q: I've bought the GOG.com edition of Dungeon Keeper. Where can I find the 'Keeper' folder to finalize KeeperFX installation?
+#### Q: I've bought the GOG.com edition of Dungeon Keeper. Where can I find the `Keeper` folder to finalize KeeperFX installation?
 
 A: You have to install the GOG edition of Dungeon Keeper first. Then point the [Launcher](Launcher-Application) to that installation to finalize the installation.
 
 #### Q: Within the first few minutes of play the game crashes. I get a message 'Runtime Error! R6028 - Unable to initialize heap.'  
 
-A: You might have a problem with your sound card. Play the game with ['-nosound'](Command-Line-Options) without it crashing to confirm. Disabling 'GX Mode' in your 'Audio Center' will solve the issue.
+A: You might have a problem with your sound card. Play the game with the [`-nosound`](Command-Line-Options) without it crashing to confirm. Disabling 'GX Mode' in your 'Audio Center' will solve the issue.
 
 #### Q: I can't change the resolution with the KeeperFX Launcher 
 
