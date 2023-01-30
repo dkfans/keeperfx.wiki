@@ -1786,3 +1786,17 @@ IF(PLAYER1,FLAG1 == 1)
   USE_SPELL_ON_CREATURE(PLAYER1,DRAGON,ANYWHERE,SPELL_FREEZE,0)
 ENDIF
 ```
+
+## Unreleased
+
+The script commands below are possible in the latest code, but have not been included in the latest full release. Wait for the next full version, compile your own version of the game, or download a prototype/alpha build of the next version.
+
+### SET_TEXTURE
+Changes the slabs belonging to a specific player to a custom texture
+```
+SET_TEXTURE([player],[texture])
+```
+Where:  
+[player] - The name of the player who's slabs are changed.
+
+[texture] - The name or number of the texture to use for the player, like 'STONE_FACE'. Accepts 'None' or '-1'.
