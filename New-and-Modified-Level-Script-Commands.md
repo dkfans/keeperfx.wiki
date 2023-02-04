@@ -154,7 +154,7 @@ Where:
 ### ADD_OBJECT_TO_LEVEL
 Place any object at a specific place on the map
 ```
-ADD_OBJECT_TO_LEVEL[object],[location],[property],[player]*)
+ADD_OBJECT_TO_LEVEL([object],[location],[property],[player]*)
 ```
 Where:
 
