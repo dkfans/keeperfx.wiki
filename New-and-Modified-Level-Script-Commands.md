@@ -1791,6 +1791,16 @@ ENDIF
 
 The script commands below are possible in the latest code, but have not been included in the latest full release. Wait for the next full version, compile your own version of the game, or download a prototype/alpha build of the next version.
 
+### HIDE_HERO_GATE
+Hides a specific hero gate, so that it can't be seen or heard by the player or by the heroes themselves.
+```
+HIDE_HERO_GATE([gate number],[hidden])
+```
+Where:  
+[gate number] - The number of the hero gate to be hidden. Can be positive or negative.
+
+[hidden] - Set to 1 to hide it, and set to 0 to make it visible again.
+
 ### SET_TEXTURE
 Changes the slabs belonging to a specific player to a custom texture
 ```
