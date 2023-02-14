@@ -488,7 +488,7 @@ Where:
 [speed] - The delay between effects. With 80 being a second apart, and 0 is them all spawning at the same time.
 Max value is 127.
 
-[effect] - The effect to spawn. Can be any effect or effect element that is in game, like the hearts that appear when healing, or the red smoke when claiming a room.
+[effect] - The effect to spawn. Can be any effect or effect element that is in game, like the hearts that appear when healing, or the red smoke when claiming a room. Also accepts the names as provided in effects.cfg
 
 ### CREATURE_AVAILABLE
   Tells the game whether a creature of specific kind can
