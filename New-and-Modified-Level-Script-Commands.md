@@ -1791,6 +1791,28 @@ ENDIF
 
 The script commands below are possible in the latest code, but have not been included in the latest full release. Wait for the next full version, compile your own version of the game, or download a prototype/alpha build of the next version.
 
+
+### ADD_TO_PARTY
+  This command adds a unit to a party, like it did in the original game. It comes with more objectives, and can now be used inside an IF-statement. The party leader - the unit with the highest level, or most power when equal - is the one which will follow an objective, the others will follow the leader.
+```
+ADD_TO_PARTY(​[party name],​[creature],​[experience],​[gold],​[objective],​[countdown])
+```
+These are the possible objectives:
+
+| *objective* | *description* |
+|:------- |:---------------- |
+| ATTACK_DUNGEON_HEART | Attack the nearest Dungeon Heart. |
+| ATTACK_ENEMIES | Attack any enemies. |
+| ATTACK_ROOMS | Attack the nearest rooms. |
+| DEFEND_HEART | Go to own heart and defend it until destroyed. |
+| DEFEND_LOCATION | Never do any objective. |
+| DEFEND_PARTY | Will not do any objective so will not assume party leadership. |
+| DEFEND_ROOMS| Defend nearest owned room, not counting portals, hearts or bridges. |
+| SABOTAGE_ROOMS | Attacks the nearest rooms. Will avoid combat if it can. |
+| SNIPE_DUNGEON_HEART | Attack the nearest Dungeon Heart, and will totally ignore anything else. |
+| STEAL_GOLD | Steal gold from the Treasure Room until unit carries 1000 gold. Will avoid combat if it can.|
+| STEAL_SPELLS | Go to Library and steal one spell book. Will avoid combat if it can. |
+
 ### HIDE_HERO_GATE
 Hides a specific hero gate, so that it can't be seen or heard by the player or by the heroes themselves.
 ```
