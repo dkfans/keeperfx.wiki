@@ -1249,7 +1249,7 @@ REM On this level, Bile Demons costs lots of gold and would like to sit back.
 SET_CREATURE_CONFIGURATION(BILE_DEMON,Pay,200)
 SET_CREATURE_CONFIGURATION(BILE_DEMON,AttackPreference,RANGED)
 ```
-Note that changing the Health will not take immediate action on creatures already on the map.
+Note that changing the Health or BaseSpeed will not take immediate action on creatures already on the map.
 
 ### SET_CREATURE_INSTANCE
 Allows you to change which instances creatures learn at which levels.
