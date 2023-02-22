@@ -30,13 +30,13 @@ you have to control flow in other ways, GameStart for example will generally onl
 
 the special IF's in dkscript are also replaced with different syntax
 you just compare variables which you can fetch like this
-for normal IF game:getvar("player0",MONEY)
-IF_ACTION_POINT todo
-IF_AVAILABLE todo
-IF_CONTROLS todo
-IF_SLAB_OWNER todo
-IF_SLAB_TYPE todo
-IF_ALLIED todo
+* for normal IF game:getvar("player0",MONEY)
+* IF_ACTION_POINT todo
+* IF_AVAILABLE todo
+* IF_CONTROLS todo
+* IF_SLAB_OWNER todo
+* IF_SLAB_TYPE todo
+* IF_ALLIED todo
 
 
 
