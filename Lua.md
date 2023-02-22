@@ -1,0 +1,38 @@
+# Wip Lua documentation
+currently lua is not complete, and not yet usable in keeperfx, wip code for it in this PR
+https://github.com/dkfans/keeperfx/pull/2043
+
+the lua version keeperfx uses is 5.1 for the base language see the lua documentation,
+this page will only go over the keeperfx specific implementation
+https://www.lua.org/manual/5.1/
+
+the lua has support for the commands in the DKscript language, these commands will not be repeated here,
+but can be found split over these 2 pages
+[Dungeon Keeper Script Commands Reference](https://lubiki.keeperklan.com/dk1_docs/dk_scripting_ref.htm)
+[[New-and-Modified-Level-Script-Commands]]
+
+
+the game has multiple entrypoints from where it runs lua code
+function GameStart() runs once at the start of the game
+function GameLoop() runs every gametick (20 times per second)
+function ChatMsg(plrIdx, msg) runs when a player sends a chat message, the player and the message text are available as parameters
+
+running any of the dkscript should be prefixed with `game:`
+
+the flow control is also different
+`NEXT_COMMAND_REUSABLE` is not a thing in lua, all commands are always reusable in lua
+you have to control flow in other ways, GameStart for example will generally only be run once, so all initialization code goes there
+
+the special IF's in dkscript are also replaced with different syntax
+you just compare variables which you can fetch like this
+for normal IF game:getvar("player0",MONEY)
+IF_ACTION_POINT todo
+IF_AVAILABLE todo
+IF_CONTROLS todo
+IF_SLAB_OWNER todo
+IF_SLAB_TYPE todo
+IF_ALLIED todo
+
+
+
+
