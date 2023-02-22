@@ -1,22 +1,27 @@
 # Wip Lua documentation
+## introduction
 currently lua is not complete, and not yet usable in keeperfx, wip code for it in this PR
 https://github.com/dkfans/keeperfx/pull/2043
+the documentation itself is also wip and bound to change
 
 the lua version keeperfx uses is 5.1 for the base language see the lua documentation,
 this page will only go over the keeperfx specific implementation
 https://www.lua.org/manual/5.1/
+### setup ide
+vscode extention, point workspace to correct folder, 
 
 the lua has support for the commands in the DKscript language, these commands will not be repeated here,
 but can be found split over these 2 pages
 [Dungeon Keeper Script Commands Reference](https://lubiki.keeperklan.com/dk1_docs/dk_scripting_ref.htm)
 [[New-and-Modified-Level-Script-Commands]]
 
-
+## triggers
 the game has multiple entrypoints from where it runs lua code
-function GameStart() runs once at the start of the game
-function GameLoop() runs every gametick (20 times per second)
-function ChatMsg(plrIdx, msg) runs when a player sends a chat message, the player and the message text are available as parameters
+* `function GameStart()` runs once at the start of the game
+* `function GameLoop()` runs every gametick (20 times per second)
+* `function ChatMsg(plrIdx, msg)` runs when a player sends a chat message, the player and the message text are available as parameters
 
+## commands based on those from the dkscript lang
 running any of the dkscript should be prefixed with `game:`
 
 the flow control is also different
