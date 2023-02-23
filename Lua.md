@@ -7,6 +7,11 @@ the documentation itself is also wip and bound to change
 the lua version keeperfx uses is 5.1 for the base language see the lua documentation,
 this page will only go over the keeperfx specific implementation
 https://www.lua.org/manual/5.1/
+
+lua is used in a lot of places, documentation of those games could also prove useful
+an example would be Warcraft III reforged, ofcource the Warcraft specific stuff won't apply to Dungeon keeper, but might still prove usefull
+https://www.hiveworkshop.com/threads/a-comprehensive-guide-to-mapping-in-lua.341880/
+
 ### setup ide
 vscode extention, point workspace to correct folder, 
 
@@ -37,6 +42,9 @@ you just compare variables which you can fetch like this
 * IF_SLAB_OWNER todo
 * IF_SLAB_TYPE todo
 * IF_ALLIED todo
+
+## savegames
+local variables inside of functions are fine to use without worrying, 
 
 
 
