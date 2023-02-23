@@ -44,7 +44,7 @@ you just compare variables which you can fetch like this
 * IF_ALLIED todo
 
 ## savegames
-local variables inside of functions are fine to use without worrying, 
+local variables inside of functions are fine to use without worrying, variables that have a scope that outlasts single function, will need stored in the globals table, wich woll get serialised on save, other globals would get lost on save/load
 
 
 
