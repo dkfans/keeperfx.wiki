@@ -51,10 +51,13 @@ calculations can also be done in lua, so no need for COMPUTE_FLAG either
 
 the assignable variables, are regular flags 
 eg. `PLAYER0.FLAG0 = 1`
+
 campaign flags
-eg. `PLAYER0.CAMPAIGN_FLAG2 = 1`
+eg. `PLAYER0.CAMPAIGN_FLAG2 = 1`´
+
 sacrificed creatures
 eg. `PLAYER0.SACRIFICED.IMP = 1`
+
 and temple rewarded creatures
 eg. `PLAYER0.REWARDED.IMP = 1`
 
