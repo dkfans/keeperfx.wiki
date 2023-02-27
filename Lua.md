@@ -15,10 +15,7 @@ https://www.hiveworkshop.com/threads/a-comprehensive-guide-to-mapping-in-lua.341
 ### setup ide
 vscode extention, point workspace to correct folder, 
 
-the lua has support for the commands in the DKscript language, these commands will not be repeated here,
-but can be found split over these 2 pages
-[Dungeon Keeper Script Commands Reference](https://lubiki.keeperklan.com/dk1_docs/dk_scripting_ref.htm)
-[[New-and-Modified-Level-Script-Commands]]
+
 
 ## triggers
 the game has multiple entrypoints from where it runs lua code
@@ -26,8 +23,14 @@ the game has multiple entrypoints from where it runs lua code
 * `function GameLoop()` runs every gametick (20 times per second)
 * `function ChatMsg(plrIdx, msg)` runs when a player sends a chat message, the player and the message text are available as parameters
 
-## commands based on those from the dkscript lang
-running any of the dkscript should be prefixed with `game:`
+## commands 
+all native functions can be found in this file, 
+https://github.com/dkfans/keeperfx/blob/d3c1fb33bd25dd01eac76385a07ae99b6040eb0f/lua/native.lua
+the file makes the IDE aware of the functions DK provides, and doubles as documentation if you want to find something
+
+the lua has support for most of the commands in the DKscript language, while also repeated in the native.lua file, the dkscript documentation could also be referenced for the overlapping ones, some commands might be changed, and not all lua commands will exist in dkscript
+[[New-and-Modified-Level-Script-Commands]]
+
 
 the flow control is also different
 `NEXT_COMMAND_REUSABLE` is not a thing in lua, all commands are always reusable in lua
