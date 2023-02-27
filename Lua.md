@@ -35,16 +35,33 @@ you have to control flow in other ways, GameStart for example will generally onl
 
 the special IF's in dkscript are also replaced with different syntax
 you just compare variables which you can fetch like this
-* for normal IF game:getvar("player0",MONEY)
+* PLAYER0.MONEY
 * IF_ACTION_POINT todo
-* IF_AVAILABLE todo
-* IF_CONTROLS todo
+* IF_AVAILABLE `PLAYER0.AVAILABLE.WORKSHOP`
+* IF_CONTROLS `PLAYER0.CONTROLS.IMP`
 * IF_SLAB_OWNER todo
 * IF_SLAB_TYPE todo
 * IF_ALLIED todo
 
+
+the commands related to flags are removed to assign to a flag simply assign
+`PLAYER0.FLAG0 = 1`
+calculations can also be done in lua, so no need for COMPUTE_FLAG either
+`PLAYER0.CAMPAIGN_FLAG2 = PLAYER0.MONEY + 75 * PLAYER0.IMP`
+
+the assignable variables, are regular flags 
+eg. `PLAYER0.FLAG0 = 1`
+campaign flags
+eg. `PLAYER0.CAMPAIGN_FLAG2 = 1`
+sacrificed creatures
+eg. `PLAYER0.SACRIFICED.IMP = 1`
+and temple rewarded creatures
+eg. `PLAYER0.REWARDED.IMP = 1`
+
+attempting to assign to a variable that's not assignable will throw an error
+
 ## savegames
-local variables inside of functions are fine to use without worrying, variables that have a scope that outlasts single function, will need stored in the globals table, wich woll get serialised on save, other globals would get lost on save/load
+local variables inside of functions are fine to use without worrying, variables that have a scope that outlasts single function, for other stuff that needs to stay after saving/loading use flags
 
 
 
