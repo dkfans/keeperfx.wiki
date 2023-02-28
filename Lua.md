@@ -42,9 +42,9 @@ you just compare variables which you can fetch like this
 * IF_ACTION_POINT todo
 * IF_AVAILABLE `PLAYER0.AVAILABLE.WORKSHOP`
 * IF_CONTROLS `PLAYER0.CONTROLS.IMP`
-* IF_SLAB_OWNER todo
-* IF_SLAB_TYPE todo
-* IF_ALLIED todo
+* IF_SLAB_OWNER and IF_SLAB_TYPE `slb = GET_SLAB(x,y)
+slb.owner slb.type slb.style`
+* IF_ALLIED PLAYER0:ALLIED_WITH(PLAYER2)
 
 
 the commands related to flags are removed to assign to a flag simply assign
