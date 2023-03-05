@@ -72,7 +72,7 @@ Giant | GIANT
 Fairy | FAIRY
 Thief | THIEF
 Samurai | SAMURAI
- -- | -- 
+ Time Mage| TIME_MAGE 
  -- | -- 
 -- | --  
  -- | -- 
@@ -1812,6 +1812,26 @@ These are the possible objectives:
 | SNIPE_DUNGEON_HEART | Attack the nearest Dungeon Heart, and will totally ignore anything else. |
 | STEAL_GOLD | Steal gold from the Treasure Room until unit carries 1000 gold. Will avoid combat if it can.|
 | STEAL_SPELLS | Go to Library and steal one spell book. Will avoid combat if it can. |
+
+### Creatures
+
+New creatures:
+<table>
+<tr><th>Creatures </th><th>Heroes</th></tr>
+<tr><td>
+
+Name | Command
+-- | --
+-- | --  
+-- | --  
+
+</td><td>
+
+Name| Command
+-- | --
+Time Mage| TIME_MAGE 
+-- | -- 
+</td></tr> </table>
 
 ### HIDE_HERO_GATE
 Hides a specific hero gate, so that it can't be seen or heard by the player or by the heroes themselves.
