@@ -1822,7 +1822,7 @@ New creatures:
 
 Name | Command
 -- | --
--- | --  
+Druid| DRUID
 -- | --  
 
 </td><td>
