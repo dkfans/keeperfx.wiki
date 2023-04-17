@@ -485,8 +485,7 @@ Where:
 
 [distance] - How far apart the effects forming the line are. Where 24 spawns effects a single slab apart
 
-[speed] - The delay between effects. With 80 being a second apart, and 0 is them all spawning at the same time.
-Max value is 127.
+[speed] - The delay between effects. The number represents 'number of effects per 4 game turns', set it to '2' to spawn 10 effects per second. Use 0 to spawn all effects at once. Max value is 127.
 
 [effect] - The effect to spawn. Can be any effect or effect element that is in game, like the hearts that appear when healing, or the red smoke when claiming a room. Also accepts the names as provided in effects.cfg
 
