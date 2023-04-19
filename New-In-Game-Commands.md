@@ -75,7 +75,7 @@ Completely new commands added by KeeperFX.
   Hold alt to see a small boundbox that shows exactly where to drop units. This mode also enables you to sell a single trap on a slab with multiple traps. With a custom rule set it's possible to place multiple traps on a tile.
 
 #### Possession alternate actions
-  Hold the possession shortcut in possession (default Shift) to reinforce instead of digging.
+  Hold the possession shortcut in possession (default Shift) to reinforce instead of digging. Or when you are on a room to steal, to dig instead.
 
 #### Possession pick-up information
   Use the Precision drop/sell key (default Alt) when looking at an object you can pick up in possession to get info about it.
