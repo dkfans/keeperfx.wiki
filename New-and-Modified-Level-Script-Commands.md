@@ -1439,20 +1439,21 @@ Where:
 
   * To set PreserveClassicBugs, add up the numbers of the bugs you want to enable
 
-| *number* | *bug* |
-|:------- |:---------------- |
-| 1 | ResurrectForever |
-| 2 | Overflow8bitVal |
-| 4 | ClaimRoomAllThings |
-| 8 | ResurrectRemoved |
-| 16 | NoHandPurgeOnDefeat |
-| 32 | MustObeyKeepsNotDoJobs |
-| 64 | BreakNeutralWalls |
-| 128 | AlwaysTunnelToRed |
-| 256 | FullyHappyWithGold |
-| 512 | FaintedImmuneToBoulder |
-| 1024 | RebirthKeepsSpells |
-| 2048 | StunFriendlyUnits |
+| *number* | *bug* | *explanation* |
+|:------- |:---------------- |:-----------|
+| 1 | ResurrectForever | Dead units can be resurrected multiple times with specials |
+| 2 | Overflow8bitVal | Creature stats when growing past 255 would go to 0 again | 
+| 4 | ClaimRoomAllThings | Claiming a room makes spells/crates on it unusable | 
+| 8 | ResurrectRemoved | Fainted Units can be resurrected(copied) with a special| 
+| 16 | NoHandPurgeOnDefeat | When you die you can hold on to creatures in your hand |
+| 32 | MustObeyKeepsNotDoJobs | Creatures refuse jobs they dislike even with Must Obey enabled |
+| 64 | BreakNeutralWalls | In possession you can dig through neutral walls |
+| 128 | AlwaysTunnelToRed | Heroes will always target the red keeper |
+| 256 | FullyHappyWithGold | Any creature will be fully happy with any gold given |
+| 512 | FaintedImmuneToBoulder | Fainted units cannot be killed by boulders |
+| 1024 | RebirthKeepsSpells | Vampires keep the spells they learned after resurrection |
+| 2048 | StunFriendlyUnits | Infighting with imprisonment on will not kill your creatures |
+| 4096 | PassiveNeutrals | Neutral units placed in prison or torture room wander out |
 
 ### SET_HAND_RULE
 Specifies advanced rules to limit picking up units.
