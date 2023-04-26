@@ -80,14 +80,3 @@ When you're entering a command, precede it with an exclamation point. So, type `
 | volume.music | # | Set music volume values |
 | ver || Shows game version number |
 | zoomto | [stl_x] [stl_y] | Zooms to the specified co-ordinates |
-
-Commands still to document:
-
-~~https://github.com/dkfans/keeperfx/pull/1040~~
-
-~~https://github.com/dkfans/keeperfx/pull/937~~
-
-https://github.com/dkfans/keeperfx/pull/942
-
-~~https://github.com/dkfans/keeperfx/pull/1381~~
-
