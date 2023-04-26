@@ -12,7 +12,7 @@ When you're entering a command, precede it with an exclamation point. So, type `
 | actionpoint.pos | [num] | Shows the position of the specified Action Point |
 | actionpoint.zoomto | [num] | Zooms to the specified Action Point |
 | actionpoint.reset | [num] | Resets the specified Action Point |
-| bug.toggle | [name] | Toggles the specified bug |
+| bug.toggle | [name] | Toggles the [specified bug](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#set_game_rule) |
 | cls || Clears console messages |
 | comp.checks | PLAYER# | Activates a menu where you can enable/disable active checks for the mentioned player | 
 | comp.events | PLAYER# | Activates a menu where you can trigger events for the mentioned player | 
