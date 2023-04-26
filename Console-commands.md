@@ -1,6 +1,7 @@
 ## Introduction
 
 Pressing the Return key opens the chat console in KeeperFX. In multiplayer, it can be used to chat, but it also accepts commands.
+Many commands require 'cheat mode' to be enabled for them to function.
 
 When you're entering a command, precede it with an exclamation point. So, type ```!quit``` to exit the game.
 
