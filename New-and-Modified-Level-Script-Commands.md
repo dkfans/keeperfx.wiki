@@ -1766,7 +1766,7 @@ Note that the player could - on purpose or by accident - close the menu without 
 ### USE_SPELL_ON_CREATURE
 Casts a unit spell on a specific creature. Only abilities with actual spell effects can be used. So Freeze yes, Fireball, no.
 ```
-USE_SPELL_ON_CREATURE([player],[creature],[criterion],[spell],[spell_level])
+USE_SPELL_ON_CREATURE([player],[creature],[criterion],[spell],[spell_level]*)
 ```
 Where:  
 [player] - The name of the player who owns the creature, e.g. PLAYER1.
@@ -1777,7 +1777,7 @@ Where:
 
 [spell] - The spell to cast, use the spell name from fxdata\magic.cfg. You can only use Freeze, Armour, Rebound, Heal, Invisibility, Teleport, Speed, Slow, Fly, Sight, Light, Disease and Chicken.
 
-[spell_level] - Higher level units cast some spells with more spell power. It's the spells keepers can cast too. For these spells, give the level of the creature, otherwise use 0.
+[spell_level]* - Higher level units cast some spells with more spell power. It's the spells keepers can cast too. For these spells, give the level of the creature, otherwise use 0 or leave it off.
 
 Example:
 ```
@@ -1852,3 +1852,17 @@ Where:
 [player] - The name of the player who's slabs are changed.
 
 [texture] - The name or number of the texture to use for the player, like 'STONE_FACE'. Accepts 'None' or '-1'.
+
+### USE_SPELL_ON_PLAYERS_CREATURES
+Casts a unit spell on all of a players creatures of a type. Accept
+```
+USE_SPELL_ON_PLAYERS_CREATURES([player],[creature],[spell],[spell_level]*)
+```
+Where:  
+[player] - The name of the player who owns the creature, e.g. PLAYER1.
+
+[creature] - Creature model to be searched. Accepts 'ANY_CREATURE'.
+
+[spell] - The spell to cast, use the spell name from fxdata\magic.cfg. You can only use Freeze, Armour, Rebound, Heal, Invisibility, Teleport, Speed, Slow, Fly, Sight, Light, Disease and Chicken.
+
+[spell_level]* - Higher level units cast some spells with more spell power. It's the spells keepers can cast too. For these spells, give the level of the creature, otherwise use 0 or leave it off.
