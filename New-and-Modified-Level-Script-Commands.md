@@ -1835,6 +1835,9 @@ Time Mage| TIME_MAGE
 -- | -- 
 </td></tr> </table>
 
+### DRAWFROM
+Can be used safely in multiplayer maps
+
 ### HIDE_HERO_GATE
 Hides a specific hero gate, so that it can't be seen or heard by the player or by the heroes themselves.
 ```
