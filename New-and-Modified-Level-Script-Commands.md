@@ -419,7 +419,7 @@ Where:
 ### CONCEAL_MAP_RECT
 Conceals part of the map with fog of war, opposite to [REVEAL_MAP_RECT](#reveal_map_rect)
 ```
-CONCEAL_MAP_RECT([Player], [x], [y], [Width], [Height], [hide revealed*])
+CONCEAL_MAP_RECT([Player], [x], [y], [Width], [Height], [hide revealed]*)
 ```
 where:
 [player] - The player’s name, e.g. PLAYER1.
@@ -430,7 +430,7 @@ where:
 
 [height] - The height of the area in subtiles
 
-[hide revealed] is optional, but set to 1 or ALL also hides rocks, gems and gold
+[hide revealed]* is optional, but set to 1 or ALL also hides rocks, gems and gold
 
 ### COUNT_CREATURES_AT_ACTION_POINT
 Saves the number of creatures of a specific player to a flag. Best used in a loop to keep track and trigger a condition when a certain min or max amount is reached.
@@ -583,7 +583,7 @@ Displays one of the text messages from language-specific strings banks in an Obj
 ### DISPLAY_TIMER
 Displays a script timer on screen.
 ```
-  DISPLAY_TIMER([player], [timer], [clocktime*])
+  DISPLAY_TIMER([player], [timer], [clocktime]*)
 ```
 
 Where:
@@ -592,13 +592,13 @@ Where:
 
 [timer] - The timer’s name. Each player has their own set of eight timers you can trigger
 
-[clocktime] - Set to 1 to display the countdown in hours/minutes/seconds. Set to 0 or don't add the param to display turns.
+[clocktime]* - Set to 1 to display the countdown in hours/minutes/seconds. Set to 0 or don't add the param to display turns.
 
 
 ### DISPLAY_VARIABLE
 Displays a script variable on screen.
 ```
-  DISPLAY_VARIABLE([player], [variable], [target*], [target_type*])
+  DISPLAY_VARIABLE([player], [variable], [target]*, [target_type]*)
 ```
 
 Where:
@@ -607,9 +607,9 @@ Where:
 
 [variable] - The variable that is to be exported, e.g. SKELETONS_RAISED
 
-[target] - If set, it would show the difference between the current amount, and the target amount.
+[target]* - If set, it would show the difference between the current amount, and the target amount.
 
-[target_type*] - Can be set to 0, 1 or 2. Set to 0 it displays how much more you need to reach the target, 1 displays how many you need to lose to reach the target, 2 is like 0 but shows negative values too.
+[target_type]* - Can be set to 0, 1 or 2. Set to 0 it displays how much more you need to reach the target, 1 displays how many you need to lose to reach the target, 2 is like 0 but shows negative values too.
 
 ### DRAWFROM
   Is not a command itself but may replace a parameter of most other commands.
@@ -1232,7 +1232,7 @@ Note that without level_version(1) only Param1 and Param2 can be set.
 ### SET_CREATURE_CONFIGURATION
 Allows you to make changes to attribute values set in the unit configuration files. E.g. Imp.cfg.
 ```
-SET_CREATURE_CONFIGURATION([creature],[attribute],[value])
+SET_CREATURE_CONFIGURATION([creature],[attribute],[value],[second value]*)
 ```
 Where:  
 [creature] - Creature model to be modified.
@@ -1241,6 +1241,8 @@ Where:
   E.g. SlapsToKill.
   
 [value] - The new value you want to set it to. It accepts the values as used in the config files.
+
+[second value]* - If there are two values to the attribute, use this value.
   
 Use it to tweak creatures on a per map basis. Example:
 ```
@@ -1336,7 +1338,7 @@ SET_DOOR([lock state],​[slab x pos],​[slab y pos])
 ### SET_DOOR_CONFIGURATION
 Allows you to make changes to door values set in trapdoor.cfg. Look in that file for explanations on the numbers.
 ```
-SET_DOOR_CONFIGURATION([doorname],[property],[value],[second value*])
+SET_DOOR_CONFIGURATION([doorname],[property],[value],[second value]*)
 ```
 Where:  
 [doorname] - The name of the door as defined in trapdoor.cfg  
@@ -1345,7 +1347,7 @@ Where:
   
 [value] - The new value you want to set it to. If you want to set the 'Crate' property, use the number from objects.cfg, not the crate name.
   
-[second value] - The SymbolSprites property has 2 values to set. For other properties, do not add this parameter.
+[second value]* - The SymbolSprites property has 2 values to set. For other properties, do not add this parameter.
   
 Use it to tweak doors on a per map basis. Example:
 ```
@@ -1458,7 +1460,7 @@ Where:
 ### SET_HAND_RULE
 Specifies advanced rules to limit picking up units.
 ```
-SET_HAND_RULE([player],[creature],[rule_slot],[rule_action],[rule*],[param*])
+SET_HAND_RULE([player],[creature],[rule_slot],[rule_action],[rule]*,[param]*)
 ```
 
 Where:
@@ -1471,7 +1473,7 @@ Where:
 
 [rule_action] - ALLOW or DENY. Whether creatures that match the rule should be allowed/denied from being picked up. If you just want to disable or re-enable rule already stored in a slot, use DISABLE or ENABLE and leave the last two params (rule, param) empty.
 
-[rule*] - only specify if rule_action is ALLOW/DENY. One of the following: 
+[rule]* - only specify if rule_action is ALLOW/DENY. One of the following: 
 - ALWAYS - all creatures match this rule until it is disabled or overridden  
 - AGE_LOWER/AGE_HIGHER - only creatures whose time in dungeon (age) is lower/higher than [param] match this rule  
 - LEVEL_LOWER/LEVEL_HIGHER - only creatures of level lower/higher than [param] match this rule  
@@ -1479,7 +1481,7 @@ Where:
 - AFFECTED_BY - only creatures affected by the spell in [param] match this rule  
 - WANDERING/WORKING/FIGHTING - only creatures with these jobs match this rule  
 
-[param*] - rule parameter. See [rule] for usage info. Leave blank if rule does not use any param.
+[param]* - rule parameter. See [rule] for usage info. Leave blank if rule does not use any param.
 
 Rule checks are evaluated from the highest rule index (RULE7) to lowest (RULE0) and lower rules are ignored once a match is found.
 
@@ -1569,7 +1571,7 @@ SET_SACRIFICE_RECIPE(MkGoodHero,AVATAR,KNIGHT,SAMURAI,WIZARD,GIANT,MONK)
 ### SET_TRAP_CONFIGURATION
 Allows you to make changes to trap values set in trapdoor.cfg. Look in that file for explanations on the numbers.
 ```
-SET_TRAP_CONFIGURATION([trapname],[property],[value],[second value*])
+SET_TRAP_CONFIGURATION([trapname],[property],[value],[second value]*)
 ```
 Where:  
 [trapname] - The name of the trap as defined in trapdoor.cfg  
