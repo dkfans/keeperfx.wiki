@@ -1299,7 +1299,7 @@ Where:
 
 ### SET_CREATURE_PROPERTY
 ```
-SET_CREATURE_PROPERTY([creature][property][enable])
+SET_CREATURE_PROPERTY([creature],[property],[enable])
 ```
 Where:  
 [creature] - The creature name, e.g. BILE_DEMON.
