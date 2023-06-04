@@ -1571,7 +1571,7 @@ SET_SACRIFICE_RECIPE(MkGoodHero,AVATAR,KNIGHT,SAMURAI,WIZARD,GIANT,MONK)
 ### SET_TRAP_CONFIGURATION
 Allows you to make changes to trap values set in trapdoor.cfg. Look in that file for explanations on the numbers.
 ```
-SET_TRAP_CONFIGURATION([trapname],[property],[value],[second value]*)
+SET_TRAP_CONFIGURATION([trapname],[property],[value],[second value]*,[third value]*)
 ```
 Where:  
 [trapname] - The name of the trap as defined in trapdoor.cfg  
@@ -1580,7 +1580,9 @@ Where:
   
 [value] - The new value you want to set it to. If you want to set the 'Crate' property, use the number from objects.cfg, not the crate name.
   
-[second value] - The SymbolSprites property has 2 values to set. For other properties, do not add this parameter.
+[second value] - Some properties have 2 or more values to set. For other properties, do not add this parameter.
+
+[second value] - The ShotVector property has 3 values to set. For other properties, do not add this parameter.
   
 Use it to tweak traps on a per map basis. Example:
 ```
