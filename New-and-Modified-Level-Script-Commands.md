@@ -1875,7 +1875,7 @@ Note that changing the Health or BaseSpeed will not take immediate action on cre
 
 
 ### SET_ROOM_CONFIGURATION
-Allows you to make changes to trap values set in trapdoor.cfg. Look in that file for explanations on the numbers.
+Allows you to make changes to room values set in terrain.cfg. Look in that file for explanations on the numbers.
 ```
 SET_ROOM_CONFIGURATION([roomname],[property],[value],[second value]*,[third value]*)
 ```
