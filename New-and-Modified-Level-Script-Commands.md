@@ -1892,6 +1892,37 @@ Where:
   
 Use it to tweak rooms on a per map basis.
 
+  * To set Roles, add up the numbers of the role you want to enable.
+
+| *number* | *role* | *description* |
+|:------- |:---------------- |:-----------|
+| 0 | ROOM_ROLE_NONE | Can be used to disable others roles if set as first value. |
+| 1 | ROOM_ROLE_KEEPER_STORAGE | The room is a storage for keeper soul (dungeon heart). |
+| 2 | ROOM_ROLE_LAIR_STORAGE | The room is a storage for creature lair totems. | 
+| 4 | ROOM_ROLE_GOLD_STORAGE | The room is a storage for gold. | 
+| 8 | ROOM_ROLE_FOOD_STORAGE | The room is a storage for food for creatures. | 
+| 16 | ROOM_ROLE_CRATES_STORAGE | The room is a storage for crates (trap and door boxes). |
+| 32 | ROOM_ROLE_POWERS_STORAGE | The room is a storage for keeper powers (spellbooks and specials). |
+| 64 | ROOM_ROLE_PRISON | The room is a prison, forcing friends and foes to stay within. |
+| 128 | ROOM_ROLE_DEAD_STORAGE | The room is a storage for dead bodies. |
+| 256 | ROOM_ROLE_POOL_SPAWN | The room is a spawn point for creatures coming into dungeon from creature pool. |
+| 512 | ROOM_ROLE_CONDITIONAL_SPAWN | The room is a spawn point for creatures with special spawn conditions programmed. |
+| 1024 | ROOM_ROLE_SACRIFICE | The room can be used to sacrifice creatures and gain rewards. |
+| 2048 | ROOM_ROLE_PURIFY_SPELLS | The room can be used to cancel negative spells affecting creatures. |
+| 4096 | ROOM_ROLE_FOOD_SPAWN | The room is a spawn place for food. |
+| 8192 | ROOM_ROLE_CRATES_MANUFACTURE | The room is a manufacture place for trap crates. |
+| 16384 | ROOM_ROLE_RESEARCH | The room is a research place for spellbooks and rooms. |
+| 32768 | ROOM_ROLE_TORTURE | The room is a torture chamber, allowing torture of friends and foes. |
+| 65536 | ROOM_ROLE_HAPPY_PRAY | The room makes its workers increase their happiness by praying. |
+| 131072 | ROOM_ROLE_HEAL_SLEEP | The room makes its workers to heal by sleeping. |
+| 262144 | ROOM_ROLE_SCAVENGE | The room makes its workers scavenge enemy creatures. |
+| 524288 | ROOM_ROLE_TRAIN_EXP | The room makes its workers increase their experience by training. |
+| 1048576 | ROOM_ROLE_MAKE_GROUP | The room makes its workers form a group of creatures. |
+| 2097152 | ROOM_ROLE_GUARD | The room makes its workers guard the room area for enemies. |
+| 4194304 | ROOM_ROLE_POOL_LEAVE | The room is a gate which allows a creature to leave the players dungeon back to pool. |
+| 8388608 | ROOM_ROLE_PASS_WATER | The room is a bridge for use over water. |
+| 16777216 | ROOM_ROLE_PASS_LAVA | The room is a bridge for use over lava. |
+
 ### SET_TEXTURE
 Changes the slabs belonging to a specific player to a custom texture
 ```
