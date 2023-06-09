@@ -1892,7 +1892,7 @@ Where:
   
 Use it to tweak rooms on a per map basis.
 
-  * To set Roles, add up the numbers of the role you want to enable.
+  * To set Roles with numbers, add up the numbers of the role you want to enable.
 
 | *number* | *role* | *description* |
 |:------- |:---------------- |:-----------|
