@@ -1582,7 +1582,7 @@ Where:
   
 [second value] - Some properties have 2 or more values to set. For other properties, do not add this parameter.
 
-[second value] - The ShotVector property has 3 values to set. For other properties, do not add this parameter.
+[third value] - The ShotVector property has 3 values to set. For other properties, do not add this parameter.
   
 Use it to tweak traps on a per map basis. Example:
 ```
@@ -1872,6 +1872,25 @@ SET_CREATURE_CONFIGURATION(BILE_DEMON,Pay,200)
 SET_CREATURE_CONFIGURATION(BILE_DEMON,AttackPreference,RANGED)
 ```
 Note that changing the Health or BaseSpeed will not take immediate action on creatures already on the map.
+
+
+### SET_ROOM_CONFIGURATION
+Allows you to make changes to trap values set in trapdoor.cfg. Look in that file for explanations on the numbers.
+```
+SET_ROOM_CONFIGURATION([roomname],[property],[value],[second value]*,[third value]*)
+```
+Where:  
+[roomname] - The name of the room as defined in terrain.cfg  
+  
+[property] - The name of the room property you want to change, as found in terrain.cfg. E.g. CreatureCreation.
+  
+[value] - The new value you want to set it to. If you want to set roles, you can use numbers instead of names too.
+  
+[second value] - Some properties have 2 or more values to set. For other properties, do not add this parameter.
+
+[third value] - Some properties have 3 values to set. For other properties, do not add this parameter.
+  
+Use it to tweak rooms on a per map basis.
 
 ### SET_TEXTURE
 Changes the slabs belonging to a specific player to a custom texture
