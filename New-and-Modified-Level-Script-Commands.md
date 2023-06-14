@@ -1345,7 +1345,7 @@ Where:
   
 [property] - The name of the door property you want to change, as found in trapdoor.cfg. E.g. ManufactureRequired.
   
-[value] - The new value you want to set it to. If you want to set the 'Crate' property, use the number from objects.cfg, not the crate name.
+[value] - The new value you want to set it to. If you want to set the 'Crate' property, you can use both the number or the name from objects.cfg
   
 [second value]* - The SymbolSprites property has 2 values to set. For other properties, do not add this parameter.
   
@@ -1578,7 +1578,7 @@ Where:
   
 [property] - The name of the trap property you want to change, as found in trapdoor.cfg. E.g. ManufactureLevel.
   
-[value] - The new value you want to set it to. If you want to set the 'Crate' property, use the number from objects.cfg, not the crate name.
+[value] - The new value you want to set it to. If you want to set the 'Crate' property, you can use both the number or the name from objects.cfg
   
 [second value] - Some properties have 2 or more values to set. For other properties, do not add this parameter.
 
