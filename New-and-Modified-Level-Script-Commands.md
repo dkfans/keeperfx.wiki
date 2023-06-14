@@ -1850,6 +1850,28 @@ Where:
 
 [hidden] - Set to 1 to hide it, and set to 0 to make it visible again.
 
+### NEW_OBJECT_TYPE
+Adds a new object type to the list of possible objects. One that is not yet in objects.cfg.
+```
+NEW_OBJECT_TYPE([name])
+```
+Where:  
+[name] - The name you will define for the object. Used to reference it from now on.
+
+Use the 'SET_OBJECT_CONFIGURATION' script command to then configure everything about the object, and 'ADD_OBJECT_TO_LEVEL' to place it.
+The script command is processed before other ones, and as such cannot be used inside IF-statements.
+
+### NEW_TRAP_TYPE
+Adds a new trap type to the list of possible traps. One that is not yet in trapdoor.cfg.
+```
+NEW_TRAP_TYPE([name])
+```
+Where:  
+[name] - The name you will define for the object. Used to reference it from now on.
+
+Use the 'SET_TRAP_CONFIGURATION' script command to then configure everything about the trap. It can then be made available to the player like all other traps.
+The script command is processed before other ones, and as such cannot be used inside IF-statements.
+
 ### SET_CREATURE_CONFIGURATION
 Allows you to make changes to attribute values set in the unit configuration files. E.g. Imp.cfg.
 ```
@@ -1934,7 +1956,7 @@ Where:
 [texture] - The name or number of the texture to use for the player, like 'STONE_FACE'. Accepts 'None' or '-1'.
 
 ### USE_SPELL_ON_PLAYERS_CREATURES
-Casts a unit spell on all of a players creatures of a type. Accept
+Casts a unit spell on all of a players creatures of a type.
 ```
 USE_SPELL_ON_PLAYERS_CREATURES([player],[creature],[spell],[spell_level]*)
 ```
