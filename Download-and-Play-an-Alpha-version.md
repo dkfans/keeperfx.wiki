@@ -1,4 +1,4 @@
-In between full releases of KeeperFX, which can be found on [[KeeperFX.net]], or [here](https://github.com/dkfans/keeperfx/releases) and [here](https://lubiki.keeperklan.com/html/dk_keeperfx_dwnld.php), you could play the most up to date version to enjoy the latest features, fixes and bugs. 
+In between full releases of KeeperFX, which can be found on [KeeperFX.net](keeperfx.net), or [here](https://github.com/dkfans/keeperfx/releases) and [here](https://lubiki.keeperklan.com/html/dk_keeperfx_dwnld.php), you could play the most up to date version to enjoy the latest features, fixes and bugs. 
 
 Playing an alpha version, test build, prototype or any other patch version requires the latest full release to be installed.
 1) Download the alpha patch found [here](https://keeperfx.net/downloads).
