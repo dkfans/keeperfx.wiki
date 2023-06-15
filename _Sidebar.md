@@ -1,9 +1,9 @@
 ## Wiki
 
 * [Installing KeeperFX](Home)
+* [Troubleshooting](Troubleshooting)
 * [Where to download](Where-to-download-KeeperFX)
 * [Launcher Application](Launcher-Application)
-* [Troubleshooting](Troubleshooting)
 * [Download and Play an Alpha version](Download-and-Play-an-Alpha-version)
 * [KeeperFX Changelog](History-of-KeeperFX-releases)
 
