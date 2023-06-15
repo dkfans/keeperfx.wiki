@@ -1861,13 +1861,24 @@ Where:
 Use the 'SET_OBJECT_CONFIGURATION' script command to then configure everything about the object, and 'ADD_OBJECT_TO_LEVEL' to place it.
 The script command is processed before other ones, and as such cannot be used inside IF-statements.
 
+### NEW_ROOM_TYPE
+Adds a new room type to the list of possible rooms. One that is not yet in terrain.cfg.
+```
+NEW_ROOM_TYPE([name])
+```
+Where:  
+[name] - The name you will define for the room. Used to reference it from now on.
+
+Use the 'SET_TRAP_CONFIGURATION' script command to then configure everything about the trap. It can then be made available to the player like all other traps.
+The script command is processed before other ones, and as such cannot be used inside IF-statements.
+
 ### NEW_TRAP_TYPE
 Adds a new trap type to the list of possible traps. One that is not yet in trapdoor.cfg.
 ```
 NEW_TRAP_TYPE([name])
 ```
 Where:  
-[name] - The name you will define for the object. Used to reference it from now on.
+[name] - The name you will define for the tral. Used to reference it from now on.
 
 Use the 'SET_TRAP_CONFIGURATION' script command to then configure everything about the trap. It can then be made available to the player like all other traps.
 The script command is processed before other ones, and as such cannot be used inside IF-statements.
