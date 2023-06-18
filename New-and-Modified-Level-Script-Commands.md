@@ -1861,6 +1861,18 @@ Where:
 Use the 'SET_OBJECT_CONFIGURATION' script command to then configure everything about the object, and 'ADD_OBJECT_TO_LEVEL' to place it.
 The script command is processed before other ones, and as such cannot be used inside IF-statements.
 
+Example:
+```
+NEW_OBJECT_TYPE(MY_NEW_CRATE)
+SET_OBJECT_CONFIGURATION(MY_NEW_CRATE,Genre,WORKSHOPBOX)
+SET_OBJECT_CONFIGURATION(MY_NEW_CRATE,AnimationID,114)
+SET_OBJECT_CONFIGURATION(MY_NEW_CRATE,AnimationSpeed,256)
+SET_OBJECT_CONFIGURATION(MY_NEW_CRATE,MaximumSize,300)
+SET_OBJECT_CONFIGURATION(MY_NEW_CRATE,DestroyOnLava,1)
+SET_OBJECT_CONFIGURATION(MY_NEW_CRATE,MapIcon,531)
+SET_OBJECT_CONFIGURATION(MY_NEW_CRATE,Properties,CHOWNED_ON_ROOM_CLAIM)
+```
+
 ### NEW_ROOM_TYPE
 Adds a new room type to the list of possible rooms. One that is not yet in terrain.cfg.
 ```
