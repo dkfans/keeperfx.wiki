@@ -9,9 +9,9 @@
 
 ***
 
-* [Command Line Options](Command-Line-Options)
 * [New In Game Commands](New-In-Game-Commands)
 * [Playing Custom Maps](Playing-Custom-Maps)
+* [Command Line Options](Command-Line-Options)
 
 ***
 
