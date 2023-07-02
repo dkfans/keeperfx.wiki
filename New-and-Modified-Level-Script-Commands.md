@@ -15,12 +15,11 @@ Player 2 (enemy) | PLAYER1 | BLUE | 1
 Player 3 (enemy) | PLAYER2 | GREEN | 2
 Player 4 (enemy) | PLAYER3 | YELLOW | 3
 Hero Dungeon | PLAYER_GOOD | WHITE | 4
-Neutral |   | no colour/​multicoloured | | 
+Neutral | PLAYER_NEUTRAL  | no colour/​multicoloured | 5 | 
 All Players | ALL_PLAYERS |  
 
-Neutral is used for creatures and rooms
-that have not been claimed by any players, e.g.
-unclaimed Portals and bonus creatures hidden on the level.
+Neutral is used for creatures and rooms that have not been claimed by any players, e.g. unclaimed Portals and bonus creatures hidden on the level.
+The name PLAYER_NEUTRAL is added as a new possible player name, but it works only on some specific commands. Use it for example to place units or modify slabs. As Neutral players have no dungeon, you cannot query information relating to the neutral dungeon structure, for example how many neutral units there are.
 
 The player numbers start at 0 and not 1. The [target player] variables found in the script take the number. Other commands accept the 'player command' or 'colour'.
 
@@ -984,19 +983,6 @@ Positive numbers are [Effects](https://github.com/dkfans/keeperfx/blob/master/sr
 ```
 PLAY_MESSAGE(PLAYER0,SPEECH,107)
 ```
-
-### Players
-  The name PLAYER_NEUTRAL is added as a new possible player name, but it works only on some specific commands. Use it to place units or modify slabs. As Neutral players have no dungeon, you cannot query information relating to the neutral dungeon structure, for example how many neutral units there are.
-| *Player* | *Command* |  *Colour* |
-|:------- |:---------------- |:-------- | 
-| Player 1 (single player) | PLAYER0 | red |
-| Player 2 (enemy) | PLAYER1 | blue | 
-| Player 3 (enemy) | PLAYER2 | green | 
-| Player 4 (enemy) | PLAYER3 | yellow | 
-| Hero Dungeon | PLAYER_GOOD | white | 
-| Neutral | PLAYER_NEUTRAL | no colour/​multicoloured | 
-| All Players | ALL_PLAYERS | |	
-
 
 ### QUICK_INFORMATION
   Works like [DISPLAY_INFORMATION](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#display_information), but instead of using a string from translations, allows to type it directly.
