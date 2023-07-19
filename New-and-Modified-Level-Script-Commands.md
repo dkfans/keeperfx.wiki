@@ -1977,3 +1977,11 @@ Where:
 [spell] - The spell to cast, use the spell name from fxdata\magic.cfg. You can only use Freeze, Armour, Rebound, Heal, Invisibility, Teleport, Speed, Slow, Fly, Sight, Light, Disease and Chicken.
 
 [spell_level]* - Higher level units cast some spells with more spell power. It's the spells keepers can cast too. For these spells, give the level of the creature, otherwise use 0 or leave it off.
+
+*** Variables
+
+To be used on IF-statements.
+
+| *variable* | *description* |
+|:------- |:---------------- |
+| ACTIVE_BATTLES | The amount of battles going on for the player. Multiple creatures can be part of a single battle. |
