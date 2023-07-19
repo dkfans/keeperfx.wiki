@@ -11,7 +11,7 @@ Dungeon Keeper FX contains many sets of textures (texture packs 0-3 are from Dun
 
 (For a visual list of the textures in each set, see the [ingame texture List](https://github.com/dkfans/FXInfo/wiki/Textures-List)).
 
-Each individual tile texture is 32x32 pixels in size and use the ingame 256-colour palette (see below). These tiles are grouped into files of related textures (see the [ingame texture list](https://github.com/dkfans/FXInfo/wiki/Textures-List)).
+Each individual tile texture is 32x32 pixels in size and use the [ingame 256-colour palette](https://github.com/dkfans/FXInfo/blob/main/TilesetsInfo/Custom%20Pack%20Documentation/DKpalette.png). These tiles are grouped into files of related textures (see the [ingame texture list](https://github.com/dkfans/FXInfo/wiki/Textures-List)).
 
 ## The process of making a custom texture pack
 
@@ -23,7 +23,7 @@ In short, the process is:
 4. Ask really nicely if it can be put in the game officially if it's good enough (currently campaign-specific tilesets are not possible).
 
 ### Resources
-* [The DK ingame palette](https://github.com/dkfans/FXInfo/blob/main/TilesetsInfo/Custom%20Pack%20Documentation/DKpalette.png):
+* [The DK ingame palette](https://github.com/dkfans/FXInfo/blob/main/TilesetsInfo/Custom%20Pack%20Documentation/DKpalette.png)
 * [Templates and resources](https://github.com/dkfans/FXInfo/tree/main/TilesetsInfo/Custom%20Pack%20Documentation) (GIMP palette, templates, some documentation)
 * [Ingame Texture List](https://github.com/dkfans/FXInfo/wiki/Textures-List)
 
