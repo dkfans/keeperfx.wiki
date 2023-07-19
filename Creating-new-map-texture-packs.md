@@ -5,9 +5,10 @@ Dungeon Keeper supports several different sets of textures (such as Moonbrush Wo
 
 Dungeon Keeper FX contains many sets of textures (texture packs 0-3 are from Dungeon Keeper, 4-7 from The Deeper Dungeons, 8+ are fanmade), which can be accessed in various editors.
 
-![adikted screenshot texture page](https://user-images.githubusercontent.com/13840686/110346937-5d7a1700-8030-11eb-96ad-4a7da41b04fd.png)
+<img width="700" alt="adikted screenshot texture page" src="https://user-images.githubusercontent.com/13840686/110346937-5d7a1700-8030-11eb-96ad-4a7da41b04fd.png">
+<br>
+<img width="500" alt="Unearth screenshot texture dropdown" src="https://user-images.githubusercontent.com/100633508/254731469-14c8610b-30b5-45a7-9a74-a1855323cd9c.png">
 
-![Unearth screenshot texture dropdown](https://github.com/dkfans/keeperfx/assets/100633508/14c8610b-30b5-45a7-9a74-a1855323cd9c)
 
 (For a visual list of the textures in each set, see the [ingame texture List](https://github.com/dkfans/FXInfo/wiki/Textures-List)).
 
