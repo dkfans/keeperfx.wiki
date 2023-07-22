@@ -1442,6 +1442,7 @@ Where:
 | 1024 | REBIRTH_KEEPS_SPELLS | Vampires keep the spells they learned after resurrection |
 | 2048 | STUN_FRIENDLY_UNITS | Infighting with imprisonment on will not kill your creatures |
 | 4096 | PASSIVE_NEUTRALS | Neutral units placed in prison or torture room wander out |
+| 8192 | NEUTRAL_TORTURE_CONVERTS | Neutral torture rooms convert units into neutral units |
 
 ### SET_HAND_RULE
 Specifies advanced rules to limit picking up units.
