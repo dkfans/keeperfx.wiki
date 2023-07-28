@@ -162,7 +162,7 @@ To convert .pot file to .dat, follow [conversion instructions](Game-Texts-&-Tran
 
 ### Automating extraction of strings to translate
 
-There is a [script in KeeperFX code repository](https://github.com/dkfans/keeperfx/raw/master/keeperfx/tools/campgn2pot/campgn2pot.sh) which allows fast generation of .pot file based on QUICK_INFORMATION() and QUICK_OBJECTIVE() commands within levels.
+There is a [script in KeeperFX code repository](https://github.com/dkfans/po2ngdat/blob/master/scripts/campgn2pot.sh) which allows fast generation of .pot file based on QUICK_INFORMATION() and QUICK_OBJECTIVE() commands within levels.
 
 After your levels are ready, run this script under Unix shell (ie. any Linux distribution, or on Windows with MinGW installed). This will create a .pot file automatically. You will still have to do a few modifications to it - it will contain only strings from your levels, so will lack some of the strings for spells, rooms, creatures etc. You may copy and paste that missing part at end of file from any other campaign .pot file.
 
