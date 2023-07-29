@@ -72,7 +72,7 @@ And when prompted, choose the text_eng.pot file. When complete, this will highli
 
 After you've made a few corrections, you may want to check how the changes look inside the game. This is not trivial, as KeeperFX needs translation to be converted to .dat format before use in the game.
 
-If you'll send the translation to developers, you will soon be able to see the results in new [Nightly Builds](http://keeper.lubiki.pl/html/dk_keeperfx_nightly.php). But if you'd like to integrate the changes to the game by yourself, you need to [convert the file to .dat format](Game-Texts-&-Translation#converting-po-or-pot-file-into-dat-format).
+If you'll send the translation to developers, you will soon be able to see the results in new [Nightly Builds](https://keeperfx.net/downloads/alpha). But if you'd like to integrate the changes to the game by yourself, you need to [convert the file to .dat format](Game-Texts-&-Translation#converting-po-or-pot-file-into-dat-format).
 
 # I want to add a translation for a campaign  
 
@@ -106,11 +106,11 @@ POEdit will now have highlighted all the campaign specific messages that need th
 
 Translate the highlighted messages into the new language, either all at once, or some at a time.
 
-When the file is completed, you have to send it to KeeperFX developers. You may either create an enhancement proposal in the[KeeperFX tracker](https://github.com/dkfans/keeperfx/issues), or e-mail it to a developer (ie. [Mefistotelis](http://keeper.lubiki.pl/html/contact.php)) for inclusion in the campaign. 
+When the file is completed, you have to send it to KeeperFX developers. You may either create an enhancement proposal in the[KeeperFX tracker](https://github.com/dkfans/keeperfx/issues), or contact a developer on discord for inclusion in the campaign. 
 
 ### Testing the results
 
-If you'll send the translation to developers, you will soon be able to see the results in new [Nightly Builds](http://keeper.lubiki.pl/html/dk_keeperfx_nightly.php ). But if you'd like to integrate the changes to the game by yourself, you need to [convert the file to .dat format](Game-Texts-&-Translation#converting-po-or-pot-file-into-dat-format).
+If you'll send the translation to developers, you will soon be able to see the results in new [Nightly Builds](https://keeperfx.net/downloads/alpha). But if you'd like to integrate the changes to the game by yourself, you need to [convert the file to .dat format](Game-Texts-&-Translation#converting-po-or-pot-file-into-dat-format).
 
 ### Problems
 
@@ -142,7 +142,7 @@ Remember to use simple text editor, which will not support text formatting, and 
 
 After you've made a few corrections, you may want to check how the changes look inside the game. This is not trivial, as KeeperFX needs translation to be converted to .dat format before use in the game.
 
-If you'll send the translation to developers, you will soon be able to see the results in new [Nightly Builds](http://keeper.lubiki.pl/html/dk_keeperfx_nightly.php). But if you'd like to integrate the changes to the game by yourself, you need to [convert the file to .dat format](Game-Texts-&-Translation#converting-po-or-pot-file-into-dat-format).
+If you'll send the translation to developers, you will soon be able to see the results in new [Nightly Builds](https://keeperfx.net/downloads/alpha). But if you'd like to integrate the changes to the game by yourself, you need to [convert the file to .dat format](Game-Texts-&-Translation#converting-po-or-pot-file-into-dat-format).
 
 # Making a Translation template for a new campaign
 
@@ -174,7 +174,7 @@ After .pot file is ready, you still have to replace QUICK_\*() commands with DIS
 
 After you've made a few strings, you may want to check how the changes look inside the game. This is not trivial, as KeeperFX needs translation to be converted to .dat format before use in the game.
 
-If the translation is to be added to official KeeperFX builds, then send it to developers, and you will soon be able to see the results in new [Nightly Builds](http://keeper.lubiki.pl/html/dk_keeperfx_nightly.php). But if you'd like to integrate the changes to the game by yourself, you need to [convert the file to .dat format](Game-Texts-&-Translation#converting-po-or-pot-file-into-dat-format).
+If the translation is to be added to official KeeperFX builds, then send it to developers, and you will soon be able to see the results in new [Nightly Builds](https://keeperfx.net/downloads/alpha). But if you'd like to integrate the changes to the game by yourself, you need to [convert the file to .dat format](Game-Texts-&-Translation#converting-po-or-pot-file-into-dat-format).
 
 # Converting .po or .pot file into .dat format
 
@@ -186,7 +186,7 @@ Still, if you'd like to test your translation by yourself, here's how to do the 
 
 ### Conversion utility  
 
-To convert .po or .pot file to .dat, get [KeeperFX tools](http://keeper.lubiki.pl/html/dk_keeperfx_devel.php#tools) (or compile them from KeeperFX source code), and use [po2ngdat command line utility](https://raw.githubusercontent.com/dkfans/keeperfx/master/keeperfx/tools/po2ngdat/docs/po2ngdat_readme.txt) which can do the conversion.
+To convert .po or .pot file to .dat, get [KeeperFX tools](http://keeper.lubiki.pl/html/dk_keeperfx_devel.php#tools) (or compile them from KeeperFX source code), and use [po2ngdat command line utility](https://github.com/dkfans/po2ngdat/blob/master/docs/po2ngdat_readme.txt) which can do the conversion.
 
 ### Using the .dat file in the game  
 
