@@ -9,7 +9,7 @@
 
    - (Linux) Linux users can skip this step.
 
-   - (Windows) [Install WSL](https://learn.microsoft.com/en-us/windows/wsl/install#install-wsl-command) by typing `wsl --install` into a command prompt.
+   - (Windows) [Install WSL](https://learn.microsoft.com/en-us/windows/wsl/install#prerequisites) by typing `wsl --install` into a command prompt.
 
       - **How to Use WSL**: Open your Start Menu, type `WSL` and click "WSL". Or alternatively, open a terminal in VSCode by pressing `Ctrl` + `~`, then type `wsl` into VSCode's terminal. WSL allows you to run Linux commands on Windows.
       - **VSCode Extension**: Open VSCode, click the extensions tab, search for "WSL" and install the extension. Click the blue icon in the bottom left corner to "Open a Remote Window" and put VSCode in WSL mode.
