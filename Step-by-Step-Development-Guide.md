@@ -9,7 +9,7 @@
 
    - (Linux) Linux users can skip this step.
 
-   - (Windows) Open your Start Menu, type `PowerShell` and click "Windows PowerShell". Type `wsl --install` into the Powershell window to install WSL, then reboot your PC.
+   - (Windows) [Install WSL](https://learn.microsoft.com/en-us/windows/wsl/install#install-wsl-command) by typing `wsl --install` into a command prompt.
 
       - **How to Use WSL**: Open your Start Menu, type `WSL` and click "WSL". Or alternatively, open a terminal in VSCode by pressing `Ctrl` + `~`, then type `wsl` into VSCode's terminal. WSL allows you to run Linux commands on Windows.
       - **VSCode Extension**: Open VSCode, click the extensions tab, search for "WSL" and install the extension. Click the blue icon in the bottom left corner to "Open a Remote Window" and put VSCode in WSL mode.
@@ -65,7 +65,7 @@ Manually typing out _make_ commands and copy-pasting files can be tiresome. Here
 
 - Subsequent compiles will be much faster due to caching. However, if you alter certain files in the source code, you may need to run `make clean` to prevent unexpected bugs or crashes, but keep in mind this will remove the "cached" status and your next compile will take a longer time.
 
-- (Windows) If you mess something up and want to reinstall WSL: Open PowerShell, type `wsl --list` to list all installed distributions. To uninstall a distribution, use the following command: `wsl --unregister distroName` (replace 'distroName' with the name of the distro you listed with `wsl --list`).
+- (Windows) If you mess something up and want to reinstall WSL: Open a command prompt, type `wsl --list` to list all installed distributions. To uninstall a distribution, use the following command: `wsl --unregister distroName` (replace 'distroName' with the name of the distro you listed with `wsl --list`).
 When reinstalling if `wsl --install` doesn't work then try `wsl --install -d Ubuntu`
 
 - If any of the steps in this guide weren't explanatory enough, seek out further help on the [Keeperklan Discord](https://discord.gg/zKTjfDh).
