@@ -19,12 +19,7 @@
    - Open a WSL terminal or Linux terminal and use these commands:
       ```
       sudo apt update
-      sudo apt install make
-      sudo apt install unzip
-      sudo apt install gcc
-      sudo apt install g++
-      sudo apt install gcc-mingw-w64-i686
-      sudo apt install g++-mingw-w64-i686
+      sudo apt install -y build-essential g++-mingw-w64-i686 libpng16-16
       ```
 
 ### 5. Get the Source Code
@@ -33,13 +28,13 @@
       - Use a typical Windows directory such as `C:\Github\keeperfx\`, however this will result in much slower compile times. You can download and install [Github Desktop](https://desktop.github.com/) for easy cloning.
       - Alternatively, install the source code to the special `\\WSL$` directory for fastest compile times. To do this, open a WSL terminal _(see step 3)_ then follow the Linux steps below to git clone it. **(note: do not use a normal command prompt, this must be done using a WSL terminal)**
 
-   - (Linux/WSL) Navigate the directory to where you want to install the source code to, such as:
+   - (Linux/WSL) Navigate the directory to where you want to install the source code to, such as your home folder:
       ```
-      cd /home/username/
+      cd ~
       ```
       Then download and clone the KeeperFX source code using the command:
       ```
-      git clone https://github.com/dkfans/keeperfx.git
+      git clone --recursive https://github.com/dkfans/keeperfx.git
       ```
       Clone to an SSD rather than a HDD for fastest compilation.
 
