@@ -937,7 +937,7 @@ MAX_CREATURES(PLAYER0,IMPORT(PLAYER1,CAMPAIGN_FLAG1))
 
   [criterion] - Creature selection [criterion](#criterion).
 
-  [levels] - Number of times the unit levels up.
+  [levels] - Number of times the unit levels up. Allows negative values.
 
 Example:
 ```
