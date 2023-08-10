@@ -1906,6 +1906,34 @@ SET_CREATURE_CONFIGURATION(BILE_DEMON,AttackPreference,RANGED)
 Note that changing the Health or BaseSpeed will not take immediate action on creatures already on the map.
 
 
+### SET_MUSIC
+Chooses what music track to play
+```
+SET_MUSIC([track])
+```
+Where:  
+[track] - The music track to be played. Numbers 2~7 select from original tracks, or a file name(between parenthesis) to set custom music.
+
+Example:
+```
+REM Play custom track when the heroes made it into the player dungeon
+IF(PLAYER0,TIMES_BROKEN_INTO >= 1)
+	SET_MUSIC("high_tension_sonata4.mp3")
+	SET_TIMER(PLAYER0,TIMER1)
+ENDIF
+REM Set it back to track 3 after at least 15 seconds and all fights are over
+IF(PLAYER0,TIMER1 > 300)
+	IF(PLAYER0,ACTIVE_BATTLES == 0)
+		SET_MUSIC(3)
+	ENDIF
+ENDIF
+```
+
+Bundle custom tracks with the mappack or campaign to have them played. Files need to be placed in the MEDIA_LOCATION as configured in the mappack or campaign configuration file. MP3, Ogg, VOC, FLAC and WAV formats are supported.
+Be sure to be case sensitive (if you use capitals in the file name, use them in the script) so linux users can also play your map.
+
+Note that if the player does not have the -nocd command line option enabled to play music from disk instead of cd, it will not play custom music files.
+
 ### SET_ROOM_CONFIGURATION
 Allows you to make changes to room values set in terrain.cfg. Look in that file for explanations on the numbers.
 ```
