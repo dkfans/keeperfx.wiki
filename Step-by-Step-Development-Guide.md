@@ -1,18 +1,18 @@
 ### 1. Install KeeperFX Alpha
-   - Download and install the [latest released alpha](https://keeperfx.net/downloads) version. It's important that you are on the latest version of KeeperFX while testing your compiled binary, otherwise issues could arise.
+   - Ensure you're using the [latest alpha patch](https://keeperfx.net/downloads) of KeeperFX, otherwise issues can arise.
 
 ### 2. Install Visual Studio Code
 
-   - Download and install [Visual Studio Code](https://code.visualstudio.com/). This code editor is compatible with both Windows and Linux.
+   - Install [Visual Studio Code](https://code.visualstudio.com/), available for both Windows and Linux.
 
 ### 3. Set Up Your WSL Environment
 
-   - (Linux) Linux users can skip this step.
+WSL allows you run Linux commands on Windows, a necessity for compiling KeeperFX on Windows.
 
-   - (Windows) [Install WSL](https://learn.microsoft.com/en-us/windows/wsl/install#prerequisites) by typing `wsl --install` into a command prompt.
-
-      - **How to Use WSL**: Open your Start Menu, type `WSL` and click "WSL". Or alternatively, open a terminal in VSCode by pressing `Ctrl` + `~`, then type `wsl` into VSCode's terminal. WSL allows you to run Linux commands on Windows.
-      - **VSCode Extension**: Open VSCode, click the extensions tab, search for "WSL" and install the extension. Click the blue icon in the bottom left corner to "Open a Remote Window" and put VSCode in WSL mode.
+   - **(Linux Users)** Skip this step.
+   - **(Windows Users)**
+      - [Install WSL](https://learn.microsoft.com/en-us/windows/wsl/install#prerequisites): Open a command prompt and type: `wsl --install`
+      - To launch WSL: either search for WSL in the Start Menu or type `wsl` into a command prompt. Within VSCode, you can activate WSL Mode (more on this in _step 6_)
 
 ### 4. Install Required Packages
 
@@ -22,50 +22,63 @@
       sudo apt install -y build-essential g++-mingw-w64-i686 libpng16-16
       ```
 
-### 5. Get the Source Code
-
-   - (Windows) You have two options for the directory you can clone the source code to:
-      - Use a typical Windows directory such as `C:\Github\keeperfx\`, however this will result in much slower compile times. You can download and install [Github Desktop](https://desktop.github.com/) for easy cloning.
-      - Alternatively, install the source code to the special `\\WSL$` directory for fastest compile times. To do this, open a WSL terminal _(see step 3)_ then follow the Linux steps below to git clone it. **(note: do not use a normal command prompt, this must be done using a WSL terminal)**
-
-   - (Linux/WSL) Navigate the directory to where you want to install the source code to, such as your home folder:
+### 5. Clone the Source Code
+   - In a WSL terminal or Linux terminal:
+      - Navigate to the desired directory you want to install the source code to, such as your home folder: 
       ```
       cd ~
       ```
-      Then download and clone the KeeperFX source code using the command:
+      - Then clone the KeeperFX source code using the command:
       ```
       git clone --recursive https://github.com/dkfans/keeperfx.git
       ```
-      Clone to an SSD rather than a HDD for fastest compilation.
+   - **(Windows users)** Do not use a normal command prompt for git clone, this must be done inside a WSL terminal so that it's installed inside the WSL directory.
 
 ### 6. Open the Project in VSCode
+   - **(Windows Users)** Put VSCode in WSL Mode first before opening the project:
+      - Open the Extensions tab.
+      - Search for and install the "WSL" extension.
+      - Click the blue icon in the bottom left corner to "Open a Remote Window" to enter WSL Mode.
+   - Click on `File -> Open Folder` and select the `keeperfx` directory that was created when you cloned the KeeperFX source code.
 
-   - Open VSCode, click on `File -> Open Folder`, and select the directory where you cloned the KeeperFX source code. Windows users may want to install the VSCode WSL extension to navigate through the WSL directory.
-
-### 7. Compile the Project
-
+### 7. Compile
    - Press `Ctrl` + `~` to open the terminal in VSCode.
+   - Type `make standard` to begin compiling the project, or `make -j8 standard` for a faster compile.
+   - After the files are compiled, you'll find them in the `/bin/` subfolder of your source code.
+   - **(Windows users)** If you have trouble, ensure you're in WSL Mode first. _(see step 6)_
 
-   - Type `make standard` to begin compiling the project, or type `make -j8 standard` for a faster compile.
-   - Once the compilation is done, the compiled files will be in the /bin/ subfolder of your keeperfx source directory.
+### 8. Copy the Compiled Files to Your Game Directory
+   - Copy and paste the compiled files from `/bin/` to your game directory, replacing the originals. Do not cut/delete the copies inside your `/bin/` folder, keep them there for faster subsequent compiling.
+   - In VSCode's 'Explorer' tab, locate the `/bin/` directory, right-click on it and choose "Reveal in Explorer" to view the compiled files in your system.
+   - Alternatively, use terminal commands in VSCode, such as:
+      ```
+      cp bin/* /mnt/d/Games/DungeonKeeper/
+      ```
+   - **(Windows Users)** Remember to format your DK game directory as a Linux path. For instance, `D:\Games\DungeonKeeper\` corresponds to `/mnt/d/Games/DungeonKeeper/`
 
-   - (Windows) If you are not in VSCode's WSL mode, then you'll need to prefix the command with "wsl" like so: `wsl make -j8 standard`
+### 9. Run the Game
+   - Navigate to your game directory and double-click `keeperfx.exe`, or a shortcut to it.
+   - Alternatively, use the VSCode terminal:
+      ```
+      cd /mnt/d/Games/DungeonKeeper/
+      /mnt/d/Games/DungeonKeeper/keeperfx.exe -level 00021 -campaign personal -nointro -alex -altinput
+      cd ~/keeperfx
+      ```
+   - For more efficiency, link a bash script to the VSCode Task to automatically copy the files and run the game after compilation.
 
-### 8. Run the Game
+## Tips
 
-   - Navigate to the /bin/ subfolder and copy-paste those files into the KeeperFX directory, replacing the originals. You can now run the game.
+- Instead of manually typing out 'make -j8 standard', use the included 'Compile' task by pressing `Ctrl`+`Shift`+`B` in VSCode.
+- There's also a 'Clean' task but it's harder to access, you'll have to type `Run task` into the command palette (`Ctrl`+`Shift`+`P`). In VSCode's _Keyboard Shortcuts_ you can bind "Tasks: Run Task" to a key so you can access both tasks. Or just type `make clean` into the terminal.
 
-## Extra
+- To speed up development, edit `keeperfx.cfg` in your game directory and set `DISABLE_SPLASH_SCREENS=TRUE` and `SKIP_HEART_ZOOM=TRUE`
 
-Manually typing out _make_ commands and copy-pasting files can be tiresome. Here's some tips to automate that process.
+- If modifying header files (`.h`, `.hpp`), remember you must run `make clean` to avoid bugs. Note: subsequent compilations will take longer after running `make clean`.
 
-- In VSCode you can press `Ctrl`+`Shift`+`B` to run the automatic 'Compile' task that comes set up with KeeperFX. There's also a "Clean" task but it's harder to access, you'll have to type `Run task` into the command palette (`Ctrl`+`Shift`+`P`). In VSCode's _Keyboard Shortcuts_ you can bind "Tasks: Run Task" to a key so you can access both tasks. Or just type `make clean` into the terminal.
+- **(Windows)**: If you encounter compilation issues, try resetting WSL and starting over:
+   - Open a command prompt and list distributions: `wsl --list`
+   - Uninstall the distribution: `wsl --unregister distroName` (replace 'distroName' with your listed distribution's name)
+   - Opt for WSL2 instead of WSL1: `wsl --set-default-version 2`
+   - Install Ubuntu: `wsl --install -d Ubuntu`
 
-- In `keeperfx.cfg` set `DISABLE_SPLASH_SCREENS=TRUE` and `SKIP_HEART_ZOOM=TRUE` to further reduce the time spent in the iteration loop.
-
-- Subsequent compiles will be much faster due to caching. However, if you alter certain files in the source code, you may need to run `make clean` to prevent unexpected bugs or crashes, but keep in mind this will remove the "cached" status and your next compile will take a longer time.
-
-- (Windows) If you mess something up and want to reinstall WSL: Open a command prompt, type `wsl --list` to list all installed distributions. To uninstall a distribution, use the following command: `wsl --unregister distroName` (replace 'distroName' with the name of the distro you listed with `wsl --list`).
-When reinstalling if `wsl --install` doesn't work then try `wsl --install -d Ubuntu`
-
-- If any of the steps in this guide weren't explanatory enough, seek out further help on the [Keeperklan Discord](https://discord.gg/zKTjfDh).
+If you find any step in this guide unclear, seek out help on the [Keeperklan Discord](https://discord.gg/zKTjfDh).
