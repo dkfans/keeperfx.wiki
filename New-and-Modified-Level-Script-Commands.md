@@ -2007,7 +2007,7 @@ Where:
 
 [spell_level]* - Higher level units cast some spells with more spell power. It's the spells keepers can cast too. For these spells, give the level of the creature, otherwise use 0 or leave it off.
 
-*** Variables
+### Variables
 
 To be used on IF-statements.
 
