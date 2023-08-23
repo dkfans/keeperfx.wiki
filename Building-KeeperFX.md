@@ -1,47 +1,125 @@
-KeeperFX can be build in Linux. Windows users can use WSL (Windows Subsystem for Linux).
+If you find any step in this guide unclear, seek out help on the [discord](https://discord.gg/zKTjfDh).
 
-### To install WSL:
-1) Open a PowerShell as an admin
-2) Type `wsl --install`
-3) Reboot your PC
+### 1. Install KeeperFX Alpha
+   - Ensure you're using the [latest alpha patch](https://keeperfx.net/downloads) of KeeperFX, otherwise issues can arise.
 
-### Used packages
-The following packages are needed. It is likely some or all packages come pre-installed with your Linux/WSL version:
-- make
-- unzip
-- gcc
-- g++
-- gcc-mingw-w64-i686
-- g++-mingw-w64-i686
+### 2. Install Visual Studio Code
 
-A package could be installed by typing `sudo apt install [packetname]`
+   - Install [Visual Studio Code](https://code.visualstudio.com/), available for both Windows and Linux.
 
-### Get the source
-Download or Clone the KeeperFX source code from this github repository. Using [Github Desktop](https://desktop.github.com/) for this is an easy method, add the git link: https://github.com/dkfans/keeperfx.git
+### 3. Set Up Your WSL Environment
 
-### Navigate to the source directory from your shell
-Go to the directory of the makefile. WSL users type : cd "/mnt/[drive letter]/[directory]"
+WSL allows you run Linux commands on Windows, a necessity for compiling KeeperFX on Windows.
 
-### Use a make command
-Next run a make command, for example type `make standard`.
+   - **(Linux users)** Skip this step.
+   - **(Windows users)**
+      - [Install WSL](https://learn.microsoft.com/en-us/windows/wsl/install#prerequisites): Open a command prompt and type: `wsl --install`
+      - To launch WSL: either search for WSL in the Start Menu or type `wsl` into a command prompt. Within VSCode, you can activate WSL Mode (more on this in _step 6_)
 
-| *command* | *description* | 
+### 4. Install Required Packages
+
+   - Open a WSL terminal or Linux terminal and use these commands:
+      ```
+      sudo apt update
+      sudo apt install -y build-essential g++-mingw-w64-i686 libpng16-16 jq
+      ```
+
+### 5. Clone the Source Code
+   - In a WSL terminal or Linux terminal:
+      - Navigate to the desired directory you want to install the source code to, such as your home folder: 
+      ```
+      cd ~
+      ```
+      - Then clone the KeeperFX source code using the command:
+      ```
+      git clone --recursive https://github.com/dkfans/keeperfx.git
+      ```
+   - **(Windows users)** Do not use a normal command prompt for `git clone`, this must be done inside a WSL terminal so that it's installed inside the WSL directory.
+
+### 6. Open the Project in VSCode
+   - **(Windows users)** Put VSCode in WSL Mode first before opening the project:
+      - Open the Extensions tab.
+      - Search for and install the "WSL" extension.
+      - Click the blue icon in the bottom left corner to "Open a Remote Window" to enter WSL Mode.
+   - Click on `File -> Open Folder` and select the `keeperfx` directory that was created when you cloned the KeeperFX source code.
+
+### 7. Configure the Game Directory
+   - After opening the project in VSCode for the first time, a `user.json` file will be created in the `/.vscode/` sub-directory. For the VSCode build task to work, this file needs to be edited to specify your game directory.
+
+   - Navigate to the `/.vscode/` sub-directory and open the `user.json` file.
+
+   - **Set Your Dungeon Keeper Game Directory**:
+      - **(Linux users)** Example path:
+      ```
+      "game_directory": "/home/username/.wine/drive_c/dungeonkeeper/",
+      ```
+      - **(Windows users)** Use forward slashes and prefix the path with `/mnt/` followed by the drive letter in lowercase. For example, if your game directory is `D:/Games/DungeonKeeper/`, you should write it as:
+      ```
+      "game_directory": "/mnt/d/Games/DungeonKeeper/",
+      ```
+      - Modify the `game_arguments` section to set the map and campaign/mappack you wish to load immediately upon game launch.
+      - Save the file after editing it. If you get a 'parse error' be sure the comma `,` is in the correct place.
+
+### 8. Run the Build Task
+   - In VSCode run the build task by pressing `Ctrl`+`Shift`+`B`, if you get an error follow its instructions or seek help.
+   - After the executable is compiled it'll be automatically copied to your game directory (replacing your existing executable) and the game will automatically launch.
+   - **(Windows users)** If you have trouble, ensure you're in WSL Mode first. _(see step 6)_
+
+## Tips
+   - To speed up development, edit `keeperfx.cfg` in your game directory and set `DISABLE_SPLASH_SCREENS=TRUE` and `SKIP_HEART_ZOOM=TRUE`
+   - Press `Alt`+`F4` to close the game quickly.
+
+## Compiling Manually
+
+If you prefer to compile manually rather than using the build task in VSCode, follow these steps:
+
+### 1. Compile the Source Code
+- Open the terminal in VSCode by pressing `Ctrl` + `~`.
+- Type `make all` to compile. For a faster compile, you can use `make -j8 all`.
+- Once the compilation is complete, the compiled files will be located in the `/bin/` subfolder of your source code.
+- **(Windows users)** If you encounter any issues, ensure you're in WSL Mode. Refer to _step 6_ from the main guide.
+
+### 2. Transfer the Compiled Files to Your Game Directory
+- In the 'Explorer' tab of VSCode, find the `/bin/` directory. Right-click on it and select "Reveal in Explorer" to view the compiled files.
+- Manually copy the files from `/bin/` and paste them into your game directory, overwriting the existing files. Retain the copies in your `/bin/` directory for quicker future compilations.
+- For a more efficient method, use the terminal in VSCode with the command:
+   ```
+   cp bin/* /mnt/d/Games/DungeonKeeper/
+   ```
+- **(Windows Users)** Ensure you use the Linux path format for your Dungeon Keeper game directory. For instance, `D:\Games\DungeonKeeper\` should be `/mnt/d/Games/DungeonKeeper/`.
+
+### 3. Launch the Game
+- Go to your game directory and double-click on `keeperfx.exe`. You can also use a shortcut if you have one.
+- Alternatively, use the terminal in VSCode:
+   ```
+   cd /mnt/d/Games/DungeonKeeper/
+   /mnt/d/Games/DungeonKeeper/keeperfx.exe -level 00021 -campaign personal -nointro -alex -altinput
+   cd ~/keeperfx
+   ```
+
+### List of 'make' Commands
+| *Command* | *Description* |
 |:------- |:---------------- |
-| standard | build binaries for 'standard release' of KeeperFX |  
-| heavylog | build binaries for 'heavylog release' of KeeperFX  
-| pkg-languages | generate text strings DAT files from PO/POT translation sources  
-| pkg-gfx* | generate all graphics DAT/TAB/RAW/PAL files from PNG bitmaps 
-| pkg-landviews* | generate only landview graphics
-| pkg-menugfx* | generate only menu graphics 
-| pkg-enginegfx* | generate only engine graphics 
-| pkg-sfx* | generate sound DAT files from wave files.  
-| package | compress binaries and other files into 7z archive  
-| all | just an alias for 'standard'  
-| clean | removes files created during previous builds  
+| standard | Build binaries for 'standard release' of KeeperFX
+| heavylog | Build binaries for 'heavylog release' of KeeperFX
+| clean | Removes files created during previous builds
+| all | Cleans if necessary, then runs standard
+| package | Compress binaries and other files into 7z archive
+| pkg-languages | Generate text strings DAT files from PO/POT translation sources
+| pkg-gfx* | Generate all graphics DAT/TAB/RAW/PAL files from PNG bitmaps
+| pkg-landviews* | Generate only landview graphics
+| pkg-menugfx* | Generate only menu graphics
+| pkg-enginegfx* | Generate only engine graphics
+| pkg-sfx* | Generate sound DAT files from wave files.
 
 *Not all commands currently work with WSL. You need MinGW with MSYS for those.
 
-### Get binaries
-Having just the keeperfx.exe file does not allow you to run the game. The easiest way to get started is to install the latest alpha version first and replace files from that with your newly build version. See [here](https://github.com/dkfans/keeperfx/wiki/Download-and-Play-an-Alpha-version).
-
-There's a development channel on the Keeperklan Discord, accessible for everybody who wants to join. Just ask [here](https://discord.gg/zKTjfDh).
+## Troubleshooting
+   - **(Linux)**: On Ubuntu while compiling you may get the error `pkg_lang.mk:117: *** target pattern contains no '%'.  Stop.`, to fix this open the `pkg_lang.mk` file and comment out line 117 or whatever it is. (this may be a rare issue)
+   - **(Windows)**: If you encounter compilation issues, try resetting WSL and starting over:
+      - Open a command prompt and list distributions: `wsl --list`
+      - Uninstall the distribution: `wsl --unregister distroName` (replace 'distroName' with your listed distribution's name)
+      - Opt for WSL2 instead of WSL1: `wsl --set-default-version 2`
+      - Install Ubuntu: `wsl --install -d Ubuntu`
+   - Github Desktop users: Avoid using `File -> Clone repository` to the WSL directory. Instead please follow *step 5* and clone within a WSL terminal. However, afterwards you may use `Add local repository` and input the WSL directory you installed the source code to.
+   - For any other issues, ask on the [discord](https://discord.gg/zKTjfDh).
