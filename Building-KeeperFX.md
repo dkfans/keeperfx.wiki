@@ -106,13 +106,13 @@ If you prefer to compile manually rather than using the build task in VSCode, fo
 | all | Cleans if necessary, then runs standard
 | package | Compress binaries and other files into 7z archive
 | pkg-languages | Generate text strings DAT files from PO/POT translation sources
-| pkg-gfx* | Generate all graphics DAT/TAB/RAW/PAL files from PNG bitmaps
-| pkg-landviews* | Generate only landview graphics
-| pkg-menugfx* | Generate only menu graphics
-| pkg-enginegfx* | Generate only engine graphics
+| pkg-gfx | Generate all graphics DAT/TAB/RAW/PAL files from PNG bitmaps
+| pkg-landviews | Generate only landview graphics
+| pkg-menugfx | Generate only menu graphics
+| pkg-enginegfx | Generate only engine graphics
 | pkg-sfx* | Generate sound DAT files from wave files.
 
-*Not all commands currently work with WSL. You need MinGW with MSYS for those.
+*This command currently does notwork with WSL. You need MinGW with MSYS for it.
 
 ## Troubleshooting
    - **(Linux)**: On Ubuntu while compiling you may get the error `pkg_lang.mk:117: *** target pattern contains no '%'.  Stop.`, to fix this open the `pkg_lang.mk` file and comment out line 117 or whatever it is. (this may be a rare issue)
