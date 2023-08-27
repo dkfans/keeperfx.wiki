@@ -1,101 +1,100 @@
 If you find any step in this guide unclear, seek out help on the [discord](https://discord.gg/zKTjfDh).
 
 ### 1. Install KeeperFX Alpha
-   - Ensure you're using the [latest alpha patch](https://keeperfx.net/downloads) of KeeperFX, otherwise issues can arise.
+   - Make sure you're on the [latest alpha patch](https://keeperfx.net/downloads) of KeeperFX, otherwise issues can arise.
 
 ### 2. Install Visual Studio Code
 
-   - Install [Visual Studio Code](https://code.visualstudio.com/), available for both Windows and Linux.
+   - Download and install [Visual Studio Code](https://code.visualstudio.com/), available for both Windows and Linux.
 
 ### 3. Set Up Your WSL Environment
 
-WSL allows you run Linux commands on Windows, a necessity for compiling KeeperFX on Windows.
+WSL allows you run Linux commands on Windows, essential for compiling KeeperFX on Windows.
 
-   - **(Linux users)** Skip this step.
+   - **(Linux users)**
+      - Skip this step.
    - **(Windows users)**
       - [Install WSL](https://learn.microsoft.com/en-us/windows/wsl/install#prerequisites): Open a command prompt and type: `wsl --install`
-      - To launch WSL: either search for WSL in the Start Menu or type `wsl` into a command prompt. Within VSCode, you can activate WSL Mode (more on this in _step 6_)
 
 ### 4. Install Required Packages
+First, let's open a terminal that accepts Linux commands:
+   - **(Linux users)**
+      - Option 1: Open your standard Linux terminal.
+      - Option 2: Open Visual Studio Code, press `Ctrl` + `~` to open VSCode's integrated terminal.
+   - **(Windows users)**
+      - Option 1: Search for WSL in the Start Menu or type `wsl` into a command prompt.
+      - Option 2: Open Visual Studio Code, press `Ctrl` + `~` to open VSCode's integrated terminal, then type `wsl` and press Enter to open the WSL terminal.
 
-   - Open a WSL terminal or Linux terminal and use these commands:
-      ```
-      sudo apt update
-      sudo apt install -y build-essential g++-mingw-w64-i686 libpng16-16 jq
-      ```
+Then input these commands into your terminal:
+```
+sudo apt update
+sudo apt install -y build-essential g++-mingw-w64-i686 libpng16-16 jq
+```
 
 ### 5. Clone the Source Code
-   - In a WSL terminal or Linux terminal:
-      - Navigate to the desired directory you want to install the source code to, such as your home folder: 
-      ```
-      cd ~
-      ```
-      - Then clone the KeeperFX source code using the command:
-      ```
-      git clone --recursive https://github.com/dkfans/keeperfx.git
-      ```
-   - **(Windows users)** Do not use a normal command prompt for `git clone`, this must be done inside a WSL terminal so that it's installed inside the WSL directory.
+   - **(Linux users)**
+      - In a terminal, navigate to your desired directory and clone the KeeperFX source code:
+         ```
+         cd ~
+         git clone --recursive https://github.com/dkfans/keeperfx.git
+         ```
+   - **(Windows users)**
+      - Download and install [Github Desktop](https://desktop.github.com/).
+      - Open Github Desktop and sign in with your GitHub account.
+      - Click `File -> Clone repository`.
+      - Click the `URL` tab, then paste the KeeperFX repository URL: `https://github.com/dkfans/keeperfx.git`
+      - Choose a path where you want to download the source code, then click "Clone".
 
 ### 6. Open the Project in VSCode
-   - **(Windows users)** Put VSCode in WSL Mode first before opening the project:
-      - Open the Extensions tab.
-      - Search for and install the "WSL" extension.
-      - Click the blue icon in the bottom left corner to "Open a Remote Window" to enter WSL Mode.
    - Click on `File -> Open Folder` and select the `keeperfx` directory that was created when you cloned the KeeperFX source code.
 
 ### 7. Configure the Game Directory
-   - After opening the project in VSCode for the first time, a `user.json` file will be created in the `/.vscode/` sub-directory. For the VSCode build task to work, this file needs to be edited to specify your game directory.
+After opening the project in VSCode for the first time, a `user.json` file will be created in the `/.vscode/` sub-directory. In order for the VSCode build task to work, this file needs to be edited to specify your game directory.
 
-   - Navigate to the `/.vscode/` sub-directory and open the `user.json` file.
-
+   - In the 'Explorer' tab of VSCode, open the `/.vscode/` sub-directory and open the `user.json` file.
    - **Set Your Dungeon Keeper Game Directory**:
       - **(Linux users)** Example path:
       ```
       "game_directory": "/home/username/.wine/drive_c/dungeonkeeper/",
       ```
-      - **(Windows users)** Use forward slashes and prefix the path with `/mnt/` followed by the drive letter in lowercase. For example, if your game directory is `D:/Games/DungeonKeeper/`, you should write it as:
+      - **(Windows users)** Example path (be sure to use forward slashes):
       ```
-      "game_directory": "/mnt/d/Games/DungeonKeeper/",
+      "game_directory": "D:/Games/DungeonKeeper/",
       ```
-      - Modify the `game_arguments` section to set the map and campaign/mappack you wish to load immediately upon game launch.
-      - Save the file after editing it. If you get a 'parse error' be sure the comma `,` is in the correct place.
+      - You can also modify the `game_arguments` section to set the map and campaign/mappack you wish to load immediately upon game launch.
+      - Save the file after editing it. If you get a 'parse error' be sure the comma placement is correct.
 
 ### 8. Run the Build Task
-   - In VSCode run the build task by pressing `Ctrl`+`Shift`+`B`, if you get an error follow its instructions or seek help.
-   - After the executable is compiled it'll be automatically copied to your game directory (replacing your existing executable) and the game will automatically launch.
-   - **(Windows users)** If you have trouble, ensure you're in WSL Mode first. _(see step 6)_
+   - In VSCode run the build task by pressing `Ctrl`+`Shift`+`B`. If an error occurs, follow its instructions or seek help.
+   - Once compiled, the new executable will be automatically copied to your game directory and the game will automatically launch.
 
 ## Tips
+   - Your initial compilation will take a while, but subsequent compilations will be very fast. Any modifications made to header files (`.h/.hpp`) will result in long compile times, but only until you compile again.
    - To speed up development, edit `keeperfx.cfg` in your game directory and set `DISABLE_SPLASH_SCREENS=TRUE` and `SKIP_HEART_ZOOM=TRUE`
    - Press `Alt`+`F4` to close the game quickly.
 
 ## Compiling Manually
 
-If you prefer to compile manually rather than using the build task in VSCode, follow these steps:
+To compile manually instead of using the VSCode build task, follow these steps:
 
 ### 1. Compile the Source Code
-- Open the terminal in VSCode by pressing `Ctrl` + `~`.
-- Type `make all` to compile. For a faster compile, you can use `make -j8 all`.
-- Once the compilation is complete, the compiled files will be located in the `/bin/` subfolder of your source code.
-- **(Windows users)** If you encounter any issues, ensure you're in WSL Mode. Refer to _step 6_ from the main guide.
+Open a terminal *(refer to step 4)* and navigate to the source code directory, if you're using VSCode's terminal then it'll be there by default. Then:
+   - **(Linux Users)**
+      - Type `make all` to compile. For a faster compile, use `make -j8 all`
+      - If you have any problems then try running `make clean` first.
+   - **(Windows Users)**
+      - Type `wsl make all` to compile. For a faster compile, use `wsl make -j8 all`
+      - If you have any problems then try running `wsl make clean` first.
 
-### 2. Transfer the Compiled Files to Your Game Directory
-- In the 'Explorer' tab of VSCode, find the `/bin/` directory. Right-click on it and select "Reveal in Explorer" to view the compiled files.
-- Manually copy the files from `/bin/` and paste them into your game directory, overwriting the existing files. Retain the copies in your `/bin/` directory for quicker future compilations.
-- For a more efficient method, use the terminal in VSCode with the command:
-   ```
-   cp bin/* /mnt/d/Games/DungeonKeeper/
-   ```
-- **(Windows Users)** Ensure you use the Linux path format for your Dungeon Keeper game directory. For instance, `D:\Games\DungeonKeeper\` should be `/mnt/d/Games/DungeonKeeper/`.
+Once the compilation is complete, the compiled files will be in the `/bin/` sub-directory.
 
-### 3. Launch the Game
-- Go to your game directory and double-click on `keeperfx.exe`. You can also use a shortcut if you have one.
-- Alternatively, use the terminal in VSCode:
-   ```
-   cd /mnt/d/Games/DungeonKeeper/
-   /mnt/d/Games/DungeonKeeper/keeperfx.exe -level 00021 -campaign personal -nointro -alex -altinput
-   cd ~/keeperfx
-   ```
+### 2. Transfer Compiled Files to Your Game Directory
+- In the 'Explorer' tab of VSCode, locate the `/bin/` sub-directory. Right-click on it and select "Reveal in Explorer" to view the compiled files.
+
+- Copy the files from `/bin/` and paste them into your game directory, replacing existing files. Or use the terminal to copy them.
+
+### 3. Start the Game
+- Go to your game directory and double-click `keeperfx.exe`. Alternatively, set up a game shortcut with launch arguments, or use the terminal.
 
 ### List of 'make' Commands
 | *Command* | *Description* |
@@ -112,13 +111,36 @@ If you prefer to compile manually rather than using the build task in VSCode, fo
 | pkg-enginegfx | Generate only engine graphics
 | pkg-sfx* | Generate sound DAT files from wave files.
 
-*This command currently does notwork with WSL. You need MinGW with MSYS for it.
+*This command currently does not work with WSL. You need MinGW with MSYS for it.
+
+## WSL1 vs WSL2
+
+On Windows, your compile speed depends on the directory you installed the source code to and your WSL version.
+
+To check your current WSL version, enter `wsl --list --verbose` into a command prompt, which will also list the name of your distribution. You can set your WSL version with: `wsl --set-version <NameOfDistribution> <Version>`
+
+Whether you should use WSL1 or WSL2 depends on the location you've installed your source code:
+| | WSL1 | WSL2 |
+|:------- |:------------------- |:------------------- |
+| **Windows directory** <br> `C:\Github\keeperfx\` | Fast | Slow
+| **\\\\wsl$ directory** <br> `/home/username/keeperfx/` | Slow | Fast
+
+So with that in mind, your two options are:
+- Be on WSL1 with source code installed in a Windows directory
+- Be on WSL2 with source code installed in the `\\wsl$` directory
+
+But because the second option is much more complex to set up and slows down Github Desktop, we recommend staying on WSL1 with the source code in a Windows directory. If VSCode ever prompts you about upgrading to WSL2, you can ignore it and click `Don't show again`. WSL2 can massively slow things down if used incorrectly.
+
+If you still want to try WSL2, you will have to:
+- Use the `git clone` command *(see step 5)* while in a WSL terminal (**not** a normal command prompt).
+- Install the VSCode WSL extension. Click the blue icon in the bottom left corner to "Open a Remote Window" to enter WSL Mode.
+- Click `File -> Open Folder` and navigate through the WSL filesystem until you find `keeperfx` and open the project.
+- Edit the `user.json` game_directory path to use Linux formatting like so: `/mnt/d/Games/DungeonKeeper/`
 
 ## Troubleshooting
    - **(Linux)**: On Ubuntu while compiling you may get the error `pkg_lang.mk:117: *** target pattern contains no '%'.  Stop.`, to fix this open the `pkg_lang.mk` file and comment out line 117 or whatever it is. (this may be a rare issue)
-   - **(Windows)**: If you encounter compilation issues, try resetting WSL and starting over:
+   - **(Windows)**: If you encounter compilation issues, you can try resetting WSL and starting over:
       - Open a command prompt and list distributions: `wsl --list`
       - Uninstall the distribution: `wsl --unregister distroName` (replace 'distroName' with your listed distribution's name)
       - Install Ubuntu: `wsl --install -d Ubuntu`
-   - Github Desktop users: Avoid using `File -> Clone repository` to the WSL directory. Instead please follow *step 5* and clone within a WSL terminal. However, afterwards you may use `Add local repository` and input the WSL directory you installed the source code to.
    - For any other issues, ask on the [discord](https://discord.gg/zKTjfDh).
