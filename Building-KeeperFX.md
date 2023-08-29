@@ -50,10 +50,10 @@ sudo apt install -y build-essential g++-mingw-w64-i686 libpng16-16 jq
    - Click on the 'Extensions' tab (located on the left side), search for `@recommended` and install all recommended extensions.
 
 ### 7. Configure the Game Directory
-After opening the project in VSCode for the first time, a `user.json` file will be created in the `/.vscode/` sub-directory. In order for the VSCode build task to work, this file needs to be edited to specify your game directory.
+After opening the project in VSCode for the first time, a `user.json` file will be created in the `/.vscode/` sub-directory. In order for the VSCode build task to work, this file needs to be edited to specify the directory which contains `keeperfx.exe`.
 
    - In the 'Explorer' tab of VSCode, open the `/.vscode/` sub-directory and open the `user.json` file.
-   - **Set Your Dungeon Keeper Game Directory**:
+   - **Set Your Dungeon Keeper Directory**:
       - **(Linux users)** Example path:
       ```
       "game_directory": "/home/username/.wine/drive_c/dungeonkeeper/",
