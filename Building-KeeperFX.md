@@ -47,7 +47,7 @@ sudo apt install -y build-essential g++-mingw-w64-i686 libpng16-16 jq
 
 ### 6. Open the Project in VSCode
    - Click on `File -> Open Folder` and select the `keeperfx` directory that was created when you cloned the KeeperFX source code.
-   - Click the 'Extensions' tab, search for `@recommended` and install all recommended extensions.
+   - Click on the 'Extensions' tab (located on the left side), search for `@recommended` and install all recommended extensions.
 
 ### 7. Configure the Game Directory
 After opening the project in VSCode for the first time, a `user.json` file will be created in the `/.vscode/` sub-directory. In order for the VSCode build task to work, this file needs to be edited to specify your game directory.
