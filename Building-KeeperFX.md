@@ -50,7 +50,7 @@ sudo apt install -y build-essential g++-mingw-w64-i686 libpng16-16 jq
    - Click on the 'Extensions' tab (located on the left side), search for `@recommended` and install all recommended extensions.
 
 ### 7. Configure the Game Directory
-After opening the project in VSCode for the first time, a `user.json` file will be created in the `/.vscode/` sub-directory. In order for the VSCode build task to work, this file needs to be edited to specify the directory which contains `keeperfx.exe`.
+After opening the project in VSCode for the first time, a `user.json` file will be created in the `/.vscode/` folder. For the VSCode build task to function correctly, you'll need to modify this file to reference the directory of your KeeperFX game installation where the `keeperfx.exe` file is located.
 
    - In the 'Explorer' tab of VSCode, open the `/.vscode/` sub-directory and open the `user.json` file.
    - **Set Your Dungeon Keeper Directory**:
