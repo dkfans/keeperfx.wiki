@@ -1424,6 +1424,9 @@ Where:
 | AlliesShareCta | Players can cast Call to Arms for free on their allies land |
 | AlliesShareDrop | Players can drop creatures on land belonging to their allies |
 | AlliesShareVision | Players gain the vision of their allies |
+| BarrackMaxPartySize | How big a party can be that's created in the Barrack room |
+| MaxThingsInHand | How many creatures and other things the players can hold in their hand |
+| TrainingRoomMaxLevel | To which level the training room can train creatures |
 
   * To set PreserveClassicBugs, add up the numbers of the bugs you want to enable
 
