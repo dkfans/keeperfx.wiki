@@ -449,7 +449,7 @@ Where:
 ### CREATE_EFFECT
 Create an Effect at a location.
 ```
-CREATE_EFFECT([effect],[location],*[value])
+CREATE_EFFECT([effect],[location],[value]*)
 ```
   [effect] - The effect to spawn. Can be any effect or effect element that is in game, like the hearts that appear when healing, or the red smoke when claiming a room.  
 Positive numbers are [Effects](https://github.com/dkfans/keeperfx/blob/master/src/thing_effects.h#L56), Negative numbers are [Effect Elements](https://github.com/dkfans/keeperfx/blob/master/src/thing_effects.h#L129). Also accepts the names as provided in effects.cfg
@@ -1806,6 +1806,29 @@ These are the possible objectives:
 | SNIPE_DUNGEON_HEART | Attack the nearest Dungeon Heart, and will totally ignore anything else. |
 | STEAL_GOLD | Steal gold from the Treasure Room until unit carries 1000 gold. Will avoid combat if it can.|
 | STEAL_SPELLS | Go to Library and steal one spell book. Will avoid combat if it can. |
+
+### CREATE_EFFECT
+Create an Effect at a location.
+```
+CREATE_EFFECT([effect],[location],[height]*)
+```
+  [effect] - The effect to spawn. Can be any effect or effect element that is in game, like the hearts that appear when healing, or the red smoke when claiming a room.  
+Positive numbers are [Effects](https://github.com/dkfans/keeperfx/blob/master/src/thing_effects.h#L56), Negative numbers are [Effect Elements](https://github.com/dkfans/keeperfx/blob/master/src/thing_effects.h#L129). Also accepts the names as provided in effects.cfg
+
+  [location] - The [location](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#location)] where the view should be centered if the player clicks on the "zoom to" icon on the Message Panel. It can have the same values as in DISPLAY_INFORMATION command.
+
+  [height]* - The z-position of the effect. However, when using `-41` as the 'effect' parameter, this is the gold amount displayed instead.
+
+### CREATE_EFFECT_AT_POS
+Create an Effect at a subtile.
+```
+CREATE_EFFECT_AT_POS([effect],[x],[y],[height]*)
+```
+  [effect] - The effect to spawn. Can be any effect or effect element that is in game, like the hearts that appear when healing, or the red smoke when claiming a room.  
+
+ [x,y] - Coordinates of area center point. In subtiles (range is 1..254).
+
+ [height]* - The z-position of the effect. However, when using `-41` as the 'effect' parameter, this is the gold amount displayed instead.
 
 ### Creatures
 
