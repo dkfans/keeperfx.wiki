@@ -101,3 +101,12 @@ Note that the [Launcher](https://github.com/dkfans/keeperfx/wiki/Launcher-Applic
 **-dbgpathfind**  
   Debug pathfinding. Will show paths the creatures follow, as lines on screen. Path for specific creature is shown as long as the creature stays visible on screen.
  
+## Unreleased
+
+The command line options below are possible in the latest code, but have not been included in the latest full release. Wait for the next full version, compile your own version of the game, or download a prototype/alpha build of the next version.
+
+**-connect \<hostname:port\>**  
+  This works like sessions, but you immediately join the multiplayer room.  
+
+**-server \<hostname:port\>**  
+  This works like sessions, but you immediately create the multiplayer room.
