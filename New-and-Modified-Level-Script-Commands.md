@@ -1908,6 +1908,37 @@ Where:
 Use the 'SET_TRAP_CONFIGURATION' script command to then configure everything about the trap. It can then be made available to the player like all other traps.
 The script command is processed before other ones, and as such cannot be used inside IF-statements.
 
+### PLAY_MESSAGE
+  Plays a sound message or sound effect.
+```
+PLAY_MESSAGE([player],[type],[sound])
+```
+Where: 
+
+[player] - The name of the player who gets to hear the sound.
+
+[type] - If it is a sound effect or a speech. Accepts values `SPEECH` and `SOUND`. Speeches queue, sounds play at the same time.
+
+[sound] - The sound file to be played. Use numbers(ID's) to play sounds from the original .dat files, or a file name(between parenthesis) to play custom sounds.
+
+  Example:
+```
+PLAY_MESSAGE(PLAYER0,SPEECH,107)
+```
+
+  Example 2:
+```
+IF_ACTION_POINT(1,PLAYER0)
+	PLAY_MESSAGE(PLAYER0,SPEECH,"you_have_discovered_ruins.mp3")
+	PLAY_MESSAGE(PLAYER0,SOUND,"twinkle.wav")
+	PLAY_MESSAGE(PLAYER0,SOUND,"wizzing.wav")
+ENDIF
+```
+
+When using ID's to play`SOUND` or `SPEECH` from the game, or custom sound files, the sounds come from the sound.dat file. Speeches come from the speech_***.dat files, depending on the configured language. Transcripts of the speech-messages can be found <a href="https://github.com/dkfans/keeperfx/blob/master/lang/speech_eng.pot">here</a>. To hear which sounds are available use the DKSound utility from the [DKtools pack](https://keeperklan.com/downloads.php?do=file&id=116).
+
+Bundle custom sounds with the mappack or campaign to have them played. Files need to be placed in the MEDIA_LOCATION as configured in the mappack or campaign configuration file. MP3, Ogg, VOC, FLAC and WAV formats are supported. Be sure to be case sensitive (if you use capitals in the file name, use them in the script) so linux users can also play your map.
+
 ### SET_CREATURE_CONFIGURATION
 Allows you to make changes to attribute values set in the unit configuration files. E.g. Imp.cfg.
 ```
