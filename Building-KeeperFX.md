@@ -153,7 +153,7 @@ If you still want to try WSL2, you will have to:
 - Use the `git clone` command *(see step 5)* while in a WSL terminal (**not** a normal command prompt).
 - Install the VSCode WSL extension. Click the blue icon in the bottom left corner to "Open a Remote Window" to enter WSL Mode.
 - Click `File -> Open Folder` and navigate through the WSL filesystem until you find `keeperfx` and open the project.
-- Edit the `user.json` game_directory path to use Linux formatting like so: `/mnt/d/Games/DungeonKeeper/`
+- Edit the game directory path to use Linux formatting like so: `/mnt/d/Games/DungeonKeeper/`
 
 ## Troubleshooting
    - **(Linux)**: On Ubuntu while compiling you may get the error `pkg_lang.mk:117: *** target pattern contains no '%'.  Stop.`, to fix this open the `pkg_lang.mk` file and comment out line 117 or whatever it is. (this may be a rare issue)
