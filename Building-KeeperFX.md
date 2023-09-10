@@ -1,11 +1,12 @@
 If you find any step in this guide unclear, seek out help on the [discord](https://discord.gg/zKTjfDh).
 
 ### 1. Install KeeperFX Alpha
-   - Make sure you're on the [latest alpha patch](https://keeperfx.net/downloads) of KeeperFX, otherwise issues can arise.
+   - Update your game installation to the [latest alpha patch](https://keeperfx.net/downloads). Without the latest files, the game will encounter issues when launching the compiled executable.
 
 ### 2. Install Visual Studio Code
 
    - Download and install [Visual Studio Code](https://code.visualstudio.com/), available for both Windows and Linux.
+   - **(Windows users)** Optional: To silence linter complaints and remove red squiggly lines in VSCode, install/reinstall the [Windows SDK](https://developer.microsoft.com/en-us/windows/downloads/windows-sdk/). It's not required for compilation but provides a cleaner coding environment.
 
 ### 3. Set Up Your WSL Environment
 
@@ -28,7 +29,7 @@ First, let's open a terminal that accepts Linux commands:
 Then input these commands into your terminal:
 ```
 sudo apt update
-sudo apt install -y build-essential g++-mingw-w64-i686 libpng16-16 jq
+sudo apt install -y build-essential g++-mingw-w64-i686 libpng16-16
 ```
 
 ### 5. Clone the Source Code
@@ -49,30 +50,46 @@ sudo apt install -y build-essential g++-mingw-w64-i686 libpng16-16 jq
    - Click on `File -> Open Folder` and select the `keeperfx` directory that was created when you cloned the KeeperFX source code.
    - Click on the 'Extensions' tab (located on the left side), search for `@recommended` and install all recommended extensions.
 
+When first opening the project in VSCode, configuration files (`settings.json`, `launch.json`, or `linuxscript.sh`) will be automatically created in the `/.vscode/` folder. You can edit these files without git tracking the modifications. To revert them to defaults, delete those files then restart VSCode and they'll be recreated from the templates.
+
 ### 7. Configure the Game Directory
-After opening the project in VSCode for the first time, a `user.json` file will be created in the `/.vscode/` folder. For the VSCode build task to function correctly, you'll need to modify this file to reference the directory of your KeeperFX game installation where the `keeperfx.exe` file is located.
 
-   - In the 'Explorer' tab of VSCode, open the `/.vscode/` sub-directory and open the `user.json` file.
-   - **Set Your Dungeon Keeper Directory**:
-      - **(Linux users)** Example path:
-      ```
-      "game_directory": "/home/username/.wine/drive_c/dungeonkeeper/",
-      ```
-      - **(Windows users)** Example path (be sure to use forward slashes):
-      ```
-      "game_directory": "D:/Games/DungeonKeeper/",
-      ```
-      - You can also modify the `game_arguments` section to set the map and campaign/mappack you wish to load immediately upon game launch.
-      - Save the file after editing it. If you get a 'parse error' be sure the comma placement is correct.
+- **(Windows users)**
+  - In VSCode's 'Explorer' tab, navigate to `/.vscode/` and open `launch.json`.
+  - Update the `"program"` and `"cwd"` fields with your game directory.
+    ```json
+    "program": "C:/YourGamePath/keeperfx.exe",
+    "cwd": "C:/YourGamePath/",
+    ```
+  - Modify the `"args"` section to set the map and campaign/mappack you wish to load immediately upon game launch.
 
-### 8. Run the Build Task
-   - In VSCode run the build task by pressing `Ctrl`+`Shift`+`B`. If an error occurs, follow its instructions or seek help.
-   - Once compiled, the new executable will be automatically copied to your game directory and the game will automatically launch.
+- **(Linux users)**
+  - In the `/.vscode/` directory, open `linuxscript.sh`.
+  - Update the `game_directory` path to your KeeperFX game installation.
+    ```bash
+    game_directory="/path/to/your/DungeonKeeper/"
+    ```
+  - Modify the `game_arguments` section to set the map and campaign/mappack you wish to load immediately upon game launch.
+
+Save the file after making changes.
+
+### 8. Compile
+
+- **(Windows users)**
+  - In VSCode, compile the game by pressing `F5`
+
+- **(Linux users)**
+  - In VSCode, compile the game by pressing `Ctrl`+`Shift`+`B`
+
+If an error occurs, follow its instructions or seek help. Once compiled, the new executable will be automatically copied to your game directory, and the game will launch automatically.
 
 ## Tips
-   - Your initial compilation will take a while, but subsequent compilations will be very fast. Any modifications made to header files (`.h/.hpp`) will result in long compile times, but only until you compile again.
-   - To speed up development, edit `keeperfx.cfg` in your game directory and set `DISABLE_SPLASH_SCREENS=TRUE` and `SKIP_HEART_ZOOM=TRUE`
-   - Press `Alt`+`F4` to close the game quickly.
+- **Compilation time**: Your initial compile might take a while, but subsequent compiles will be very fast. Note that changes to header files (`.h/.hpp`) can cause longer compile times.
+- **Faster development**: In `keeperfx.cfg`, set `DISABLE_SPLASH_SCREENS=TRUE` and `SKIP_HEART_ZOOM=TRUE`
+- **Quick exit**: Press `Alt`+`F4` to instantly close the game.
+- **Debugging**:
+  - (Windows) After a crash, the executable will freeze for debugging and in VSCode you'll need to press `Shift`+`F5` or hit `F5` twice in order to exit the game.
+  - When a crash occurs, you might see an error like `function () at src/main.cpp:3386`. Here, `3386` is the line number where the crash happened. If this detail isn't provided, type: `-exec bt` in the debug console to help trace the cause of the crash.
 
 ## Compiling Manually
 
