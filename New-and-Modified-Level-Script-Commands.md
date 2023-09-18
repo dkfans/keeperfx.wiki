@@ -1863,6 +1863,16 @@ Where:
 
 [hidden] - Set to 1 to hide it, and set to 0 to make it visible again.
 
+### NEW_CREATURE_TYPE
+Adds a new creature type to the creature list, and loads the related config for it. So a creature that is not yet in creatures.cfg.
+```
+NEW_CREATURE_TYPE([name])
+```
+Where:  
+[name] - The name of the creature to add. Will load [name].cfg from the (campaign) creatures folder.
+
+Mapmakers can bundle their map with a config and sprite that needs to be placed in the correct folder, but without any need to modify game files.
+
 ### NEW_OBJECT_TYPE
 Adds a new object type to the list of possible objects. One that is not yet in objects.cfg.
 ```
