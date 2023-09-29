@@ -162,9 +162,10 @@ If you still want to try WSL2, you will have to:
 ## Windows troubleshooting
 - **Permission issues**: If your game directory is in `C:\Program Files\` or `C:\Program Files (x86)\`, you might get permission errors during compilation. To solve this, move your DK game folder elsewhere. Note: you'll then need to update `launch.json` with your new directories.
 
-- **Other compilation issues**: You can try resetting WSL and starting over:
+- **WSL issues:** Resetting WSL can potentially help with some difficult compilation errors:
   - Open a command prompt and list distributions: `wsl --list`
   - Uninstall the distribution: `wsl --unregister distroName` (replace 'distroName' with your listed distribution's name)
   - Install Ubuntu: `wsl --install -d Ubuntu`
+  - Install Required Packages again with [step 4](https://github.com/dkfans/keeperfx/wiki/Building-KeeperFX#4-install-required-packages)
 
 For any other issues, ask on the [discord](https://discord.gg/zKTjfDh).
