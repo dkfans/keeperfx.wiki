@@ -155,10 +155,16 @@ If you still want to try WSL2, you will have to:
 - Click `File -> Open Folder` and navigate through the WSL filesystem until you find `keeperfx` and open the project.
 - Edit the game directory path to use Linux formatting like so: `/mnt/d/Games/DungeonKeeper/`
 
-## Troubleshooting
-   - **(Linux)**: On Ubuntu while compiling you may get the error `pkg_lang.mk:117: *** target pattern contains no '%'.  Stop.`, to fix this open the `pkg_lang.mk` file and comment out line 117 or whatever it is. (this may be a rare issue)
-   - **(Windows)**: If you encounter compilation issues, you can try resetting WSL and starting over:
-      - Open a command prompt and list distributions: `wsl --list`
-      - Uninstall the distribution: `wsl --unregister distroName` (replace 'distroName' with your listed distribution's name)
-      - Install Ubuntu: `wsl --install -d Ubuntu`
-   - For any other issues, ask on the [discord](https://discord.gg/zKTjfDh).
+## Linux troubleshooting
+
+- **Compilation errors**: If you encounter the error: `pkg_lang.mk:117: *** target pattern contains no '%'. Stop.` during compilation on Ubuntu, edit the `pkg_lang.mk` file and comment out line 117 or whatever the specific line is. Note: This might be a rare problem.
+
+## Windows troubleshooting
+- **Permission issues**: If your game directory is in `C:\Program Files\` or `C:\Program Files (x86)\`, you might get permission errors during compilation. To solve this, move your DK game folder elsewhere. Note: you'll then need to update `launch.json` with your new directories.
+
+- **Other compilation issues**: You can try resetting WSL and starting over:
+  - Open a command prompt and list distributions: `wsl --list`
+  - Uninstall the distribution: `wsl --unregister distroName` (replace 'distroName' with your listed distribution's name)
+  - Install Ubuntu: `wsl --install -d Ubuntu`
+
+For any other issues, ask on the [discord](https://discord.gg/zKTjfDh).
