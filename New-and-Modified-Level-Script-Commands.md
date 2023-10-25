@@ -429,7 +429,7 @@ where:
 
 [height] - The height of the area in subtiles
 
-[hide revealed]* is optional, but set to 1 or ALL also hides rocks, gems and gold
+[hide revealed]* is optional, but set to 1 or ALL also hides rocks, gems and gold. On 0 it conceals slabs that are concealed at map start.
 
 ### COUNT_CREATURES_AT_ACTION_POINT
 Saves the number of creatures of a specific player to a flag. Best used in a loop to keep track and trigger a condition when a certain min or max amount is reached.
