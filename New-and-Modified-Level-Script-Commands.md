@@ -1972,6 +1972,10 @@ SET_CREATURE_CONFIGURATION(BILE_DEMON,AttackPreference,RANGED)
 ```
 Note that changing the Health or BaseSpeed will not take immediate action on creatures already on the map.
 
+### SET_GAME_RULE
+
+`DungeonHeartHealth` is no longer a supported rule.
+
 
 ### SET_MUSIC
 Chooses what music track to play
@@ -2000,6 +2004,62 @@ Bundle custom tracks with the mappack or campaign to have them played. Files nee
 Be sure to be case sensitive (if you use capitals in the file name, use them in the script) so linux users can also play your map.
 
 Note that if the player does not have the -nocd command line option enabled to play music from disk instead of cd, it will not play custom music files.
+
+
+
+### SET_OBJECT_CONFIGURATION
+Allows you to make changes to object values set in objects.cfg.
+```
+SET_OBJECT_CONFIGURATION([objectname],[property],[value])
+```
+Where:  
+[objectname] - The name of the object as defined in objects.cfg  
+  
+[property] - The name of the object property you want to change, as found in objects.cfg. E.g. DestroyOnLava.
+  
+[value] - The new value you want to set it to. If you want to set the value of the property named 'Properties', use a number you get by adding up these values:
+
+| *number* | *property* |
+|:------- |:---------------- |
+| 1 | EXISTS_ONLY_IN_ROOM |
+| 2 | DESTROYED_ON_ROOM_CLAIM |
+| 4 | CHOWNED_ON_ROOM_CLAIM |
+| 8 | DESTROYED_ON_ROOM_PLACE |
+| 16 | BUOYANT |
+| 32 | BEATING |
+| 64 | HEART |
+  
+Use it to tweak objects on a per map basis. Example:
+```
+REM On this level gold pots look like gold bags and they can be found at the bottom of water
+SET_OBJECT_CONFIGURATION(GOLD,AnimationID,933)
+SET_OBJECT_CONFIGURATION(GOLD,DestroyOnLiquid,0)
+```
+Can be used to do advanced manipulations too. Example:
+```
+REM The red flag needs health when it becomes a dungeon hearth
+SET_OBJECT_CONFIGURATION(GUARDFLAG_RED,Health,18000)
+
+REM	Spawn a guard flag at action point 3 to be a backup heart
+IF(PLAYER0,TIME_MAGE > 3)
+	ADD_OBJECT_TO_LEVEL(GUARDFLAG_RED,1,0,PLAYER0)
+	REM The red flag is now a dungeon heart, a beating heart with the update function and 18000 health
+	SET_OBJECT_CONFIGURATION(GUARDFLAG_RED,Properties,96)
+	SET_OBJECT_CONFIGURATION(GUARDFLAG_RED,UpdateFunction,UPDATE_DUNGEON_HEART)
+
+	REM The soul container is just a regular object
+	SET_OBJECT_CONFIGURATION(SOUL_CONTAINER,UpdateFunction,0)
+	SET_OBJECT_CONFIGURATION(SOUL_CONTAINER,Health,0)
+	SET_OBJECT_CONFIGURATION(SOUL_CONTAINER,Properties,4)
+ENDIF
+```
+
+If you have custom sprites, you can use this command to set a [custom sprite](https://github.com/dkfans/keeperfx/wiki/Adding-or-using-Custom-sprites) for an object. If it is rotatable, you could even set the direction. Use the custom sprite name and the wind direction for that.
+Example:
+```
+SET_OBJECT_CONFIGURATION(STATUE5,AnimationID,BANNER:NORTHWEST)
+```
+
 
 ### SET_ROOM_CONFIGURATION
 Allows you to make changes to room values set in terrain.cfg. Look in that file for explanations on the numbers.
