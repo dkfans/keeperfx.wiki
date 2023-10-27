@@ -1252,36 +1252,6 @@ Where:
 
 [level gained] - The level where the unit acquires the ability.
 
-### SET_CREATURE_FEAR_STRONGER
-  Allows to define how many times stronger the enemy has to be
-  for our creature to escape from combat. The value is in %.
-  Example:
-```
-    REM Make Avatar fear any other creature which is twice as strong as him
-    SET_CREATURE_FEAR_STRONGER(AVATAR,200)
-```
-
-### SET_CREATURE_FEAR_WOUNDED
-  Replacements for SET_CREATURE_FEAR. The value taken by this
-  function is a percentage (0..100) and defines health drop
-  required for the creature to escape from combat. A special
-  value of 101 makes creature avoid any combat other than with
-  one creature of the same kind.
-  Example:
-```
-    REM Make Imp escape combat only when his health drops below half
-    SET_CREATURE_FEAR_WOUNDED(IMP,50)
-```
-
-### SET_CREATURE_FEARSOME_FACTOR
-Modifies this value from the creature config for a creature type. It determines how much more or less intimidating a unit is compared to what you would expect from looking at his Strength and Health values. Creatures with lots of spells tend to have a value above 100. Use this command when you've modified a unit type in the level script and need a fear response to match.
-```
-SET_CREATURE_FEARSOME_FACTOR([creature],[value])
-```
-Where:  
-[creature] - The creature name, e.g. BILE_DEMON.
-
-[value] - The new 'fearsome factor' for the creature type.
 
 ### SET_CREATURE_PROPERTY
 ```
