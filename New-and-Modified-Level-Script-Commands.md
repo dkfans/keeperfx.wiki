@@ -1417,6 +1417,25 @@ Where:
 | 4096 | PASSIVE_NEUTRALS | Neutral units placed in prison or torture room wander out |
 | 8192 | NEUTRAL_TORTURE_CONVERTS | Neutral torture rooms convert units into neutral units |
 
+### SET_GENERATE_SPEED
+This command tells the game how long to wait before generating a new creature for each player.
+```
+SET_GENERATE_SPEED(​[a])
+```
+where:
+
+[a] - The number of game turns between each creature.
+
+The type of creatures that appear cannot be scripted and will depend on the rooms the player has built. It will apply to all Portals on the map. The value can be changed within IF-statements.
+
+Example:
+```
+REM ***** Create a new creature for each   *****
+REM ***** player every 500 game turns      *****
+
+SET_GENERATE_SPEED(500)
+```
+
 ### SET_HAND_RULE
 Specifies advanced rules to limit picking up units.
 ```
