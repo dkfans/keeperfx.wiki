@@ -114,7 +114,7 @@ Enter all the filenames of the images making up the sprite into the json file, f
 } // End of the sprite. Add a comma here if a second one follows.
 ] // Closing the file
 ```
-The json file gets zipped in with the image files, and now the sprite file is ready to be used.
+The json file gets zipped in with the image files, and now the sprite file is ready to be used. Be sure to not use compression when zipping, since that adds load times to maps to decompress the zip.
 
 ### Using a Custom sprite on a map
 
