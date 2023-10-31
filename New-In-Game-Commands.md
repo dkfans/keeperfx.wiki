@@ -18,7 +18,7 @@ Completely new commands added by KeeperFX.
   Use the 'Shift+C' keys to make screenshot. The image may
   be written in 'mhwanh' HSI/RAW format, or Windows BMP
   format. Format is chosen in KEEPERFX.CFG, 'SCREENSHOT='
-  option, which may be set to 'HSI' or 'BMP'.
+  option, which may be set to 'PNG' or 'BMP'.
 
 ##### Make and replay packet file
   These functions can be only enabled by command line
