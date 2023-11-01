@@ -190,7 +190,7 @@ Place all the generated WAV files into one, separate folder. It is a custom to e
 
 ## 5. Custom configuration files
 
-If you wish your campaign to have customized creatures or rules or other configs, you can include custom config files with your campaign. For custom creatures use the files from './creatrs' as a basis, the other configs can be found in './fxdata'. Create a new folder for these files and list them in the [campaign configuration file](Creating-a-new-campaign#6-preparing-campaign-configuration-file). Files or specific settings you do not include will be taken from the defaults.
+If you wish your campaign to have customized creatures or rules or other configs, you can include custom config files with your campaign. For custom creatures use the files from './creatrs' as a basis, the other configs can be found in './fxdata'. Create a new folder for these files and list them in the [campaign configuration file](Creating-a-new-campaign#6-preparing-campaign-configuration-file). Files or specific settings you do not include will be taken from the defaults, so only include changed settings or settings that are crucial for the balance of your campaign.
 
 Keep in mind that players are unaware of changes you make so will expect the default configuration. Make sure your changes do not frustrate the player.
 
