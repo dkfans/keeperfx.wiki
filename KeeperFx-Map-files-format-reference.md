@@ -601,9 +601,8 @@ representing skulls of various size.
     <li class="std">3-4: Solidmask - appears to be a bitmask for which
       of the cubes are non-zero, with the lowest cube being represented by
       the least significant bit.</li>
-    <li class="std">5-6: Baseblock - determines the very lowest level
-      (below the lowest cube). I&nbsp;think the block numbers here are
-      different to the ones used by the cubes, but I'm not sure yet.
+    <li class="std">5-6: BaseTexture - determines the very lowest level
+      (below the lowest cube). This number refers to a texture directly, and not to a cube
       This entry is mostly useful for water, lava, and hatcheries.</li>
     <li class="std">7: Orientation (always 0)</li>
     <li class="std">8-23: Cubes - there are 8 cubes, each having a 2 byte entry.
