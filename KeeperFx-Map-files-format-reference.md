@@ -417,75 +417,33 @@ there comes a list of 8-byte action points.</p>
 be destroyed. It should be put in centre of large rooms and on lava.</p>
 
 
-<h2><a name="mapfl_tngfx">3.4 Extended thing .TNGFX files</a></h2>
+## 3.4 Extended thing .TNGFX files
 
 <ul>
-<li class="std"><b>Size: </b>4+4+(TngEntrySize*Number of TNG entries)</li>
 <li class="std"><b>Required?:</b> For KeeperFX features.</li>
 <li class="std"><b>Description:</b> A more powerful alternative to TNG files.</li>
-<li class="std"><b>Format:</b><ul>
-<li class="std">4 bytes [0-3]: TngEntrySize</li>
-<li class="std">4 bytes [4-7]: Number of (TngEntrySize) byte TNG entries.</li>
-<li class="std">Each TNG entry:<ul>
-<li class="std">[0]: Location inner-subtile X</li>
-<li class="std">[1-4] 4 bytes: Location subtile X</li>
-<li class="std">[5]: Location inner-subtile Y</li>
-<li class="std">[6-9] 4 bytes: Location subtile Y</li>
-<li class="std">[10]: Location inner-subtile Z</li>
-<li class="std">[11-14] 4 bytes: Location subtile Z</li>
-<li class="std">[15]: Thing type</li>
-<li class="std">[16]: Thing subtype (eg creature race, trap type)</li>
-<li class="std">[17]: Ownership</li>
-</ul>--- Type specific data ---<ul>
-<li class="std">[18]: Effect range inner-subtile</li>
-<li class="std">[19]: Effect range subtiles</li>
-<li class="std">[20-23] 4 bytes: Sensitive tile / Index</li>
-(Sensitive tile is y*85+x, y and x being the tile co-ordinates, not subtile. Value -1 [0xffff] means none.)
-<li class="std">[24]: Door orientation (0=door in N/S passage, 1=door in E/W passage)</li>
-<li class="std">[25]: Herogate number / Mysterious Box number / Creature level / Door lock state.</li>
-(Door lock state is 0=unlocked, 1=locked, note the spinning key above the door needs to be added as a .tng entry.)</ul>
-</ul></li></ul></li>
+<li class="std"><b>Format:</b> Toml text file</li>
 </ul>
+TODO
 
-<h2><a name="mapfl_lgtfx">3.5 Extended static light .LGTFX files</a></h2>
+## 3.5 Extended static light .LGTFX files
 
 <ul>
-<li class="std"><b>Size: </b>4+4+(LgtEntrySize*Number of LGT entries)</li>
 <li class="std"><b>Required?:</b> For KeeperFX features.</li>
 <li class="std"><b>Description:</b> A more powerful alternative to LGT files.</li>
-<li class="std"><b>Format:</b><ul>
-<li class="std">4 bytes [0-3]: LgtEntrySize</li>
-<li class="std">4 bytes [4-7]: Number of (LgtEntrySize) byte LGT entries.</li>
-<li class="std">Each LGT entry:<ul>
-<li class="std">[0]: Location inner-subtile X</li>
-<li class="std">[1-4] 4 bytes: Location subtile X</li>
-<li class="std">[5]: Location inner-subtile Y</li>
-<li class="std">[6-9] 4 bytes: Location subtile Y</li>
-<li class="std">[10]: Location inner-subtile Z</li>
-<li class="std">[11-14] 4 bytes: Location subtile Z</li>
-<li class="std">[15-16] 2 bytes: Range</li>
-<li class="std">[17]: Light intensity</li>
-</ul></li></ul></li>
+<li class="std"><b>Format:</b> Toml text file</li>
 </ul>
+TODO
 
-<h2><a name="mapfl_aptfx">3.6 Extended action point .APTFX files</a></h2>
+## 3.6 Extended action point .APTFX files
 
 <ul>
 <li class="std"><b>Size: </b>4+4+(AptEntrySize*Number of APT entries)</li>
 <li class="std"><b>Required?:</b> For KeeperFX features.</li>
 <li class="std"><b>Description:</b> A more powerful alternative to APT files.</li>
-<li class="std"><b>Format:</b><ul>
-<li class="std">4 bytes [0-3]: AptEntrySize</li>
-<li class="std">4 bytes [4-7]: Number of (AptEntrySize) byte APT entries.</li>
-<li class="std">Each APT entry:<ul>
-<li class="std">[0]: Location inner-subtile X</li>
-<li class="std">[1-4] 4 bytes: Location subtile X</li>
-<li class="std">[5]: Location inner-subtile Y</li>
-<li class="std">[6-9] 4 bytes: Location subtile Y</li>
-<li class="std">[10-11] 2 bytes: Action point range</li>
-<li class="std">[12-13] 2 bytes: Action point number</li>
-</ul></li></ul></li>
+<li class="std"><b>Format:</b> Toml text file</li>
 </ul>
+TODO
 
 <br clear="all"/>
 
