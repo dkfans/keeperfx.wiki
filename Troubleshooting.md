@@ -32,6 +32,10 @@ A: These files are identical except of one thing: `keeperfx_hvlog.exe` writes A 
 
 A: You have to install the GOG edition of Dungeon Keeper first. Then point the [Launcher](Launcher-Application) to that installation to finalize the installation.
 
+#### Q: I've bought the E.A. Origin edition of Dungeon Keeper. Why can I not finalize KeeperFX installation?
+
+A: The data files of the E.A. version are put in a data folder in a data folder so the data cannot be found. Point the launcher to the data folder in the data folder of your DK Origin installation.
+
 #### Q: Within the first few minutes of play the game crashes. I get a message 'Runtime Error! R6028 - Unable to initialize heap.'  
 
 A: You might have a problem with your sound card. Play the game with the [`-nosound`](Command-Line-Options) without it crashing to confirm. Disabling 'GX Mode' in your 'Audio Center' will solve the issue.
