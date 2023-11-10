@@ -5,6 +5,38 @@
 
 A: It's a zip archive, which can be opened by many different archive managers. We recommend the 7zip application. Download it [here](https://www.7-zip.org/).
 
+
+#### Q: There is no game music.
+
+A: The game expects the original Dungeon Keeper CD in your disk drive. However, you can put .ogg music files in your keeperfx/music directory and play those instead. Use the launcher or command line for the game to know about them. Check /music/MusicReadme.txt for further instructions and getting the DK music files.
+
+You need to start a new campaign, or a free level, for it to work.
+
+
+#### Q: My screen flashes when in possession I use lots of lightning spells and I do not like that one bit and/or I am getting seizures.
+
+A: Go to your KeeperFX folder and delete the file `data/lightng.pal`. Then, make a copy of the file `data/dogpal.pal` and rename the copy to `data/lightng.pal` . Now, when you hit a lightning strike, you'll have a cool red screen instead of a bright white screen.
+
+  
+#### Q: I'm having problems with multiplayer games. 
+
+A: See [(multiplayer_readme.txt)](https://github.com/dkfans/keeperfx/blob/master/docs/multiplayer_readme.txt) for more information about multiplayer. 
+
+
+#### Q: What's the difference between `keeperfx.exe` and `keeperfx_hvlog.exe`? 
+
+A: These files are identical except of one thing: `keeperfx_hvlog.exe` writes A LOT of messages into `keeperfx.log`, allowing to trace any bugs and problems during the game. Because of the amount of data being written, the debug version, `keeperfx_hvlog.exe`, is a few times slower than standard version, `keeperfx.exe`. If you're not planning to report any bugs, you should use `keeperfx.exe`. 
+
+
+#### Q: I've bought the GOG.com edition of Dungeon Keeper. Where can I find the `Keeper` folder to finalize KeeperFX installation?
+
+A: You have to install the GOG edition of Dungeon Keeper first. Then point the [Launcher](Launcher-Application) to that installation to finalize the installation.
+
+#### Q: Within the first few minutes of play the game crashes. I get a message 'Runtime Error! R6028 - Unable to initialize heap.'  
+
+A: You might have a problem with your sound card. Play the game with the [`-nosound`](Command-Line-Options) without it crashing to confirm. Disabling 'GX Mode' in your 'Audio Center' will solve the issue.
+
+
 #### Q: Colors are changed in menu or during gameplay, but no problem is mentioned in `keeperfx.log`. 
 
 A: Select "Run in 256 colors" and "Run in 640x480" in the program properties, and change lines in `keeperfx.cfg` into those written in the answer below. 
@@ -13,14 +45,6 @@ A: Select "Run in 256 colors" and "Run in 640x480" in the program properties, an
 #### Q: Intro doesn't play. LOG file says: 'Error: setup_game: Can't enter movies screen mode to play intro' 
 
 A: The problem is that your drivers can't support 320x200 mode. Change the resolution config lines in `keeperfx.cfg` into those written in next answer. 
-
-
-#### Q: There is no game music.
-
-A: The game expects the original Dungeon Keeper CD in your disk drive. However, you can put .ogg music files in your keeperfx/music directory and play those instead. Use the launcher or command line for the game to know about them. Check /music/MusicReadme.txt for further instructions and getting the DK music files.
-
-You need to start a new campaign, or a free level, for it to work.
-
 
 #### Q: The game is pixelated/works in low resolution mode only. Can I make it work in higher resolutions? 
 
@@ -61,16 +85,6 @@ A: Try the `-altinput` command line switch.
 A: KeeperFX does not support serial cable, modem and IPX multiplayer. Use standard, retail version of DK if you wish to play serial or modem game. Use standard DK with the IPX fix (or DK Gold) if you wish to play a multiplayer game using IPX. KeeperFX supports only the TCP/IP and ENET/UDP protocol. 
 
 
-#### Q: My screen flashes when in possession I use lots of lightning spells and I do not like that one bit and/or I am getting seizures.
-
-A: Go to your KeeperFX folder and delete the file `data/lightng.pal`. Then, make a copy of the file `data/dogpal.pal` and rename the copy to `data/lightng.pal` . Now, when you hit a lightning strike, you'll have a cool red screen instead of a bright white screen.
-  
-
-#### Q: I'm having problems with multiplayer games. 
-
-A: See [(multiplayer_readme.txt)](https://github.com/dkfans/keeperfx/blob/master/docs/multiplayer_readme.txt) for more information about multiplayer. 
-
-
 #### Q: There are no special eye effects when I possess Beetle, Fly, Dragon, Tentacle etc.! 
 
 A: Lens effect only work if the game detects over 16MB RAM. Also, make sure that `fxdata/lenses.cfg` is present and not damaged. 
@@ -85,19 +99,6 @@ A: The game has a limit for amount of 'things' - these 'things' are all the obje
 
 A: You ran into the yet unsolved ['Pathfinding crash'](https://github.com/dkfans/keeperfx/issues/391). It happens when the terrain on the map you're playing is too complex for the game to handle, with many pathways or many changes between lava/path/water. You may have caused this by making a large maze-like dungeon, but most likely the only solution is to play a different maps until this bug is fixed. If you are the mapmaker, simplify the layout of your map. What also makes a very big difference, is to make sure the map has 'filled columns'. Edit the map.ini file in your ADiKtEd folder and set these settings: "FRAIL_COLUMNS=0 UNAFFECTED_GEMS=1 UNAFFECTED_ROCK=1". Then edit your map in ADiKtEd and press 'U' to update to the new settings and the map should play out fine.
 
-
-#### Q: What's the difference between `keeperfx.exe` and `keeperfx_hvlog.exe`? 
-
-A: These files are identical except of one thing: `keeperfx_hvlog.exe` writes A LOT of messages into `keeperfx.log`, allowing to trace any bugs and problems during the game. Because of the amount of data being written, the debug version, `keeperfx_hvlog.exe`, is a few times slower than standard version, `keeperfx.exe`. If you're not planning to report any bugs, you should use `keeperfx.exe`. 
-
-
-#### Q: I've bought the GOG.com edition of Dungeon Keeper. Where can I find the `Keeper` folder to finalize KeeperFX installation?
-
-A: You have to install the GOG edition of Dungeon Keeper first. Then point the [Launcher](Launcher-Application) to that installation to finalize the installation.
-
-#### Q: Within the first few minutes of play the game crashes. I get a message 'Runtime Error! R6028 - Unable to initialize heap.'  
-
-A: You might have a problem with your sound card. Play the game with the [`-nosound`](Command-Line-Options) without it crashing to confirm. Disabling 'GX Mode' in your 'Audio Center' will solve the issue.
 
 #### Q: I can't change the resolution with the KeeperFX Launcher 
 
