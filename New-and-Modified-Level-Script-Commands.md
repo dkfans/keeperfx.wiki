@@ -53,6 +53,7 @@ Hellhound | HELL_HOUND
 Ghost | GHOST
 Tentacle | TENTACLE
 Orc | ORC
+Druid | DRUID
 
 </td><td>
 
@@ -71,10 +72,11 @@ Giant | GIANT
 Fairy | FAIRY
 Thief | THIEF
 Samurai | SAMURAI
- Time Mage| TIME_MAGE 
- -- | -- 
+Time Mage | TIME_MAGE 
 -- | --  
- -- | -- 
+-- | --  
+-- | --  
+-- | -- 
 </td></tr> </table>
 
 The ANY_CREATURE command may be used on [creature] parameters to target a random creature type.</details>
@@ -214,8 +216,10 @@ These are the possible objectives:
 | DEFEND_LOCATION | Never do any objective. |
 | DEFEND_PARTY | Will not do any objective so will not assume party leadership. |
 | DEFEND_ROOMS| Defend nearest owned room, not counting portals, hearts or bridges. |
-| STEAL_GOLD | Steal gold from the Treasure Room until unit carries 1000 gold. |
-| STEAL_SPELLS | Go to Library and steal one spell book. |
+| SABOTAGE_ROOMS | Attacks the nearest rooms. Will avoid combat if it can. |
+| SNIPE_DUNGEON_HEART | Attack the nearest Dungeon Heart, and will totally ignore anything else. |
+| STEAL_GOLD | Steal gold from the Treasure Room until unit carries 1000 gold. Will avoid combat if it can.|
+| STEAL_SPELLS | Go to Library and steal one spell book. Will avoid combat if it can. |
 
 
 ### ADD_TO_TIMER
@@ -449,25 +453,25 @@ Where:
 ### CREATE_EFFECT
 Create an Effect at a location.
 ```
-CREATE_EFFECT([effect],[location],[value]*)
+CREATE_EFFECT([effect],[location],[height]*)
 ```
   [effect] - The effect to spawn. Can be any effect or effect element that is in game, like the hearts that appear when healing, or the red smoke when claiming a room.  
 Positive numbers are [Effects](https://github.com/dkfans/keeperfx/blob/master/src/thing_effects.h#L56), Negative numbers are [Effect Elements](https://github.com/dkfans/keeperfx/blob/master/src/thing_effects.h#L129). Also accepts the names as provided in effects.cfg
 
   [location] - The [location](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#location)] where the view should be centered if the player clicks on the "zoom to" icon on the Message Panel. It can have the same values as in DISPLAY_INFORMATION command.
 
-  [value]* - When using `-41` as the 'effect' parameter, this optional value is the gold amount displayed.
+  [height]* - The z-position of the effect. However, when using `-41` as the 'effect' parameter, this is the gold amount displayed instead.
 
 ### CREATE_EFFECT_AT_POS
 Create an Effect at a subtile.
 ```
-CREATE_EFFECT_AT_POS([effect],[x],[y],[value]*)
+CREATE_EFFECT_AT_POS([effect],[x],[y],[height]*)
 ```
   [effect] - The effect to spawn. Can be any effect or effect element that is in game, like the hearts that appear when healing, or the red smoke when claiming a room.  
 
  [x,y] - Coordinates of area center point. In subtiles (range is 1..254).
 
- [value]* - When using `-41` as the 'effect' parameter, this optional value is the gold amount displayed.
+ [height]* - The z-position of the effect. However, when using `-41` as the 'effect' parameter, this is the gold amount displayed instead.
 
 ### CREATE_EFFECTS_LINE
 Spawns an effect multiple times, forming a line.
@@ -640,8 +644,6 @@ Where:
 ```
   A range cannot be used for hero gates, action points or any non-consecutive values.
 
-  The command shouldn't be used in multiplayer
-  maps, as it will lead to synchronization problems.
   Value represented by DRAWFROM is selected at start of a map,
   and never changes during the gameplay.
 
@@ -683,6 +685,16 @@ Displays an Objective message when the player lost his Dungeon Heart. Works like
 ```
 HEART_LOST_QUICK_OBJECTIVE(​[a],​["message"],[location])
 ```
+
+### HIDE_HERO_GATE
+Hides a specific hero gate, so that it can't be seen or heard by the player or by the heroes themselves.
+```
+HIDE_HERO_GATE([gate number],[hidden])
+```
+Where:  
+[gate number] - The number of the hero gate to be hidden. Can be positive or negative.
+
+[hidden] - Set to 1 to hide it, and set to 0 to make it visible again.
 
 ### HIDE_TIMER
 Hides the timer that has been made visible with DISPLAY_TIMER
@@ -978,12 +990,91 @@ Where:
 [effect]* - The effect to spawn. Can be any effect or effect element that is in game, like the hearts that appear when healing, or the red smoke when claiming a room. When set to 0 it shows no effect, left empty it takes a standard player color specific puff.
 Positive numbers are [Effects](https://github.com/dkfans/keeperfx/blob/master/src/thing_effects.h#L56), Negative numbers are [Effect Elements](https://github.com/dkfans/keeperfx/blob/master/src/thing_effects.h#L129). Also accepts the names as provided in effects.cfg
 
+### NEW_CREATURE_TYPE
+Adds a new creature type to the creature list, and loads the related config for it. So a creature that is not yet in creatures.cfg.
+```
+NEW_CREATURE_TYPE([name])
+```
+Where:  
+[name] - The name of the creature to add. Will load [name].cfg from the (campaign) creatures folder.
+
+Mapmakers can bundle their map with a config and sprite that needs to be placed in the correct folder, but without any need to modify game files.
+
+### NEW_OBJECT_TYPE
+Adds a new object type to the list of possible objects. One that is not yet in objects.cfg.
+```
+NEW_OBJECT_TYPE([name])
+```
+Where:  
+[name] - The name you will define for the object. Used to reference it from now on.
+
+Use the 'SET_OBJECT_CONFIGURATION' script command to then configure everything about the object, and 'ADD_OBJECT_TO_LEVEL' to place it.
+The script command is processed before other ones, and as such cannot be used inside IF-statements.
+
+Example:
+```
+NEW_OBJECT_TYPE(MY_NEW_CRATE)
+SET_OBJECT_CONFIGURATION(MY_NEW_CRATE,Genre,WORKSHOPBOX)
+SET_OBJECT_CONFIGURATION(MY_NEW_CRATE,AnimationID,114)
+SET_OBJECT_CONFIGURATION(MY_NEW_CRATE,AnimationSpeed,256)
+SET_OBJECT_CONFIGURATION(MY_NEW_CRATE,MaximumSize,300)
+SET_OBJECT_CONFIGURATION(MY_NEW_CRATE,DestroyOnLava,1)
+SET_OBJECT_CONFIGURATION(MY_NEW_CRATE,MapIcon,531)
+SET_OBJECT_CONFIGURATION(MY_NEW_CRATE,Properties,CHOWNED_ON_ROOM_CLAIM)
+```
+
+### NEW_ROOM_TYPE
+Adds a new room type to the list of possible rooms. One that is not yet in terrain.cfg.
+```
+NEW_ROOM_TYPE([name])
+```
+Where:  
+[name] - The name you will define for the room. Used to reference it from now on.
+
+Use the 'SET_ROOM_CONFIGURATION' script command to then configure everything about the room. It can then be made available to the player like all other rooms.
+The script command is processed before other ones, and as such cannot be used inside IF-statements.
+
+### NEW_TRAP_TYPE
+Adds a new trap type to the list of possible traps. One that is not yet in trapdoor.cfg.
+```
+NEW_TRAP_TYPE([name])
+```
+Where:  
+[name] - The name you will define for the trap. Used to reference it from now on.
+
+Use the 'SET_TRAP_CONFIGURATION' script command to then configure everything about the trap. It can then be made available to the player like all other traps.
+The script command is processed before other ones, and as such cannot be used inside IF-statements.
+
 ### PLAY_MESSAGE
-  Allows to play any `SOUND` or `SPEECH` from the game. Messages can be found <a href="https://github.com/dkfans/keeperfx/blob/master/lang/speech_eng.pot">here</a>. To hear which sounds are available use the DKSound utility from the [DKtools pack](https://keeperklan.com/downloads.php?do=file&id=116).
+  Plays a sound message or sound effect.
+```
+PLAY_MESSAGE([player],[type],[sound])
+```
+Where: 
+
+[player] - The name of the player who gets to hear the sound.
+
+[type] - If it is a sound effect or a speech. Accepts values `SPEECH` and `SOUND`. Speeches queue, sounds play at the same time.
+
+[sound] - The sound file to be played. Use numbers(ID's) to play sounds from the original .dat files, or a file name(between parenthesis) to play custom sounds.
+
   Example:
 ```
 PLAY_MESSAGE(PLAYER0,SPEECH,107)
 ```
+
+  Example 2:
+```
+IF_ACTION_POINT(1,PLAYER0)
+	PLAY_MESSAGE(PLAYER0,SPEECH,"you_have_discovered_ruins.mp3")
+	PLAY_MESSAGE(PLAYER0,SOUND,"twinkle.wav")
+	PLAY_MESSAGE(PLAYER0,SOUND,"wizzing.wav")
+ENDIF
+```
+
+When using ID's to play`SOUND` or `SPEECH` from the game, or custom sound files, the sounds come from the sound.dat file. Speeches come from the speech_***.dat files, depending on the configured language. Transcripts of the speech-messages can be found <a href="https://github.com/dkfans/keeperfx/blob/master/lang/speech_eng.pot">here</a>. To hear which sounds are available use the DKSound utility from the [DKtools pack](https://keeperklan.com/downloads.php?do=file&id=116).
+
+Bundle custom sounds with the mappack or campaign to have them played. Files need to be placed in the MEDIA_LOCATION as configured in the mappack or campaign configuration file. MP3, Ogg, VOC, FLAC and WAV formats are supported. Be sure to be case sensitive (if you use capitals in the file name, use them in the script) so linux users can also play your map.
 
 ### QUICK_INFORMATION
   Works like [DISPLAY_INFORMATION](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#display_information), but instead of using a string from translations, allows to type it directly.
@@ -1890,172 +1981,3 @@ IF(PLAYER1,FLAG1 == 1)
   USE_SPELL_ON_CREATURE(PLAYER1,DRAGON,ANYWHERE,SPELL_FREEZE,0)
 ENDIF
 ```
-
-## Unreleased
-
-The script commands below are possible in the latest code, but have not been included in the latest full release. Wait for the next full version, compile your own version of the game, or download a prototype/alpha build of the next version.
-
-
-### ADD_TO_PARTY
-  This command adds a unit to a party, like it did in the original game. It comes with more objectives, and can now be used inside an IF-statement. The party leader - the unit with the highest level, or most power when equal - is the one which will follow an objective, the others will follow the leader.
-```
-ADD_TO_PARTY(​[party name],​[creature],​[experience],​[gold],​[objective],​[countdown])
-```
-These are the possible objectives:
-
-| *objective* | *description* |
-|:------- |:---------------- |
-| ATTACK_DUNGEON_HEART | Attack the nearest Dungeon Heart. |
-| ATTACK_ENEMIES | Attack any enemies. |
-| ATTACK_ROOMS | Attack the nearest rooms. |
-| DEFEND_HEART | Go to own heart and defend it until destroyed. |
-| DEFEND_LOCATION | Never do any objective. |
-| DEFEND_PARTY | Will not do any objective so will not assume party leadership. |
-| DEFEND_ROOMS| Defend nearest owned room, not counting portals, hearts or bridges. |
-| SABOTAGE_ROOMS | Attacks the nearest rooms. Will avoid combat if it can. |
-| SNIPE_DUNGEON_HEART | Attack the nearest Dungeon Heart, and will totally ignore anything else. |
-| STEAL_GOLD | Steal gold from the Treasure Room until unit carries 1000 gold. Will avoid combat if it can.|
-| STEAL_SPELLS | Go to Library and steal one spell book. Will avoid combat if it can. |
-
-### CREATE_EFFECT
-Create an Effect at a location.
-```
-CREATE_EFFECT([effect],[location],[height]*)
-```
-  [effect] - The effect to spawn. Can be any effect or effect element that is in game, like the hearts that appear when healing, or the red smoke when claiming a room.  
-Positive numbers are [Effects](https://github.com/dkfans/keeperfx/blob/master/src/thing_effects.h#L56), Negative numbers are [Effect Elements](https://github.com/dkfans/keeperfx/blob/master/src/thing_effects.h#L129). Also accepts the names as provided in effects.cfg
-
-  [location] - The [location](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#location)] where the view should be centered if the player clicks on the "zoom to" icon on the Message Panel. It can have the same values as in DISPLAY_INFORMATION command.
-
-  [height]* - The z-position of the effect. However, when using `-41` as the 'effect' parameter, this is the gold amount displayed instead.
-
-### CREATE_EFFECT_AT_POS
-Create an Effect at a subtile.
-```
-CREATE_EFFECT_AT_POS([effect],[x],[y],[height]*)
-```
-  [effect] - The effect to spawn. Can be any effect or effect element that is in game, like the hearts that appear when healing, or the red smoke when claiming a room.  
-
- [x,y] - Coordinates of area center point. In subtiles (range is 1..254).
-
- [height]* - The z-position of the effect. However, when using `-41` as the 'effect' parameter, this is the gold amount displayed instead.
-
-### Creatures
-
-New creatures:
-<table>
-<tr><th>Creatures </th><th>Heroes</th></tr>
-<tr><td>
-
-Name | Command
--- | --
-Druid| DRUID
--- | --  
-
-</td><td>
-
-Name| Command
--- | --
-Time Mage| TIME_MAGE 
--- | -- 
-</td></tr> </table>
-
-### DRAWFROM
-Can be used safely in multiplayer maps
-
-### HIDE_HERO_GATE
-Hides a specific hero gate, so that it can't be seen or heard by the player or by the heroes themselves.
-```
-HIDE_HERO_GATE([gate number],[hidden])
-```
-Where:  
-[gate number] - The number of the hero gate to be hidden. Can be positive or negative.
-
-[hidden] - Set to 1 to hide it, and set to 0 to make it visible again.
-
-### NEW_CREATURE_TYPE
-Adds a new creature type to the creature list, and loads the related config for it. So a creature that is not yet in creatures.cfg.
-```
-NEW_CREATURE_TYPE([name])
-```
-Where:  
-[name] - The name of the creature to add. Will load [name].cfg from the (campaign) creatures folder.
-
-Mapmakers can bundle their map with a config and sprite that needs to be placed in the correct folder, but without any need to modify game files.
-
-### NEW_OBJECT_TYPE
-Adds a new object type to the list of possible objects. One that is not yet in objects.cfg.
-```
-NEW_OBJECT_TYPE([name])
-```
-Where:  
-[name] - The name you will define for the object. Used to reference it from now on.
-
-Use the 'SET_OBJECT_CONFIGURATION' script command to then configure everything about the object, and 'ADD_OBJECT_TO_LEVEL' to place it.
-The script command is processed before other ones, and as such cannot be used inside IF-statements.
-
-Example:
-```
-NEW_OBJECT_TYPE(MY_NEW_CRATE)
-SET_OBJECT_CONFIGURATION(MY_NEW_CRATE,Genre,WORKSHOPBOX)
-SET_OBJECT_CONFIGURATION(MY_NEW_CRATE,AnimationID,114)
-SET_OBJECT_CONFIGURATION(MY_NEW_CRATE,AnimationSpeed,256)
-SET_OBJECT_CONFIGURATION(MY_NEW_CRATE,MaximumSize,300)
-SET_OBJECT_CONFIGURATION(MY_NEW_CRATE,DestroyOnLava,1)
-SET_OBJECT_CONFIGURATION(MY_NEW_CRATE,MapIcon,531)
-SET_OBJECT_CONFIGURATION(MY_NEW_CRATE,Properties,CHOWNED_ON_ROOM_CLAIM)
-```
-
-### NEW_ROOM_TYPE
-Adds a new room type to the list of possible rooms. One that is not yet in terrain.cfg.
-```
-NEW_ROOM_TYPE([name])
-```
-Where:  
-[name] - The name you will define for the room. Used to reference it from now on.
-
-Use the 'SET_ROOM_CONFIGURATION' script command to then configure everything about the room. It can then be made available to the player like all other rooms.
-The script command is processed before other ones, and as such cannot be used inside IF-statements.
-
-### NEW_TRAP_TYPE
-Adds a new trap type to the list of possible traps. One that is not yet in trapdoor.cfg.
-```
-NEW_TRAP_TYPE([name])
-```
-Where:  
-[name] - The name you will define for the trap. Used to reference it from now on.
-
-Use the 'SET_TRAP_CONFIGURATION' script command to then configure everything about the trap. It can then be made available to the player like all other traps.
-The script command is processed before other ones, and as such cannot be used inside IF-statements.
-
-### PLAY_MESSAGE
-  Plays a sound message or sound effect.
-```
-PLAY_MESSAGE([player],[type],[sound])
-```
-Where: 
-
-[player] - The name of the player who gets to hear the sound.
-
-[type] - If it is a sound effect or a speech. Accepts values `SPEECH` and `SOUND`. Speeches queue, sounds play at the same time.
-
-[sound] - The sound file to be played. Use numbers(ID's) to play sounds from the original .dat files, or a file name(between parenthesis) to play custom sounds.
-
-  Example:
-```
-PLAY_MESSAGE(PLAYER0,SPEECH,107)
-```
-
-  Example 2:
-```
-IF_ACTION_POINT(1,PLAYER0)
-	PLAY_MESSAGE(PLAYER0,SPEECH,"you_have_discovered_ruins.mp3")
-	PLAY_MESSAGE(PLAYER0,SOUND,"twinkle.wav")
-	PLAY_MESSAGE(PLAYER0,SOUND,"wizzing.wav")
-ENDIF
-```
-
-When using ID's to play`SOUND` or `SPEECH` from the game, or custom sound files, the sounds come from the sound.dat file. Speeches come from the speech_***.dat files, depending on the configured language. Transcripts of the speech-messages can be found <a href="https://github.com/dkfans/keeperfx/blob/master/lang/speech_eng.pot">here</a>. To hear which sounds are available use the DKSound utility from the [DKtools pack](https://keeperklan.com/downloads.php?do=file&id=116).
-
-Bundle custom sounds with the mappack or campaign to have them played. Files need to be placed in the MEDIA_LOCATION as configured in the mappack or campaign configuration file. MP3, Ogg, VOC, FLAC and WAV formats are supported. Be sure to be case sensitive (if you use capitals in the file name, use them in the script) so linux users can also play your map.
-
