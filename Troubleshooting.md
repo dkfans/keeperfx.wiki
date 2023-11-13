@@ -12,6 +12,10 @@ A: The game expects the original Dungeon Keeper CD in your disk drive. However, 
 
 You need to start a new campaign, or a free level, for it to work.
 
+#### Q: I dislike how fast my mouse moves.
+
+A: KeeperFX uses the same value as Dungeon Keeper, which with High DPI mouses might feel too fast. With the launcher or by editing keeperfx.cfg you can edit the speed. The default speed is 100, set it to 69 to make it 31% slower. Or set it to '0' to use the windows native speed.
+
 #### Q: There game crashes as soon as I cast charged up spells.
 
 A: Some people report this crash while playing in high resolutions. Reduce your ingame screen resolution to 1920x1080x32.
