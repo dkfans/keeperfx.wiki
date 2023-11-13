@@ -737,6 +737,7 @@ Hides the variable that has been made visible with DISPLAY_VARIABLE
 | TIMES_ANNOYED_CREATURE| The number of times player did something a creature disliked |
 | TIMES_TORTURED_CREATURE| The number of times player placed any creature in torture room |
 | TIMES_LEVELUP_CREATURE| The number of times a creature gained a level in the training room |
+| ACTIVE_BATTLES | The amount of battles going on for the player. Multiple creatures can be part of a single battle. |
 | BATTLES_WON | The number of battles won by that player |
 | BATTLES_LOST | The number of battles lost by that player |
 | ROOMS_DESTROYED | The number of rooms belonging to the player which were sold or destroyed |
@@ -1223,7 +1224,7 @@ SET_CREATURE_CONFIGURATION([creature],[attribute],[value],[second value]*)
 Where:  
 [creature] - Creature model to be modified.
   
-[attribute] - The name of the creature property you want to change, as found in the [attributes] block in the unit configs.
+[attribute] - The name of the creature property you want to change, as found in the [attributes] or [job] blocks in the unit configs.
   E.g. SlapsToKill.
   
 [value] - The new value you want to set it to. It accepts the values as used in the config files.
@@ -1373,7 +1374,6 @@ Where:
 | StunGoodEnemyChance | The chance to stun a creature when imprisonment is on |
 | BodyRemainsFor | Time before a body disappears and cannot be used for vampires anymore |
 | FightHateKillValue | How much an enemy will hate you for killing a unit. Negative values for love |
-| DungeonHeartHealth | The max health of a heart. Cannot exceed the short game limit of 32767 |
 | DungeonHeartHealHealth | How much health dungeon hearts will heal (or lose) per 8 game turns |
 | PreserveClassicBugs | Re-enable bugs long fixed in KeeperFX. Useful for old maps |
 | ImpWorkExperience | Sets experience gain for doing worker tasks |
@@ -1486,6 +1486,34 @@ Set the Dungeon Heart health to a specific value for a player. Must be below the
 SET_HEART_HEALTH([player],[health])
 ```
 
+### SET_MUSIC
+Chooses what music track to play
+```
+SET_MUSIC([track])
+```
+Where:  
+[track] - The music track to be played. Numbers 2~7 select from original tracks, or a file name(between parenthesis) to set custom music.
+
+Example:
+```
+REM Play custom track when the heroes made it into the player dungeon
+IF(PLAYER0,TIMES_BROKEN_INTO >= 1)
+	SET_MUSIC("high_tension_sonata4.mp3")
+	SET_TIMER(PLAYER0,TIMER1)
+ENDIF
+REM Set it back to track 3 after at least 15 seconds and all fights are over
+IF(PLAYER0,TIMER1 > 300)
+	IF(PLAYER0,ACTIVE_BATTLES == 0)
+		SET_MUSIC(3)
+	ENDIF
+ENDIF
+```
+
+Bundle custom tracks with the mappack or campaign to have them played. Files need to be placed in the MEDIA_LOCATION as configured in the mappack or campaign configuration file. MP3, Ogg, VOC, FLAC and WAV formats are supported.
+Be sure to be case sensitive (if you use capitals in the file name, use them in the script) so linux users can also play your map.
+
+Note that if the player does not have the -nocd command line option enabled to play music from disk instead of cd, it will not play custom music files.
+
 ### SET_OBJECT_CONFIGURATION
 Allows you to make changes to object values set in objects.cfg.
 ```
@@ -1504,12 +1532,33 @@ Where:
 | 2 | DESTROYED_ON_ROOM_CLAIM |
 | 4 | CHOWNED_ON_ROOM_CLAIM |
 | 8 | DESTROYED_ON_ROOM_PLACE |
+| 16 | BUOYANT |
+| 32 | BEATING |
+| 64 | HEART |
   
 Use it to tweak objects on a per map basis. Example:
 ```
 REM On this level gold pots look like gold bags and they can be found at the bottom of water
 SET_OBJECT_CONFIGURATION(GOLD,AnimationID,933)
 SET_OBJECT_CONFIGURATION(GOLD,DestroyOnLiquid,0)
+```
+Can be used to do advanced manipulations too. Example:
+```
+REM The red flag needs health when it becomes a dungeon hearth
+SET_OBJECT_CONFIGURATION(GUARDFLAG_RED,Health,18000)
+
+REM	Spawn a guard flag at action point 3 to be a backup heart
+IF(PLAYER0,TIME_MAGE > 3)
+	ADD_OBJECT_TO_LEVEL(GUARDFLAG_RED,1,0,PLAYER0)
+	REM The red flag is now a dungeon heart, a beating heart with the update function and 18000 health
+	SET_OBJECT_CONFIGURATION(GUARDFLAG_RED,Properties,96)
+	SET_OBJECT_CONFIGURATION(GUARDFLAG_RED,UpdateFunction,UPDATE_DUNGEON_HEART)
+
+	REM The soul container is just a regular object
+	SET_OBJECT_CONFIGURATION(SOUL_CONTAINER,UpdateFunction,0)
+	SET_OBJECT_CONFIGURATION(SOUL_CONTAINER,Health,0)
+	SET_OBJECT_CONFIGURATION(SOUL_CONTAINER,Properties,4)
+ENDIF
 ```
 
 If you have custom sprites, you can use this command to set a [custom sprite](https://github.com/dkfans/keeperfx/wiki/Adding-or-using-Custom-sprites) for an object. If it is rotatable, you could even set the direction. Use the custom sprite name and the wind direction for that.
@@ -1518,6 +1567,54 @@ Example:
 SET_OBJECT_CONFIGURATION(STATUE5,AnimationID,BANNER:NORTHWEST)
 ```
 
+### SET_ROOM_CONFIGURATION
+Allows you to make changes to room values set in terrain.cfg. Look in that file for explanations on the numbers.
+```
+SET_ROOM_CONFIGURATION([roomname],[property],[value],[second value]*,[third value]*)
+```
+Where:  
+[roomname] - The name of the room as defined in terrain.cfg  
+  
+[property] - The name of the room property you want to change, as found in terrain.cfg. E.g. CreatureCreation.
+  
+[value] - The new value you want to set it to. If you want to set roles, you can use numbers instead of names too.
+  
+[second value] - Some properties have 2 or more values to set. For other properties, do not add this parameter.
+
+[third value] - Some properties have 3 values to set. For other properties, do not add this parameter.
+  
+Use it to tweak rooms on a per map basis.
+
+  * To set Roles with numbers, add up the numbers of the role you want to enable.
+
+| *number* | *role* | *description* |
+|:------- |:---------------- |:-----------|
+| 0 | ROOM_ROLE_NONE | Can be used to disable others roles if set as first value. |
+| 1 | ROOM_ROLE_KEEPER_STORAGE | The room is a storage for keeper soul (dungeon heart). |
+| 2 | ROOM_ROLE_LAIR_STORAGE | The room is a storage for creature lair totems. | 
+| 4 | ROOM_ROLE_GOLD_STORAGE | The room is a storage for gold. | 
+| 8 | ROOM_ROLE_FOOD_STORAGE | The room is a storage for food for creatures. | 
+| 16 | ROOM_ROLE_CRATES_STORAGE | The room is a storage for crates (trap and door boxes). |
+| 32 | ROOM_ROLE_POWERS_STORAGE | The room is a storage for keeper powers (spellbooks and specials). |
+| 64 | ROOM_ROLE_PRISON | The room is a prison, forcing friends and foes to stay within. |
+| 128 | ROOM_ROLE_DEAD_STORAGE | The room is a storage for dead bodies. |
+| 256 | ROOM_ROLE_POOL_SPAWN | The room is a spawn point for creatures coming into dungeon from creature pool. |
+| 512 | ROOM_ROLE_CONDITIONAL_SPAWN | The room is a spawn point for creatures with special spawn conditions programmed. |
+| 1024 | ROOM_ROLE_SACRIFICE | The room can be used to sacrifice creatures and gain rewards. |
+| 2048 | ROOM_ROLE_PURIFY_SPELLS | The room can be used to cancel negative spells affecting creatures. |
+| 4096 | ROOM_ROLE_FOOD_SPAWN | The room is a spawn place for food. |
+| 8192 | ROOM_ROLE_CRATES_MANUFACTURE | The room is a manufacture place for trap crates. |
+| 16384 | ROOM_ROLE_RESEARCH | The room is a research place for spellbooks and rooms. |
+| 32768 | ROOM_ROLE_TORTURE | The room is a torture chamber, allowing torture of friends and foes. |
+| 65536 | ROOM_ROLE_HAPPY_PRAY | The room makes its workers increase their happiness by praying. |
+| 131072 | ROOM_ROLE_HEAL_SLEEP | The room makes its workers to heal by sleeping. |
+| 262144 | ROOM_ROLE_SCAVENGE | The room makes its workers scavenge enemy creatures. |
+| 524288 | ROOM_ROLE_TRAIN_EXP | The room makes its workers increase their experience by training. |
+| 1048576 | ROOM_ROLE_MAKE_GROUP | The room makes its workers form a group of creatures. |
+| 2097152 | ROOM_ROLE_GUARD | The room makes its workers guard the room area for enemies. |
+| 4194304 | ROOM_ROLE_POOL_LEAVE | The room is a gate which allows a creature to leave the players dungeon back to pool. |
+| 8388608 | ROOM_ROLE_PASS_WATER | The room is a bridge for use over water. |
+| 16777216 | ROOM_ROLE_PASS_LAVA | The room is a bridge for use over lava. |
 
 ### SET_SACRIFICE_RECIPE
 Creates or modifies a Temple recipe.
@@ -1546,6 +1643,30 @@ ENDIF
 REM Sacrifice 5 heroes for the avatar to attack from the temple
 SET_SACRIFICE_RECIPE(MkGoodHero,AVATAR,KNIGHT,SAMURAI,WIZARD,GIANT,MONK)
 ```
+
+### SET_TEXTURE
+Changes the slabs belonging to a specific player to a custom texture
+```
+SET_TEXTURE([player],[texture])
+```
+Where:  
+[player] - The name of the player who's slabs are changed.
+
+[texture] - The name or number of the texture to use for the player, like 'STONE_FACE'. Accepts 'None' or '-1'.
+
+### USE_SPELL_ON_PLAYERS_CREATURES
+Casts a unit spell on all of a players creatures of a type.
+```
+USE_SPELL_ON_PLAYERS_CREATURES([player],[creature],[spell],[spell_level]*)
+```
+Where:  
+[player] - The name of the player who owns the creature, e.g. PLAYER1.
+
+[creature] - Creature model to be searched. Accepts 'ANY_CREATURE'.
+
+[spell] - The spell to cast, use the spell name from fxdata\magic.cfg. You can only use Freeze, Armour, Rebound, Heal, Invisibility, Teleport, Speed, Slow, Fly, Sight, Light, Disease and Chicken.
+
+[spell_level]* - Higher level units cast some spells with more spell power. It's the spells keepers can cast too. For these spells, give the level of the creature, otherwise use 0 or leave it off.
 
 ### SET_TRAP_CONFIGURATION
 Allows you to make changes to trap values set in trapdoor.cfg. Look in that file for explanations on the numbers.
@@ -1938,195 +2059,3 @@ When using ID's to play`SOUND` or `SPEECH` from the game, or custom sound files,
 
 Bundle custom sounds with the mappack or campaign to have them played. Files need to be placed in the MEDIA_LOCATION as configured in the mappack or campaign configuration file. MP3, Ogg, VOC, FLAC and WAV formats are supported. Be sure to be case sensitive (if you use capitals in the file name, use them in the script) so linux users can also play your map.
 
-### SET_CREATURE_CONFIGURATION
-Allows you to make changes to attribute values set in the unit configuration files. E.g. Imp.cfg.
-```
-SET_CREATURE_CONFIGURATION([creature],[attribute],[value],[second value]*)
-```
-Where:  
-[creature] - Creature model to be modified.
-  
-[attribute] - The name of the creature property you want to change, as found in the [attributes] or [job] blocks in the unit configs.
-  E.g. SlapsToKill.
-  
-[value] - The new value you want to set it to. It accepts the values as used in the config files.
-
-[second value]* - If there are two values to the attribute, use this value.
-  
-Use it to tweak creatures on a per map basis. Example:
-```
-REM On this level, Bile Demons costs lots of gold and would like to sit back.
-SET_CREATURE_CONFIGURATION(BILE_DEMON,Pay,200)
-SET_CREATURE_CONFIGURATION(BILE_DEMON,AttackPreference,RANGED)
-```
-Note that changing the Health or BaseSpeed will not take immediate action on creatures already on the map.
-
-### SET_GAME_RULE
-
-`DungeonHeartHealth` is no longer a supported rule.
-
-
-### SET_MUSIC
-Chooses what music track to play
-```
-SET_MUSIC([track])
-```
-Where:  
-[track] - The music track to be played. Numbers 2~7 select from original tracks, or a file name(between parenthesis) to set custom music.
-
-Example:
-```
-REM Play custom track when the heroes made it into the player dungeon
-IF(PLAYER0,TIMES_BROKEN_INTO >= 1)
-	SET_MUSIC("high_tension_sonata4.mp3")
-	SET_TIMER(PLAYER0,TIMER1)
-ENDIF
-REM Set it back to track 3 after at least 15 seconds and all fights are over
-IF(PLAYER0,TIMER1 > 300)
-	IF(PLAYER0,ACTIVE_BATTLES == 0)
-		SET_MUSIC(3)
-	ENDIF
-ENDIF
-```
-
-Bundle custom tracks with the mappack or campaign to have them played. Files need to be placed in the MEDIA_LOCATION as configured in the mappack or campaign configuration file. MP3, Ogg, VOC, FLAC and WAV formats are supported.
-Be sure to be case sensitive (if you use capitals in the file name, use them in the script) so linux users can also play your map.
-
-Note that if the player does not have the -nocd command line option enabled to play music from disk instead of cd, it will not play custom music files.
-
-
-
-### SET_OBJECT_CONFIGURATION
-Allows you to make changes to object values set in objects.cfg.
-```
-SET_OBJECT_CONFIGURATION([objectname],[property],[value])
-```
-Where:  
-[objectname] - The name of the object as defined in objects.cfg  
-  
-[property] - The name of the object property you want to change, as found in objects.cfg. E.g. DestroyOnLava.
-  
-[value] - The new value you want to set it to. If you want to set the value of the property named 'Properties', use a number you get by adding up these values:
-
-| *number* | *property* |
-|:------- |:---------------- |
-| 1 | EXISTS_ONLY_IN_ROOM |
-| 2 | DESTROYED_ON_ROOM_CLAIM |
-| 4 | CHOWNED_ON_ROOM_CLAIM |
-| 8 | DESTROYED_ON_ROOM_PLACE |
-| 16 | BUOYANT |
-| 32 | BEATING |
-| 64 | HEART |
-  
-Use it to tweak objects on a per map basis. Example:
-```
-REM On this level gold pots look like gold bags and they can be found at the bottom of water
-SET_OBJECT_CONFIGURATION(GOLD,AnimationID,933)
-SET_OBJECT_CONFIGURATION(GOLD,DestroyOnLiquid,0)
-```
-Can be used to do advanced manipulations too. Example:
-```
-REM The red flag needs health when it becomes a dungeon hearth
-SET_OBJECT_CONFIGURATION(GUARDFLAG_RED,Health,18000)
-
-REM	Spawn a guard flag at action point 3 to be a backup heart
-IF(PLAYER0,TIME_MAGE > 3)
-	ADD_OBJECT_TO_LEVEL(GUARDFLAG_RED,1,0,PLAYER0)
-	REM The red flag is now a dungeon heart, a beating heart with the update function and 18000 health
-	SET_OBJECT_CONFIGURATION(GUARDFLAG_RED,Properties,96)
-	SET_OBJECT_CONFIGURATION(GUARDFLAG_RED,UpdateFunction,UPDATE_DUNGEON_HEART)
-
-	REM The soul container is just a regular object
-	SET_OBJECT_CONFIGURATION(SOUL_CONTAINER,UpdateFunction,0)
-	SET_OBJECT_CONFIGURATION(SOUL_CONTAINER,Health,0)
-	SET_OBJECT_CONFIGURATION(SOUL_CONTAINER,Properties,4)
-ENDIF
-```
-
-If you have custom sprites, you can use this command to set a [custom sprite](https://github.com/dkfans/keeperfx/wiki/Adding-or-using-Custom-sprites) for an object. If it is rotatable, you could even set the direction. Use the custom sprite name and the wind direction for that.
-Example:
-```
-SET_OBJECT_CONFIGURATION(STATUE5,AnimationID,BANNER:NORTHWEST)
-```
-
-
-### SET_ROOM_CONFIGURATION
-Allows you to make changes to room values set in terrain.cfg. Look in that file for explanations on the numbers.
-```
-SET_ROOM_CONFIGURATION([roomname],[property],[value],[second value]*,[third value]*)
-```
-Where:  
-[roomname] - The name of the room as defined in terrain.cfg  
-  
-[property] - The name of the room property you want to change, as found in terrain.cfg. E.g. CreatureCreation.
-  
-[value] - The new value you want to set it to. If you want to set roles, you can use numbers instead of names too.
-  
-[second value] - Some properties have 2 or more values to set. For other properties, do not add this parameter.
-
-[third value] - Some properties have 3 values to set. For other properties, do not add this parameter.
-  
-Use it to tweak rooms on a per map basis.
-
-  * To set Roles with numbers, add up the numbers of the role you want to enable.
-
-| *number* | *role* | *description* |
-|:------- |:---------------- |:-----------|
-| 0 | ROOM_ROLE_NONE | Can be used to disable others roles if set as first value. |
-| 1 | ROOM_ROLE_KEEPER_STORAGE | The room is a storage for keeper soul (dungeon heart). |
-| 2 | ROOM_ROLE_LAIR_STORAGE | The room is a storage for creature lair totems. | 
-| 4 | ROOM_ROLE_GOLD_STORAGE | The room is a storage for gold. | 
-| 8 | ROOM_ROLE_FOOD_STORAGE | The room is a storage for food for creatures. | 
-| 16 | ROOM_ROLE_CRATES_STORAGE | The room is a storage for crates (trap and door boxes). |
-| 32 | ROOM_ROLE_POWERS_STORAGE | The room is a storage for keeper powers (spellbooks and specials). |
-| 64 | ROOM_ROLE_PRISON | The room is a prison, forcing friends and foes to stay within. |
-| 128 | ROOM_ROLE_DEAD_STORAGE | The room is a storage for dead bodies. |
-| 256 | ROOM_ROLE_POOL_SPAWN | The room is a spawn point for creatures coming into dungeon from creature pool. |
-| 512 | ROOM_ROLE_CONDITIONAL_SPAWN | The room is a spawn point for creatures with special spawn conditions programmed. |
-| 1024 | ROOM_ROLE_SACRIFICE | The room can be used to sacrifice creatures and gain rewards. |
-| 2048 | ROOM_ROLE_PURIFY_SPELLS | The room can be used to cancel negative spells affecting creatures. |
-| 4096 | ROOM_ROLE_FOOD_SPAWN | The room is a spawn place for food. |
-| 8192 | ROOM_ROLE_CRATES_MANUFACTURE | The room is a manufacture place for trap crates. |
-| 16384 | ROOM_ROLE_RESEARCH | The room is a research place for spellbooks and rooms. |
-| 32768 | ROOM_ROLE_TORTURE | The room is a torture chamber, allowing torture of friends and foes. |
-| 65536 | ROOM_ROLE_HAPPY_PRAY | The room makes its workers increase their happiness by praying. |
-| 131072 | ROOM_ROLE_HEAL_SLEEP | The room makes its workers to heal by sleeping. |
-| 262144 | ROOM_ROLE_SCAVENGE | The room makes its workers scavenge enemy creatures. |
-| 524288 | ROOM_ROLE_TRAIN_EXP | The room makes its workers increase their experience by training. |
-| 1048576 | ROOM_ROLE_MAKE_GROUP | The room makes its workers form a group of creatures. |
-| 2097152 | ROOM_ROLE_GUARD | The room makes its workers guard the room area for enemies. |
-| 4194304 | ROOM_ROLE_POOL_LEAVE | The room is a gate which allows a creature to leave the players dungeon back to pool. |
-| 8388608 | ROOM_ROLE_PASS_WATER | The room is a bridge for use over water. |
-| 16777216 | ROOM_ROLE_PASS_LAVA | The room is a bridge for use over lava. |
-
-### SET_TEXTURE
-Changes the slabs belonging to a specific player to a custom texture
-```
-SET_TEXTURE([player],[texture])
-```
-Where:  
-[player] - The name of the player who's slabs are changed.
-
-[texture] - The name or number of the texture to use for the player, like 'STONE_FACE'. Accepts 'None' or '-1'.
-
-### USE_SPELL_ON_PLAYERS_CREATURES
-Casts a unit spell on all of a players creatures of a type.
-```
-USE_SPELL_ON_PLAYERS_CREATURES([player],[creature],[spell],[spell_level]*)
-```
-Where:  
-[player] - The name of the player who owns the creature, e.g. PLAYER1.
-
-[creature] - Creature model to be searched. Accepts 'ANY_CREATURE'.
-
-[spell] - The spell to cast, use the spell name from fxdata\magic.cfg. You can only use Freeze, Armour, Rebound, Heal, Invisibility, Teleport, Speed, Slow, Fly, Sight, Light, Disease and Chicken.
-
-[spell_level]* - Higher level units cast some spells with more spell power. It's the spells keepers can cast too. For these spells, give the level of the creature, otherwise use 0 or leave it off.
-
-### Variables
-
-To be used on IF-statements.
-
-| *variable* | *description* |
-|:------- |:---------------- |
-| ACTIVE_BATTLES | The amount of battles going on for the player. Multiple creatures can be part of a single battle. |
