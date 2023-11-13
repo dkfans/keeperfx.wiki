@@ -12,6 +12,9 @@ A: The game expects the original Dungeon Keeper CD in your disk drive. However, 
 
 You need to start a new campaign, or a free level, for it to work.
 
+#### Q: There game crashes as soon as I cast charged up spells.
+
+A: Some people report this crash while playing in high resolutions. Reduce your ingame screen resolution to 1920x1080x32.
 
 #### Q: My screen flashes when in possession I use lots of lightning spells and I do not like that one bit and/or I am getting seizures.
 
