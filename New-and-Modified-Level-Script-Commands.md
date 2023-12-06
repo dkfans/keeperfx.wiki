@@ -15,7 +15,7 @@ Player 2 (enemy) | PLAYER1 | BLUE | 1
 Player 3 (enemy) | PLAYER2 | GREEN | 2
 Player 4 (enemy) | PLAYER3 | YELLOW | 3
 Hero Dungeon | PLAYER_GOOD | WHITE | 4
-Neutral | PLAYER_NEUTRAL  | no colour/​multicoloured | 5 | 
+Neutral | PLAYER_NEUTRAL  | no colour/multicoloured | 5 | 
 All Players | ALL_PLAYERS |  
 
 Neutral is used for creatures and rooms that have not been claimed by any players, e.g. unclaimed Portals and bonus creatures hidden on the level.
@@ -113,7 +113,7 @@ CHANGE_CREATURE_OWNER(PLAYER0,ANY_CREATURE,AT_ACTION_POINT[3],PLAYER1)
 
 <details><summary><h3>Location</h3></summary>
 
-Script commands with the [​location] variable, called [where] in the old documentation, accepts the following commands:
+Script commands with the [location] variable, called [where] in the old documentation, accepts the following commands:
 
 Command | Description
 -- | --
@@ -170,7 +170,7 @@ Where:
 ### ADD_TO_FLAG
   Adds a numeric value to the current flag value.
 ```
-ADD_TO_FLAG(​[player],​[flag],​[a])
+ADD_TO_FLAG([player],[flag],[a])
 ```
   where:
 
@@ -203,7 +203,7 @@ ENDIF
 ### ADD_TO_PARTY
   This command adds a unit to a party, like it did in the original game. It comes with more objectives, and can now be used inside an IF-statement. The party leader - the unit with the highest level, or most power when equal - is the one which will follow an objective, the others will follow the leader.
 ```
-ADD_TO_PARTY(​[party name],​[creature],​[experience],​[gold],​[objective],​[countdown])
+ADD_TO_PARTY([party name],[creature],[experience],[gold],[objective],[countdown])
 ```
 These are the possible objectives:
 
@@ -305,7 +305,7 @@ ENDIF
 ### CHANGE_CREATURE_OWNER
   Changes the owner of given creature based on given criterion.
 ```
-  CHANGE_CREATURE_OWNER(​[player_from],​[creature],​[criterion],​[player_to])
+  CHANGE_CREATURE_OWNER([player_from],[creature],[criterion],[player_to])
 ```
   where:
 
@@ -330,7 +330,7 @@ ENDIF
   Changes the owner of a slab on the map to specified player. If it's part of a room, the entire room changes owner.
   Will change PATH to PRETTY_PATH.
 ```
-  CHANGE_SLAB_OWNER(​[slab x pos],​[slab y pos],​[player],[fill]*)
+  CHANGE_SLAB_OWNER([slab x pos],[slab y pos],[player],[fill]*)
 ```
   where:
 
@@ -356,7 +356,7 @@ ENDIF
 ### CHANGE_SLAB_TYPE
   Changes a slab on the map to the specified new one. It will not change an entire room, just a single slab.
 ```
-  CHANGE_SLAB_TYPE(​[slab x pos],​[slab y pos],​[slab],[fill]*)
+  CHANGE_SLAB_TYPE([slab x pos],[slab y pos],[slab],[fill]*)
 ```
   where:
 
@@ -497,7 +497,7 @@ Where:
   come through that player's Portal. Parameters of this
   command are changed to original, and now look like this:
 ```
-  CREATURE_AVAILABLE(​[player],​[creature],​[can be attracted],​[amount forced])
+  CREATURE_AVAILABLE([player],[creature],[can be attracted],[amount forced])
 ```
   where:
 
@@ -549,7 +549,7 @@ Where:
 ### DISPLAY_INFORMATION
 Displays one of the text messages from language-specific strings banks in an Information Box. Each Information Box stacks over previous messages, and can be removed by right clicking. It disappears automatically some time after has been read.
 ```
-  DISPLAY_INFORMATION(​[a],​[location])
+  DISPLAY_INFORMATION([a],[location])
 ```
   where:
 
@@ -575,7 +575,7 @@ Displays one of the text messages from language-specific strings banks as a chat
 ### DISPLAY_OBJECTIVE
 Displays one of the text messages from language-specific strings banks in an Objective Box. Each Objective Box replaces previous one, and cannot be removed from the messages list. It removes itself only after level is won or lost.
 ```
-  DISPLAY_OBJECTIVE(​[a],​[location])
+  DISPLAY_OBJECTIVE([a],[location])
 ```
   where:
 
@@ -650,7 +650,7 @@ Where:
 ### EXPORT_VARIABLE
 Exports a variable to a campaign flag to use in a future campaign level. To be used together with the IMPORT command.
 ```
-EXPORT_VARIABLE(​[player],​[variable],​[flag])
+EXPORT_VARIABLE([player],[variable],[flag])
 ```
   where:
 
@@ -677,13 +677,13 @@ ENDIF
 ### HEART_LOST_OBJECTIVE
 Displays an Objective message when the player lost his Dungeon Heart. Works like [DISPLAY_OBJECTIVE](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#display_objective).
 ```
-HEART_LOST_OBJECTIVE(​[a],​[location])
+HEART_LOST_OBJECTIVE([a],[location])
 ```
 
 ### HEART_LOST_QUICK_OBJECTIVE
 Displays an Objective message when the player lost his Dungeon Heart. Works like [QUICK_OBJECTIVE](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#quick_objective).
 ```
-HEART_LOST_QUICK_OBJECTIVE(​[a],​["message"],[location])
+HEART_LOST_QUICK_OBJECTIVE([a],["message"],[location])
 ```
 
 ### HIDE_HERO_GATE
@@ -713,8 +713,8 @@ Hides the variable that has been made visible with DISPLAY_VARIABLE
   This is used to test the differences between two values. This could either be a comparison between a variable and a number, or between two variables. If those two values agree with the comparison, the script will continue. If the two values do not agree with the comparison, the script will find the next ENDIF and continue from there.
 
 ```
-  IF(​[player],​[variable]​[comparison]​[a])
-  IF(​[player],​[variable]​[comparison]​​[player],​[variable])
+  IF([player],[variable][comparison][a])
+  IF([player],[variable][comparison][player],[variable])
 ```
   where:
 
@@ -843,8 +843,8 @@ ENDIF
 ### IF_AVAILABLE
   Checks availability of an item, and compares it to a second value. That value may be a number or variable. New option values have been added to this command:
 ```
-  IF_AVAILABLE(​[player],​[variable]​[comparison]​[a])
-  IF_AVAILABLE(​[player],​[variable]​[comparison]​​[player],​[variable])
+  IF_AVAILABLE([player],[variable][comparison][a])
+  IF_AVAILABLE([player],[variable][comparison][player],[variable])
 ```
   where:
 
@@ -865,8 +865,8 @@ ENDIF
 ### IF_CONTROLS
   Checks creatures controlled by a player and compares is to a second value. That value may be a number or variable. Units in an enemy prison are excluded here.
 ```
-  IF_CONTROLS(​[player],​[variable]​[comparison]​[a])
-  IF_CONTROLS(​[player],​[variable]​[comparison]​​[player],​[variable])
+  IF_CONTROLS([player],[variable][comparison][a])
+  IF_CONTROLS([player],[variable][comparison][player],[variable])
 ```
   where:
 
@@ -881,7 +881,7 @@ ENDIF
 ### IF_SLAB_OWNER
   Checks if a specific slab on the map belongs to specified player. 
 ```
-  IF_SLAB_OWNER(​[slab x pos],​[slab y pos],​[player])
+  IF_SLAB_OWNER([slab x pos],[slab y pos],[player])
 ```
   where:
 
@@ -892,7 +892,7 @@ ENDIF
 ### IF_SLAB_TYPE
   Checks if a specific slab is of a specific type. 
 ```
-  IF_SLAB_TYPE(​[slab x pos],​[slab y pos],​[slab])
+  IF_SLAB_TYPE([slab x pos],[slab y pos],[slab])
 ```
   where:
 
@@ -904,7 +904,7 @@ ENDIF
 Like DRAWFROM, it is not a command itself but may replace a parameter of most other commands. At the start of the level it is replaced by the value of the specified campaign flag.
 
 ```
-IMPORT(​[player],​​[flag])
+IMPORT([player],[flag])
 ```
 where:
 
@@ -925,7 +925,7 @@ MAX_CREATURES(PLAYER0,IMPORT(PLAYER1,CAMPAIGN_FLAG1))
   Kills given amount of creatures based on given criterion.
 
 ```
-  KILL_CREATURE(​[player],​[creature],​[criterion],​[count])
+  KILL_CREATURE([player],[creature],[criterion],[count])
 ```
   where:
 
@@ -940,7 +940,7 @@ MAX_CREATURES(PLAYER0,IMPORT(PLAYER1,CAMPAIGN_FLAG1))
 ### LEVEL_UP_CREATURE
   Levels up given creature based on given criterion.
 ```
-  LEVEL_UP_CREATURE(​[player],​[creature],​[criterion],​[levels])
+  LEVEL_UP_CREATURE([player],[creature],[criterion],[levels])
 ```
   where:
 
@@ -1079,7 +1079,7 @@ Bundle custom sounds with the mappack or campaign to have them played. Files nee
 ### QUICK_INFORMATION
   Works like [DISPLAY_INFORMATION](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#display_information), but instead of using a string from translations, allows to type it directly.
 ```
-  QUICK_INFORMATION(​[a],​["message"],[location])
+  QUICK_INFORMATION([a],["message"],[location])
 ```
   where:
 
@@ -1107,7 +1107,7 @@ QUICK_MESSAGE([a], "[message]", [icon])
 ### QUICK_OBJECTIVE
 Works like DISPLAY_OBJECTIVE, but instead of using a string from translations, allows to type it directly.
 ```
-  QUICK_OBJECTIVE(​[a],​["message"],[location])
+  QUICK_OBJECTIVE([a],["message"],[location])
 ```
 Parameters have the same meaning as in [QUICK_INFORMATION](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#quick_information) command.
 
@@ -1206,7 +1206,7 @@ ENDIF
 ### REVEAL_MAP_LOCATION
   Reveals square area of subtiles around given location, or the entire open space around it.
 ```
-  REVEAL_MAP_LOCATION(​[player],[location],[range])
+  REVEAL_MAP_LOCATION([player],[location],[range])
 ```
   Location meaning is identical to the one in [DISPLAY_OBJECTIVE](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#display_objective). Set the [range] to -1 will explore the entire open area from the location, as if your heart stood at that location start of level.
 
@@ -1218,7 +1218,7 @@ ENDIF
 ### REVEAL_MAP_RECT
   Reveals rectangular map area for given player. 
 ```
-  REVEAL_MAP_RECT(​[player],[x],​[y],[width],[height])
+  REVEAL_MAP_RECT([player],[x],[y],[width],[height])
 ```
   where:
 
@@ -1233,7 +1233,7 @@ ENDIF
 ### ROOM_AVAILABLE
 This command tells the game that a specific room is available for the player to place down.
 ```
-ROOM_AVAILABLE(​[player],​[room],​[can be available],​[is available])
+ROOM_AVAILABLE([player],[room],[can be available],[is available])
 ```
   Where:
 
@@ -1288,7 +1288,7 @@ Where:
 
 ### SET_COMPUTER_EVENT
 ```
-SET_COMPUTER_EVENT(​[player],​["event name"],​[value3],​[param1],​[param2]​,[param3],​[param4])
+SET_COMPUTER_EVENT([player],["event name"],[value3],[param1],[param2],[param3],[param4])
 ```
 Where:  
 [player] - The computer player’s name, e.g. PLAYER1.  
@@ -1375,7 +1375,7 @@ SET_CREATURE_TENDENCIES(PLAYER2,FLEE,1)
 ### SET_DOOR
 Allows you to lock or unlock a door on a particular slab
 ```
-SET_DOOR([lock state],​[slab x pos],​[slab y pos])
+SET_DOOR([lock state],[slab x pos],[slab y pos])
 ```
   where:
 
@@ -1409,7 +1409,7 @@ ENDIF
 ### SET_FLAG
 Sets up a flag that is assigned a number.
 ```
-SET_FLAG(​[player],​[flag],​[a])
+SET_FLAG([player],[flag],[a])
 ```
 Where: 
 
@@ -1417,7 +1417,7 @@ Where:
 
 [flag] - The flag’s name. 
 
-​[a] - The number assigned to the flag. This can be between -2,147,483,648 and 2,147,483,647.
+[a] - The number assigned to the flag. This can be between -2,147,483,648 and 2,147,483,647.
 
 There's multiple Flag types: 
 | Type | *Flag names* | *Use* |
@@ -1511,7 +1511,7 @@ Where:
 ### SET_GENERATE_SPEED
 This command tells the game how long to wait before generating a new creature for each player.
 ```
-SET_GENERATE_SPEED(​[a])
+SET_GENERATE_SPEED([a])
 ```
 where:
 
