@@ -10,8 +10,6 @@ A: It's a zip archive, which can be opened by many different archive managers. W
 
 A: The game expects the original Dungeon Keeper CD in your disk drive. However, you can put .ogg music files in your keeperfx/music directory and play those instead. Use the launcher or command line for the game to know about them. Check /music/MusicReadme.txt for further instructions and getting the DK music files.
 
-You need to start a new campaign, or a free level, for it to work.
-
 #### Q: I dislike how fast my mouse moves.
 
 A: KeeperFX uses the same value as Dungeon Keeper, which with High DPI mouses might feel too fast. With the launcher or by editing keeperfx.cfg you can edit the speed. The default speed is 100, set it to 69 to make it 31% slower. Or set it to '0' to use the windows native speed.
