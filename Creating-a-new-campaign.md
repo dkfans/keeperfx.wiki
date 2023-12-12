@@ -202,7 +202,7 @@ Now as we have all the required files, we need to bind them together with a camp
  campaign. Creating the configuration file will make our new campaign appear in the
  "New game" menu.
  
-You can base your CFG file on any of the pre-existing files. Note that the one which
+You can base your CFG and TOML file on any of the pre-existing files. Note that the one which
  contains most verbose comments is ["keeporig.cfg"](https://github.com/dkfans/keeperfx/blob/master/keeperfx/campgns/keeporig.cfg). Read all the descriptions,
  and replace level names, level numbers and folder names with the ones you created
  for your campaign.
