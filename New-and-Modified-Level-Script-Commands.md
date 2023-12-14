@@ -159,7 +159,7 @@ ADD_OBJECT_TO_LEVEL([object],[location],[property],[player]*)
 ```
 Where:
 
-[object] - The object name from fxdata\objects.cfg
+[object] - The object name from `fxdata\objects.cfg`
 
 [location] - The [location](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#display_information) you want the object to spawn. Works like [other commands](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#display_information) and accepts action points, hero gates and players.
 
@@ -291,7 +291,7 @@ Where:
 
 [operation] - Can be SET, INCREASE, DECREASE, MULTIPLY. SET replaces original value, the other three modify it.
 
-[annoyance] - The value to set/increase/decrease. Check the unit configs (like imp.cfg and horny.cfg) to see useful values.
+[annoyance] - The value to set/increase/decrease. Check the unit configs (like `imp.cfg` and `horny.cfg`) to see useful values.
 
 Example:
 ```
@@ -362,7 +362,7 @@ ENDIF
 
   [slab x pos],[slab y pos] - The x and y coordinates of the slab. Range 0-85.
 
-  [slab] - The name of the new slab. Take if from fxdata\terrain.cfg.
+  [slab] - The name of the new slab. Take if from `fxdata\terrain.cfg`.
 
   [fill]* - Optional value, same as on CHANGE_SLAB_OWNER
 
@@ -456,7 +456,7 @@ Create an Effect at a location.
 CREATE_EFFECT([effect],[location],[height]*)
 ```
   [effect] - The effect to spawn. Can be any effect or effect element that is in game, like the hearts that appear when healing, or the red smoke when claiming a room.  
-Positive numbers are [Effects](https://github.com/dkfans/keeperfx/blob/master/src/thing_effects.h#L56), Negative numbers are [Effect Elements](https://github.com/dkfans/keeperfx/blob/master/src/thing_effects.h#L129). Also accepts the names as provided in effects.cfg
+Positive numbers are [Effects](https://github.com/dkfans/keeperfx/blob/master/src/thing_effects.h#L56), Negative numbers are [Effect Elements](https://github.com/dkfans/keeperfx/blob/master/src/thing_effects.h#L129). Also accepts the names as provided in `effects.toml`
 
   [location] - The [location](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#location)] where the view should be centered if the player clicks on the "zoom to" icon on the Message Panel. It can have the same values as in DISPLAY_INFORMATION command.
 
@@ -490,7 +490,7 @@ Where:
 
 [speed] - The delay between effects. The number represents 'number of effects per 4 game turns', set it to '2' to spawn 10 effects per second. Use 0 to spawn all effects at once. Max value is 127.
 
-[effect] - The effect to spawn. Can be any effect or effect element that is in game, like the hearts that appear when healing, or the red smoke when claiming a room. Also accepts the names as provided in effects.cfg
+[effect] - The effect to spawn. Can be any effect or effect element that is in game, like the hearts that appear when healing, or the red smoke when claiming a room. Also accepts the names as provided in `effects.toml`
 
 ### CREATURE_AVAILABLE
   Tells the game whether a creature of specific kind can
@@ -898,7 +898,7 @@ ENDIF
 
   [slab x pos][slab y pos] - The x and y coordinates of the slab. Range 0-85.
 
-  [slab] - The name of the slab to check for. Take if from fxdata\terrain.cfg.
+  [slab] - The name of the slab to check for. Take if from `fxdata\terrain.cfg`.
 
 ### IMPORT
 Like DRAWFROM, it is not a command itself but may replace a parameter of most other commands. At the start of the level it is replaced by the value of the specified campaign flag.
@@ -988,10 +988,10 @@ Where:
 [location] - The [location](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#location) you want the creature to be teleported to. Works like [other commands](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#quick_information) and accepts action points, hero gates and players.
 
 [effect]* - The effect to spawn. Can be any effect or effect element that is in game, like the hearts that appear when healing, or the red smoke when claiming a room. When set to 0 it shows no effect, left empty it takes a standard player color specific puff.
-Positive numbers are [Effects](https://github.com/dkfans/keeperfx/blob/master/src/thing_effects.h#L56), Negative numbers are [Effect Elements](https://github.com/dkfans/keeperfx/blob/master/src/thing_effects.h#L129). Also accepts the names as provided in effects.cfg
+Positive numbers are [Effects](https://github.com/dkfans/keeperfx/blob/master/src/thing_effects.h#L56), Negative numbers are [Effect Elements](https://github.com/dkfans/keeperfx/blob/master/src/thing_effects.h#L129). Also accepts the names as provided in `effects.toml`
 
 ### NEW_CREATURE_TYPE
-Adds a new creature type to the creature list, and loads the related config for it. So a creature that is not yet in creatures.cfg.
+Adds a new creature type to the creature list, and loads the related config for it. So a creature that is not yet in `creatures.cfg`.
 ```
 NEW_CREATURE_TYPE([name])
 ```
@@ -1001,7 +1001,7 @@ Where:
 Mapmakers can bundle their map with a config and sprite that needs to be placed in the correct folder, but without any need to modify game files.
 
 ### NEW_OBJECT_TYPE
-Adds a new object type to the list of possible objects. One that is not yet in objects.cfg.
+Adds a new object type to the list of possible objects. One that is not yet in `objects.cfg`.
 ```
 NEW_OBJECT_TYPE([name])
 ```
@@ -1024,7 +1024,7 @@ SET_OBJECT_CONFIGURATION(MY_NEW_CRATE,Properties,CHOWNED_ON_ROOM_CLAIM)
 ```
 
 ### NEW_ROOM_TYPE
-Adds a new room type to the list of possible rooms. One that is not yet in terrain.cfg.
+Adds a new room type to the list of possible rooms. One that is not yet in `terrain.cfg`.
 ```
 NEW_ROOM_TYPE([name])
 ```
@@ -1035,7 +1035,7 @@ Use the 'SET_ROOM_CONFIGURATION' script command to then configure everything abo
 The script command is processed before other ones, and as such cannot be used inside IF-statements.
 
 ### NEW_TRAP_TYPE
-Adds a new trap type to the list of possible traps. One that is not yet in trapdoor.cfg.
+Adds a new trap type to the list of possible traps. One that is not yet in `trapdoor.cfg`.
 ```
 NEW_TRAP_TYPE([name])
 ```
@@ -1293,7 +1293,7 @@ SET_COMPUTER_EVENT([player],["event name"],[value3],[param1],[param2],[param3],[
 Where:  
 [player] - The computer player’s name, e.g. PLAYER1.  
 
-["event name"] - Text name of the event which is being altered. See fxdata\keepcompp.cfg  
+["event name"] - Text name of the event which is being altered. See `fxdata\keepcompp.cfg`.  
 
 [value3] - Updates the third number listed at Values. (test_interval)  
 
@@ -1308,7 +1308,7 @@ SET_COMPUTER_EVENT(PLAYER1,"EVENT CHECK ROOMS FULL",400,0,0,36,0)
 Note that without level_version(1) only Param1 and Param2 can be set.
 
 ### SET_CREATURE_CONFIGURATION
-Allows you to make changes to attribute values set in the unit configuration files. E.g. Imp.cfg.
+Allows you to make changes to attribute values set in the unit configuration files. E.g. `Imp.cfg`.
 ```
 SET_CREATURE_CONFIGURATION([creature],[attribute],[value],[second value]*)
 ```
@@ -1340,7 +1340,7 @@ Where:
 
 [slot] - The spell slot to configure. 1~10.
 
-[instance] - The name of the ability, as listed in creature.cfg. Allows `NULL`.
+[instance] - The name of the ability, as listed in `creature.cfg`. Allows `NULL`.
 
 [level gained] - The level where the unit acquires the ability.
 
@@ -1352,7 +1352,7 @@ SET_CREATURE_PROPERTY([creature],[property],[enable])
 Where:  
 [creature] - The creature name, e.g. BILE_DEMON.
 
-[property] - The name of the creature property you want to set, e.g. NEVER_CHICKENS. See imp.cfg for options.
+[property] - The name of the creature property you want to set, e.g. NEVER_CHICKENS. See `imp.cfg` for options.
 
 [enable] - Set this to 1 to enable the property, or 0 to disable to property.
 
@@ -1384,16 +1384,16 @@ SET_DOOR([lock state],[slab x pos],[slab y pos])
   [slab x pos][slab y pos] - The x and y coordinates of the slab. Range 0-85.
 
 ### SET_DOOR_CONFIGURATION
-Allows you to make changes to door values set in trapdoor.cfg. Look in that file for explanations on the numbers.
+Allows you to make changes to door values set in `trapdoor.cfg`. Look in that file for explanations on the numbers.
 ```
 SET_DOOR_CONFIGURATION([doorname],[property],[value],[second value]*)
 ```
 Where:  
-[doorname] - The name of the door as defined in trapdoor.cfg  
+[doorname] - The name of the door as defined in `trapdoor.cfg`  
   
-[property] - The name of the door property you want to change, as found in trapdoor.cfg. E.g. ManufactureRequired.
+[property] - The name of the door property you want to change, as found in `trapdoor.cfg`. E.g. ManufactureRequired.
   
-[value] - The new value you want to set it to. If you want to set the 'Crate' property, you can use both the number or the name from objects.cfg. If you want to set the value of the property named 'Properties', use a number you get by adding up these values:
+[value] - The new value you want to set it to. If you want to set the 'Crate' property, you can use both the number or the name from `objects.cfg`. If you want to set the value of the property named 'Properties', use a number you get by adding up these values:
 
 | *number* | *property* |
 |:------- |:---------------- |
@@ -1448,7 +1448,7 @@ ENDIF
 ```
 
 ### SET_GAME_RULE
-Allows you to make changes to door values set in rules.cfg. You can make them conditional with IF statements.
+Allows you to make changes to door values set in `rules.cfg`. You can make them conditional with IF statements.
 ```
 SET_GAME_RULE([rulename],[val1])
 ```
@@ -1612,14 +1612,14 @@ Be sure to be case sensitive (if you use capitals in the file name, use them in 
 Note that if the player does not have the -nocd command line option enabled to play music from disk instead of cd, it will not play custom music files.
 
 ### SET_OBJECT_CONFIGURATION
-Allows you to make changes to object values set in objects.cfg.
+Allows you to make changes to object values set in `objects.cfg`.
 ```
 SET_OBJECT_CONFIGURATION([objectname],[property],[value])
 ```
 Where:  
-[objectname] - The name of the object as defined in objects.cfg  
+[objectname] - The name of the object as defined in `objects.cfg` .
   
-[property] - The name of the object property you want to change, as found in objects.cfg. E.g. DestroyOnLava.
+[property] - The name of the object property you want to change, as found in `objects.cfg`. E.g. DestroyOnLava.
   
 [value] - The new value you want to set it to. If you want to set the value of the property named 'Properties', use a number you get by adding up these values:
 
@@ -1665,14 +1665,14 @@ SET_OBJECT_CONFIGURATION(STATUE5,AnimationID,BANNER:NORTHWEST)
 ```
 
 ### SET_ROOM_CONFIGURATION
-Allows you to make changes to room values set in terrain.cfg. Look in that file for explanations on the numbers.
+Allows you to make changes to room values set in `terrain.cfg`. Look in that file for explanations on the numbers.
 ```
 SET_ROOM_CONFIGURATION([roomname],[property],[value],[second value]*,[third value]*)
 ```
 Where:  
-[roomname] - The name of the room as defined in terrain.cfg  
+[roomname] - The name of the room as defined in `terrain.cfg`  
   
-[property] - The name of the room property you want to change, as found in terrain.cfg. E.g. CreatureCreation.
+[property] - The name of the room property you want to change, as found in `terrain.cfg`. E.g. CreatureCreation.
   
 [value] - The new value you want to set it to. If you want to set roles, you can use numbers instead of names too.
   
@@ -1720,9 +1720,9 @@ SET_SACRIFICE_RECIPE([command],[reward],[creature1],[creature2].....[creature5])
 ```
 Where:
 
-[command] - The possible commands as listed in the _sacrifices_ section in rules.cfg. Additionally, CUSTOMREWARD and CUSTOMPUNISH may be used. These play the respective sounds, and may increase the flag as configured for the _reward_ parameter.
+[command] - The possible commands as listed in the _sacrifices_ section in `rules.cfg`. Additionally, CUSTOMREWARD and CUSTOMPUNISH may be used. These play the respective sounds, and may increase the flag as configured for the _reward_ parameter.
 
-[reward] - The Creature, Spell or Unique function that is triggered when the Sacrifice completes, as seen in rules.cfg. Use FLAG0-FLAG7 to indicate which flag is raised when a player completes the sacrifice. 
+[reward] - The Creature, Spell or Unique function that is triggered when the Sacrifice completes, as seen in `rules.cfg`. Use FLAG0-FLAG7 to indicate which flag is raised when a player completes the sacrifice. 
 
 [creature1] to [creature5] are creature names, like HORNY. Only the first one is mandatory. 
 
@@ -1761,21 +1761,21 @@ Where:
 
 [creature] - Creature model to be searched. Accepts 'ANY_CREATURE'.
 
-[spell] - The spell to cast, use the spell name from fxdata\magic.cfg. You can only use Freeze, Armour, Rebound, Heal, Invisibility, Teleport, Speed, Slow, Fly, Sight, Light, Disease and Chicken.
+[spell] - The spell to cast, use the spell name from `fxdata\magic.cfg`. You can only use Freeze, Armour, Rebound, Heal, Invisibility, Teleport, Speed, Slow, Fly, Sight, Light, Disease and Chicken.
 
 [spell_level]* - Higher level units cast some spells with more spell power. It's the spells keepers can cast too. For these spells, give the level of the creature, otherwise use 0 or leave it off.
 
 ### SET_TRAP_CONFIGURATION
-Allows you to make changes to trap values set in trapdoor.cfg. Look in that file for explanations on the numbers.
+Allows you to make changes to trap values set in `trapdoor.cfg`. Look in that file for explanations on the numbers.
 ```
 SET_TRAP_CONFIGURATION([trapname],[property],[value],[second value]*,[third value]*)
 ```
 Where:  
-[trapname] - The name of the trap as defined in trapdoor.cfg  
+[trapname] - The name of the trap as defined in `trapdoor.cfg ` 
   
-[property] - The name of the trap property you want to change, as found in trapdoor.cfg. E.g. ManufactureLevel.
+[property] - The name of the trap property you want to change, as found in `trapdoor.cfg`. E.g. ManufactureLevel.
   
-[value] - The new value you want to set it to. If you want to set the 'Crate' property, you can use both the number or the name from objects.cfg
+[value] - The new value you want to set it to. If you want to set the 'Crate' property, you can use both the number or the name from `objects.cfg`
   
 [second value] - Some properties have 2 or more values to set. For other properties, do not add this parameter.
 
@@ -1800,14 +1800,14 @@ SET_TRAP_CONFIGURATION(POISON_GAS,EffectType,5)
 ```
 
 ### SWAP_CREATURE
-Replaces a creature with custom creature. Allows you to replaces for example 'FLY', all preplaced ones and all that will spawn on the level, with a 'SWAMP_RAT', provided 'SWAMP_RAT' was added to 'SwapCreatures' in 'creature.cfg' and a file called 'swamp_rat.cfg' is placed in the creatures folder.
+Replaces a creature with custom creature. Allows you to replaces for example 'FLY', all preplaced ones and all that will spawn on the level, with a 'SWAMP_RAT', provided 'SWAMP_RAT' was added to 'SwapCreatures' in `creature.cfg` and a file called 'swamp_rat.cfg' is placed in the creatures folder.
 
 It cannot be used inside IF statements and will do the swap before the level is loaded.
 ```
 SWAP_CREATURE([new_creature],[creature])
 ```
 
-Multiple different new creature types can be added to the creature.cfg file, and any number of existing units can be swapped out, this guarantees there are never more than 32 different kinds on a map, but allows for many more over the course of a campaign. At this point, only sprites (how the creature looks) that are already in the game can be used when making a swap creature config.
+Multiple different new creature types can be added to the `creature.cfg` file, and any number of existing units can be swapped out, this guarantees there are never more than 32 different kinds on a map, but allows for many more over the course of a campaign. At this point, only sprites (how the creature looks) that are already in the game can be used when making a swap creature config.
 
 Example:
 ```
@@ -1846,7 +1846,7 @@ USE_POWER([caster_player],[power_name],[free])
 Where:  
 [caster_player] - The player who counts as the casting player. Most spells cannot be cast by PLAYER_GOOD.
   
-[power_name] - The name of the power to cast. E.g. POWER_HOLD_AUDIENCE. Get the names from fxdata\magic.cfg
+[power_name] - The name of the power to cast. E.g. POWER_HOLD_AUDIENCE. Get the names from `fxdata\magic.cfg`
   
 [free] - When at 0, the price of the power is deducted from the player's gold reserves. At 1 the power is free.
 
@@ -1868,7 +1868,7 @@ Where:
 
 [location] - The location you want to cast on. Works like [other commands](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#display_information) and accepts action points, hero gates and players.
   
-[power_name] - The name of the power to cast. E.g. POWER_CAVE_IN. Get the names from fxdata\magic.cfg
+[power_name] - The name of the power to cast. E.g. POWER_CAVE_IN. Get the names from `fxdata\magic.cfg`
 
 [power_level] - The charge level of the power. Range 1-9. Is ignored for powers that cannot be charged.
   
@@ -1885,7 +1885,7 @@ Where:
 
 [subtile_x][subtile_y] - The subtile where the power is cast. Range 1-254.
   
-[power_name] - The name of the power to cast. E.g. POWER_CAVE_IN. Get the names from fxdata\magic.cfg
+[power_name] - The name of the power to cast. E.g. POWER_CAVE_IN. Get the names from `fxdata\magic.cfg`
 
 [power_level] - The charge level of the power. Range 1-9. Is ignored for powers that cannot be charged.
   
@@ -1911,9 +1911,9 @@ USE_POWER_ON_CREATURE([player],[creature],[criterion],[caster_player],[power_nam
   
   [criterion] - Creature selection [criterion](#criterion).
   
-  [caster_player] - The player which counts as the casting player
+  [caster_player] - The player which counts as the casting player.
   
-  [power_name] - The name of the power to cast. E.g. POWER_HEAL. Get the names from fxdata\magic.cfg  
+  [power_name] - The name of the power to cast. E.g. POWER_HEAL. Get the names from `fxdata\magic.cfg`.
 
   [power_level] - The charge level of the power. Range 1-9. Is ignored for powers that cannot be charged.
     
@@ -1976,7 +1976,7 @@ Where:
 
 [criterion] - Creature selection [criterion](#criterion).
 
-[spell] - The spell to cast, use the spell name from fxdata\magic.cfg. You can only use Freeze, Armour, Rebound, Heal, Invisibility, Teleport, Speed, Slow, Fly, Sight, Light, Disease and Chicken.
+[spell] - The spell to cast, use the spell name from `fxdata\magic.cfg`. You can only use Freeze, Armour, Rebound, Heal, Invisibility, Teleport, Speed, Slow, Fly, Sight, Light, Disease and Chicken.
 
 [spell_level]* - Higher level units cast some spells with more spell power. It's the spells keepers can cast too. For these spells, give the level of the creature, otherwise use 0 or leave it off.
 
