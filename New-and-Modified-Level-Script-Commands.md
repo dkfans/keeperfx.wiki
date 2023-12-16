@@ -1987,3 +1987,15 @@ IF(PLAYER1,FLAG1 == 1)
   USE_SPELL_ON_CREATURE(PLAYER1,DRAGON,ANYWHERE,SPELL_FREEZE,0)
 ENDIF
 ```
+
+## Unreleased
+
+### SET_HAND_GRAPHIC
+Changes the sprite of the power hand to a different one.
+```
+SET_HAND_GRAPHIC([player],[hand])
+```
+Where:  
+[player] - The name of the player who gets the different graphic, e.g. PLAYER1.
+
+[hand] - The name of the hand, as defined in `powerhands.toml`.
