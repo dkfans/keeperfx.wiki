@@ -153,7 +153,7 @@ Where:
 [warning] - Set to 1 to give a 'heart is under attack' warning when removing hitpoints. Keep it at 0 to do not. You want 0 when you use it against computer players.
 
 ### ADD_OBJECT_TO_LEVEL
-Place any object at a specific place on the map
+Place any object at a specific place on the map.
 ```
 ADD_OBJECT_TO_LEVEL([object],[location],[property],[player]*)
 ```
@@ -161,7 +161,7 @@ Where:
 
 [object] - The object name from `fxdata\objects.cfg`
 
-[location] - The [location](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#display_information) you want the object to spawn. Works like [other commands](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#display_information) and accepts action points, hero gates and players.
+[location] - The [location](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#location) you want the object to spawn. 
 
 [property] - If the objects has properties, set it. For Gold, it's the amount. If you use SPECBOX_CUSTOM to place the mystery box, it's the box number in the BOX#_ACTIVATED variable.
 
@@ -1989,6 +1989,19 @@ ENDIF
 ```
 
 ## Unreleased
+
+### ADD_EFFECT_GENERATOR_TO_LEVEL 
+Place any Effect Generator at a specific place on the map.
+```
+ADD_EFFECT_GENERATOR_TO_LEVEL([effect generator],[location],[range])
+```
+Where:
+
+[effect generator] - The effect generator name from `effects.toml`.
+
+[location] - The [location](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#location) you want the generator to spawn. 
+
+[range] - The range within which the generator will spawn effects.
 
 ### SET_HAND_GRAPHIC
 Changes the sprite of the power hand to a different one.
