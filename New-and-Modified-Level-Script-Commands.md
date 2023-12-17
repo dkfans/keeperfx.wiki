@@ -2012,3 +2012,34 @@ Where:
 [player] - The name of the player who gets the different graphic, e.g. PLAYER1.
 
 [hand] - The name of the hand, as defined in `powerhands.toml`.
+
+### SET_POWER_CONFIGURATION
+Makes changes to keeper powers, as originally set in `magic.cfg`.
+```
+SET_POWER_CONFIGURATION([power],[property],[value 1],[value 2/slot/toggle]*)
+```
+Where:  
+[power] - Power model to be modified.
+  
+[property] - The name of the power property you want to change, as found in `magic.cfg`. E.g. 'Castability'.
+  
+[value] - The new value you want to set it to. It accepts the values as used in the config files. For 'Properties' and 'Castability' put the value between "quotation marks" if you want to set multiple values at once.
+
+[value 2/slot/toggle]* 
+  - If there are two values to the property, use this value.
+  - For Power and Cost, there are 9 slots to edit. Enter a value between 1~9 here.
+  - For Properties and Castability, leave this empty to set [value] as the only value, set to 0 to remove the value from the list of values, set to 1 to add it to the list of values.
+  
+Example:
+```
+REM Sight no longer shows the progress of the active power
+SET_POWER_CONFIGURATION(POWER_SIGHT,Properties,HAS_PROGRESS,0)
+
+REM IF the player has over 50 creatures he can blow them up with time bomb, no longer just imps.
+IF(PLAYER0,TOTAL_CREATURES > 50
+  SET_POWER_CONFIGURATION(POWER_TIME_BOMB,Castability,"ALL_GROUND OWNED_CRTRS BOUND_CRTRS NEEDS_DELAY")
+ENDIF
+
+REM It makes no sense fully charged disease is so expensive, make cheaper
+SET_POWER_CONFIGURATION(POWER_DISEASE,Cost,8600,9)
+```
