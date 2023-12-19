@@ -295,7 +295,7 @@ Where:
 
 Example:
 ```
-REM
+REM Warlocks become happy from seeing a vampire sacrificed, other vampires hate it.
 IF(PLAYER0,SACRIFICED[VAMPIRE] >= 1)
   CHANGE_CREATURES_ANNOYANCE(PLAYER0,VAMPIRE,INCREASE,1000)
   CHANGE_CREATURES_ANNOYANCE(PLAYER0,SORCEROR,SET,0)
