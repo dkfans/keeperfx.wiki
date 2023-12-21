@@ -4,29 +4,6 @@ Completely new commands added by KeeperFX.
 
 ## Details
 
-
-##### Record a movie
-  To record a FLC movie, press 'Shift+M' during the game.
-  A text "REC" will appear to inform you that recording
-  is on (the text will not be visible in recorded movie).
-  Note that only video is recorded, no sound. The movie
-  will be placed in 'SCRSHOTS' folder; you may play it
-  with "mplayer" or its clones. Note that the generated
-  file may be large.
-
-##### Make a screenshot
-  Use the 'Shift+C' keys to make screenshot. The image may
-  be written in 'mhwanh' HSI/RAW format, or Windows BMP
-  format. Format is chosen in KEEPERFX.CFG, 'SCREENSHOT='
-  option, which may be set to 'PNG' or 'BMP'.
-
-##### Make and replay packet file
-  These functions can be only enabled by command line
-  parameters. You can make a packet file which contains
-  the replay with '-packetsave' command, and then play it
-  with '-packetload'. When in the replay, you may always
-  take over control by pressing Alt+T, or exit with Alt+X.
-
 ##### Pick up strongest/weakest unit
   Hold 'Ctrl' when picking up a unit from the menu to pick up the strongest one. Hold 'Shift' when clicking to pick up the weakest units. Do this but right click instead to zoom towards the unit. Without a modifier it 'rotates' and gives you all units. Now works on any number/button in the menu.
 
@@ -85,3 +62,26 @@ Completely new commands added by KeeperFX.
 
 #### Zoom the zoombox on the map
   You can - like always - press the +/- keys to change the zoom level of the minimap. Now, the zoom level of the zoombox on the minimap matches that zoom level. The +/- keys work on the map and during gameplay.
+
+
+##### Record a movie
+  To record a FLC movie, press 'Shift+M' during the game.
+  A text "REC" will appear to inform you that recording
+  is on (the text will not be visible in recorded movie).
+  Note that only video is recorded, no sound. The movie
+  will be placed in 'SCRSHOTS' folder; you may play it
+  with "mplayer" or its clones. Note that the generated
+  file may be large.
+
+##### Make a screenshot
+  Use the 'Shift+C' keys to make screenshot. The image may
+  be written in 'mhwanh' HSI/RAW format, or Windows BMP
+  format. Format is chosen in KEEPERFX.CFG, 'SCREENSHOT='
+  option, which may be set to 'PNG' or 'BMP'.
+
+##### Make and replay packet file
+  These functions can be only enabled by command line
+  parameters. You can make a packet file which contains
+  the replay with '-packetsave' command, and then play it
+  with '-packetload'. When in the replay, you may always
+  take over control by pressing Alt+T, or exit with Alt+X.
