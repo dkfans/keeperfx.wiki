@@ -2003,6 +2003,34 @@ Where:
 
 [range] - The range within which the generator will spawn effects.
 
+### SET_EFFECT_GENERATOR_CONFIGURATION
+Allows you to make changes to effect generator values set in `effects.toml`. Look in that file for the possible properties.
+```
+SET_EFFECT_GENERATOR_CONFIGURATION([generator][property][value][second value]*[third value]*)
+```
+Where:  
+[generator] - The name of the effect generator as defined in `effects.toml`.  
+  
+[property] - The name of the trap property you want to change, as found in `effects.toml`. E.g. SpawnHeight.  
+  
+[value] - The new value you want to set it to. If you want to set the 'EffectModel' property, negative numbers are effect elements, positive effects. It accepts names too.
+  
+[second value]* - Some properties have 2 or more values to set. For other properties, do not add this parameter.
+
+[third value]* - Some properties have 3 values to set. For other properties, do not add this parameter.
+  
+Use it to effect generators on a per map basis, changed within IF-statements. Example:
+```
+REM A 4 second eruption happens in the lava lake where lava effect generators are placed.
+IF(PLAYER0,TIMER3 > 400)
+  SET_EFFECT_GENERATOR_CONFIGURATION(EFFECTGENERATOR_LAVA,EffectModel,EFFECT_BOULDER_BREAK_WATER)
+ENDIF
+IF(PLAYER0,TIMER3 > 480)
+  SET_EFFECT_GENERATOR_CONFIGURATION(EFFECTGENERATOR_LAVA,EffectModel,EFFECTELEMENT_LAVA_FLAME_STATIONARY)
+ENDIF
+
+```
+
 ### SET_HAND_GRAPHIC
 Changes the sprite of the power hand to a different one.
 ```
