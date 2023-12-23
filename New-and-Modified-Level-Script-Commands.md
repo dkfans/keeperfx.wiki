@@ -2013,6 +2013,18 @@ Where:
 
 [hand] - The name of the hand, as defined in `powerhands.toml`.
 
+### SET_PLAYER_COLOR
+Does a color swap for a player. 
+```
+SET_PLAYER_COLOR([player],[color])
+```
+Where:  
+[player] - The name of the player who gets the different color, e.g. PLAYER1.
+
+[color] - The color it will become. Accepts: 'RED, BLUE, YELLOW, GREEN, WHITE'
+
+Note: The change is only visual, and swapping PLAYER0 to Blue without Swapping PLAYER1 to another color will have 2 indistinguishable players.
+
 ### SET_POWER_CONFIGURATION
 Makes changes to keeper powers, as originally set in `magic.cfg`.
 ```
