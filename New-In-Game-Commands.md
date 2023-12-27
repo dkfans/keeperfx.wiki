@@ -97,18 +97,22 @@ Completely new commands added by KeeperFX and hidden key combinations that were 
 #### Switch Screen Resolution
   Press Alt+R to select the next configured screen resolution.
 
-#### Toggle Health Flowers
-  Press Alt+F to toggle health flowers for the heroes.
+#### Drop Creatures on minimap.
+  You can drop units directly on the minimap, in the top of the
+  menu. This can be used to assign creatures to rooms or battle.
+
+#### Bookmark screen position.
+  With Ctrl+1 ~ Ctrl+5 you can bookmark (remember) a screen position.
+  Press Shift+1 ~ Shift+5 to return to the stored position.
 
 #### Disable Tooltips
   Press F8 to disable tooltips.
+
+#### Toggle Health Flowers
+  Press Alt+F to toggle health flowers for the heroes.
 
 #### Close Game
   Press Alt+X to close the game.
 
 #### Enter time code into log-file
   Press Alt+D to put a debug point in your log file.
-
-#### Drop Creatures on minimap.
-  You can drop units directly on the minimap, in the top of the
-  menu. This can be used to assign creatures to rooms or battle.
