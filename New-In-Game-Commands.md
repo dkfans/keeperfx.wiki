@@ -92,6 +92,9 @@ Completely new commands added by KeeperFX and hidden key combinations that were 
   used to close programs, this has been changed to Ctrl+F1
   to Ctrl+F8.
 
+#### Open Log
+  Press ~ to display the keeperfx.log file. Press ~ again to close.
+
 ## Dungeon Keeper commands
 
 #### Switch Screen Resolution
