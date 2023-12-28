@@ -83,6 +83,45 @@ Save the file after making changes.
 
 If an error occurs, follow its instructions or seek help. Once compiled, the new executable will be automatically copied to your game directory, and the game will launch automatically.
 
+## Printing variables
+
+### 1. Log Function
+
+- Use the `JUSTLOG()` function to write values to the `keeperfx.log` file.
+
+  - To print an integer:
+  ```
+  JUSTLOG("%d", name_of_variable)
+  ```
+  - To print a float:
+  ```
+  JUSTLOG("%f", name_of_variable)
+  ```
+  - To print a value after 2 seconds (given that DK operates at 20 turns per second):
+  ```
+  if (get_gameturn() == 40) {
+      JUSTLOG("%d", name_of_variable)
+  }
+  ```
+
+### 2. Monitoring the Log File
+
+- Your three options are:
+  - Press `~` to view `keeperfx.log` in-game and display new entries in real-time
+  - Open `keeperfx.log` in a text editor, this will be a static view
+  - Or monitor the log file in a separate console window, as detailed below:
+
+- **(Linux Users)**
+Open a terminal, navigate to your DK directory, and use:
+```
+tail -f keeperfx.log
+```
+- **(Windows Users)**
+Open PowerShell, navigate to your DK directory, and use:
+```
+Get-Content keeperfx.log -Wait
+```
+
 ## Tips
 - **Compilation time**: Your initial compile might take a while, but subsequent compiles will be very fast. Note that changes to header files (`.h/.hpp`) can cause longer compile times.
 - **Faster development**: In `keeperfx.cfg`, set `DISABLE_SPLASH_SCREENS=TRUE` and `SKIP_HEART_ZOOM=TRUE`
