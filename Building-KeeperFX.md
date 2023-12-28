@@ -87,15 +87,19 @@ If an error occurs, follow its instructions or seek help. Once compiled, the new
 
 ### 1. Log Function
 
-- Use the `JUSTLOG()` function to write values to the `keeperfx.log` file.
+- Use the `JUSTLOG()` function to write values to the `keeperfx.log` file. You can find a list of other logging functions inside [globals.h](https://github.com/dkfans/keeperfx/blob/master/src/globals.h)
 
-  - To print an integer:
+  - To print an integer variable:
   ```
   JUSTLOG("%d", name_of_variable)
   ```
-  - To print a float:
+  - To print a float variable:
   ```
   JUSTLOG("%f", name_of_variable)
+  ```
+  - To print a string variable:
+  ```
+  JUSTLOG("%s", name_of_variable)
   ```
   - To print a value after 2 seconds (given that DK operates at 20 turns per second):
   ```
