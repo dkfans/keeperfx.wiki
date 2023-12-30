@@ -2049,7 +2049,7 @@ SET_PLAYER_COLOR([player],[color])
 Where:  
 [player] - The name of the player who gets the different color, e.g. PLAYER1.
 
-[color] - The color it will become. Accepts: 'RED, BLUE, YELLOW, GREEN, WHITE'
+[color] - The color it will become. Accepts: 'RED, BLUE, YELLOW, GREEN, WHITE, PURPLE, ORANGE, BLACK'
 
 Note: The change is only visual, and swapping PLAYER0 to Blue without Swapping PLAYER1 to another color will have 2 indistinguishable players.
 
