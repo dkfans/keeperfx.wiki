@@ -1936,7 +1936,7 @@ USE_SPECIAL_INCREASE_LEVEL([player],[count])
 Where:  
 [player] - The name of the player who owns the creature, e.g. PLAYER1.
 
-[count] - How many times the special is activated. 
+[count] - How many times the special is activated. Accepts negative values.
 
 ### USE_SPECIAL_LOCATE_HIDDEN_WORLD
 Actives the effect of an 'Locate Hidden World' dungeon special.
