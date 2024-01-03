@@ -91,20 +91,20 @@ If an error occurs, follow its instructions or seek help. Once compiled, the new
 
   - To print an integer variable:
   ```
-  JUSTLOG("%d", name_of_variable)
+  JUSTLOG("%d", name_of_variable);
   ```
   - To print a float variable:
   ```
-  JUSTLOG("%f", name_of_variable)
+  JUSTLOG("%f", name_of_variable);
   ```
   - To print a string variable:
   ```
-  JUSTLOG("%s", name_of_variable)
+  JUSTLOG("%s", name_of_variable);
   ```
   - To print a value after 2 seconds (given that DK operates at 20 turns per second):
   ```
   if (get_gameturn() == 40) {
-      JUSTLOG("%d", name_of_variable)
+      JUSTLOG("%d", name_of_variable);
   }
   ```
 
