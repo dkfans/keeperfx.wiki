@@ -1929,7 +1929,7 @@ ENDIF
 ```
 
 ### USE_SPECIAL_INCREASE_LEVEL
-Actives the effect of an 'Increase Level' dungeon special.
+Activates the effect of an 'Increase Level' dungeon special.
 ```
 USE_SPECIAL_INCREASE_LEVEL([player],[count])
 ```
@@ -1939,13 +1939,13 @@ Where:
 [count] - How many times the special is activated. Accepts negative values.
 
 ### USE_SPECIAL_LOCATE_HIDDEN_WORLD
-Actives the effect of an 'Locate Hidden World' dungeon special.
+Activates the effect of an 'Locate Hidden World' dungeon special.
 ```
 USE_SPECIAL_LOCATE_HIDDEN_WORLD
 ```
 
 ### USE_SPECIAL_MULTIPLY_CREATURES
-Actives the effect of an 'Multiply Creatures' dungeon special.
+Activates the effect of an 'Multiply Creatures' dungeon special.
 ```
 USE_SPECIAL_MULTIPLY_CREATURES([player],[count])
 ```
