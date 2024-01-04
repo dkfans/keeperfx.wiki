@@ -1951,7 +1951,7 @@ USE_SPECIAL_MULTIPLY_CREATURES([player],[count])
 ```
 
 ### USE_SPECIAL_MAKE_SAFE
-Actives the effect of an 'Make Safe' dungeon special.
+Activates the effect of an 'Make Safe' dungeon special.
 ```
 USE_SPECIAL_MAKE_SAFE([player])
 ```
