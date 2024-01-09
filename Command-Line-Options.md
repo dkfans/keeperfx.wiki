@@ -48,13 +48,12 @@ Note that the [Launcher](https://github.com/dkfans/keeperfx/wiki/Launcher-Applic
 
 **-columnconvert**  
   Deprecated flag, it was used to converts columns data to new format.
-  Watch out with this one or you may be unable to play the game again.
 
 **-lightconvert**  
   Same thing, but for lights.
 
 **-vidsmooth**  
-  Smoothes the 3D view using 1-pixel bilinear blur.
+  Smooths the 3D view using 1-pixel bilinear blur.
   This consumes more CPU, and the effect is merely visible,
   so blurring is disabled by default.
 
@@ -84,8 +83,8 @@ Note that the [Launcher](https://github.com/dkfans/keeperfx/wiki/Launcher-Applic
   level for which packet file was created, and continues
   the gameplay. You may exit this mode by pressing
   Alt+X, or take over the control by pressing ALT+T.
-  Note that this option is experimental, and packet files
-  may sometimes not work as intended.
+
+  (also enables `-show_game_turns` and `-framestep`)
 
 **-sessions \<hostname1:port;hostname2:port;etc\>**  
   Adds sessions to the TCP/IP session list. _hostname_
@@ -110,3 +109,13 @@ The command line options below are possible in the latest code, but have not bee
 
 **-server \<hostname:port\>**  
   This works like sessions, but you immediately create the multiplayer room.
+
+**-show_game_turns**  
+  Displays the current GameTurn in the bottom right of the screen.
+
+**-framestep**  
+  When the game is paused, pressing the period key `.` on the alphanumeric field will step forward a single GameTurn (also enables `-show_game_turns`)
+
+**-pause_at_gameturn**  
+  Pauses the game at the specified GameTurn. Useful in combination with packetload (also enables `-show_game_turns`)
+
