@@ -2003,6 +2003,43 @@ Where:
 
 [range] - The range within which the generator will spawn effects.
 
+### LEVEL_UP_PLAYERS_CREATURES
+Levels up all creatures of a specific kind for the player. ANY_CREATURE.
+
+```
+LEVEL_UP_PLAYERS_CREATURES([player],[creature],[count])
+```
+Where:
+
+[player] - The name of the player who gets leveled up creatures, e.g. PLAYER1.
+
+[creature] - Creature model that will level up. Accepts 'ANY_CREATURE'.
+
+[count] - The amount of times the creature levels up. Accepts negative values to level down.
+
+
+### LOCATE_HIDDEN_WORLD
+Has the same effect as a 'Locate Hidden World' dungeon special.
+```
+LOCATE_HIDDEN_WORLD
+```
+Replaces deprecated `USE_SPECIAL_LOCATE_HIDDEN_WORLD` command.
+
+
+### MAKE_UNSAFE
+Removes all the fortifications of the Dungeon Wall of target player.
+```
+MAKE_UNSAFE([player])
+```
+
+### MAKE_SAFE
+Has the same effect as a 'Make Safe' dungeon special for the player.
+```
+MAKE_SAFE([player])
+```
+Replaces deprecated `USE_SPECIAL_MAKE_SAFE' command.
+
+
 ### SET_EFFECT_GENERATOR_CONFIGURATION
 Allows you to make changes to effect generator values set in `effects.toml`. Look in that file for the possible properties.
 ```
