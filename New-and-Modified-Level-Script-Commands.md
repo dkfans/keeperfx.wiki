@@ -2083,6 +2083,7 @@ Where:
 
 ### SET_INCREASE_ON_EXPERIENCE
 Allows you to make change to "IncreaseOnExp" variable, originally set in `creature.cfg`.
+
 You can make them conditional with IF statements.
 ```
 SET_INCREASE_ON_EXPERIENCE([valname],[valnum])
