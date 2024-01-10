@@ -1494,6 +1494,9 @@ Where:
 | BarrackMaxPartySize | How big a party can be that's created in the Barrack room |
 | MaxThingsInHand | How many creatures and other things the players can hold in their hand |
 | TrainingRoomMaxLevel | To which level the training room can train creatures |
+| TorturePayday | Torturing a creature changes the cost of training for its kind, value is a percentage, 100 for no change |
+| TortureTrainingCost| Torturing a creature changes the cost of training for its kind, value is a percentage, 100 for no change |
+| TortureScavengingCost | Torturing a creature changes the cost of scavenging for its kind, value is a percentage, 100 for no change |
 
   * To set PreserveClassicBugs, add up the numbers of the bugs you want to enable
 
