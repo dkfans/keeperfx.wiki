@@ -1461,42 +1461,42 @@ Where:
 
 | *rulename* | *description* |
 |:------- |:---------------- |
-| BodiesForVampire | Number of bodies the graveyard needs to create a vampire |
-| PrisonSkeletonChance | The chance that a dying humanoid in prison creates a skeleton |
-| GhostConvertChance | The chance that a creature dying from torture creates a ghost |
-| TortureDeathChance | The chance a victim broken from torture dies |
-| TortureConvertChance | The chance that a victim that survives being broken, is converted |
-| FoodGenerationSpeed | The speed at which the hatchery produces chickens |
-| StunEvilEnemyChance | The chance to stun a hero when imprisonment is on |
-| StunGoodEnemyChance | The chance to stun a creature when imprisonment is on |
-| BodyRemainsFor | Time before a body disappears and cannot be used for vampires anymore |
-| FightHateKillValue | How much an enemy will hate you for killing a unit. Negative values for love |
-| DungeonHeartHealHealth | How much health dungeon hearts will heal (or lose) per 8 game turns |
-| PreserveClassicBugs | Re-enable bugs long fixed in KeeperFX. Useful for old maps |
-| ImpWorkExperience | Sets experience gain for doing worker tasks |
-| GemEffectiveness | Sets the percentage speed of mining gems instead of gold |
-| RoomSellGoldBackPercent | The percentage of the room price you get back when you sell it | 
-| PayDayGap | Game turns between pay days, normally this is 10000 turns, so 500 seconds |
-| PayDaySpeed | The normal speed is 100%, set it to 200 to get twice as much time between pay days |
-| PayDayProgress | Sets how far along you are to payday |
-| DoorSellValuePercent | The percentage of gold the player gets for selling doors |
-| TrapSellValuePercent | The percentage of gold the player gets for selling traps |
-| HungerHealthLoss | How much health units lose when hungry |
-| GameTurnsPerHungerHealthLoss | How often units lose health when hungry |
-| FoodHealthGain | How much health is gained from eating |
-| TortureHealthLoss | How much health is lost from torture |
-| DiseaseHPTemplePercentage | Maximum health percentage when creatures are considered to be put to temple to cure of disease |
-| PlaceTrapsOnSubtiles | Players can fit 9 traps per slab instead of just one |
-| GameTurnsPerTortureHealthLoss | How often health is lost from torture |
-| AlliesShareCta | Players can cast Call to Arms for free on their allies land |
-| AlliesShareDrop | Players can drop creatures on land belonging to their allies |
-| AlliesShareVision | Players gain the vision of their allies |
-| BarrackMaxPartySize | How big a party can be that's created in the Barrack room |
-| MaxThingsInHand | How many creatures and other things the players can hold in their hand |
-| TrainingRoomMaxLevel | To which level the training room can train creatures |
-| TorturePayday | Torturing a creature changes the cost of training for its kind, value is a percentage, 100 for no change |
-| TortureTrainingCost| Torturing a creature changes the cost of training for its kind, value is a percentage, 100 for no change |
-| TortureScavengingCost | Torturing a creature changes the cost of scavenging for its kind, value is a percentage, 100 for no change |
+| BodiesForVampire | Number of bodies the graveyard needs to create a vampire. |
+| PrisonSkeletonChance | The chance that a dying humanoid in prison creates a skeleton. |
+| GhostConvertChance | The chance that a creature dying from torture creates a ghost. |
+| TortureDeathChance | The chance a victim broken from torture dies. |
+| TortureConvertChance | The chance that a victim that survives being broken, is converted. |
+| FoodGenerationSpeed | The speed at which the hatchery produces chickens. |
+| StunEvilEnemyChance | The chance to stun a hero when imprisonment is on. |
+| StunGoodEnemyChance | The chance to stun a creature when imprisonment is on. |
+| BodyRemainsFor | Time before a body disappears and cannot be used for vampires anymore. |
+| FightHateKillValue | How much an enemy will hate you for killing a unit. Negative values for love. |
+| DungeonHeartHealHealth | How much health dungeon hearts will heal (or lose) per 8 game turns. |
+| PreserveClassicBugs | Re-enable bugs long fixed in KeeperFX. Useful for old maps. |
+| ImpWorkExperience | Sets experience gain for doing worker tasks. |
+| GemEffectiveness | Sets the percentage speed of mining gems instead of gold. |
+| RoomSellGoldBackPercent | The percentage of the room price you get back when you sell it. | 
+| PayDayGap | Game turns between pay days, normally this is 10000 turns, so 500 seconds. |
+| PayDaySpeed | The normal speed is 100%, set it to 200 to get twice as much time between pay days. |
+| PayDayProgress | Sets how far along you are to payday. |
+| DoorSellValuePercent | The percentage of gold the player gets for selling doors. |
+| TrapSellValuePercent | The percentage of gold the player gets for selling traps. |
+| HungerHealthLoss | How much health units lose when hungry. |
+| GameTurnsPerHungerHealthLoss | How often units lose health when hungry. |
+| FoodHealthGain | How much health is gained from eating. |
+| TortureHealthLoss | How much health is lost from torture. |
+| DiseaseHPTemplePercentage | Maximum health percentage when creatures are considered to be put to temple to cure of disease. |
+| PlaceTrapsOnSubtiles | Players can fit 9 traps per slab instead of just one. |
+| GameTurnsPerTortureHealthLoss | How often health is lost from torture. |
+| AlliesShareCta | Players can cast Call to Arms for free on their allies land. |
+| AlliesShareDrop | Players can drop creatures on land belonging to their allies. |
+| AlliesShareVision | Players gain the vision of their allies. |
+| BarrackMaxPartySize | How big a party can be that's created in the Barrack room. |
+| MaxThingsInHand | How many creatures and other things the players can hold in their hand. |
+| TrainingRoomMaxLevel | To which level the training room can train creatures. |
+| TorturePayday | Torturing a creature changes the cost of training for its kind, value is a percentage. |
+| TortureTrainingCost| Torturing a creature changes the cost of training for its kind, value is a percentage. |
+| TortureScavengingCost | Torturing a creature changes the cost of scavenging for its kind, value is a percentage. |
 
   * To set PreserveClassicBugs, add up the numbers of the bugs you want to enable
 
