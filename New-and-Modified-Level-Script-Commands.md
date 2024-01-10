@@ -2081,6 +2081,32 @@ Where:
 
 [hand] - The name of the hand, as defined in `powerhands.toml`.
 
+### SET_INCREASE_ON_EXPERIENCE
+Allows you to make change to "IncreaseOnExp" variable, originally set in `creature.cfg`. You can make them conditional with IF statements.
+```
+SET_INCREASE_ON_EXPERIENCE([valname],[valnum])
+```
+Where:  
+[valname] - The name of the variable you want to change.
+
+[valnum] - The value you want to give it. 0 for no increase on experience. Range 0..32767.
+
+| *valname* | *description* |
+|:------- |:---------------- |
+| SizeIncreaseOnExp | Percentage of creature size increase for every experience level. |
+| PayIncreaseOnExp | Percentage of creature pay increase for every experience level. |
+| SpellDamageIncreaseOnExp | Percentage of creature damage increase for every experience level. |
+| RangeIncreaseOnExp | Percentage of spell range/area of effect increase for every experience level. |
+| JobValueIncreaseOnExp | Percentage of creature job value increase for every experience level. |
+| HealthIncreaseOnExp | Percentage of creature health increase for every experience level. |
+| StrengthIncreaseOnExp | Percentage of creature strength increase for every experience level. |
+| DexterityIncreaseOnExp | Percentage of creature dexterity increase for every experience level. |
+| DefenseIncreaseOnExp | Percentage of creature defense increase for every experience level. |
+| LoyaltyIncreaseOnExp | Percentage of creature loyalty increase for every experience level. |
+| ExpForHittingIncreaseOnExp | Percentage ExperienceForHitting increase for every experience level. |
+| TrainingCostIncreaseOnExp | Percentage of creature training cost increase for every experience level. |
+| ScavengingCostIncreaseOnExp | Percentage of creature scavenging cost increase for every experience level. |
+
 ### SET_PLAYER_COLOR
 Does a color swap for a player. 
 ```
@@ -2123,29 +2149,3 @@ ENDIF
 REM It makes no sense fully charged disease is so expensive, make cheaper
 SET_POWER_CONFIGURATION(POWER_DISEASE,Cost,8600,9)
 ```
-
-### SET_INCREASE_ON_EXPERIENCE
-Allows you to make change to "IncreaseOnExp" variable, originally set in `creature.cfg`. You can make them conditional with IF statements.
-```
-SET_INCREASE_ON_EXPERIENCE([valname],[valnum])
-```
-Where:  
-[valname] - The name of the variable you want to change.
-
-[valnum] - The value you want to give it. 0 for no increase on experience. Range 0..32767.
-
-| *valname* | *description* |
-|:------- |:---------------- |
-| SizeIncreaseOnExp | Percentage of creature size increase for every experience level. |
-| PayIncreaseOnExp | Percentage of creature pay increase for every experience level. |
-| SpellDamageIncreaseOnExp | Percentage of creature damage increase for every experience level. |
-| RangeIncreaseOnExp | Percentage of spell range/area of effect increase for every experience level. |
-| JobValueIncreaseOnExp | Percentage of creature job value increase for every experience level. |
-| HealthIncreaseOnExp | Percentage of creature health increase for every experience level. |
-| StrengthIncreaseOnExp | Percentage of creature strength increase for every experience level. |
-| DexterityIncreaseOnExp | Percentage of creature dexterity increase for every experience level. |
-| DefenseIncreaseOnExp | Percentage of creature defense increase for every experience level. |
-| LoyaltyIncreaseOnExp | Percentage of creature loyalty increase for every experience level. |
-| ExpForHittingIncreaseOnExp | Percentage ExperienceForHitting increase for every experience level. |
-| TrainingCostIncreaseOnExp | Percentage of creature training cost increase for every experience level. |
-| ScavengingCostIncreaseOnExp | Percentage of creature scavenging cost increase for every experience level. |
