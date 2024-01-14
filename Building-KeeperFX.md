@@ -47,41 +47,59 @@ sudo apt install -y build-essential g++-mingw-w64-i686 libpng16-16
       - Choose a path where you want to download the source code, then click "Clone".
 
 ### 6. Open the Project in VSCode
-   - Click on `File -> Open Folder` and select the `keeperfx` directory that was created when you cloned the KeeperFX source code.
-   - Click on the 'Extensions' tab (located on the left side), search for `@recommended` and install all recommended extensions.
+Click on `File -> Open Folder` and select the `keeperfx` directory that was created when you cloned the KeeperFX source code.
 
-When first opening the project in VSCode, configuration files (`settings.json`, `launch.json`, or `linuxscript.sh`) will be automatically created in the `/.vscode/` folder. You can edit these files without git tracking the modifications. To revert them to defaults, delete those files then restart VSCode and they'll be recreated from the templates.
+   - **(Windows users)**
+      - When first opening the project in VSCode, you'll be prompted to select your game's `keeperfx.exe` executable file. Do this and a `launch.json` file will be created in the `/.vscode/` folder.
+      - In VSCode's 'Explorer' tab, navigate to `/.vscode/` and open `launch.json`.
+      - Inside the `launch.json` file you can modify the `"args"` section to set the map and campaign/mappack you wish to load immediately upon game launch. The `"cwd"` field is your game directory where the compiled executable will be copied to.
+   - **(Linux users)**
+       - When first opening the project in VSCode, a `linuxscript.sh` file will be automatically created in the `/.vscode/` folder.
+       - Open `linuxscript.sh` and update the `game_directory` path to your KeeperFX game installation.
+       - Then modify the `game_arguments` section to set the map and campaign/mappack you wish to load immediately upon game launch.
+Click on the 'Extensions' tab (located on the left side), search for `@recommended` and install all recommended extensions.
 
-### 7. Configure the Game Directory
+Regarding `settings.json`, `launch.json` and `linuxscript.sh`, if you ever need to revert these files to their defaults, you can delete them from your `/.vscode/` folder, then restart VSCode and they'll be recreated from the templates. Git won't track any modifications to files inside of `/.vscode/`.
 
-- **(Windows users)**
-  - In VSCode's 'Explorer' tab, navigate to `/.vscode/` and open `launch.json`.
-  - Update the `"program"` and `"cwd"` fields with your game directory.
-    ```json
-    "program": "C:/YourGamePath/keeperfx.exe",
-    "cwd": "C:/YourGamePath/",
-    ```
-  - Modify the `"args"` section to set the map and campaign/mappack you wish to load immediately upon game launch.
-
-- **(Linux users)**
-  - In the `/.vscode/` directory, open `linuxscript.sh`.
-  - Update the `game_directory` path to your KeeperFX game installation.
-    ```bash
-    game_directory="/path/to/your/DungeonKeeper/"
-    ```
-  - Modify the `game_arguments` section to set the map and campaign/mappack you wish to load immediately upon game launch.
-
-Save the file after making changes.
-
-### 8. Compile
+### 7. Compile
 
 - **(Windows users)**
   - In VSCode, compile the game by pressing `F5`
-
 - **(Linux users)**
   - In VSCode, compile the game by pressing `Ctrl`+`Shift`+`B`
 
 If an error occurs, follow its instructions or seek help. Once compiled, the new executable will be automatically copied to your game directory, and the game will launch automatically.
+
+## Tips
+- **Compilation time**: Your initial compile might take a while, but subsequent compiles will be very fast. Note that changes to header files (`.h/.hpp`) can cause longer compile times.
+- **Faster development**: In `keeperfx.cfg`, set `DISABLE_SPLASH_SCREENS=TRUE` and `SKIP_HEART_ZOOM=TRUE`
+- **Quick exit**: Press `Alt`+`F4` to instantly close the game.
+- **Debugging**:
+  - (Windows) After a crash, the executable will freeze for debugging and in VSCode you'll need to press `Shift`+`F5` or hit `F5` twice in order to exit the game.
+  - When a crash occurs, you might see an error like `function () at src/main.cpp:3386`. Here, `3386` is the line number where the crash happened. If this detail isn't provided, type: `-exec bt` in the debug console to help trace the cause of the crash.
+
+## Compiling Manually
+
+To compile manually instead of using the VSCode build task, follow these steps:
+
+### 1. Compile the Source Code
+Open a terminal *(refer to step 4)* and navigate to the source code directory, if you're using VSCode's terminal then it'll be there by default. Then:
+   - **(Linux Users)**
+      - Type `make all` to compile. For a faster compile, use `make -j8 all`
+      - If you have any problems then try running `make clean` first.
+   - **(Windows Users)**
+      - Type `wsl make all` to compile. For a faster compile, use `wsl make -j8 all`
+      - If you have any problems then try running `wsl make clean` first.
+
+Once the compilation is complete, the compiled files will be in the `/bin/` sub-directory.
+
+### 2. Transfer Compiled Files to Your Game Directory
+- In the 'Explorer' tab of VSCode, locate the `/bin/` sub-directory. Right-click on it and select "Reveal in Explorer" to view the compiled files.
+
+- Copy the files from `/bin/` and paste them into your game directory, replacing existing files. Or use the terminal to copy them.
+
+### 3. Start the Game
+- Go to your game directory and double-click `keeperfx.exe`. Alternatively, set up a game shortcut with launch arguments, or use the terminal.
 
 ## Printing variables
 
@@ -125,37 +143,6 @@ Open PowerShell, navigate to your DK directory, and use:
 ```
 Get-Content keeperfx.log -Wait
 ```
-
-## Tips
-- **Compilation time**: Your initial compile might take a while, but subsequent compiles will be very fast. Note that changes to header files (`.h/.hpp`) can cause longer compile times.
-- **Faster development**: In `keeperfx.cfg`, set `DISABLE_SPLASH_SCREENS=TRUE` and `SKIP_HEART_ZOOM=TRUE`
-- **Quick exit**: Press `Alt`+`F4` to instantly close the game.
-- **Debugging**:
-  - (Windows) After a crash, the executable will freeze for debugging and in VSCode you'll need to press `Shift`+`F5` or hit `F5` twice in order to exit the game.
-  - When a crash occurs, you might see an error like `function () at src/main.cpp:3386`. Here, `3386` is the line number where the crash happened. If this detail isn't provided, type: `-exec bt` in the debug console to help trace the cause of the crash.
-
-## Compiling Manually
-
-To compile manually instead of using the VSCode build task, follow these steps:
-
-### 1. Compile the Source Code
-Open a terminal *(refer to step 4)* and navigate to the source code directory, if you're using VSCode's terminal then it'll be there by default. Then:
-   - **(Linux Users)**
-      - Type `make all` to compile. For a faster compile, use `make -j8 all`
-      - If you have any problems then try running `make clean` first.
-   - **(Windows Users)**
-      - Type `wsl make all` to compile. For a faster compile, use `wsl make -j8 all`
-      - If you have any problems then try running `wsl make clean` first.
-
-Once the compilation is complete, the compiled files will be in the `/bin/` sub-directory.
-
-### 2. Transfer Compiled Files to Your Game Directory
-- In the 'Explorer' tab of VSCode, locate the `/bin/` sub-directory. Right-click on it and select "Reveal in Explorer" to view the compiled files.
-
-- Copy the files from `/bin/` and paste them into your game directory, replacing existing files. Or use the terminal to copy them.
-
-### 3. Start the Game
-- Go to your game directory and double-click `keeperfx.exe`. Alternatively, set up a game shortcut with launch arguments, or use the terminal.
 
 ### List of 'make' Commands
 | *Command* | *Description* |
