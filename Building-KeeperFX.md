@@ -57,6 +57,7 @@ Click on `File -> Open Folder` and select the `keeperfx` directory that was crea
        - When first opening the project in VSCode, a `linuxscript.sh` file will be automatically created in the `/.vscode/` folder.
        - Open `linuxscript.sh` and update the `game_directory` path to your KeeperFX game installation.
        - Then modify the `game_arguments` section to set the map and campaign/mappack you wish to load immediately upon game launch.
+
 Click on the 'Extensions' tab (located on the left side), search for `@recommended` and install all recommended extensions.
 
 Regarding `settings.json`, `launch.json` and `linuxscript.sh`, if you ever need to revert these files to their defaults, you can delete them from your `/.vscode/` folder, then restart VSCode and they'll be recreated from the templates. Git won't track any modifications to files inside of `/.vscode/`.
