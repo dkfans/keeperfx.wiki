@@ -218,7 +218,7 @@ These are the possible objectives:
 | DEFEND_ROOMS| Defend nearest owned room, not counting portals, hearts or bridges. |
 | SABOTAGE_ROOMS | Attacks the nearest rooms. Will avoid combat if it can. |
 | SNIPE_DUNGEON_HEART | Attack the nearest Dungeon Heart, and will totally ignore anything else. |
-| STEAL_GOLD | Steal gold from the Treasure Room until unit carries 1000 gold. Will avoid combat if it can.|
+| STEAL_GOLD | Steal gold from the Treasure Room (amount depends on GoldHold parameter of the creature). Will avoid combat if it can.|
 | STEAL_SPELLS | Go to Library and steal one spell book. Will avoid combat if it can. |
 
 
