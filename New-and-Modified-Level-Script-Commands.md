@@ -1660,12 +1660,35 @@ IF(PLAYER0,TIME_MAGE > 3)
 	SET_OBJECT_CONFIGURATION(SOUL_CONTAINER,Properties,4)
 ENDIF
 ```
-
 If you have custom sprites, you can use this command to set a [custom sprite](https://github.com/dkfans/keeperfx/wiki/Adding-or-using-Custom-sprites) for an object. If it is rotatable, you could even set the direction. Use the custom sprite name and the wind direction for that.
 Example:
 ```
 SET_OBJECT_CONFIGURATION(STATUE5,AnimationID,BANNER:NORTHWEST)
 ```
+### SET_PLAYER_MODIFIER
+Allows you to make change to modifiers values to a specific player. Default value is set to 100. Accepts ``PLAYER_GOOD`` and ``ALL_PLAYERS``.
+The value is a percentage, 100 means there is no change applied. Recommended range: 20~500.
+```
+SET_PLAYER_MODIFIER([player],[modifier],[value])
+```
+Where:
+[player] - [player] - The player’s name, e.g. PLAYER1.
+  
+[modifier] - The name of the modifier you want to change.
+  
+[value] - The new value you want to set it to.
+
+| *Modifier* | *Description* |
+|:---------------- |:---------------- |
+| Health | Affects maximum health, preplaced or already existing creatures aren't affected. |
+| Strength | Affects base damage of attacks strength based. |
+| Armour | Affects damage reduction, max armour is 255. |
+| SpellDamage | Affects base damage of attacks not strength based. |
+| Speed | Affects base speed, preplaced or already existing creatures aren't affected. |
+| Salary | Affects base salary. |
+| TrainingCost | Affects base cost for training. |
+| ScavengingCost | Affects base cost for scavenging. |
+| Loyalty | Affects base loyalty, resistance to scavenging. |
 
 ### SET_ROOM_CONFIGURATION
 Allows you to make changes to room values set in `terrain.cfg`. Look in that file for explanations on the numbers.
