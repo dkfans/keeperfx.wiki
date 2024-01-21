@@ -1681,14 +1681,14 @@ Where:
 | *Modifier* | *Description* |
 |:---------------- |:---------------- |
 | Health | Affects maximum health, preplaced or already existing creatures aren't affected. |
-| Strength | Affects base damage of attacks strength based. |
+| Strength | Affects the damage of attacks strength based. |
 | Armour | Affects damage reduction, max armour is 255. |
-| SpellDamage | Affects base damage of attacks not strength based. |
-| Speed | Affects base speed, preplaced or already existing creatures aren't affected. |
-| Salary | Affects base salary. |
-| TrainingCost | Affects base cost for training. |
-| ScavengingCost | Affects base cost for scavenging. |
-| Loyalty | Affects base loyalty, resistance to scavenging. |
+| SpellDamage | Affects the damage of attacks not strength based. |
+| Speed | Affects the speed, preplaced or already existing creatures aren't affected. |
+| Salary | Affects the salary. |
+| TrainingCost | Affects the cost for training. |
+| ScavengingCost | Affects the cost for scavenging. |
+| Loyalty | Affects the loyalty, resistance to scavenging. |
 
 ### SET_ROOM_CONFIGURATION
 Allows you to make changes to room values set in `terrain.cfg`. Look in that file for explanations on the numbers.
