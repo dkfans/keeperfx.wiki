@@ -1666,13 +1666,13 @@ Example:
 SET_OBJECT_CONFIGURATION(STATUE5,AnimationID,BANNER:NORTHWEST)
 ```
 ### SET_PLAYER_MODIFIER
-Allows you to make change to modifiers values to a specific player. Default value is set to 100. Accepts ``PLAYER_GOOD`` and ``ALL_PLAYERS``.
+Allows you to make change to modifiers values to a specific player. Default value is set to 100. Accepts `PLAYER_GOOD` and `ALL_PLAYERS`.
 The value is a percentage, 100 means there is no change applied. Recommended range: 20~500.
 ```
 SET_PLAYER_MODIFIER([player],[modifier],[value])
 ```
-Where:
-[player] - [player] - The player’s name, e.g. PLAYER1.
+Where:  
+[player] - The player’s name, e.g. PLAYER1.
   
 [modifier] - The name of the modifier you want to change.
   
