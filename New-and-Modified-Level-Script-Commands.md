@@ -2069,6 +2069,60 @@ MAKE_SAFE([player])
 Replaces deprecated `USE_SPECIAL_MAKE_SAFE' command.
 
 
+### RANDOMISE_FLAG
+Gives a flag a true random value. Can be used to get truly random level scripts.
+```
+RANDOMISE_FLAG([player],[flag],[max value]*)
+```
+  where:
+  [player] - The player’s name, e.g. PLAYER1. See players section for more information.
+
+  [flag] - The flag’s name. 
+
+  [max value]* - The flag will get a value ranging from 1 to this max value. If set to 0 or left empty, the current value will be used as the max value.
+
+  Example:
+```
+    REM Spawn a party from a random hero gate every 5 minutes
+    SET_TIMER(PLAYER_GOOD,TIMER3)
+    IF(PLAYER_GOOD,TIMER3 >= 6000)
+	NEXT_COMMAND_REUSABLE
+	RANDOMISE_FLAG(PLAYER_GOOD,FLAG3,3)
+	IF(PLAYER_GOOD,FLAG3 == 1)
+		NEXT_COMMAND_REUSABLE
+		ADD_PARTY_TO_LEVEL(PLAYER_GOOD,demo_party,-1,1)
+		NEXT_COMMAND_REUSABLE
+		SET_TIMER(PLAYER_GOOD,TIMER3)
+	ENDIF
+	IF(PLAYER_GOOD,FLAG3 == 2)
+		NEXT_COMMAND_REUSABLE
+		ADD_PARTY_TO_LEVEL(PLAYER_GOOD,demo_party,-2,1)
+		NEXT_COMMAND_REUSABLE
+		SET_TIMER(PLAYER_GOOD,TIMER3)
+	ENDIF
+	IF(PLAYER_GOOD,FLAG3 == 3)
+		NEXT_COMMAND_REUSABLE
+		ADD_PARTY_TO_LEVEL(PLAYER_GOOD,demo_party,-3,1)
+		NEXT_COMMAND_REUSABLE
+		SET_TIMER(PLAYER_GOOD,TIMER3)
+	ENDIF
+ENDIF
+```
+Example 2:
+```
+REM Kill a random amount of the players dragons, but keep at least 2 alive.
+SET_FLAG(PLAYER0,FLAG2,2)
+COMPUTE_FLAG(PLAYER0,FLAG3,SET,PLAYER0,DRAGON)
+RANDOMISE_FLAG(PLAYER0,FLAG3)
+COMPUTE_FLAG(PLAYER0,FLAG3,DECREASE,PLAYER0,FLAG2)
+IF(PLAYER0,FLAG3 > 1)
+	NEXT_COMMAND_REUSABLE
+	KILL_CREATURE(PLAYER0,DRAGON,ANYWHERE,1)
+	NEXT_COMMAND_REUSABLE
+	ADD_TO_FLAG(PLAYER0,FLAG3,-1)
+ENDIF
+```
+
 ### SET_EFFECT_GENERATOR_CONFIGURATION
 Allows you to make changes to effect generator values set in `effects.toml`. Look in that file for the possible properties.
 ```
