@@ -334,7 +334,7 @@ ENDIF
 ```
   where:
 
-  [slab x pos][slab y pos] - The x and y coordinates of the slab. Range 0-85.
+  [slab x pos][slab y pos] - The x and y coordinates of the slab. Range 0-85 on a normal sized map.
 
   [player] - The player’s name, e.g. PLAYER1, of the new owner of the slab/room
 
@@ -360,7 +360,7 @@ ENDIF
 ```
   where:
 
-  [slab x pos],[slab y pos] - The x and y coordinates of the slab. Range 0-85.
+  [slab x pos],[slab y pos] - The x and y coordinates of the slab. Range 0-85 on a normal sized map.
 
   [slab] - The name of the new slab. Take if from `fxdata\terrain.cfg`.
 
@@ -885,7 +885,7 @@ ENDIF
 ```
   where:
 
-  [slab x pos][slab y pos] - The x and y coordinates of the slab. Range 0-85.
+  [slab x pos][slab y pos] - The x and y coordinates of the slab. Range 0-85 on a normal sized map.
 
   [player] - The player’s name, e.g. PLAYER1, to check against.
 
@@ -896,7 +896,7 @@ ENDIF
 ```
   where:
 
-  [slab x pos][slab y pos] - The x and y coordinates of the slab. Range 0-85.
+  [slab x pos][slab y pos] - The x and y coordinates of the slab. Range 0-85 on a normal sized map.
 
   [slab] - The name of the slab to check for. Take if from `fxdata\terrain.cfg`.
 
@@ -1381,7 +1381,7 @@ SET_DOOR([lock state],[slab x pos],[slab y pos])
 
   [lock state] - Either `LOCKED` or `UNLOCKED`
 
-  [slab x pos][slab y pos] - The x and y coordinates of the slab. Range 0-85.
+  [slab x pos][slab y pos] - The x and y coordinates of the slab. Range 0-85 on a normal sized map.
 
 ### SET_DOOR_CONFIGURATION
 Allows you to make changes to door values set in `trapdoor.cfg`. Look in that file for explanations on the numbers.
