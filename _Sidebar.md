@@ -9,7 +9,7 @@
 
 ***
 
-* [New In Game Commands](New-In-Game-Commands)
+* [New Game Controls and Commands](https://github.com/dkfans/keeperfx/wiki/New-Game-Controls-and-Commands)
 * [Playing Custom Maps](Playing-Custom-Maps)
 * [Command Line Options](Command-Line-Options)
 
