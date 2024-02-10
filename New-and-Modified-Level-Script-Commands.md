@@ -2005,6 +2005,37 @@ Where:
 
 [range] - The range within which the generator will spawn effects.
 
+### ADD_TO_PLAYER_MODIFIER
+Allows you to increase or decrease the current value of choosen modifier for a specific player.
+
+Refers to `SET_PLAYER_MODIFIER` to know more about the modifiers.
+
+Accepts `PLAYER_GOOD` and `ALL_PLAYERS`. Accepts negative values.
+
+```
+ADD_TO_PLAYER_MODIFIER([player],[modifier],[value])
+```
+Where:  
+[player] - The player’s name, e.g. PLAYER_GOOD.
+  
+[modifier] - The name of the modifier you want to manipulate.
+  
+[value] - The value you want to add or substract.
+
+Example:
+```
+REM Every minute, increases Strength modifier of PLAYER_GOOD by 1% and decreases Armour modifier of PLAYER_GOOD by 1%.
+SET_TIMER(PLAYER_GOOD,TIMER0)
+IF(PLAYER_GOOD,TIMER0 >= 1200)
+	NEXT_COMMAND_REUSABLE
+	ADD_TO_PLAYER_MODIFIER(PLAYER_GOOD,Strength,1)
+	NEXT_COMMAND_REUSABLE
+	ADD_TO_PLAYER_MODIFIER(PLAYER_GOOD,Armour,-1)
+	NEXT_COMMAND_REUSABLE
+	SET_TIMER(PLAYER0,TIMER0)
+ENDIF
+```
+
 ### LEVEL_UP_PLAYERS_CREATURES
 Levels up all creatures of a specific kind for the player. ANY_CREATURE.
 
