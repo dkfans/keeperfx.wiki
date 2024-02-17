@@ -1753,19 +1753,6 @@ Where:
 
 [texture] - The name or number of the texture to use for the player, like 'STONE_FACE'. Accepts 'None' or '-1'.
 
-### USE_SPELL_ON_PLAYERS_CREATURES
-Casts a unit spell on all of a players creatures of a type.
-```
-USE_SPELL_ON_PLAYERS_CREATURES([player],[creature],[spell],[spell_level]*)
-```
-Where:  
-[player] - The name of the player who owns the creature, e.g. PLAYER1.
-
-[creature] - Creature model to be searched. Accepts 'ANY_CREATURE'.
-
-[spell] - The spell to cast, use the spell name from `fxdata\magic.cfg`. You can only use Freeze, Armour, Rebound, Heal, Invisibility, Teleport, Speed, Slow, Fly, Sight, Light, Disease and Chicken.
-
-[spell_level]* - Higher level units cast some spells with more spell power. It's the spells keepers can cast too. For these spells, give the level of the creature, otherwise use 0 or leave it off.
 
 ### SET_TRAP_CONFIGURATION
 Allows you to make changes to trap values set in `trapdoor.cfg`. Look in that file for explanations on the numbers.
@@ -1989,6 +1976,20 @@ IF(PLAYER1,FLAG1 == 1)
   USE_SPELL_ON_CREATURE(PLAYER1,DRAGON,ANYWHERE,SPELL_FREEZE,0)
 ENDIF
 ```
+
+### USE_SPELL_ON_PLAYERS_CREATURES
+Casts a unit spell on all of a players creatures of a type.
+```
+USE_SPELL_ON_PLAYERS_CREATURES([player],[creature],[spell],[spell_level]*)
+```
+Where:  
+[player] - The name of the player who owns the creature, e.g. PLAYER1.
+
+[creature] - Creature model to be searched. Accepts 'ANY_CREATURE'.
+
+[spell] - The spell to cast, use the spell name from `fxdata\magic.cfg`. You can only use Freeze, Armour, Rebound, Heal, Invisibility, Teleport, Speed, Slow, Fly, Sight, Light, Disease and Chicken.
+
+[spell_level]* - Higher level units cast some spells with more spell power. It's the spells keepers can cast too. For these spells, give the level of the creature, otherwise use 0 or leave it off.
 
 ## Unreleased
 
