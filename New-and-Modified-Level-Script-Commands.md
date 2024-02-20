@@ -2264,3 +2264,20 @@ ENDIF
 REM It makes no sense fully charged disease is so expensive, make cheaper
 SET_POWER_CONFIGURATION(POWER_DISEASE,Cost,8600,9)
 ```
+### USE_POWER_ON_PLAYERS_CREATURES
+Casts a keeper power on all creatures of a specific type. It also accepts non-targeted powers which will simply use the location of the units. 
+```
+USE_POWER_ON_PLAYERS_CREATURES([player],[creature],[caster_player],[power_name],[power_level],[free])
+```
+  Where:  
+  [player] - The name of the player who owns the creatures, e.g. PLAYER1.
+  
+  [creature] - Creature model to be searched. Accepts 'ANY_CREATURE'.
+    
+  [caster_player] - The player which counts as the casting player.
+  
+  [power_name] - The name of the power to cast. E.g. POWER_HEAL. Get the names from `fxdata\magic.cfg`.
+
+  [power_level] - The charge level of the power. Range 1-9. Is ignored for powers that cannot be charged.
+    
+  [free] - When at 0, the price of the power is deducted from the players gold reserves. At 1 the power is free.
