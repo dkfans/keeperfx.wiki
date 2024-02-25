@@ -816,10 +816,6 @@ ROOM_AVAILABLE(ALL_PLAYERS,TORTURE,1,0)
 ```
 
 ### MAGIC_AVAILABLE
-```diff
-- To be reviewed by a script master
-```
-
 This command tells the game that a specific spell is available for the player to cast.
 ```
 MAGIC_AVAILABLE([player],[spell],[can be available],[is available])
@@ -844,9 +840,6 @@ MAGIC_AVAILABLE(ALL_PLAYERS,POWER_CONCEAL,1,0)
 ```
 
 ### DOOR_AVAILABLE
-```diff
-- To be reviewed by a script master
-```
 This command tells the game that a specific door is available for the player to construct.
 ```
 DOOR_AVAILABLE([player],[door],[can be available],[number available])
@@ -868,9 +861,6 @@ DOOR_AVAILABLE(PLAYER1,WOOD,1,0)
 ```
 
 ### TRAP_AVAILABLE
-```diff
-- To be reviewed by a script master
-```
 This command tells the game that a specific trap is available for the player to construct.
 ```
 TRAP_AVAILABLE([player],[trap],[can be available],[number available])
@@ -2169,9 +2159,16 @@ Bundle custom sounds with the mappack or campaign to have them played. Files nee
   [location] - Location where the view should be centered if the player clicks on the "zoom to" icon on the Message Panel. It can have the same values as in DISPLAY_INFORMATION command.
   
 ### QUICK_INFORMATION_WITH_POS
-```diff
-- To be completed by a script master
+Works like [QUICK_INFORMATION](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#quick_information), but accepts [x,y] coordinates as the position.
 ```
+QUICK_INFORMATION_WITH_POS([a],[x],[y])
+```
+  where:
+
+[a] - Message slot selection. There are 50 quick message slots, and each message you're making should use a different one. Using one message slot twice will lead to the first message being lost.
+
+[x,y] - Coordinates of the map area to view when eye icon is clicked. In subtiles (range is 1..254 on default sized map).
+
 ### DISPLAY_INFORMATION
 Displays one of the text messages from language-specific strings banks in an Information Box. Each Information Box stacks over previous messages, and can be removed by right clicking. It disappears automatically some time after has been read.
 ```
@@ -2188,9 +2185,7 @@ Displays one of the text messages from language-specific strings banks in an Inf
   * ALL_PLAYERS - zoom button will be inactive
 
 ### DISPLAY_INFORMATION_WITH_POS
-```diff
-- To be reviewed by a script master
-```
+
 Displays one of the text messages from language-specific strings banks in an Information Box. Each Information Box stacks over previous messages, and can be removed by right clicking. It disappears automatically some time after has been read.
 
 ```
@@ -2200,9 +2195,7 @@ DISPLAY_INFORMATION_WITH_POS([a],[x],[y])
 
 [a] - The number of the message, assigned to it in .po or .pot translation file.
 
-[x] - X coordinate of the map area to view when eye icon is clicked. The value is in subtiles, ranged from 0 (most west) to 252 (most east).
-
-[y] - Y coordinate of the map area to view when eye icon is clicked. The value is in subtiles, ranged from 0 (most north) to 252 (most south).
+[x,y] - Coordinates of the map area to view when eye icon is clicked. In subtiles (range is 1..254 on default sized map).
 
 ### QUICK_OBJECTIVE
 Works like DISPLAY_OBJECTIVE, but instead of using a string from translations, allows to type it directly.
@@ -2212,9 +2205,11 @@ Works like DISPLAY_OBJECTIVE, but instead of using a string from translations, a
 Parameters have the same meaning as in [QUICK_INFORMATION](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#quick_information) command.
 
 ### QUICK_OBJECTIVE_WITH_POS
-```diff
-- To be completed by a script master
+Works like DISPLAY_OBJECTIVE_WITH_POS, but instead of using a string from translations, allows to type it directly.
 ```
+  QUICK_OBJECTIVE_WITH_POS([a],["message"],[x],[y])
+```
+Parameters have the same meaning as in [QUICK_INFORMATION](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#quick_information) command.
 
 ### DISPLAY_OBJECTIVE
 Displays one of the text messages from language-specific strings banks in an Objective Box. Each Objective Box replaces previous one, and cannot be removed from the messages list. It removes itself only after level is won or lost.
@@ -2228,9 +2223,6 @@ Displays one of the text messages from language-specific strings banks in an Obj
   [location] - Location where the view should be centered if the player clicks on the "zoom to" icon on the Message Panel. It can have the same values as in [DISPLAY_INFORMATION](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#display_information) command above.
 
 ### DISPLAY_OBJECTIVE_WITH_POS
-```diff
-- To be reviewed by a script master
-```
 Displays one of the text messages from language-specific strings banks in an Objective Box. Each Objective Box replaces previous one, and cannot be removed from the messages list. It removes itself only after level is won or lost.
 ```
   DISPLAY_OBJECTIVE_WITH_POS([a],[x],[y])
@@ -2239,9 +2231,7 @@ Displays one of the text messages from language-specific strings banks in an Obj
 
 [a] - The number of the message, assigned to it in .po or .pot translation file.
 
-[x] - X coordinate of the map area to view when eye icon is clicked. The value is in subtiles, ranged from 0 (most west) to 252 (most east).
-
-[y] - Y coordinate of the map area to view when eye icon is clicked. The value is in subtiles, ranged from 0 (most north) to 252 (most south).
+[x,y] - Coordinates of the map area to view when eye icon is clicked. In subtiles (range is 1..254 on default sized map).
 
 ### HEART_LOST_OBJECTIVE
 Displays an Objective message when the player lost his Dungeon Heart. Works like [DISPLAY_OBJECTIVE](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#display_objective).
