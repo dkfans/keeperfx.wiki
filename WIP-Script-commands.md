@@ -1,214 +1,216 @@
 # Table of Contents
-* [Miscellaneous Commands](<#Miscellaneous Commands>)
-  * [LEVEL_VERSION](#LEVEL_VERSION)
-  * [REM](https://lubiki.keeperklan.com/dk1_docs/dk_scripting_ref.htm#scrpt_cmd_rem)
-  * [WIN_GAME](https://lubiki.keeperklan.com/dk1_docs/dk_scripting_ref.htm#scrpt_cmd_win_game)
-  * [LOSE_GAME](https://lubiki.keeperklan.com/dk1_docs/dk_scripting_ref.htm#scrpt_cmd_lose_game)
+* [Introduction to level scripts](#introduction-to-level-scripts)
+  * [Finding the level script](#finding-the-level-script)
+  * [Script layout](#script-layout)
+  * [Example maps](#example-maps)
  
-* Setup Commands
-  * [SET_GENERATE_SPEED](https://lubiki.keeperklan.com/dk1_docs/dk_scripting_ref.htm#scrpt_cmd_set_generate_speed)
-  * [COMPUTER_PLAYER](https://lubiki.keeperklan.com/dk1_docs/dk_scripting_ref.htm#scrpt_cmd_computer_player)
-  * [START_MONEY](https://lubiki.keeperklan.com/dk1_docs/dk_scripting_ref.htm#scrpt_cmd_start_money)
-  * [MAX_CREATURES](https://lubiki.keeperklan.com/dk1_docs/dk_scripting_ref.htm#scrpt_cmd_max_creatures)
-  * [ALLY_PLAYERS](#ALLY_PLAYERS)
-  * [DEAD_CREATURES_RETURN_TO_POOL](https://lubiki.keeperklan.com/dk1_docs/dk_scripting_ref.htm#scrpt_cmd_dead_creatures_return_to_pool)
-  * [CREATURE_AVAILABLE](#CREATURE_AVAILABLE)
+* [Script Parameters and Variables](#script-parameters-and-variables)
+  * [Players](#players)
+  * [Creatures](#creatures)
+  * [Criterion](#criterion)
+  * [Location](#location)
+  * [Variables](#variables)
+  * [Game turns](#game-turns)
+  * [Comparisons](#comparisons)
+  * [Action points](#action-points)
+  * [Room names](#room-names)
+  * [Door names](#door-names)
+  * [Trap names](#trap-names)
+  * [DEFAULT MANUFACTURE VALUES](#default-manufacture-values)
+  * [Spell names](#spell-names)
+  * [DEFAULT RESEARCH VALUES](#default-research-values)
 
-* Manipulating Configs
-  * [SET_DOOR_CONFIGURATION](#SET_DOOR_CONFIGURATION)
-  * [SET_OBJECT_CONFIGURATION](#SET_OBJECT_CONFIGURATION)
-  * [SET_TRAP_CONFIGURATION](#SET_TRAP_CONFIGURATION)
-  * [SET_CREATURE_CONFIGURATION](#SET_CREATURE_CONFIGURATION)
-  * [SET_GAME_RULE](#SET_GAME_RULE)
+* [Setup Commands](#setup-commands)
+  * [SET_GENERATE_SPEED](#set_generate_speed)
+  * [COMPUTER_PLAYER](#computer_player)
+  * [ALLY_PLAYERS](#ally_players)
+  * [START_MONEY](#start_money)
+  * [MAX_CREATURES](#max_creatures)
+  * [ADD_CREATURE_TO_POOL](#add_creature_to_pool)
+  * [CREATURE_AVAILABLE](#creature_available)
+  * [DEAD_CREATURES_RETURN_TO_POOL](#dead_creatures_return_to_pool)
+  * [ROOM_AVAILABLE](#room_available)
+  * [MAGIC_AVAILABLE](#magic_available)
+  * [DOOR_AVAILABLE](#door_available)
+  * [TRAP_AVAILABLE](#trap_available)
 
-* Creatures, Spells, Traps and Doors
-  * 5.1 ADD_CREATURE_TO_POOL(​[creature],​[a])
-  * ROOM_AVAILABLE
-  * 5.4 MAGIC_AVAILABLE(​[player],​[spell],​[can be available],​[is available])
-  * 5.5 DOOR_AVAILABLE(​[player],​[door],​[can be available],​[number available])
-  * 5.6 TRAP_AVAILABLE(​[player],​[trap],​[can be available],​[number available])
+* [Manipulating Configs](#manipulating-configs)
+  * [SET_GAME_RULE](#set_game_rule)
+  * [SET_HAND_RULE](#set_hand_rule)
+  * [SET_DOOR_CONFIGURATION](#set_door_configuration)
+  * [NEW_OBJECT_TYPE](#new_object_type)
+  * [SET_OBJECT_CONFIGURATION](#set_object_configuration)
+  * [NEW_TRAP_TYPE](#new_trap_type)
+  * [SET_TRAP_CONFIGURATION](#set_trap_configuration)
+  * [NEW_CREATURE_TYPE](#new_creature_type)
+  * [SET_CREATURE_CONFIGURATION](#set_creature_configuration)
+  * [SWAP_CREATURE](#swap_creature)
+  * [NEW_ROOM_TYPE](#new_room_type)
+  * [SET_ROOM_CONFIGURATION](#set_room_configuration)
+  * [SET_SACRIFICE_RECIPE](#set_sacrifice_recipe)
+  * [REMOVE_SACRIFICE_RECIPE](#remove_sacrifice_recipe)
+  * [SET_MUSIC](#set_music)
 
-* Manipulating Research
-  * 7.1 RESEARCH(​[player],​[research type],​[room or spell],​[a])
-  * 7.2 [RESEARCH_ORDER](#RESEARCH_ORDER)
+* [Script flow control](#script-flow-control)
+  * [LEVEL_VERSION](#level_version)
+  * [REM](#rem)
+  * [WIN_GAME](#win_game)
+  * [LOSE_GAME](#lose_game)
+  * [RUN_AFTER_VICTORY](#run_after_victory)
+  * [IF](#if)
+  * [ENDIF](#endif)
+  * [NEXT_COMMAND_REUSABLE](#next_command_reusable)
+  * [IF_ACTION_POINT](#if_action_point)
+  * [RESET_ACTION_POINT](#reset_action_point)
+  * [IF_AVAILABLE](#if_available)
+  * [IF_CONTROLS](#if_controls)
+  * [IF_SLAB_OWNER](#if_slab_owner)
+  * [IF_SLAB_TYPE](#if_slab_type)
+  * [IF_ALLIED](#if_allied)
 
-* Adding New Creatures and Parties to the Level
-  * 8.1 ADD_CREATURE_TO_LEVEL(​[player],​[creature],​[action point],​[a],​[experience],​[gold])
-  * 8.2 ADD_TUNNELLER_TO_LEVEL(​[player],​[action point],​[head for],​[action point/target player],​[experience],​[gold])
-  * 8.3 CREATE_PARTY(​[party name])
-  * 8.4 ADD_TO_PARTY(​[party name],​[creature],​[experience],​[gold],​[objective],​[countdown])
-  * 8.5 [DELETE_FROM_PARTY](#DELETE_FROM_PARTY)
-  * 8.6 ADD_PARTY_TO_LEVEL(​[player],​[name],​[action point],​[a])
-  * 8.7 ADD_TUNNELLER_PARTY_TO_LEVEL(​[player],​[party name],​[action point],​[head for],​[action point/target player],​[experience],​[gold])
+* [Flags and Timers](#flags-and-timers)
+  * [SET_FLAG](#set_flag)
+  * [ADD_TO_FLAG](#add_to_flag)
+  * [COMPUTE_FLAG](#compute_flag)
+  * [RANDOMISE_FLAG](#randomise_flag)
+  * [COUNT_CREATURES_AT_ACTION_POINT](#count_creatures_at_action_point)
+  * [IMPORT](#import)
+  * [EXPORT_VARIABLE](#export_variable)
+  * [SET_TIMER](#set_timer)
+  * [DISPLAY_TIMER](#display_timer)
+  * [ADD_TO_TIMER](#add_to_timer)
+  * [HIDE_TIMER](#hide_timer)
 
-* Displaying information and affecting interface
-  * 9.2 DISPLAY_OBJECTIVE_WITH_POS(​[a],​[x],​[y])
-  * 9.4 DISPLAY_INFORMATION_WITH_POS(​[a],​[x],​[y])
-  * 9.7 TUTORIAL_FLASH_BUTTON(​[button],​[player])
-  * 9.8 BONUS_LEVEL_TIME(​[a])
-  * [DISPLAY_COUNTDOWN](#DISPLAY_COUNTDOWN)
-  * [DISPLAY_INFORMATION](#DISPLAY_INFORMATION)
-  * [DISPLAY_OBJECTIVE](#DISPLAY_OBJECTIVE)
-  * SET_TIMER(​[player],​[timer])
-  * [DISPLAY_TIMER](#DISPLAY_TIMER)
-  * [DISPLAY_VARIABLE](#DISPLAY_VARIABLE)
-  * [HIDE_TIMER](#HIDE_TIMER)
-  * [ADD_TO_TIMER](#ADD_TO_TIMER)
-  * [HIDE_VARIABLE](#HIDE_VARIABLE)
-  * [PLAY_MESSAGE](#PLAY_MESSAGE)
-  * [QUICK_INFORMATION](#QUICK_INFORMATION)
-  * [QUICK_OBJECTIVE](#QUICK_OBJECTIVE)
-  * QUICK_INFORMATION_WITH_POS, QUICK_OBJECTIVE_WITH_POS
-  * [QUICK_MESSAGE](#QUICK_MESSAGE)
-  * [DISPLAY_MESSAGE](#DISPLAY_MESSAGE)
+* [Adding New Creatures and Parties to the Level](#adding-new-creatures-and-parties-to-the-level)
+  * [ADD_CREATURE_TO_LEVEL](#add_creature_to_level)
+  * [ADD_TUNNELLER_TO_LEVEL](#add_tunneller_to_level)
+  * [CREATE_PARTY](#create_party)
+  * [ADD_TO_PARTY](#add_to_party)
+  * [DELETE_FROM_PARTY](#delete_from_party)
+  * [ADD_TUNNELLER_PARTY_TO_LEVEL](#add_tunneller_party_to_level)
+  * [ADD_PARTY_TO_LEVEL](#add_party_to_level)
 
-* script flow control
-  * 3.7 IF_ACTION_POINT(​[action point],​[player])
-  * 3.9 ENDIF
-  * [IF_AVAILABLE](#IF_AVAILABLE)
-  * [IF_CONTROLS](#IF_CONTROLS)
-  * [IF_SLAB_OWNER](#IF_SLAB_OWNER)
-  * [IF_SLAB_TYPE](#IF_SLAB_TYPE)
-  * [IF](#IF)
-  * 3.10 RESET_ACTION_POINT(​[action point])
-  * 3.11 NEXT_COMMAND_REUSABLE
-  * [RUN_AFTER_VICTORY](#RUN_AFTER_VICTORY)
+* [Displaying information and affecting interface](#displaying-information-and-affecting-interface)
+  * [TUTORIAL_FLASH_BUTTON](#tutorial_flash_button)
+  * [DISPLAY_COUNTDOWN](#display_countdown)
+  * [DISPLAY_VARIABLE](#display_variable)
+  * [HIDE_VARIABLE](#hide_variable)
+  * [QUICK_MESSAGE](#quick_message)
+  * [DISPLAY_MESSAGE](#display_message)
+  * [PLAY_MESSAGE](#play_message)
+  * [QUICK_INFORMATION](#quick_information)
+  * [QUICK_INFORMATION_WITH_POS](#quick_information_with_pos)
+  * [DISPLAY_INFORMATION](#display_information)
+  * [DISPLAY_INFORMATION_WITH_POS](#display_information_with_pos)
+  * [QUICK_OBJECTIVE](#quick_objective)
+  * [QUICK_OBJECTIVE_WITH_POS](#quick_objective_with_pos)
+  * [DISPLAY_OBJECTIVE](#display_objective)
+  * [DISPLAY_OBJECTIVE_WITH_POS](#display_objective_with_pos)
+  * [HEART_LOST_OBJECTIVE](#heart_lost_objective)
+  * [HEART_LOST_QUICK_OBJECTIVE](#heart_lost_quick_objective)
+  * [BONUS_LEVEL_TIME](#bonus_level_time)
+  * [ADD_BONUS_TIME](#add_bonus_time)
 
-* Manipulating Map
-  * [REVEAL_MAP_LOCATION](#REVEAL_MAP_LOCATION)
-  * [REVEAL_MAP_RECT](#REVEAL_MAP_RECT)
-  * [CHANGE_SLAB_OWNER](#CHANGE_SLAB_OWNER)
-  * [CHANGE_SLAB_TYPE](#CHANGE_SLAB_TYPE)
-  * [CONCEAL_MAP_RECT](#CONCEAL_MAP_RECT)
-  * [REVEAL_MAP_LOCATION](#REVEAL_MAP_LOCATION)
+* [Manipulating Map](#manipulating-map)
+  * [REVEAL_MAP_LOCATION](#reveal_map_location)
+  * [REVEAL_MAP_RECT](#reveal_map_rect)
+  * [CONCEAL_MAP_RECT](#conceal_map_rect)
+  * [CHANGE_SLAB_OWNER](#change_slab_owner)
+  * [CHANGE_SLAB_TYPE](#change_slab_type)
+  * [SET_TEXTURE](#set_texture)
+  * [SET_DOOR](#set_door)
+  * [SET_HEART_HEALTH](#set_heart_health)
+  * [ADD_HEART_HEALTH](#add_heart_health)
+  * [HIDE_HERO_GATE](#hide_hero_gate)
+  * [ADD_OBJECT_TO_LEVEL](#add_object_to_level)
 
-* Manipulating Creature stats
-  * 6.1 SET_CREATURE_MAX_LEVEL(​[player],​[creature],​[max experience])
-  * 6.2 SET_CREATURE_STRENGTH(​[creature],​[a])
-  * 6.3 SET_CREATURE_HEALTH(​[creature],​[a])
-  * 6.4 SET_CREATURE_ARMOUR(​[creature],​[a])
-  * 6.5 SET_CREATURE_FEAR(​[creature],​[a])
-  * [SET_CREATURE_FEAR_STRONGER](#SET_CREATURE_FEAR_STRONGER)
-  * [SET_CREATURE_FEAR_WOUNDED](#SET_CREATURE_FEAR_WOUNDED)
-  * [SET_CREATURE_FEARSOME_FACTOR](#SET_CREATURE_FEARSOME_FACTOR)
-  * [SET_CREATURE_PROPERTY](#SET_CREATURE_PROPERTY)
-  * [SET_CREATURE_TENDENCIES](#SET_CREATURE_TENDENCIES)
-  * [CREATURE_ENTRANCE_LEVEL](#CREATURE_ENTRANCE_LEVEL)
+* [Manipulating Creature stats](#manipulating-creature-stats)
+  * [SET_CREATURE_INSTANCE](#set_creature_instance)
+  * [SET_CREATURE_MAX_LEVEL](#set_creature_max_level)
+  * [SET_CREATURE_PROPERTY](#set_creature_property)
+  * [SET_CREATURE_TENDENCIES](#set_creature_tendencies)
+  * [CREATURE_ENTRANCE_LEVEL](#creature_entrance_level)
 
+* [Manipulating individual Creatures](#manipulating-individual-creatures)
+  * [TRANSFER_CREATURE](#transfer_creature)
+  * [KILL_CREATURE](#kill_creature)
+  * [LEVEL_UP_CREATURE](#level_up_creature)
+  * [MOVE_CREATURE](#move_creature)
+  * [CHANGE_CREATURE_OWNER](#change_creature_owner)
+  * [CHANGE_CREATURES_ANNOYANCE](#change_creatures_annoyance)
 
-* Manipulating individual Creatures
-  * [TRANSFER_CREATURE](#TRANSFER_CREATURE)
-  * [KILL_CREATURE](#KILL_CREATURE)
-  * [LEVEL_UP_CREATURE](#LEVEL_UP_CREATURE)
-  * [CHANGE_CREATURE_OWNER](#CHANGE_CREATURE_OWNER)
-  * [CHANGE_CREATURES_ANNOYANCE](#CHANGE_CREATURES_ANNOYANCE)
+* [Manipulating Research](#manipulating-research)
+  * [RESEARCH](#research)
+  * [RESEARCH_ORDER](#research_order)
 
-* Manipulating Flags
-  * [ADD_TO_FLAG](#ADD_TO_FLAG)
-  * [COMPUTE_FLAG](#COMPUTE_FLAG)
-  * [SET_FLAG](#SET_FLAG)
-  * [RANDOMISE_FLAG](#RANDOMISE_FLAG)
-  * [EXPORT_VARIABLE](#EXPORT_VARIABLE)
+* [Tweaking computer players](#tweaking-computer-players)
+  * [COMPUTER PLAYER CONTROL PARAMETERS](#computer-player-control-parameters)
+  * [SET_COMPUTER_PROCESS](#set_computer_process)
+  * [SET_COMPUTER_CHECKS](#set_computer_checks)
+  * [SET_COMPUTER_GLOBALS](#set_computer_globals)
+  * [SET_COMPUTER_EVENT](#set_computer_event)
+  * [COMPUTER_DIG_TO_LOCATION](#computer_dig_to_location)
 
-* Tweaking computer players
-  * 10.1 COMPUTER PLAYER CONTROL PARAMETERS
-  * 10.2 SET_COMPUTER_PROCESS(​[player],​["process name"],​[priority],​[data1],​[data2],​[data3],​[data4])
-  * 10.3 SET_COMPUTER_CHECKS(​[player],​["checks name"],​[check every],​[data1],​[data2],​[data3],​[data4])
-  * 10.5 SET_COMPUTER_GLOBALS(​[player],​[a],​[a],​[a],​[a],​[a],​[a])
-  * [SET_COMPUTER_EVENT](#SET_COMPUTER_EVENT)
-  * [COMPUTER_DIG_TO_LOCATION](#COMPUTER_DIG_TO_LOCATION)
+* [Specials](#specials)
+  * [USE_SPECIAL_INCREASE_LEVEL](#use_special_increase_level)
+  * [USE_SPECIAL_MULTIPLY_CREATURES](#use_special_multiply_creatures)
+  * [USE_SPECIAL_MAKE_SAFE](#use_special_make_safe)
+  * [USE_SPECIAL_LOCATE_HIDDEN_WORLD](#use_special_locate_hidden_world)
+  * [USE_SPECIAL_TRANSFER_CREATURE](#use_special_transfer_creature)
+  * [SET_BOX_TOOLTIP](#set_box_tooltip)
+  * [SET_BOX_TOOLTIP_ID](#set_box_tooltip_id)
 
-* specials
-  * [USE_SPECIAL_INCREASE_LEVEL](#USE_SPECIAL_INCREASE_LEVEL)
-  * [USE_SPECIAL_MULTIPLY_CREATURES](#USE_SPECIAL_MULTIPLY_CREATURES)
-  * [USE_SPECIAL_MAKE_SAFE](#USE_SPECIAL_MAKE_SAFE)
-  * [USE_SPECIAL_LOCATE_HIDDEN_WORLD](#USE_SPECIAL_LOCATE_HIDDEN_WORLD)
-  * [USE_SPECIAL_TRANSFER_CREATURE](#USE_SPECIAL_TRANSFER_CREATURE)
+* [Effects](#effects)
+  * [CREATE_EFFECT](#create_effect)
+  * [CREATE_EFFECT_AT_POS](#create_effect_at_pos)
+  * [CREATE_EFFECTS_LINE](#create_effects_line)
 
-* other
-  * [CREATE_EFFECT](#CREATE_EFFECT)
-  * [CREATE_EFFECT_AT_POS](#CREATE_EFFECT_AT_POS)
-  * [CREATE_EFFECTS_LINE](#CREATE_EFFECTS_LINE)
-  * [HEART_LOST_OBJECTIVE](#HEART_LOST_OBJECTIVE)
-  * [HEART_LOST_QUICK_OBJECTIVE](#HEART_LOST_QUICK_OBJECTIVE)
-  * [REMOVE_SACRIFICE_RECIPE](#REMOVE_SACRIFICE_RECIPE)
-  * [SET_SACRIFICE_RECIPE](#SET_SACRIFICE_RECIPE)
-  * [SET_HEART_HEALTH](#SET_HEART_HEALTH)
-  * [SET_BOX_TOOLTIP](#SET_BOX_TOOLTIP)
-  * [SET_BOX_TOOLTIP_ID](#SET_BOX_TOOLTIP_ID)
-  * [SET_CREATURE_INSTANCE](#SET_CREATURE_INSTANCE)
-  * [SET_DOOR](#SET_DOOR)
-  * [USE_POWER](#USE_POWER)
-  * [USE_POWER_AT_LOCATION](#USE_POWER_AT_LOCATION)
-  * [USE_POWER_AT_POS](#USE_POWER_AT_POS)
-  * [USE_POWER_ON_CREATURE](#USE_POWER_ON_CREATURE)
-  * [ADD_BONUS_TIME](#ADD_BONUS_TIME)
-  * [BONUS_LEVEL_TIME](#BONUS_LEVEL_TIME)
-  * [ADD_HEART_HEALTH](#ADD_HEART_HEALTH)
-  * [ADD_OBJECT_TO_LEVEL](#ADD_OBJECT_TO_LEVEL)
-  * [USE_SPELL_ON_CREATURE](#USE_SPELL_ON_CREATURE)
-  * [ADD_GOLD_TO_PLAYER](#ADD_GOLD_TO_PLAYER)
-  * [BONUS_LEVEL_TIME](#BONUS_LEVEL_TIME)
+* [Other](#other)
+  * [USE_POWER](#use_power)
+  * [USE_POWER_AT_LOCATION](#use_power_at_location)
+  * [USE_POWER_AT_POS](#use_power_at_pos)
+  * [USE_POWER_ON_CREATURE](#use_power_on_creature)
+  * [USE_SPELL_ON_CREATURE](#use_spell_on_creature)
+  * [USE_SPELL_ON_PLAYERS_CREATURES](#use_spell_on_players_creatures)
+  * [ADD_GOLD_TO_PLAYER](#add_gold_to_player)
 
-* Parameters
-  * [Variables](#Variables)
-  * [Location](#Location)
-  * [Players](#Players)
-  * Player name
-  * [Creature](#Creature)
-  * [Criterion](#Criterion)
-  * 2.1 GAME TURNS
-  * 2.4 COMPARISONS
-  * 2.5 ACTION POINTS
-  * 2.6 CREATURE NAMES
-  * 2.7 ROOM NAMES
-  * 2.8 DOOR AND TRAP NAMES
-  * 2.9 SPELL NAMES
+* [Functions](#functions)
+  * [DRAWFROM](#drawfrom)
 
-* functions
-  *  [DRAWFROM](#DRAWFROM)
-  *  [RANDOM](#RANDOM)
-  *  [IMPORT](#IMPORT)
+* [Script commands added or edited after the latest release - they will only work on alpha versions](#script-commands-added-or-edited-after-the-latest-release---they-will-only-work-on-alpha-versions)
+  * [ADD_EFFECT_GENERATOR_TO_LEVEL](#add_effect_generator_to_level)
+  * [ADD_TO_PLAYER_MODIFIER](#add_to_player_modifier)
+  * [LEVEL_UP_PLAYERS_CREATURES](#level_up_players_creatures)
+  * [LOCATE_HIDDEN_WORLD](#locate_hidden_world)
+  * [MAKE_SAFE](#make_safe)
+  * [MAKE_UNSAFE](#make_unsafe)
+  * [RANDOMISE_FLAG](#randomise_flag-1)
+  * [SET_EFFECT_GENERATOR_CONFIGURATION](#set_effect_generator_configuration)
+  * [SET_HAND_GRAPHIC](#set_hand_graphic)
+  * [SET_INCREASE_ON_EXPERIENCE](#set_increase_on_experience)
+  * [SET_PLAYER_COLOR](#set_player_color)
+  * [SET_PLAYER_MODIFIER](#set_player_modifier)
+  * [SET_POWER_CONFIGURATION](#set_power_configuration)
+  * [USE_POWER_ON_PLAYERS_CREATURES](#use_power_on_players_creatures)
 
-* depricated
-  *  [ADD_TO_CAMPAIGN_FLAG](#ADD_TO_CAMPAIGN_FLAG)
-  *  [SET_CAMPAIGN_FLAG](#SET_CAMPAIGN_FLAG)
+* [Deprecated](#deprecated)
+  * [SET_CREATURE_STRENGTH](#set_creature_strength)
+  * [SET_CREATURE_HEALTH](#set_creature_health)
+  * [SET_CREATURE_ARMOUR](#set_creature_armour)
+  * [SET_CREATURE_FEAR](#set_creature_fear)
+  * [SET_CREATURE_FEAR_STRONGER](#set_creature_fear_stronger)
+  * [SET_CREATURE_FEAR_WOUNDED](#set_creature_fear_wounded)
+  * [SET_CREATURE_FEARSOME_FACTOR](#set_creature_fearsome_factor)
 
-* unknown
-  * 9.9 SET_MUSIC(​[a])
-  * SET_HATE([a],[a],[a]) NNN
-  * SWAP_CREATURE([?],[?]) AA
-***
+* [Not yet documented](#not-yet-documented)
+  * [SET_HATE([a],[a],[a]) NNN](#set_hateaaa-nnn)
 
-
-duplicates
-  *  ADD_TO_CAMPAIGN_FLAG
-  *  SET_CAMPAIGN_FLAG
-  * 5.2 CREATURE_AVAILABLE(​[player],​[creature],​[can be available],​[is available])
-  * 3.6 IF(​[player],​[variable][comparison][a])
-  * IF
-  * 3.8 IF_AVAILABLE(​[player],​[name]​[comparison]​[a])
-  * 5.3 ROOM_AVAILABLE(​[player],​[room],​[can be available],​[is available])
-  * ADD_TO_FLAG
-  * 3.4 SET_FLAG(​[player],​[flag],​[a])
-  * [ALLY_PLAYERS](https://lubiki.keeperklan.com/dk1_docs/dk_scripting_ref.htm#scrpt_cmd_ally_players)
-  * CHANGE_SLAB_OWNER
-  * CHANGE_SLAB_TYPE
-  * 9.5 QUICK_OBJECTIVE(​[a],​["objective"],​[where])
-  * 9.6 QUICK_INFORMATION(​[a],​["information"])
-  * 9.1 DISPLAY_OBJECTIVE(​[a],​[player])
-  * 9.3 DISPLAY_INFORMATION(​[a])
-  * 2.2 PLAYERS
-  * 2.3 VARIABLES
-  * 10.4 SET_COMPUTER_EVENT(​[player],​["event name"],​[data1],​[data2])
-
-
-
-
-STARTING TEXT STUFF
+* [Removed commands](#removed-commands)
+  * [RANDOM](#random)
+  * [SET_CAMPAIGN_FLAG](#set_campaign_flag)
+  * [ADD_TO_CAMPAIGN_FLAG](#add_to_campaign_flag)
 
 ## Introduction to level scripts
-
 
 ### Finding the level script
 When you first save your level, a number of files are created in the Levels directory. For example, for level 200 (the example map), the following files are created:
@@ -232,22 +234,25 @@ You will notice that there is a .txt file included in the list. This is the scri
 
 If you open it, you will see that it contains many commands which the game uses to create the level. When you have looked at the example script, open the script file of your own level.
 
-### Script examples
+### Script layout
+
+
+### Example maps
 
 **Note**: There is a limit on how many commands can be used in a same script:
+```
 256 CREATE_PARTY
 256 ADD_TUNNELLER_PARTY_TO_LEVEL
 256 ADD_PARTY_TO_LEVEL
 512 IF
 2048 script values
+```
 
 You can track how many commands you have in your script by opening the Unearth log file and looking for the line "Used script resources:"
-
 
 Maps from Loobinex:
 Script for Level 450 - The Death Clock
 Script for Level 456 - Shores of Battle
-
 
 ## Script Parameters and Variables
 
@@ -343,7 +348,7 @@ The ANY_CREATURE command may be used on [creature] parameters to target a random
 
 <details><summary><h3>Criterion</h3></summary>
 
-There's criteria, to be used on spells like LEVEL_UP_CREATURE, that select a specific creature.
+There's criteria, to be used on spells like [LEVEL_UP_CREATURE](#level_up_creature), that select a specific creature.
 
 | *criterion* | *description* |  
 |:------- |:---------------- | 
@@ -386,7 +391,7 @@ COMBAT | The location of the last battle
 
 <details><summary><h3>Variables</h3></summary>
 
-Variables are names that have a number associated with them, e.g. the MONEY variable contains the amount of gold that player has. Most variables in Dungeon Keeper are individual to each player and are constantly updated with the correct information. Some, such as the FLAGS (see SET_FLAG command for more information) need to be created and updated by the script.
+Variables are names that have a number associated with them, e.g. the MONEY variable contains the amount of gold that player has. Most variables in Dungeon Keeper are individual to each player and are constantly updated with the correct information. Some, such as the FLAGS (see [SET_FLAG](#set_flag) command for more information) need to be created and updated by the script.
 
 The following variables are used by Dungeon Keeper FX:
 
@@ -399,7 +404,7 @@ The following variables are used by Dungeon Keeper FX:
 | TOTAL_CREATURES | The number of creatures that player has got |
 | EVIL_CREATURES | The number of evil creatures that player has got |
 | GOOD_CREATURES | The number of heroes that player has got |
-| TOTAL_RESEARCH | The amount of research points that player has got (see manipulating research section for more information) |
+| TOTAL_RESEARCH | The amount of research points that player has got (see [Manipulating Research](#manipulating-research) section for more information) |
 | TOTAL_DOORS | The amount of doors that player has got |
 | TOTAL_DOORS_MANUFACTURED| The amount of doors the player created in the workshop |
 | TOTAL_DOORS_USED| The amount of doors the player placed on the map |
@@ -450,6 +455,7 @@ The following variables are used by Dungeon Keeper FX:
 | TIMERx | The current value of the timer. |
 | FLAGx | TThe current value of the flag. |
 | CAMPAIGN_FLAGx | The current value of the campaign flag. |
+</details>
 
 ### Game turns
 A game turn is a counter that counts how many times Dungeon Keeper has run through it’s main loop. The main loop is a series of commands which tells the game to update and then draw everything on the screen. Each time it runs through these instructions, the game turn counter increases by one and the loop is run again.
@@ -468,9 +474,9 @@ Command | Description
 ==	| Equal to
 !=	| Not equal to
 <	| Less than
->	| Greater than
+&#8203;>	| Greater than
 <=	| Less than or equal to
->=	| Greater than or equal to
+&#8203;>=	| Greater than or equal to
 
 ```diff
 + Note: If possible, use ‘Less than or equal to’ or ‘Greater than or equal to’ instead of the ‘Equal to’ command because the IF command isn’t checked every game turn. This may cause the game to miss things and therefore cause errors.
@@ -634,7 +640,7 @@ COMPUTER_PLAYER([player],[a])
 
 Where:
 
-[player] - The player’s name, e.g. PLAYER1. See players section for more information.
+[player] - The player’s name, e.g. PLAYER1. See [Players](#players) section for more information.
 
 [a] - A single number telling the game what attitude the computer player has:
 Player | Description
@@ -699,7 +705,7 @@ START_MONEY([player],[gold])
 
 Where:
 
-[player] - The player’s name, e.g. PLAYER1. See players section for more information.
+[player] - The player’s name, e.g. PLAYER1. See [Players](#players) section for more information.
 
 [gold] - The amount of gold for that player.
 
@@ -717,7 +723,7 @@ MAX_CREATURES([player],[a])
 
 Where:
 
-[player] - The player name, e.g. PLAYER1. See players section for more information.
+[player] - The player name, e.g. PLAYER1. See [Players](#players) section for more information.
 
 [a] - The maximum number of creatures. This must be a number below 255.
 
@@ -736,7 +742,7 @@ ADD_CREATURE_TO_POOL([creature],[a])
 
 Where:
 
-[creature] - The creature’s name, e.g. BILE_DEMON. See creature names section for more information.
+[creature] - The creature’s name, e.g. BILE_DEMON. See [Creatures](#creatures) section for more information.
 
 [a] - The number of creature’s of that type in the pool.
 
@@ -786,9 +792,9 @@ ROOM_AVAILABLE([player],[room],[can be available],[is available])
 ```
   Where:
 
-  [player] - The player’s name, e.g. PLAYER1. See players section for more information. Works with ALL_PLAYERS.
+  [player] - The player’s name, e.g. PLAYER1. See [Players](#players) section for more information. Works with ALL_PLAYERS.
   
-  [room] - The room’s name, e.g. TEMPLE. See room names section for more information.
+  [room] - The room’s name, e.g. TEMPLE. See [Room names](#room-names) section for more information.
   
   [can be available] - This value can be set to 0, 1, 2, 3 or 4.
 
@@ -820,9 +826,9 @@ MAGIC_AVAILABLE([player],[spell],[can be available],[is available])
 ```
   Where:
 
-[player] - The player’s name, e.g. PLAYER1. See players section for more information. Works with ALL_PLAYERS.
+[player] - The player’s name, e.g. PLAYER1. See [Players](#players) section for more information. Works with ALL_PLAYERS.
 
-[spell] - The spell’s name, e.g. POWER_LIGHTNING. See spell names section for more information.
+[spell] - The spell’s name, e.g. POWER_LIGHTNING. See [Spell names](#spell-names) section for more information.
 
 [can be available] - This value can be set to 0 or 1. If it is 1 then you are telling the game that the spell may be researched at some point.
 
@@ -847,9 +853,9 @@ DOOR_AVAILABLE([player],[door],[can be available],[number available])
 ```
   Where:
 
-[player] - The player’s name, e.g. PLAYER1. See players section for more information. Works with ALL_PLAYERS.
+[player] - The player’s name, e.g. PLAYER1. See [Players](#players) section for more information. Works with ALL_PLAYERS.
 
-[door] - The door’s name, e.g. BRACED. See doors/traps names section for more information.
+[door] - The door’s name, e.g. BRACED. See [Door names](#door-names) section for more information.
 
 [can be available] - This value can be set to 0 or 1. If it is 1 then you are telling the game that the door can be constructed.
 
@@ -871,9 +877,9 @@ TRAP_AVAILABLE([player],[trap],[can be available],[number available])
 ```
   Where:
 
-[player] - The player’s name, e.g. PLAYER1. See players section for more information. Works with ALL_PLAYERS.
+[player] - The player’s name, e.g. PLAYER1. See [Players](#players) section for more information. Works with ALL_PLAYERS.
 
-[trap] - The trap’s name, e.g. LAVA. See doors/traps names section for more information.
+[trap] - The trap’s name, e.g. LAVA. See [Trap names](#trap-names) section for more information.
 
 [can be available] - This value can be set to 0 or 1. If it is 1 then you are telling the game that the trap may be constructed at some point.
 
@@ -1455,9 +1461,9 @@ IF_ACTION_POINT([action point],[player])
 
 Where:
 
-[action point] - Action Point number. See action points section for more information.
+[action point] - Action Point number. See [Action points](#action-points) section for more information.
 
-[player] - The player’s name, e.g. PLAYER1. See players section for more information.
+[player] - The player’s name, e.g. PLAYER1. See [Players](#players) section for more information.
 
 Example:
 ```
@@ -1477,7 +1483,7 @@ RESET_ACTION_POINT([action point])
 
 Where:
 
-[action point] - Action Point number. See action points section for more information.
+[action point] - Action Point number. See [Action points](#action-points) section for more information.
 
 Example:
 ```
@@ -1696,7 +1702,7 @@ Gives a flag a true random value. Can be used to get truly random level scripts.
 RANDOMISE_FLAG([player],[flag],[max value])
 ```
   where:
-  [player] - The player’s name, e.g. PLAYER1. See players section for more information.
+  [player] - The player’s name, e.g. PLAYER1. See [Players](#players) section for more information.
 
   [flag] - The flag’s name. 
 
@@ -1799,7 +1805,7 @@ SET_TIMER([player],[timer])
 ```
 Where: 
 
-[player] - The player’s name, e.g. PLAYER1. See players section for more information.
+[player] - The player’s name, e.g. PLAYER1. See [Players](#players) section for more information.
 
 [timer] - The timer’s name. Each player has their own set of eight timers (TIMER0 to TIMER7) you can trigger.
 
@@ -1848,13 +1854,13 @@ ADD_CREATURE_TO_LEVEL([player],[creature],[action point],[a],[experience],[gold]
 ```
 Where: 
 
-[player] - The name of the player, e.g. PLAYER1, that the creatures belong to. See players section for more information.
+[player] - The name of the player, e.g. PLAYER1, that the creatures belong to. See [Players](#players) section for more information.
 
-[creature] - The creature’s name, e.g. DRAGON. See creature names section for more information.
+[creature] - The creature’s name, e.g. DRAGON. See [Creatures](#creatures) section for more information.
 
-[action point] - The number of the Action Point where the creatures will appear. Positive integer value. See action points section for more information.
+[action point] - The number of the Action Point where the creatures will appear. Positive integer value. See [Action points](#action-points) section for more information.
 If you want a creature to appear at a Hero Gate, you will need to enter the Hero Gate’s number here. The number must have a minus sign in front of it to distinguish it from the normal Action Points. For example, if you want the creature to appear at Hero Gate 4, the [action point] number will be -4.
-If you want a creature to appear at player's Dungeon Heart, you need to enter the player's name instead of the number (see players section).
+If you want a creature to appear at player's Dungeon Heart, you need to enter the player's name instead of the number (see [Players](#players) section).
 
 [a] - The number of creatures that will appear at the Action Point. This can be any number but remember that you can only have up to 255 creatures on the map at any one time so this number should not be too high.
 
@@ -1875,11 +1881,11 @@ ADD_TUNNELLER_TO_LEVEL([player],[action point],[head for],[action point/target p
 ```
 Where: 
 
-[player] - The name of the player, e.g. PLAYER_GOOD, that the creatures belong to. See players section for more information.
+[player] - The name of the player, e.g. PLAYER_GOOD, that the creatures belong to. See [Players](#players) section for more information.
 
-[action point] - The number of the Action Point where the Tunneller will appear. Positive integer value. See action points section for more information.
+[action point] - The number of the Action Point where the Tunneller will appear. Positive integer value. See [Action points](#action-points) section for more information.
 If you want the Tunneller to appear at a Hero Gate, you will need to enter the Hero Gate’s number here. The number must have a minus sign in front of it to distinguish it from the normal Action Points. For example, if you want the Tunneller to appear at Hero Gate 4, the [action point] number will be -4.
-If you want the Tunneller to appear at player's Dungeon Heart, you need to enter the player's name instead of the number (see players section).
+If you want the Tunneller to appear at player's Dungeon Heart, you need to enter the player's name instead of the number (see [Players](#players) section).
 
 [head for] - This command tells the Tunneller what it is tunnelling to. You will specify the exact Action Point or Player number in the next command. There are a number of commands you can use:
 Description | Command
@@ -1932,7 +1938,7 @@ Where:
 
 [party name] - The name of the party. This must have been declared with the CREATE_PARTY command.
 
-[creature] - The creature’s name, e.g. HORNY. See creature names section for more information.
+[creature] - The creature’s name, e.g. HORNY. See [Creatures](#creatures) section for more information.
 
 [experience] - The creature’s experience level.
 
@@ -1978,12 +1984,12 @@ ADD_TUNNELLER_PARTY_TO_LEVEL([player],[party name],[action point],[head for],[ac
 
 Where: 
 
-[player] - The name of the player, e.g. PLAYER_GOOD, that the creatures belong to. See players section for more information.
+[player] - The name of the player, e.g. PLAYER_GOOD, that the creatures belong to. See [Players](#players) section for more information.
 
 [party name] - The name of the party. This must have been declared with the CREATE_PARTY command.
-[action point] - The number of the Action Point where the party will appear. Positive integer value. See action points section for more information.
+[action point] - The number of the Action Point where the party will appear. Positive integer value. See [Action points](#action-points) section for more information.
 If you want the party to appear at a Hero Gate, you will need to enter the Hero Gate’s number here. The number must have a minus sign in front of it to distinguish it from the normal Action Points. For example, if you want the party to appear at Hero Gate 4, the [action point] number will be -4.
-If you want the party to appear at player's Dungeon Heart, you need to enter the player's name instead of the number (see players section).
+If you want the party to appear at player's Dungeon Heart, you need to enter the player's name instead of the number (see [Players](#players) section).
 
 [head for] - This command tells the Tunneller what it is tunnelling to. You will specify the exact Action Point or Player number in the next command. There are a number of commands you can use:
 
@@ -2018,13 +2024,13 @@ ADD_PARTY_TO_LEVEL([player],[name],[action point],[a])
 
 Where:
 
-[player] - The name of the player, e.g. PLAYER1, that the creatures belong to. See players section for more information.
+[player] - The name of the player, e.g. PLAYER1, that the creatures belong to. See [Players](#players) section for more information.
 
 [name] - The name of the party. This must have been declared with the CREATE_PARTY command.
 
-[action point] - The number of the Action Point where the party will appear. Positive integer value. See action points section for more information.
+[action point] - The number of the Action Point where the party will appear. Positive integer value. See [Action points](#action-points) section for more information.
 If you want the party to appear at a Hero Gate, you will need to enter the Hero Gate’s number here. The number must have a minus sign in front of it to distinguish it from the normal Action Points. For example, if you want the party to appear at Hero Gate 4, the [action point] number will be -4.
-If you want the party to appear at player's Dungeon Heart, you need to enter the player's name instead of the number (see players section).
+If you want the party to appear at player's Dungeon Heart, you need to enter the player's name instead of the number (see [Players](#players) section).
 
 [a] - The number of copies of the party to be placed down at the Action Point.
 
@@ -2460,7 +2466,7 @@ This command sets the maximum experience level the creature can train to. You ca
 SET_CREATURE_MAX_LEVEL([player],[creature],[max experience])
 ```
 Where:
-[player] - The player’s name, e.g. PLAYER1. See players section for more information.
+[player] - The player’s name, e.g. PLAYER1. See [Players](#players) section for more information.
 
 [creature] - The creature name, e.g. SKELETON.
 
@@ -2651,7 +2657,7 @@ Where:
 | Rooms | ROOM |
 | Spells | MAGIC |
 
-[room or spell] - The name of the room or spell you want to adjust, e.g. TEMPLE or POWER_CHICKEN. See room names section and spell names section for more information.
+[room or spell] - The name of the room or spell you want to adjust, e.g. TEMPLE or POWER_CHICKEN. See [Room names](#room-names) section and [Spell names](#spell-names) section for more information.
 
 [a] - The new research value. This must be a number below 16777216.
 
@@ -2675,7 +2681,7 @@ Example:
 ```diff
 - To be reviewed by a script master
 ```
-These are the values of variables used in computer player (so-called AI) control commands. Note that these can only be used on a already initialized computer player (after a COMPUTER_PLAYER() command). Also, only some of available processes/events/tasks are used for a specific computer player model.
+These are the values of variables used in computer player (so-called AI) control commands. Note that these can only be used on a already initialized computer player (after a [COMPUTER_PLAYER](#computer_player) command). Also, only some of available processes/events/tasks are used for a specific computer player model.
 **Note**: This section is not fully documented yet.
 
 Process names | Descriptions
@@ -2759,7 +2765,7 @@ CHECK FOR QUICK ATTACK	| --
 CHECK TO PRETTY	| --
 CHECK FOR ENOUGH IMPS	| --
 
-Note that some processes are only used for some of the computer player types. To make sure your commands won't be inactive, you should set up the computer player type 0 (see COMPUTER_PLAYER command), e.g.
+Note that some processes are only used for some of the computer player types. To make sure your commands won't be inactive, you should set up the computer player type 0 (see [COMPUTER_PLAYER](#computer_player) command), e.g.
 ```
 REM Set up standard computer player to be sure no processes will be skipped when AI takes action.
 COMPUTER_PLAYER(PLAYER1,0)
@@ -2776,9 +2782,9 @@ SET_COMPUTER_PROCESS([player],["process name"],[priority],[data1],[data2],[data3
 
 Where:
 
-[player] - The computer player’s name, e.g. PLAYER1. See players section for more information.
+[player] - The computer player’s name, e.g. PLAYER1. See [Players](#players) section for more information.
 
-["process name"] - Text name of the process which is being changed. See player control parameters for more information.
+["process name"] - Text name of the process which is being changed. See [COMPUTER PLAYER CONTROL PARAMETERS](#computer-player-control-parameters) for more information.
 
 [priority] - Priority of the process. This parameter controls which process to choose if more than one process has met the conditions to be conducted.
 
@@ -2898,9 +2904,9 @@ SET_COMPUTER_CHECKS([player],["checks name"],[check every],[data1],[data2],[data
 
 Where:
 
-[player] - The computer player’s name, e.g. PLAYER1. See players section for more information.
+[player] - The computer player’s name, e.g. PLAYER1. See [Players](#players) section for more information.
 
-["checks name"] - Text name of the check which is being altered. See player control parameters for more information.
+["checks name"] - Text name of the check which is being altered. See [COMPUTER PLAYER CONTROL PARAMETERS](#computer-player-control-parameters) for more information.
 
 [check every] - Number of turns before repeating the test.
 
@@ -3307,20 +3313,12 @@ Where:
 
 [count] - The amount of times the creature levels up. Accepts negative values to level down.
 
-
 ### LOCATE_HIDDEN_WORLD
 Has the same effect as a 'Locate Hidden World' dungeon special.
 ```
 LOCATE_HIDDEN_WORLD
 ```
 Replaces deprecated `USE_SPECIAL_LOCATE_HIDDEN_WORLD` command.
-
-
-### MAKE_UNSAFE
-Removes all the fortifications of the Dungeon Wall of target player.
-```
-MAKE_UNSAFE([player])
-```
 
 ### MAKE_SAFE
 Has the same effect as a 'Make Safe' dungeon special for the player.
@@ -3329,6 +3327,11 @@ MAKE_SAFE([player])
 ```
 Replaces deprecated `USE_SPECIAL_MAKE_SAFE' command.
 
+### MAKE_UNSAFE
+Removes all the fortifications of the Dungeon Wall of target player.
+```
+MAKE_UNSAFE([player])
+```
 
 ### RANDOMISE_FLAG
 Gives a flag a true random value. Can be used to get truly random level scripts.
@@ -3336,7 +3339,7 @@ Gives a flag a true random value. Can be used to get truly random level scripts.
 RANDOMISE_FLAG([player],[flag],[max value]*)
 ```
   where:
-  [player] - The player’s name, e.g. PLAYER1. See players section for more information.
+  [player] - The player’s name, e.g. PLAYER1. See [Players](#players) section for more information.
 
   [flag] - The flag’s name. 
 
@@ -3550,7 +3553,7 @@ SET_CREATURE_STRENGTH([creature],[a])
 ```
 Where:
 
-[creature] - The creature’s name, e.g. HORNY. See creature names section for more information.
+[creature] - The creature’s name, e.g. HORNY. See [Creatures](#creatures) section for more information.
 
 [a] - The new strength of that creature. The strength must be between 0 and 255. Putting higher values will not be taken into account.
 
@@ -3565,13 +3568,13 @@ SET_CREATURE_STRENGTH(DEMON_SPAWN,190)
 + Note: Although this command is functional, it is recommended to use SET_CREATURE_CONFIGURATION instead
 ```
 
-This command sets the health of all the creatures of that type on the level. Each creature has a default full health level which can be found in the `creature.txt file`, e.g. the DRAGON has a full health level of 900.
+This command sets the health of all the creatures of that type on the level. Each creature has a default full health level which can be found in the `creature.txt` file, e.g. the DRAGON has a full health level of 900.
 ```
 SET_CREATURE_HEALTH([creature],[a])
 ```
 Where:
 
-[creature] - The creature’s name, e.g. ORC. See creature names section for more information.
+[creature] - The creature’s name, e.g. ORC. See [Creatures](#creatures) section for more information.
 
 [a] - The new health level of that creature. The health level must be between 0 and 7895. If the value is greater, some creatures may instantly die when reaching certain level of experience.
 
@@ -3592,7 +3595,7 @@ SET_CREATURE_ARMOUR([creature],[a])
 ```
 Where:
 
-[creature] - The creature’s name, e.g. HORNY. See creature names section for more information.
+[creature] - The creature’s name, e.g. HORNY. See [Creatures](#creatures) section for more information.
 
 [a] - The new armour level of that creature. The armour level must be between 0 and 255. Putting higher values will still make a final value smaller than 256.
 
@@ -3613,7 +3616,7 @@ SET_CREATURE_FEAR([creature],[a])
 ```
 Where:
 
-[creature] - The creature’s name, e.g. BUG. See creature names section for more information.
+[creature] - The creature’s name, e.g. BUG. See [Creatures](#creatures) section for more information.
 
 [a] - The new fear level of that creature. The fear level must be between 0 and 255. Putting higher values will still make a final value smaller than 256.
 
@@ -3656,8 +3659,8 @@ SET_CREATURE_FEAR(SPIDER,190)
   It is meant to be a function used in same way as DRAWFROM, but selecting
   value each time during gameplay instead of doing it once at start of the level.
 
-### ADD_TO_CAMPAIGN_FLAG
-Use ADD_TO_FLAG instead, because campaign_flags can be used like other flags, the only difference is that the value is not forgotten at the end of a level.
-
 ### SET_CAMPAIGN_FLAG
 Use SET_FLAG instead, because campaign_flags can be used like other flags, the only difference is that the value is not forgotten at the end of a level.
+
+### ADD_TO_CAMPAIGN_FLAG
+Use ADD_TO_FLAG instead, because campaign_flags can be used like other flags, the only difference is that the value is not forgotten at the end of a level.
