@@ -34,6 +34,79 @@
   * [DOOR_AVAILABLE](#door_available)
   * [TRAP_AVAILABLE](#trap_available)
 
+* [Script flow control](#script-flow-control)
+  * [LEVEL_VERSION](#level_version)
+  * [REM](#rem)
+  * [WIN_GAME](#win_game)
+  * [LOSE_GAME](#lose_game)
+  * [IF](#if)
+  * [ENDIF](#endif)
+  * [IF_AVAILABLE](#if_available)
+  * [IF_CONTROLS](#if_controls)
+  * [IF_SLAB_OWNER](#if_slab_owner)
+  * [IF_SLAB_TYPE](#if_slab_type)
+  * [IF_ALLIED](#if_allied)
+  * [IF_ACTION_POINT](#if_action_point)
+  * [RESET_ACTION_POINT](#reset_action_point)
+  * [NEXT_COMMAND_REUSABLE](#next_command_reusable)
+  * [RUN_AFTER_VICTORY](#run_after_victory)
+
+* [Flags and Timers](#flags-and-timers)
+  * [SET_FLAG](#set_flag)
+  * [ADD_TO_FLAG](#add_to_flag)
+  * [COMPUTE_FLAG](#compute_flag)
+  * [RANDOMISE_FLAG](#randomise_flag)
+  * [COUNT_CREATURES_AT_ACTION_POINT](#count_creatures_at_action_point)
+  * [EXPORT_VARIABLE](#export_variable)
+  * [IMPORT](#import)
+  * [SET_TIMER](#set_timer)
+  * [ADD_TO_TIMER](#add_to_timer)
+  * [DISPLAY_TIMER](#display_timer)
+  * [HIDE_TIMER](#hide_timer)
+  * [BONUS_LEVEL_TIME](#bonus_level_time)
+  * [ADD_BONUS_TIME](#add_bonus_time)
+
+* [Adding New Creatures and Parties to the Level](#adding-new-creatures-and-parties-to-the-level)
+  * [ADD_CREATURE_TO_LEVEL](#add_creature_to_level)
+  * [ADD_TUNNELLER_TO_LEVEL](#add_tunneller_to_level)
+  * [CREATE_PARTY](#create_party)
+  * [ADD_TO_PARTY](#add_to_party)
+  * [DELETE_FROM_PARTY](#delete_from_party)
+  * [ADD_TUNNELLER_PARTY_TO_LEVEL](#add_tunneller_party_to_level)
+  * [ADD_PARTY_TO_LEVEL](#add_party_to_level)
+
+* [Displaying information and affecting interface](#displaying-information-and-affecting-interface)
+  * [DISPLAY_OBJECTIVE](#display_objective)
+  * [DISPLAY_OBJECTIVE_WITH_POS](#display_objective_with_pos)
+  * [DISPLAY_INFORMATION](#display_information)
+  * [DISPLAY_INFORMATION_WITH_POS](#display_information_with_pos)
+  * [QUICK_OBJECTIVE](#quick_objective)
+  * [QUICK_OBJECTIVE_WITH_POS](#quick_objective_with_pos)
+  * [QUICK_INFORMATION](#quick_information)
+  * [QUICK_INFORMATION_WITH_POS](#quick_information_with_pos)
+  * [DISPLAY_MESSAGE](#display_message)
+  * [QUICK_MESSAGE](#quick_message)
+  * [HEART_LOST_OBJECTIVE](#heart_lost_objective)
+  * [HEART_LOST_QUICK_OBJECTIVE](#heart_lost_quick_objective)
+  * [PLAY_MESSAGE](#play_message)
+  * [TUTORIAL_FLASH_BUTTON](#tutorial_flash_button)
+  * [DISPLAY_COUNTDOWN](#display_countdown)
+  * [DISPLAY_VARIABLE](#display_variable)
+  * [HIDE_VARIABLE](#hide_variable)
+
+* [Manipulating Map](#manipulating-map)
+  * [REVEAL_MAP_LOCATION](#reveal_map_location)
+  * [REVEAL_MAP_RECT](#reveal_map_rect)
+  * [CONCEAL_MAP_RECT](#conceal_map_rect)
+  * [CHANGE_SLAB_OWNER](#change_slab_owner)
+  * [CHANGE_SLAB_TYPE](#change_slab_type)
+  * [SET_TEXTURE](#set_texture)
+  * [SET_DOOR](#set_door)
+  * [SET_HEART_HEALTH](#set_heart_health)
+  * [ADD_HEART_HEALTH](#add_heart_health)
+  * [HIDE_HERO_GATE](#hide_hero_gate)
+  * [ADD_OBJECT_TO_LEVEL](#add_object_to_level)
+
 * [Manipulating Configs](#manipulating-configs)
   * [SET_GAME_RULE](#set_game_rule)
   * [SET_HAND_RULE](#set_hand_rule)
@@ -50,79 +123,6 @@
   * [SET_SACRIFICE_RECIPE](#set_sacrifice_recipe)
   * [REMOVE_SACRIFICE_RECIPE](#remove_sacrifice_recipe)
   * [SET_MUSIC](#set_music)
-
-* [Script flow control](#script-flow-control)
-  * [LEVEL_VERSION](#level_version)
-  * [REM](#rem)
-  * [WIN_GAME](#win_game)
-  * [LOSE_GAME](#lose_game)
-  * [RUN_AFTER_VICTORY](#run_after_victory)
-  * [IF](#if)
-  * [ENDIF](#endif)
-  * [NEXT_COMMAND_REUSABLE](#next_command_reusable)
-  * [IF_ACTION_POINT](#if_action_point)
-  * [RESET_ACTION_POINT](#reset_action_point)
-  * [IF_AVAILABLE](#if_available)
-  * [IF_CONTROLS](#if_controls)
-  * [IF_SLAB_OWNER](#if_slab_owner)
-  * [IF_SLAB_TYPE](#if_slab_type)
-  * [IF_ALLIED](#if_allied)
-
-* [Flags and Timers](#flags-and-timers)
-  * [SET_FLAG](#set_flag)
-  * [ADD_TO_FLAG](#add_to_flag)
-  * [COMPUTE_FLAG](#compute_flag)
-  * [RANDOMISE_FLAG](#randomise_flag)
-  * [COUNT_CREATURES_AT_ACTION_POINT](#count_creatures_at_action_point)
-  * [IMPORT](#import)
-  * [EXPORT_VARIABLE](#export_variable)
-  * [SET_TIMER](#set_timer)
-  * [DISPLAY_TIMER](#display_timer)
-  * [ADD_TO_TIMER](#add_to_timer)
-  * [HIDE_TIMER](#hide_timer)
-
-* [Adding New Creatures and Parties to the Level](#adding-new-creatures-and-parties-to-the-level)
-  * [ADD_CREATURE_TO_LEVEL](#add_creature_to_level)
-  * [ADD_TUNNELLER_TO_LEVEL](#add_tunneller_to_level)
-  * [CREATE_PARTY](#create_party)
-  * [ADD_TO_PARTY](#add_to_party)
-  * [DELETE_FROM_PARTY](#delete_from_party)
-  * [ADD_TUNNELLER_PARTY_TO_LEVEL](#add_tunneller_party_to_level)
-  * [ADD_PARTY_TO_LEVEL](#add_party_to_level)
-
-* [Displaying information and affecting interface](#displaying-information-and-affecting-interface)
-  * [TUTORIAL_FLASH_BUTTON](#tutorial_flash_button)
-  * [DISPLAY_COUNTDOWN](#display_countdown)
-  * [DISPLAY_VARIABLE](#display_variable)
-  * [HIDE_VARIABLE](#hide_variable)
-  * [QUICK_MESSAGE](#quick_message)
-  * [DISPLAY_MESSAGE](#display_message)
-  * [PLAY_MESSAGE](#play_message)
-  * [QUICK_INFORMATION](#quick_information)
-  * [QUICK_INFORMATION_WITH_POS](#quick_information_with_pos)
-  * [DISPLAY_INFORMATION](#display_information)
-  * [DISPLAY_INFORMATION_WITH_POS](#display_information_with_pos)
-  * [QUICK_OBJECTIVE](#quick_objective)
-  * [QUICK_OBJECTIVE_WITH_POS](#quick_objective_with_pos)
-  * [DISPLAY_OBJECTIVE](#display_objective)
-  * [DISPLAY_OBJECTIVE_WITH_POS](#display_objective_with_pos)
-  * [HEART_LOST_OBJECTIVE](#heart_lost_objective)
-  * [HEART_LOST_QUICK_OBJECTIVE](#heart_lost_quick_objective)
-  * [BONUS_LEVEL_TIME](#bonus_level_time)
-  * [ADD_BONUS_TIME](#add_bonus_time)
-
-* [Manipulating Map](#manipulating-map)
-  * [REVEAL_MAP_LOCATION](#reveal_map_location)
-  * [REVEAL_MAP_RECT](#reveal_map_rect)
-  * [CONCEAL_MAP_RECT](#conceal_map_rect)
-  * [CHANGE_SLAB_OWNER](#change_slab_owner)
-  * [CHANGE_SLAB_TYPE](#change_slab_type)
-  * [SET_TEXTURE](#set_texture)
-  * [SET_DOOR](#set_door)
-  * [SET_HEART_HEALTH](#set_heart_health)
-  * [ADD_HEART_HEALTH](#add_heart_health)
-  * [HIDE_HERO_GATE](#hide_hero_gate)
-  * [ADD_OBJECT_TO_LEVEL](#add_object_to_level)
 
 * [Manipulating Creature stats](#manipulating-creature-stats)
   * [SET_CREATURE_INSTANCE](#set_creature_instance)
@@ -212,6 +212,10 @@
 
 ## Introduction to level scripts
 
+KeeperFX has new and updated 'level script commands'. To use the new commands include the [LEVEL_VERSION(1)](#level_version) command in your script, or KeeperFX will interpret the level as a classic DK map.
+
+The original commands reference for Dungeon Keeper script can be found here: [Dungeon Keeper Script Commands Reference](https://lubiki.keeperklan.com/dk1_docs/dk_scripting_ref.htm).
+
 ### Finding the level script
 When you first save your level, a number of files are created in the Levels directory. For example, for level 200 (the example map), the following files are created:
 ```
@@ -235,7 +239,9 @@ You will notice that there is a .txt file included in the list. This is the scri
 If you open it, you will see that it contains many commands which the game uses to create the level. When you have looked at the example script, open the script file of your own level.
 
 ### Script layout
-
+```diff
+- To be completed
+```
 
 ### Example maps
 
@@ -247,7 +253,6 @@ If you open it, you will see that it contains many commands which the game uses 
 512 IF
 2048 script values
 ```
-
 You can track how many commands you have in your script by opening the Unearth log file and looking for the line "Used script resources:"
 
 Maps from Loobinex:
@@ -332,19 +337,13 @@ Time Mage | TIME_MAGE
 -- | -- 
 </td></tr> </table>
 
-The ANY_CREATURE command may be used on [creature] parameters to target a random creature type.</details>
+The ANY_CREATURE command may be used on [creature] parameters to target a random creature type.
 
-```diff
-+ Note: The three following creatures are not real game creatures, but only helpers. They should not be used. Floating Spirits are mainly used when your dungeon heart is destroyed (when you click on the Possess icon), or at the very beginning of any levels (when you "enter" into the Dungeon Heart).
-+ Floating Spirits can be added into creature pool, but when they come out the portal they are completely useless - have no attack, and seem to crash the game if you slap them or a Boulder Trap hits them.
-+| Helpers | Command |
-+|:--- |:--- | 
-+| Floating spirit | FLOATING_SPIRIT | 
-+| Buffer 1 for creature swaping | NEW_CREATURE_A |  
-+| Buffer 2 for creature swaping | NEW_CREATURE_B | 
+**Note**: There is also a FLOATING_SPIRIT creature that is mainly used when your dungeon heart is destroyed (when you click on the Possess icon), or at the very beginning of any levels (when you "enter" into the Dungeon Heart).
+Floating Spirits can be added into creature pool, but they are useless so you can avoid them.
 
-+ How you design your level is up to you but when Dungeon Keeper was being developed, it was decided that some creatures should not come through the Portals (although they can be placed on the map for the player to find). The reasons for this are: Ghosts are created when a creature dies on a torture table and Skeletons are created when a creature dies in a Prison. Horned Reapers are only available through a sacrifice in the Temple and Vampires only rise from the Graveyard. Tentacles like water and are only bonuses on those levels with water. Bear this in mind when you are scripting your level.
-```
+**Note**: How you design your level is up to you but when Dungeon Keeper was being developed, they made certain creatures not come through the Portals. Ghosts are created when a creature dies from torture. Skeletons are created when a creature dies in a Prison. Horned Reapers are only available through a sacrifice in the Temple and Vampires only rise from the Graveyard. Tentacles like water and are only bonuses on those levels with water. Bear this in mind when you are scripting your level.
+</details>
 
 <details><summary><h3>Criterion</h3></summary>
 
@@ -478,10 +477,8 @@ Command | Description
 <=	| Less than or equal to
 &#8203;>=	| Greater than or equal to
 
-```diff
-+ Note: If possible, use ‘Less than or equal to’ or ‘Greater than or equal to’ instead of the ‘Equal to’ command because the IF command isn’t checked every game turn. This may cause the game to miss things and therefore cause errors.
-+ For example, instead of asking whether the player has 30 creatures, ask if the player has 30 creatures or more.
-```
+**Note**: If possible, use ‘Less than or equal to’ or ‘Greater than or equal to’ instead of the ‘Equal to’ command because the IF command isn’t checked every game turn. This may cause the game to miss things and therefore cause errors.
+For example, instead of asking whether the player has 30 creatures, ask if the player has 30 creatures or more.
 
 ### Action points
 Action points are areas of the map that are triggered if a creature steps into it. The Action Point can only be triggered once (unless you use the RESET_ACTION_POINT command) and is player independent so you can only detect which player triggered it.
@@ -528,7 +525,7 @@ Lava Trap	| LAVA
 Boulder Trap	| BOULDER
 
 ### DEFAULT MANUFACTURE VALUES
-These are the default manufacture values for the doors.
+These are the default manufacture values for the doors:
 
 Door | Command | Manufacture Value
 -- | -- | --
@@ -537,7 +534,7 @@ Braced Door	| BRACED | 24000
 Steel Door	| STEEL | 26000
 Magic Door	| MAGIC | 50000
 
-These are the default manufacture values for the traps.
+These are the default manufacture values for the traps:
 
 Trap | Command | Manufacture Value
 -- | -- | --
@@ -573,7 +570,7 @@ Power to pick creatures	| POWER_HAND
 **Note**: The three last powers are given to you at start of the level, and by default you don't need library to store them.
 
 ### DEFAULT RESEARCH VALUES
-These are the default research values for the rooms.
+These are the default research values for the rooms:
 
 Room | Command | Research Value
 -- | -- | --
@@ -592,7 +589,7 @@ Temple	| TEMPLE	| 25000
 Graveyard	| GRAVEYARD	| 25000
 Scavenger	| SCAVENGER	| 27500
 
-These are the default research values for spells.
+These are the default research values for spells:
 
 Spell | Command | Research Value
 -- | -- | --
@@ -618,7 +615,7 @@ This command tells the game how long to wait before generating a new creature fo
 ```
 SET_GENERATE_SPEED([a])
 ```
-where:
+Where:
 
 [a] - The number of game turns between each creature.
 
@@ -626,9 +623,7 @@ The type of creatures that appear cannot be scripted and will depend on the room
 
 Example:
 ```
-REM ***** Create a new creature for each   *****
-REM ***** player every 500 game turns      *****
-
+REM Create a new creature for each player every 500 game turns
 SET_GENERATE_SPEED(500)
 ```
 
@@ -637,7 +632,6 @@ If you have placed down an enemy dungeon heart (not a hero dungeon heart), this 
 ```
 COMPUTER_PLAYER([player],[a])
 ```
-
 Where:
 
 [player] - The player’s name, e.g. PLAYER1. See [Players](#players) section for more information.
@@ -663,10 +657,6 @@ REM Set up and aggressive computer that uses Player 2's dungeon
 COMPUTER_PLAYER(PLAYER2,1)
 ```
 
-```diff
-+ Note: The official manual claims that numbers for computer players other than 0, 1, 3, 4, 5, or 10 will not make the game work properly.
-```
-
 ### ALLY_PLAYERS
   Sets up an alliance between two players. The difference to original DK 
   is that this command takes 3 parameters - 2 are players, and third one 
@@ -677,7 +667,6 @@ COMPUTER_PLAYER(PLAYER2,1)
 ```
 ALLY_PLAYERS([player],[player],[state])
 ```
-
 Where:
 
 [player] - The player’s name, e.g. PLAYER1, which gets the alliance set.
@@ -693,7 +682,7 @@ Example:
 REM The Blue and Green keepers will not attack each other.
 ALLY_PLAYERS(PLAYER1,PLAYER2,1)
 ```
-  Note that if you enable KeeperFX commands with `LEVEL_VERSION`,
+  Note that if you enable KeeperFX commands with [LEVEL_VERSION(1)](#level_version),
   old `ALLY_PLAYERS` commands (without the extra parameter)
   will no longer work. Add a '1' to fix this.
 
@@ -702,7 +691,6 @@ How much gold each player has at the start of the level.
 ```
 START_MONEY([player],[gold])
 ```
-
 Where:
 
 [player] - The player’s name, e.g. PLAYER1. See [Players](#players) section for more information.
@@ -720,7 +708,6 @@ The maximum number of creatures a player can have. The player can still gain cre
 ```
 MAX_CREATURES([player],[a])
 ```
-
 Where:
 
 [player] - The player name, e.g. PLAYER1. See [Players](#players) section for more information.
@@ -739,7 +726,6 @@ This command sets the number of creatures that are placed in this pool. If you l
 ```
 ADD_CREATURE_TO_POOL([creature],[a])
 ```
-
 Where:
 
 [creature] - The creature’s name, e.g. BILE_DEMON. See [Creatures](#creatures) section for more information.
@@ -756,7 +742,7 @@ ADD_CREATURE_TO_POOL(BILE_DEMON,20)
   come through that player's Portal. Parameters of this
   command are changed to original, and now look like this:
 ```
-  CREATURE_AVAILABLE([player],[creature],[can be attracted],[amount forced])
+CREATURE_AVAILABLE([player],[creature],[can be attracted],[amount forced])
 ```
   Where:
 
@@ -774,7 +760,6 @@ Normally, when a creature dies, and its body vanishes, it is added to the creatu
 ```
 DEAD_CREATURES_RETURN_TO_POOL([a])
 ```
-
 Where:
 
 [a] - Logic value to control the creatures returning after death. The default value is 1, allowing dead creatures to come through portal again. Setting it to 0 will prevent dead creatures from returning.
@@ -820,7 +805,7 @@ This command tells the game that a specific spell is available for the player to
 ```
 MAGIC_AVAILABLE([player],[spell],[can be available],[is available])
 ```
-  Where:
+Where:
 
 [player] - The player’s name, e.g. PLAYER1. See [Players](#players) section for more information. Works with ALL_PLAYERS.
 
@@ -881,469 +866,9 @@ REM The Word of Power Trap is now available to the player to manufacture and non
 TRAP_AVAILABLE(PLAYER1,WORD_OF_POWER,1,0)
 ```
 
-## Manipulating Configs
-### SET_GAME_RULE
-Allows you to make changes to door values set in `rules.cfg`. You can make them conditional with IF statements.
-```
-SET_GAME_RULE([rulename],[val1])
-```
-Where:  
-[rulename] - The name of the variable you want to change.
-
-[val1] - The value you want to give it.
-
-  * Not all rules are configurable. Only these are:
-
-| *rulename* | *description* |
-|:------- |:---------------- |
-| BodiesForVampire | Number of bodies the graveyard needs to create a vampire. |
-| PrisonSkeletonChance | The chance that a dying humanoid in prison creates a skeleton. |
-| GhostConvertChance | The chance that a creature dying from torture creates a ghost. |
-| TortureDeathChance | The chance a victim broken from torture dies. |
-| TortureConvertChance | The chance that a victim that survives being broken, is converted. |
-| FoodGenerationSpeed | The speed at which the hatchery produces chickens. |
-| StunEvilEnemyChance | The chance to stun a hero when imprisonment is on. |
-| StunGoodEnemyChance | The chance to stun a creature when imprisonment is on. |
-| BodyRemainsFor | Time before a body disappears and cannot be used for vampires anymore. |
-| FightHateKillValue | How much an enemy will hate you for killing a unit. Negative values for love. |
-| DungeonHeartHealHealth | How much health dungeon hearts will heal (or lose) per 8 game turns. |
-| PreserveClassicBugs | Re-enable bugs long fixed in KeeperFX. Useful for old maps. |
-| ImpWorkExperience | Sets experience gain for doing worker tasks. |
-| GemEffectiveness | Sets the percentage speed of mining gems instead of gold. |
-| RoomSellGoldBackPercent | The percentage of the room price you get back when you sell it. | 
-| PayDayGap | Game turns between pay days, normally this is 10000 turns, so 500 seconds. |
-| PayDaySpeed | The normal speed is 100%, set it to 200 to get twice as much time between pay days. |
-| PayDayProgress | Sets how far along you are to payday. |
-| DoorSellValuePercent | The percentage of gold the player gets for selling doors. |
-| TrapSellValuePercent | The percentage of gold the player gets for selling traps. |
-| HungerHealthLoss | How much health units lose when hungry. |
-| GameTurnsPerHungerHealthLoss | How often units lose health when hungry. |
-| FoodHealthGain | How much health is gained from eating. |
-| TortureHealthLoss | How much health is lost from torture. |
-| DiseaseHPTemplePercentage | Maximum health percentage when creatures are considered to be put to temple to cure of disease. |
-| PlaceTrapsOnSubtiles | Players can fit 9 traps per slab instead of just one. |
-| GameTurnsPerTortureHealthLoss | How often health is lost from torture. |
-| AlliesShareCta | Players can cast Call to Arms for free on their allies land. |
-| AlliesShareDrop | Players can drop creatures on land belonging to their allies. |
-| AlliesShareVision | Players gain the vision of their allies. |
-| BarrackMaxPartySize | How big a party can be that's created in the Barrack room. |
-| MaxThingsInHand | How many creatures and other things the players can hold in their hand. |
-| TrainingRoomMaxLevel | To which level the training room can train creatures. |
-| TorturePayday | Torturing a creature changes the cost of training for its kind, value is a percentage. |
-| TortureTrainingCost| Torturing a creature changes the cost of training for its kind, value is a percentage. |
-| TortureScavengingCost | Torturing a creature changes the cost of scavenging for its kind, value is a percentage. |
-
-  * To set PreserveClassicBugs, add up the numbers of the bugs you want to enable
-
-| *number* | *bug* | *explanation* |
-|:------- |:---------------- |:-----------|
-| 1 | RESURRECT_FOREVER | Dead units can be resurrected multiple times with specials |
-| 2 | OVERFLOW_8BIT | Creature stats when growing past 255 would go to 0 again | 
-| 4 | CLAIM_ROOM_ALL_THINGS | Claiming a room makes spells/crates on it unusable | 
-| 8 | RESURRECT_REMOVED | Fainted Units can be resurrected(copied) with a special| 
-| 16 | NO_HAND_PURGE_ON_DEFEAT | When you die you can hold on to creatures in your hand |
-| 32 | MUST_OBEY_KEEPS_NOT_DO_JOBS | Creatures refuse jobs they dislike even with Must Obey enabled |
-| 64 | BREAK_NEUTRAL_WALLS | In possession you can dig through neutral walls |
-| 128 | ALWAYS_TUNNEL_TO_RED | Heroes will always target the red keeper |
-| 256 | FULLY_HAPPY_WITH_GOLD | Any creature will be fully happy with any gold given |
-| 512 | FAINTED_IMMUNE_TO_BOULDER | Fainted units cannot be killed by boulders |
-| 1024 | REBIRTH_KEEPS_SPELLS | Vampires keep the spells they learned after resurrection |
-| 2048 | STUN_FRIENDLY_UNITS | Infighting with imprisonment on will not kill your creatures |
-| 4096 | PASSIVE_NEUTRALS | Neutral units placed in prison or torture room wander out |
-| 8192 | NEUTRAL_TORTURE_CONVERTS | Neutral torture rooms convert units into neutral units |
-
-### SET_HAND_RULE
-Specifies advanced rules to limit picking up units.
-```
-SET_HAND_RULE([player],[creature],[rule_slot],[rule_action],[rule]*,[param]*)
-```
-
-Where:
-
-[player] - The player’s name, e.g. PLAYER1.
-
-[creature] - The creature name, e.g. BILE_DEMON. Includes ANY_CREATURE.
-
-[rule_slot] - Rule slot a rule will be assigned to. There are 8 available slots per player's creature type: RULE0, RULE1, ..., RULE7
-
-[rule_action] - ALLOW or DENY. Whether creatures that match the rule should be allowed/denied from being picked up. If you just want to disable or re-enable rule already stored in a slot, use DISABLE or ENABLE and leave the last two params (rule, param) empty.
-
-[rule]* - only specify if rule_action is ALLOW/DENY. One of the following: 
-- ALWAYS - all creatures match this rule until it is disabled or overridden  
-- AGE_LOWER/AGE_HIGHER - only creatures whose time in dungeon (age) is lower/higher than [param] match this rule  
-- LEVEL_LOWER/LEVEL_HIGHER - only creatures of level lower/higher than [param] match this rule  
-- AT_ACTION_POINT - only creatures within action point [param] radius match this rule  
-- AFFECTED_BY - only creatures affected by the spell in [param] match this rule  
-- WANDERING/WORKING/FIGHTING - only creatures with these jobs match this rule  
-
-[param]* - rule parameter. See [rule] for usage info. Leave blank if rule does not use any param.
-
-Rule checks are evaluated from the highest rule index (RULE7) to lowest (RULE0) and lower rules are ignored once a match is found.
-
-Example:
-```
-IF_ACTION_POINT(4,PLAYER0)
-    QUICK_INFORMATION(6,"This is a battle to the death, destroy these units before you proceed",4)
-    SET_HAND_RULE(PLAYER0,HORNY,RULE1,DENY,AT_ACTION_POINT,4)
-    ADD_CREATURE_TO_LEVEL(PLAYER_GOOD,DWARFA,4,6,5,250)
-    SET_FLAG(PLAYER_GOOD,FLAG6,1)
-ENDIF
-IF(PLAYER_GOOD,FLAG6 == 1)
-    IF(PLAYER_GOOD,DWARFA == 0)
-        QUICK_INFORMATION(7,"With the dwarves destroyed, pick up horny and prepare for the next battle",4)
-        SET_HAND_RULE(PLAYER0,HORNY,RULE1,DISABLE)
-    ENDIF
-ENDIF
-```
-
-### SET_DOOR_CONFIGURATION
-Allows you to make changes to door values set in `trapdoor.cfg`. Look in that file for explanations on the numbers.
-```
-SET_DOOR_CONFIGURATION([doorname],[property],[value],[second value]*)
-```
-Where:  
-[doorname] - The name of the door as defined in `trapdoor.cfg`  
-  
-[property] - The name of the door property you want to change, as found in `trapdoor.cfg`. E.g. ManufactureRequired.
-  
-[value] - The new value you want to set it to. If you want to set the 'Crate' property, you can use both the number or the name from `objects.cfg`. If you want to set the value of the property named 'Properties', use a number you get by adding up these values:
-
-| *number* | *property* |
-|:------- |:---------------- |
-| 1 | RESIST_NON_MAGIC |
-| 2 | SECRET |
-| 4 | THICK |
-  
-[second value]* - The SymbolSprites property has 2 values to set. For other properties, do not add this parameter.
-  
-Use it to tweak doors on a per map basis. Example:
-```
-REM On this level, magic and iron doors do not give much value after several have been sold or destroyed.
-IF(PLAYER0,DOORS_DESTROYED > 5)
-    SET_DOOR_CONFIGURATION(MAGIC,SellingValue,150)
-    SET_DOOR_CONFIGURATION(IRON,SellingValue,100)
-ENDIF
-```
-
-### NEW_OBJECT_TYPE
-Adds a new object type to the list of possible objects. One that is not yet in `objects.cfg`.
-```
-NEW_OBJECT_TYPE([name])
-```
-Where:  
-[name] - The name you will define for the object. Used to reference it from now on.
-
-Use the 'SET_OBJECT_CONFIGURATION' script command to then configure everything about the object, and 'ADD_OBJECT_TO_LEVEL' to place it.
-The script command is processed before other ones, and as such cannot be used inside IF-statements.
-
-Example:
-```
-NEW_OBJECT_TYPE(MY_NEW_CRATE)
-SET_OBJECT_CONFIGURATION(MY_NEW_CRATE,Genre,WORKSHOPBOX)
-SET_OBJECT_CONFIGURATION(MY_NEW_CRATE,AnimationID,114)
-SET_OBJECT_CONFIGURATION(MY_NEW_CRATE,AnimationSpeed,256)
-SET_OBJECT_CONFIGURATION(MY_NEW_CRATE,MaximumSize,300)
-SET_OBJECT_CONFIGURATION(MY_NEW_CRATE,DestroyOnLava,1)
-SET_OBJECT_CONFIGURATION(MY_NEW_CRATE,MapIcon,531)
-SET_OBJECT_CONFIGURATION(MY_NEW_CRATE,Properties,CHOWNED_ON_ROOM_CLAIM)
-```
-
-### SET_OBJECT_CONFIGURATION
-Allows you to make changes to object values set in `objects.cfg`.
-```
-SET_OBJECT_CONFIGURATION([objectname],[property],[value])
-```
-Where:  
-[objectname] - The name of the object as defined in `objects.cfg` .
-  
-[property] - The name of the object property you want to change, as found in `objects.cfg`. E.g. DestroyOnLava.
-  
-[value] - The new value you want to set it to. If you want to set the value of the property named 'Properties', use a number you get by adding up these values:
-
-| *number* | *property* |
-|:------- |:---------------- |
-| 1 | EXISTS_ONLY_IN_ROOM |
-| 2 | DESTROYED_ON_ROOM_CLAIM |
-| 4 | CHOWNED_ON_ROOM_CLAIM |
-| 8 | DESTROYED_ON_ROOM_PLACE |
-| 16 | BUOYANT |
-| 32 | BEATING |
-| 64 | HEART |
-  
-Use it to tweak objects on a per map basis. Example:
-```
-REM On this level gold pots look like gold bags and they can be found at the bottom of water
-SET_OBJECT_CONFIGURATION(GOLD,AnimationID,933)
-SET_OBJECT_CONFIGURATION(GOLD,DestroyOnLiquid,0)
-```
-Can be used to do advanced manipulations too. Example:
-```
-REM The red flag needs health when it becomes a dungeon hearth
-SET_OBJECT_CONFIGURATION(GUARDFLAG_RED,Health,18000)
-
-REM	Spawn a guard flag at action point 3 to be a backup heart
-IF(PLAYER0,TIME_MAGE > 3)
-	ADD_OBJECT_TO_LEVEL(GUARDFLAG_RED,1,0,PLAYER0)
-	REM The red flag is now a dungeon heart, a beating heart with the update function and 18000 health
-	SET_OBJECT_CONFIGURATION(GUARDFLAG_RED,Properties,96)
-	SET_OBJECT_CONFIGURATION(GUARDFLAG_RED,UpdateFunction,UPDATE_DUNGEON_HEART)
-
-	REM The soul container is just a regular object
-	SET_OBJECT_CONFIGURATION(SOUL_CONTAINER,UpdateFunction,0)
-	SET_OBJECT_CONFIGURATION(SOUL_CONTAINER,Health,0)
-	SET_OBJECT_CONFIGURATION(SOUL_CONTAINER,Properties,4)
-ENDIF
-```
-If you have custom sprites, you can use this command to set a [custom sprite](https://github.com/dkfans/keeperfx/wiki/Adding-or-using-Custom-sprites) for an object. If it is rotatable, you could even set the direction. Use the custom sprite name and the wind direction for that.
-Example:
-```
-SET_OBJECT_CONFIGURATION(STATUE5,AnimationID,BANNER:NORTHWEST)
-```
-
-### NEW_TRAP_TYPE
-Adds a new trap type to the list of possible traps. One that is not yet in `trapdoor.cfg`.
-```
-NEW_TRAP_TYPE([name])
-```
-Where:  
-[name] - The name you will define for the trap. Used to reference it from now on.
-
-Use the 'SET_TRAP_CONFIGURATION' script command to then configure everything about the trap. It can then be made available to the player like all other traps.
-The script command is processed before other ones, and as such cannot be used inside IF-statements.
-
-### SET_TRAP_CONFIGURATION
-Allows you to make changes to trap values set in `trapdoor.cfg`. Look in that file for explanations on the numbers.
-```
-SET_TRAP_CONFIGURATION([trapname],[property],[value],[second value]*,[third value]*)
-```
-Where:  
-[trapname] - The name of the trap as defined in `trapdoor.cfg ` 
-  
-[property] - The name of the trap property you want to change, as found in `trapdoor.cfg`. E.g. ManufactureLevel.
-  
-[value] - The new value you want to set it to. If you want to set the 'Crate' property, you can use both the number or the name from `objects.cfg`
-  
-[second value] - Some properties have 2 or more values to set. For other properties, do not add this parameter.
-
-[third value] - The ShotVector property has 3 values to set. For other properties, do not add this parameter.
-  
-Use it to tweak traps on a per map basis. Example:
-```
-REM On this level, alarm traps are replaced by exploding barrels
-SET_TRAP_CONFIGURATION(ALARM,Shots,1)
-SET_TRAP_CONFIGURATION(ALARM,Model,931)
-SET_TRAP_CONFIGURATION(ALARM,TriggerType,2)
-SET_TRAP_CONFIGURATION(ALARM,ActivationType,5)
-SET_TRAP_CONFIGURATION(ALARM,EffectType,2)
-SET_TRAP_CONFIGURATION(ALARM,Hidden,0)
-
-REM And gas traps will hurt you from a distance.
-SET_TRAP_CONFIGURATION(POISON_GAS,Shots,5)
-SET_TRAP_CONFIGURATION(POISON_GAS,TimeBetweenShots,200)
-SET_TRAP_CONFIGURATION(POISON_GAS,TriggerType,3)
-SET_TRAP_CONFIGURATION(POISON_GAS,ActivationType,5)
-SET_TRAP_CONFIGURATION(POISON_GAS,EffectType,5)
-```
-
-### NEW_CREATURE_TYPE
-Adds a new creature type to the creature list, and loads the related config for it. So a creature that is not yet in `creatures.cfg`.
-```
-NEW_CREATURE_TYPE([name])
-```
-Where:  
-[name] - The name of the creature to add. Will load [name].cfg from the (campaign) creatures folder.
-
-Mapmakers can bundle their map with a config and sprite that needs to be placed in the correct folder, but without any need to modify game files.
-
-### SET_CREATURE_CONFIGURATION
-Allows you to make changes to attribute values set in the unit configuration files. E.g. `Imp.cfg`.
-```
-SET_CREATURE_CONFIGURATION([creature],[attribute],[value],[second value]*)
-```
-Where:  
-[creature] - Creature model to be modified.
-  
-[attribute] - The name of the creature property you want to change, as found in the [attributes] or [job] blocks in the unit configs.
-  E.g. SlapsToKill.
-  
-[value] - The new value you want to set it to. It accepts the values as used in the config files.
-
-[second value]* - If there are two values to the attribute, use this value.
-  
-Use it to tweak creatures on a per map basis. Example:
-```
-REM On this level, Bile Demons costs lots of gold and would like to sit back.
-SET_CREATURE_CONFIGURATION(BILE_DEMON,Pay,200)
-SET_CREATURE_CONFIGURATION(BILE_DEMON,AttackPreference,RANGED)
-```
-Note that changing the Health or BaseSpeed will not take immediate action on creatures already on the map.
-
-### SWAP_CREATURE
-Replaces a creature with custom creature. Allows you to replaces for example 'FLY', all preplaced ones and all that will spawn on the level, with a 'SWAMP_RAT', provided 'SWAMP_RAT' was added to 'SwapCreatures' in `creature.cfg` and a file called 'swamp_rat.cfg' is placed in the creatures folder.
-
-It cannot be used inside IF statements and will do the swap before the level is loaded.
-```
-SWAP_CREATURE([new_creature],[creature])
-```
-
-Multiple different new creature types can be added to the `creature.cfg` file, and any number of existing units can be swapped out, this guarantees there are never more than 32 different kinds on a map, but allows for many more over the course of a campaign. At this point, only sprites (how the creature looks) that are already in the game can be used when making a swap creature config.
-
-Example:
-```
-REM Since there are no beetles on the map, swap in a super knight to be used as a landlord
-SWAP_CREATURE(LORD,BUG)
-SET_CREATURE_PROPERTY(KNIGHT,LORD,0)
-
-REM Spawn the powered up knight as the lord of the land
-IF_ACTION_POINT(1,PLAYER0)
-	ADD_CREATURE_TO_LEVEL(PLAYER_GOOD,BUG,-1,1,10,0)
-ENDIF
-```
-
-### NEW_ROOM_TYPE
-Adds a new room type to the list of possible rooms. One that is not yet in `terrain.cfg`.
-```
-NEW_ROOM_TYPE([name])
-```
-Where:  
-[name] - The name you will define for the room. Used to reference it from now on.
-
-Use the 'SET_ROOM_CONFIGURATION' script command to then configure everything about the room. It can then be made available to the player like all other rooms.
-The script command is processed before other ones, and as such cannot be used inside IF-statements.
-
-### SET_ROOM_CONFIGURATION
-Allows you to make changes to room values set in `terrain.cfg`. Look in that file for explanations on the numbers.
-```
-SET_ROOM_CONFIGURATION([roomname],[property],[value],[second value]*,[third value]*)
-```
-Where:  
-[roomname] - The name of the room as defined in `terrain.cfg`  
-  
-[property] - The name of the room property you want to change, as found in `terrain.cfg`. E.g. CreatureCreation.
-  
-[value] - The new value you want to set it to. If you want to set roles, you can use numbers instead of names too.
-  
-[second value] - Some properties have 2 or more values to set. For other properties, do not add this parameter.
-
-[third value] - Some properties have 3 values to set. For other properties, do not add this parameter.
-  
-Use it to tweak rooms on a per map basis.
-
-  * To set Roles with numbers, add up the numbers of the role you want to enable.
-
-| *number* | *role* | *description* |
-|:------- |:---------------- |:-----------|
-| 0 | ROOM_ROLE_NONE | Can be used to disable others roles if set as first value. |
-| 1 | ROOM_ROLE_KEEPER_STORAGE | The room is a storage for keeper soul (dungeon heart). |
-| 2 | ROOM_ROLE_LAIR_STORAGE | The room is a storage for creature lair totems. | 
-| 4 | ROOM_ROLE_GOLD_STORAGE | The room is a storage for gold. | 
-| 8 | ROOM_ROLE_FOOD_STORAGE | The room is a storage for food for creatures. | 
-| 16 | ROOM_ROLE_CRATES_STORAGE | The room is a storage for crates (trap and door boxes). |
-| 32 | ROOM_ROLE_POWERS_STORAGE | The room is a storage for keeper powers (spellbooks and specials). |
-| 64 | ROOM_ROLE_PRISON | The room is a prison, forcing friends and foes to stay within. |
-| 128 | ROOM_ROLE_DEAD_STORAGE | The room is a storage for dead bodies. |
-| 256 | ROOM_ROLE_POOL_SPAWN | The room is a spawn point for creatures coming into dungeon from creature pool. |
-| 512 | ROOM_ROLE_CONDITIONAL_SPAWN | The room is a spawn point for creatures with special spawn conditions programmed. |
-| 1024 | ROOM_ROLE_SACRIFICE | The room can be used to sacrifice creatures and gain rewards. |
-| 2048 | ROOM_ROLE_PURIFY_SPELLS | The room can be used to cancel negative spells affecting creatures. |
-| 4096 | ROOM_ROLE_FOOD_SPAWN | The room is a spawn place for food. |
-| 8192 | ROOM_ROLE_CRATES_MANUFACTURE | The room is a manufacture place for trap crates. |
-| 16384 | ROOM_ROLE_RESEARCH | The room is a research place for spellbooks and rooms. |
-| 32768 | ROOM_ROLE_TORTURE | The room is a torture chamber, allowing torture of friends and foes. |
-| 65536 | ROOM_ROLE_HAPPY_PRAY | The room makes its workers increase their happiness by praying. |
-| 131072 | ROOM_ROLE_HEAL_SLEEP | The room makes its workers to heal by sleeping. |
-| 262144 | ROOM_ROLE_SCAVENGE | The room makes its workers scavenge enemy creatures. |
-| 524288 | ROOM_ROLE_TRAIN_EXP | The room makes its workers increase their experience by training. |
-| 1048576 | ROOM_ROLE_MAKE_GROUP | The room makes its workers form a group of creatures. |
-| 2097152 | ROOM_ROLE_GUARD | The room makes its workers guard the room area for enemies. |
-| 4194304 | ROOM_ROLE_POOL_LEAVE | The room is a gate which allows a creature to leave the players dungeon back to pool. |
-| 8388608 | ROOM_ROLE_PASS_WATER | The room is a bridge for use over water. |
-| 16777216 | ROOM_ROLE_PASS_LAVA | The room is a bridge for use over lava. |
-
-### SET_SACRIFICE_RECIPE
-Creates or modifies a Temple recipe.
-```
-SET_SACRIFICE_RECIPE([command],[reward],[creature1],[creature2].....[creature5])
-```
-Where:
-
-[command] - The possible commands as listed in the _sacrifices_ section in `rules.cfg`. Additionally, CUSTOMREWARD and CUSTOMPUNISH may be used. These play the respective sounds, and may increase the flag as configured for the _reward_ parameter.
-
-[reward] - The Creature, Spell or Unique function that is triggered when the Sacrifice completes, as seen in `rules.cfg`. Use FLAG0-FLAG7 to indicate which flag is raised when a player completes the sacrifice. 
-
-[creature1] to [creature5] are creature names, like HORNY. Only the first one is mandatory. 
-
-Example:
-```
-SET_SACRIFICE_RECIPE(CUSTOMREWARD, FLAG3, WIZARD, MONK)
-IF(PLAYER0,FLAG3 >= 1)
-  QUICK_INFORMATION(2, "If you give the dark gods wizards and monks, we'll give you gold", ALL_PLAYERS)
-  NEXT_COMMAND_REUSABLE
-  ADD_GOLD_TO_PLAYER(PLAYER0,666)
-  NEXT_COMMAND_REUSABLE
-  SET_FLAG(PLAYER0,FLAG3,0)
-ENDIF
-
-REM Sacrifice 5 heroes for the avatar to attack from the temple
-SET_SACRIFICE_RECIPE(MkGoodHero,AVATAR,KNIGHT,SAMURAI,WIZARD,GIANT,MONK)
-```
-
-### REMOVE_SACRIFICE_RECIPE
-Removes a Temple recipe.
-```
-REMOVE_SACRIFICE_RECIPE([creature1],[creature2].....[creature5])
-```
-Where [creature2] to [creature5] are only needed when they are used in the recipe.
-
-Example:
-```
-IF(PLAYER0,REWARDED[BILE_DEMON] >= 2)
-  QUICK_INFORMATION(1, "You have sacrificed enough spiders. No more.", LAST_EVENT)
-  REMOVE_SACRIFICE_RECIPE(SPIDER, SPIDER, SPIDER)
-ENDIF
-
-IF(PLAYER0,SACRIFICED[IMP] >= 12)
-  QUICK_INFORMATION(2, "The gods don't need any more imps.",ALL_PLAYERS)
-  REMOVE_SACRIFICE_RECIPE(IMP)
-  SET_SACRIFICE_RECIPE(NegUniqFunc,COSTLIER_IMPS,IMP)
-ENDIF
-```
-
-### SET_MUSIC
-Chooses what music track to play
-```
-SET_MUSIC([track])
-```
-Where:  
-[track] - The music track to be played. Numbers 2~7 select from original tracks, or a file name(between parenthesis) to set custom music.
-
-Example:
-```
-REM Play custom track when the heroes made it into the player dungeon
-IF(PLAYER0,TIMES_BROKEN_INTO >= 1)
-	SET_MUSIC("high_tension_sonata4.mp3")
-	SET_TIMER(PLAYER0,TIMER1)
-ENDIF
-REM Set it back to track 3 after at least 15 seconds and all fights are over
-IF(PLAYER0,TIMER1 > 300)
-	IF(PLAYER0,ACTIVE_BATTLES == 0)
-		SET_MUSIC(3)
-	ENDIF
-ENDIF
-```
-
-Bundle custom tracks with the mappack or campaign to have them played. Files need to be placed in the MEDIA_LOCATION as configured in the mappack or campaign configuration file. MP3, Ogg, VOC, FLAC and WAV formats are supported.
-Be sure to be case sensitive (if you use capitals in the file name, use them in the script) so linux users can also play your map.
-
-Note that if the player does not have the -nocd command line option enabled to play music from disk instead of cd, it will not play custom music files.
-
 ## Script flow control
 ### LEVEL_VERSION
-  Lets the game know if the level was designed specially for
-  KeeperFX. To use new script commands, you must start the
-  script with `LEVEL_VERSION(1)`. Without it, the new commands
-  will not work properly, and the game will try to emulate old
-  behavior of commands which were modified.
+Lets the game know if the level was designed specially for KeeperFX. To use new script commands, you must start the script with `LEVEL_VERSION(1)`. Without it, the new commands will not work properly, and the game will try to emulate old behavior of commands which were modified.
 
 ### REM
 This can be placed at the start of a line to tell the game to ignore any text after it.
@@ -1377,22 +902,18 @@ IF(PLAYER0,BATTLES_LOST >= 30)
 ENDIF
 ```
 
-### RUN_AFTER_VICTORY
-  Lets the game know the script should continue to run after the game is won. Normally everything stops as soon as the a player wins the map, but include `RUN_AFTER_VICTORY(1)` in the script to have the game continue normally until the player presses the space bar.
-Useful if you want to give a player the chance to complete an optional objective you want to bring over to a next campaign level with a CAMPAIGN_FLAG or EXPORT_VARIABLE.
-
 ### IF
 
   This is used to test the differences between two values. This could either be a comparison between a variable and a number, or between two variables. If those two values agree with the comparison, the script will continue. If the two values do not agree with the comparison, the script will find the next ENDIF and continue from there.
 
 ```
-  IF([player],[variable][comparison][a])
-  IF([player],[variable][comparison][player],[variable])
+IF([player],[variable][comparison][a])
+IF([player],[variable][comparison][player],[variable])
 ```
-  where:
+Where:
 
   [variable] -  The name of a variable, timer, flag (all types), creature, room, trap or door. 
-  * Checking variable returns its value at the moment. See variables section for more information.
+  * Checking variable returns its value at the moment. See [Variables](#variables) section for more information.
   * Checking creature returns how many creatures of that kind a player owns. It doesn't matter if the player can controls them, or they're in custody.
   * Checking room returns how many slabs of that room the player owns.
   * Checking trap or door availability returns amount of deployed traps and doors owned by that player.
@@ -1402,92 +923,25 @@ Useful if you want to give a player the chance to complete an optional objective
 
   Example:
 ```
-    IF(PLAYER1,VAMPIRE > PLAYER0,VAMPIRE)
-        IF(PLAYER0,VAMPIRE >= 1)
-            QUICK_OBJECTIVE(1,"Blue has more vampires than you do. Attack him before scavenging starts")
-        ENDIF
+IF(PLAYER1,VAMPIRE > PLAYER0,VAMPIRE)
+    IF(PLAYER0,VAMPIRE >= 1)
+        QUICK_OBJECTIVE(1,"Blue has more vampires than you do. Attack him before scavenging starts")
     ENDIF
+ENDIF
 ```
 
 ### ENDIF
 This command must be placed at the end of all IF statements. This tells the IF command where to jump to when the comparisons in the statement are not met.
-See IF commands for examples.
 
-### NEXT_COMMAND_REUSABLE
-
-Once any action command, such as ADD_CREATURE_TO_LEVEL or SET_TIMER, has been triggered once, it cannot be triggered again. This means that you cannot create loops or generators that add heroes to the level each time one of your creatures steps foot in a room. To get around this, the Dungeon Keeper script has a special command called NEXT_COMMAND_REUSABLE. You will need to place this in front of every command in the loop to make it work (it does not need to be placed in front of IF commands)
-
-Example:
-```
-REM This loop adds a new hero to the level at Action Point 5 while a creature belonging to Player 0 is within the boundaries of Action Point 5. It will only stop when the Hero Dungeon Heart has been destroyed
-
-IF_ACTION_POINT(5,PLAYER0)
-  IF(PLAYER_GOOD,DUNGEON_DESTROYED==0)
-    NEXT_COMMAND_REUSABLE
-    ADD_CREATURE_TO_LEVEL(PLAYER_GOOD,ARCHER,5,1,3,300)
-  ENDIF
-ENDIF
-```
-
-Example 2:
-```
-REM This loop adds a new hero to the level at Hero Gate 3 every 1000 game turns. This is done by starting a timer, adding the hero when it reaches 1000 and then resetting it again
-
-SET_TIMER(PLAYER0,TIMER0)
-
-IF(PLAYER0,TIMER0 >= 1000)
-  NEXT_COMMAND_REUSABLE
-  ADD_CREATURE_TO_LEVEL(PLAYER_GOOD,WITCH,-3,1,6,600)
-  NEXT_COMMAND_REUSABLE
-  SET_TIMER(PLAYER0,TIMER0)
-ENDIF
-```
-
-### IF_ACTION_POINT
-Detects whether an Action Point has been trigger by one of that players creatures. The Action point is only triggered once (unless you use the RESET_ACTION_POINT command) and you can only detect which player triggered it.
-```
-IF_ACTION_POINT([action point],[player])
-```
-
-Where:
-
-[action point] - Action Point number. See [Action points](#action-points) section for more information.
-
-[player] - The player’s name, e.g. PLAYER1. See [Players](#players) section for more information.
-
-Example:
-```
-REM If Action Point 2 has been triggered by one of Player 1's creatures then perform the following tasks
-IF_ACTION_POINT(2,PLAYER1)
-
-  ..
-
-ENDIF
-```
-
-### RESET_ACTION_POINT
-Once an Action Point has been triggered, it cannot be triggered again unless it has been reset by this command.
-```
-RESET_ACTION_POINT([action point])
-```
-
-Where:
-
-[action point] - Action Point number. See [Action points](#action-points) section for more information.
-
-Example:
-```
-REM After the following line, the action point 3 can be triggered again
-RESET_ACTION_POINT(3)
-```
+See [IF](#if) commands for examples.
 
 ### IF_AVAILABLE
   Checks availability of an item, and compares it to a second value. That value may be a number or variable. New option values have been added to this command:
 ```
-  IF_AVAILABLE([player],[variable][comparison][a])
-  IF_AVAILABLE([player],[variable][comparison][player],[variable])
+IF_AVAILABLE([player],[variable][comparison][a])
+IF_AVAILABLE([player],[variable][comparison][player],[variable])
 ```
-  where:
+  Where:
 
   [variable] -  The name of a creature, room, spell, trap or door.
   * Checking creature availability returns how many creatures of that kind can come from portal to that player. The check includes creature pool, players creature limit and whether attraction criteria are met.
@@ -1497,45 +951,46 @@ RESET_ACTION_POINT(3)
 
   Example:
 ```
-    IF_AVAILABLE(PLAYER0,BOULDER > PLAYER_GOOD,TOTAL_CREATURES)
-        QUICK_OBJECTIVE(1,"You have more boulders than there are heroes left. Go make pizza.")
-        TRAP_AVAILABLE(PLAYER0,BOULDER,0,0)
-    ENDIF
+IF_AVAILABLE(PLAYER0,BOULDER > PLAYER_GOOD,TOTAL_CREATURES)
+    QUICK_OBJECTIVE(1,"You have more boulders than there are heroes left. Go make pizza.")
+    TRAP_AVAILABLE(PLAYER0,BOULDER,0,0)
+ENDIF
 ```
 
 ### IF_CONTROLS
   Checks creatures controlled by a player and compares is to a second value. That value may be a number or variable. Units in an enemy prison are excluded here.
 ```
-  IF_CONTROLS([player],[variable][comparison][a])
-  IF_CONTROLS([player],[variable][comparison][player],[variable])
+IF_CONTROLS([player],[variable][comparison][a])
+IF_CONTROLS([player],[variable][comparison][player],[variable])
 ```
-  where:
+  Where:
 
   [variable] -  The name of a creature. Returns how many creatures of given kind the player owns, excluding these under enemy control (in custody). Also accepts TOTAL_CREATURES, TOTAL_DIGGERS, EVIL_CREATURES and GOOD_CREATURES.
+
   Example:
 ```
-    IF_CONTROLS(PLAYER0,DRAGON < PLAYER0,DRAGON)
-        QUICK_OBJECTIVE(1,"Some of your Dragons are in enemy prison. Rescue them before they get converted.")
-    ENDIF
+IF_CONTROLS(PLAYER0,DRAGON < PLAYER0,DRAGON)
+    QUICK_OBJECTIVE(1,"Some of your Dragons are in enemy prison. Rescue them before they get converted.")
+ENDIF
 ```
 
 ### IF_SLAB_OWNER
-  Checks if a specific slab on the map belongs to specified player. 
+Checks if a specific slab on the map belongs to specified player. 
 ```
-  IF_SLAB_OWNER([slab x pos],[slab y pos],[player])
+IF_SLAB_OWNER([slab x pos],[slab y pos],[player])
 ```
-  where:
+  Where:
 
   [slab x pos][slab y pos] - The x and y coordinates of the slab. Range 0-85 on a normal sized map.
 
   [player] - The player’s name, e.g. PLAYER1, to check against.
 
 ### IF_SLAB_TYPE
-  Checks if a specific slab is of a specific type. 
+Checks if a specific slab is of a specific type. 
 ```
-  IF_SLAB_TYPE([slab x pos],[slab y pos],[slab])
+IF_SLAB_TYPE([slab x pos],[slab y pos],[slab])
 ```
-  where:
+  Where:
 
   [slab x pos][slab y pos] - The x and y coordinates of the slab. Range 0-85 on a normal sized map.
 
@@ -1554,7 +1009,8 @@ Where:
 
 [a] - The value to compare against. Where '0' is not allied and '1' is.
 
-Note that if the Red player clicks the Ally-button of Blue, comparing PLAYER0 to PLAYER1 already evaluates as true, even when blue has not done the same yet. Comparing PLAYER1 to PLAYER0 would still be false. For multiplayer games, check both sides.
+Note that if the Red player clicks the Ally-button of Blue, comparing PLAYER0 to PLAYER1 already evaluates as true, even when blue has not done the same yet. Comparing PLAYER1 to PLAYER0 would still be false.
+For multiplayer games, check both sides.
 
 Example:
 ```
@@ -1585,6 +1041,76 @@ IF(PLAYER0,ALL_DUNGEONS_DESTROYED == 1)
     ENDIF
 ENDIF
 ```
+
+### IF_ACTION_POINT
+Detects whether an Action Point has been trigger by one of that players creatures. The Action point is only triggered once (unless you use the [RESET_ACTION_POINT](#reset_action_point) command) and you can only detect which player triggered it.
+```
+IF_ACTION_POINT([action point],[player])
+```
+Where:
+
+[action point] - Action Point number. See [Action points](#action-points) section for more information.
+
+[player] - The player’s name, e.g. PLAYER1. See [Players](#players) section for more information.
+
+Example:
+```
+REM If Action Point 2 has been triggered by one of Player 1's creatures then perform the following tasks
+IF_ACTION_POINT(2,PLAYER1)
+
+  ..
+
+ENDIF
+```
+
+### RESET_ACTION_POINT
+Once an Action Point has been triggered, it cannot be triggered again unless it has been reset by this command.
+```
+RESET_ACTION_POINT([action point])
+```
+Where:
+
+[action point] - Action Point number. See [Action points](#action-points) section for more information.
+
+Example:
+```
+REM After the following line, the action point 3 can be triggered again
+RESET_ACTION_POINT(3)
+```
+
+### NEXT_COMMAND_REUSABLE
+Once any action command, such as [ADD_CREATURE_TO_LEVEL](#add_creature_to_level) or [SET_TIMER](#set_timer), has been triggered once, it cannot be triggered again. This means that you cannot create loops or generators that add heroes to the level each time one of your creatures steps foot in a room. To get around this, the Dungeon Keeper script has a special command called NEXT_COMMAND_REUSABLE. You will need to place this in front of every command in the loop to make it work (it does not need to be placed in front of IF commands)
+
+Example:
+```
+REM *** This loop adds a new hero to the level at Action Point 5 while a creature belonging to Player 0
+REM *** is within the boundaries of Action Point 5. It will only stop when the Hero Dungeon Heart has been destroyed
+
+IF_ACTION_POINT(5,PLAYER0)
+  IF(PLAYER_GOOD,DUNGEON_DESTROYED==0)
+    NEXT_COMMAND_REUSABLE
+    ADD_CREATURE_TO_LEVEL(PLAYER_GOOD,ARCHER,5,1,3,300)
+  ENDIF
+ENDIF
+```
+Example 2:
+```
+REM *** This loop adds a new hero to the level at Hero Gate 3 every 1000 game turns. This is done by
+REM *** starting a timer, adding the hero when it reaches 1000 and then resetting it again
+
+SET_TIMER(PLAYER0,TIMER0)
+
+IF(PLAYER0,TIMER0 >= 1000)
+  NEXT_COMMAND_REUSABLE
+  ADD_CREATURE_TO_LEVEL(PLAYER_GOOD,WITCH,-3,1,6,600)
+  NEXT_COMMAND_REUSABLE
+  SET_TIMER(PLAYER0,TIMER0)
+ENDIF
+```
+
+### RUN_AFTER_VICTORY
+  Lets the game know the script should continue to run after the game is won. Normally everything stops as soon as the a player wins the map, but include `RUN_AFTER_VICTORY(1)` in the script to have the game continue normally until the player presses the space bar.
+Useful if you want to give a player the chance to complete an optional objective you want to bring over to a next campaign level with a [CAMPAIGN_FLAG](#set_flag) or [EXPORT_VARIABLE](#export_variable).
 
 ## Flags and Timers
 ### SET_FLAG
@@ -1627,7 +1153,7 @@ ENDIF
 ```
 ADD_TO_FLAG([player],[flag],[a])
 ```
-  where:
+  Where:
 
   [player] - The player’s name, e.g. PLAYER1.
 
@@ -1660,30 +1186,30 @@ Modifies flag's value based on variables or other flags and values.
 ```
 COMPUTE_FLAG([player],[flag],[operation],[src_player],[src_var],[alt])
 ```
-  where:
-  
-  [player] - The player’s name, e.g. PLAYER1.
+Where:
 
-  [flag] - The [flag’s name](#set_flag) to which you'll set the value.
+[player] - The player’s name, e.g. PLAYER1.
 
-  [operation] - Can be SET, INCREASE, DECREASE, MULTIPLY. SET replaces original value, the other three modify it.
+[flag] - The [flag’s name](#set_flag) to which you'll set the value.
 
-  [src_player] - The arg/source player’s name, e.g. PLAYER1.
+[operation] - Can be SET, INCREASE, DECREASE, MULTIPLY. SET replaces original value, the other three modify it.
 
-  [src_var] - Source variable which will be set/added/etc to [flag]
+[src_player] - The arg/source player’s name, e.g. PLAYER1.
 
-  [alt] - If set to 1, creature flags will be interpreted as in IF_CONTROLS and rooms/doors/traps as in IF_AVAILABLE. Set it to 0 and it takes the value as IF uses it.
+[src_var] - Source variable which will be set/added/etc to [flag]
 
-  Example:
+[alt] - If set to 1, creature flags will be interpreted as in [IF_CONTROLS](#if_controls) and rooms/doors/traps as in [IF_AVAILABLE](#if_available). Set it to 0 and it takes the value as [IF](#if) uses it.
+
+Example:
 ```
-   REM PLAYER0 gets a skeleton for every bile demon he has
-   COMPUTE_FLAG(PLAYER0,FLAG1,SET,PLAYER0,BILE_DEMON,0)
-   IF(PLAYER0,FLAG1 > 1)
-	NEXT_COMMAND_REUSABLE
-	ADD_CREATURE_TO_LEVEL(PLAYER0,SKELETON,PLAYER0,1,1,0)
-	NEXT_COMMAND_REUSABLE
-	ADD_TO_FLAG(PLAYER0,FLAG1,-1)
-   ENDIF
+REM PLAYER0 gets a skeleton for every bile demon he has
+COMPUTE_FLAG(PLAYER0,FLAG1,SET,PLAYER0,BILE_DEMON,0)
+IF(PLAYER0,FLAG1 > 1)
+    NEXT_COMMAND_REUSABLE
+    ADD_CREATURE_TO_LEVEL(PLAYER0,SKELETON,PLAYER0,1,1,0)
+    NEXT_COMMAND_REUSABLE
+    ADD_TO_FLAG(PLAYER0,FLAG1,-1)
+ENDIF
 ```
 
 ### RANDOMISE_FLAG
@@ -1691,18 +1217,18 @@ Gives a flag a true random value. Can be used to get truly random level scripts.
 ```
 RANDOMISE_FLAG([player],[flag],[max value])
 ```
-  where:
-  [player] - The player’s name, e.g. PLAYER1. See [Players](#players) section for more information.
+Where:
+[player] - The player’s name, e.g. PLAYER1. See [Players](#players) section for more information.
 
-  [flag] - The flag’s name. 
+[flag] - The flag’s name. 
 
-  [max value] - The flag will get a value ranging from 1 to this max value.
+[max value] - The flag will get a value ranging from 1 to this max value.
 
-  Example:
+Example:
 ```
-    REM Spawn a party from a random hero gate every 5 minutes
-    SET_TIMER(PLAYER_GOOD,TIMER3)
-    IF(PLAYER_GOOD,TIMER3 >= 6000)
+REM Spawn a party from a random hero gate every 5 minutes
+SET_TIMER(PLAYER_GOOD,TIMER3)
+IF(PLAYER_GOOD,TIMER3 >= 6000)
 	NEXT_COMMAND_REUSABLE
 	RANDOMISE_FLAG(PLAYER_GOOD,FLAG3,3)
 	IF(PLAYER_GOOD,FLAG3 == 1)
@@ -1741,39 +1267,18 @@ Where:
 
 [player],[flag] - The flag’s name to which you'll add the value, e.g. FLAG1, CAMPAIGN_FLAG2, BOX0_ACTIVATED
 
-### IMPORT
-Like DRAWFROM, it is not a command itself but may replace a parameter of most other commands. At the start of the level it is replaced by the value of the specified campaign flag.
-
-```
-IMPORT([player],[flag])
-```
-where:
-
-  [player] - The player’s name, e.g. PLAYER0.
-
-  [flag] - The flag’s name to which you'll export the variable. Must be a campaign flag, e.g. CAMPAIGN_FLAG1.
-
-Example:
-```
-REM Give player 2 the gold he ended with on the previous level
-ADD_GOLD_TO_PLAYER(PLAYER2,IMPORT(PLAYER2,CAMPAIGN_FLAG7))
-
-REM Player0 gets no more creatures as he managed to annoy from player1 last level.
-MAX_CREATURES(PLAYER0,IMPORT(PLAYER1,CAMPAIGN_FLAG1))
-```
-
 ### EXPORT_VARIABLE
-Exports a variable to a campaign flag to use in a future campaign level. To be used together with the IMPORT command.
+Exports a variable to a campaign flag to use in a future campaign level. To be used together with the [IMPORT](#import) command.
 ```
 EXPORT_VARIABLE([player],[variable],[flag])
 ```
-  where:
+Where:
 
-  [player] - The player’s name, e.g. PLAYER1. Linked to both the variable and campaign flag.
+[player] - The player’s name, e.g. PLAYER1. Linked to both the variable and campaign flag.
 
-  [variable] - The variable that is to be exported, e.g. BATTLES_WON
+[variable] - The variable that is to be exported, e.g. BATTLES_WON
 
-  [flag] - The flag’s name to which you'll export the variable. Must be a campaign flag, e.g. CAMPAIGN_FLAG1.
+[flag] - The flag’s name to which you'll export the variable. Must be a campaign flag, e.g. CAMPAIGN_FLAG1.
 
 Example:
 ```
@@ -1786,6 +1291,26 @@ IF(PLAYER0,ALL_DUNGEONS_DESTROYED == 1)
 	EXPORT_VARIABLE(PLAYER2,MONEY,CAMPAIGN_FLAG7)
 	WIN_GAME
 ENDIF
+```
+
+### IMPORT
+Like [DRAWFROM](#drawfrom), it is not a command itself but may replace a parameter of most other commands. At the start of the level it is replaced by the value of the specified campaign flag.
+```
+IMPORT([player],[flag])
+```
+Where:
+
+[player] - The player’s name, e.g. PLAYER0.
+
+[flag] - The flag’s name to which you'll export the variable. Must be a campaign flag, e.g. CAMPAIGN_FLAG1.
+
+Example:
+```
+REM Give player 2 the gold he ended with on the previous level
+ADD_GOLD_TO_PLAYER(PLAYER2,IMPORT(PLAYER2,CAMPAIGN_FLAG7))
+
+REM Player0 gets no more creatures as he managed to annoy from player1 last level.
+MAX_CREATURES(PLAYER0,IMPORT(PLAYER1,CAMPAIGN_FLAG1))
 ```
 
 ### SET_TIMER
@@ -1810,12 +1335,17 @@ IF(PLAYER0,TIMER0 >= 1000)
 ENDIF
 ```
 
+### ADD_TO_TIMER
+  Add or remove turns to the Script timer. Allows negative values.
+```
+ADD_TO_TIMER([player],[timer],[turns])
+```
+
 ### DISPLAY_TIMER
 Displays a script timer on screen.
 ```
-  DISPLAY_TIMER([player], [timer], [clocktime]*)
+DISPLAY_TIMER([player], [timer], [clocktime]*)
 ```
-
 Where:
 
 [player] - The player’s name, e.g. PLAYER1.
@@ -1824,16 +1354,32 @@ Where:
 
 [clocktime]* - Set to 1 to display the countdown in hours/minutes/seconds. Set to 0 or don't add the param to display turns.
 
-### ADD_TO_TIMER
-  Add or remove turns to the Script timer. Allows negative values.
+### HIDE_TIMER
+Hides the timer that has been made visible with [DISPLAY_TIMER](#display_timer)
 ```
-ADD_TO_TIMER([player],[timer],[turns])
+HIDE_TIMER 
 ```
 
-### HIDE_TIMER
-Hides the timer that has been made visible with DISPLAY_TIMER
+### BONUS_LEVEL_TIME
+Sets time to be displayed on "bonus timer" - on-screen time field, used mostly for bonus levels. But now this command can be used to show bonus timer in any level, and may show clocktime instead of turns. Setting game turns to 0 will hide the timer.
 ```
-  HIDE_TIMER 
+BONUS_LEVEL_TIME([turns],[clocktime]*)
+```
+Where:
+
+[turns] - The amount of game turns the timer will count down from. That's 20 per second.  
+
+[clocktime]* - Set to 1 to display the countdown in hours/minutes/seconds. Set to 0 or don't add the param to display turns.
+
+Example:
+```
+BONUS_LEVEL_TIME(12000)
+```
+
+### ADD_BONUS_TIME
+  Add or remove turns to the Bonus Level timer. Allows negative values.
+```
+ADD_BONUS_TIME([turns])
 ```
 
 ## Adding New Creatures and Parties to the Level
@@ -1923,10 +1469,9 @@ CREATE_PARTY(FIRST_STRIKE)
 ```
 ADD_TO_PARTY([party name],[creature],[experience],[gold],[objective],[countdown])
 ```
-
 Where:
 
-[party name] - The name of the party. This must have been declared with the CREATE_PARTY command.
+[party name] - The name of the party. This must have been declared with the [CREATE_PARTY](#create_party) command.
 
 [creature] - The creature’s name, e.g. HORNY. See [Creatures](#creatures) section for more information.
 
@@ -1960,7 +1505,7 @@ DELETE_FROM_PARTY([party_name], [creature], [level])
 ```
 where:
 
-  [party_name] - The name as defined with the CREATE_PARTY command
+  [party_name] - The name as defined with the [CREATE_PARTY](#create_party) command
 
   [creature] - Creature model to be searched.
 
@@ -1971,12 +1516,11 @@ This adds a specified party of creatures to the level with a Tunneller Dwarf as 
 ```
 ADD_TUNNELLER_PARTY_TO_LEVEL([player],[party name],[action point],[head for],[action point/target player],[experience],[gold])
 ```
-
 Where: 
 
 [player] - The name of the player, e.g. PLAYER_GOOD, that the creatures belong to. See [Players](#players) section for more information.
 
-[party name] - The name of the party. This must have been declared with the CREATE_PARTY command.
+[party name] - The name of the party. This must have been declared with the [CREATE_PARTY](#create_party) command.
 [action point] - The number of the Action Point where the party will appear. Positive integer value. See [Action points](#action-points) section for more information.
 If you want the party to appear at a Hero Gate, you will need to enter the Hero Gate’s number here. The number must have a minus sign in front of it to distinguish it from the normal Action Points. For example, if you want the party to appear at Hero Gate 4, the [action point] number will be -4.
 If you want the party to appear at player's Dungeon Heart, you need to enter the player's name instead of the number (see [Players](#players) section).
@@ -2007,16 +1551,15 @@ ADD_TUNNELLER_PARTY_TO_LEVEL(PLAYER_GOOD,MY_PARTY,10,DUNGEON,1,4,600)
 ```
 
 ### ADD_PARTY_TO_LEVEL
-Very similar to the ADD_TUNNELLER_PARTY_TO_LEVEL command, this adds a party to the level but does not include a Tunneller Dwarf. This means the party will not be able to tunnel to their target.
+Very similar to the [ADD_TUNNELLER_PARTY_TO_LEVEL](#add_tunneller_party_to_level) command, this adds a party to the level but does not include a Tunneller Dwarf. This means the party will not be able to tunnel to their target.
 ```
 ADD_PARTY_TO_LEVEL([player],[name],[action point],[a])
 ```
-
 Where:
 
 [player] - The name of the player, e.g. PLAYER1, that the creatures belong to. See [Players](#players) section for more information.
 
-[name] - The name of the party. This must have been declared with the CREATE_PARTY command.
+[name] - The name of the party. This must have been declared with the [CREATE_PARTY](#create_party) command.
 
 [action point] - The number of the Action Point where the party will appear. Positive integer value. See [Action points](#action-points) section for more information.
 If you want the party to appear at a Hero Gate, you will need to enter the Hero Gate’s number here. The number must have a minus sign in front of it to distinguish it from the normal Action Points. For example, if you want the party to appear at Hero Gate 4, the [action point] number will be -4.
@@ -2031,12 +1574,164 @@ ADD_PARTY_TO_LEVEL(PLAYER3,MY_PARTY,5,2)
 ```
 
 ## Displaying information and affecting interface
+
+### DISPLAY_OBJECTIVE
+Displays one of the text messages from language-specific strings banks in an Objective Box. Each Objective Box replaces previous one, and cannot be removed from the messages list. It removes itself only after level is won or lost.
+```
+DISPLAY_OBJECTIVE([a],[location])
+```
+Where:
+
+[a] - The number of the message, assigned to it in .po or .pot translation file.
+
+[location] - Location where the view should be centered if the player clicks on the "zoom to" icon on the Message Panel. It can have the same values as in [DISPLAY_INFORMATION](#display_information) command above.
+
+### DISPLAY_OBJECTIVE_WITH_POS
+Displays one of the text messages from language-specific strings banks in an Objective Box. Each Objective Box replaces previous one, and cannot be removed from the messages list. It removes itself only after level is won or lost.
+```
+DISPLAY_OBJECTIVE_WITH_POS([a],[x],[y])
+```
+Where:
+
+[a] - The number of the message, assigned to it in .po or .pot translation file.
+
+[x,y] - Coordinates of the map area to view when eye icon is clicked. In subtiles (range is 1..254 on default sized map).
+
+### DISPLAY_INFORMATION
+Displays one of the text messages from language-specific strings banks in an Information Box. Each Information Box stacks over previous messages, and can be removed by right clicking. It disappears automatically some time after has been read.
+```
+DISPLAY_INFORMATION([a],[location])
+```
+  Where:
+
+  [a] - The number of the message, assigned to it in .po or .pot translation file.
+
+  [location] - Location where the view should be centered if the player clicks on the "zoom to" icon on the Message Panel. It can now have the following values:
+  * PLAYERx - zoom to player's dungeon heart
+  * positive integer - zoom to Action Point of given number
+  * negative integer - zoom to Hero Gate of given number
+  * ALL_PLAYERS - zoom button will be inactive
+
+### DISPLAY_INFORMATION_WITH_POS
+
+Displays one of the text messages from language-specific strings banks in an Information Box. Each Information Box stacks over previous messages, and can be removed by right clicking. It disappears automatically some time after has been read.
+```
+DISPLAY_INFORMATION_WITH_POS([a],[x],[y])
+```
+Where:
+
+[a] - The number of the message, assigned to it in .po or .pot translation file.
+
+[x,y] - Coordinates of the map area to view when eye icon is clicked. In subtiles (range is 1..254 on default sized map).
+
+### QUICK_OBJECTIVE
+Works like [DISPLAY_OBJECTIVE](#display_objective), but instead of using a string from translations, allows to type it directly.
+```
+QUICK_OBJECTIVE([a],["message"],[location])
+```
+Parameters have the same meaning as in [QUICK_INFORMATION](#quick_information) command.
+
+### QUICK_OBJECTIVE_WITH_POS
+Works like DISPLAY_OBJECTIVE_WITH_POS, but instead of using a string from translations, allows to type it directly.
+```
+QUICK_OBJECTIVE_WITH_POS([a],["message"],[x],[y])
+```
+Parameters have the same meaning as in [QUICK_INFORMATION](#quick_information) command.
+
+### QUICK_INFORMATION
+  Works like [DISPLAY_INFORMATION](#display_information), but instead of using a string from translations, allows to type it directly.
+```
+QUICK_INFORMATION([a],["message"],[location])
+```
+Where:
+
+[a] -  Message slot selection. There are 50 quick message slots, and each message you're making should use a different one. Using one message slot twice will lead to the first message being lost.
+
+["message"] -  The message string to be shown in a box. Message length may be up to 1024 characters.
+
+[location] - Location where the view should be centered if the player clicks on the "zoom to" icon on the Message Panel. It can have the same values as in [DISPLAY_INFORMATION](#display_information) command.
+  
+### QUICK_INFORMATION_WITH_POS
+Works like [QUICK_INFORMATION](#quick_information), but accepts [x,y] coordinates as the position.
+```
+QUICK_INFORMATION_WITH_POS([a],[x],[y])
+```
+Where:
+
+[a] - Message slot selection. There are 50 quick message slots, and each message you're making should use a different one. Using one message slot twice will lead to the first message being lost.
+
+[x,y] - Coordinates of the map area to view when eye icon is clicked. In subtiles (range is 1..254 on default sized map).
+
+### DISPLAY_MESSAGE
+Displays one of the text messages from language-specific strings banks as a chat message, with a specific unit or player shown as the sender. It disappears automatically after some time.
+```
+DISPLAY_MESSAGE([a], [icon])
+```
+  Where:
+
+  [a] - The number of the message, assigned to it in .po or .pot translation file.
+
+  [icon] - The name of the Creature or Player that is shown as the sender of the message. Accepts `None` for no icon.
+
+### QUICK_MESSAGE
+  Works like [DISPLAY_MESSAGE](#display_message), but instead of using a string from translations, allows to type it directly.
+```
+QUICK_MESSAGE([a], "[message]", [icon])
+```
+Where:
+
+[a] -  Message slot selection. There are 50 quick message slots, and each message you're making should use a different one. Using one message slot twice will lead to the first message being lost.
+
+[message] -  The message string to be shown in a box. Message length may be up to 1024 characters.
+
+[icon] - The name of the Creature or Player that is shown as the sender of the message. Accepts 'None' for no icon.
+
+### HEART_LOST_OBJECTIVE
+Displays an Objective message when the player lost his Dungeon Heart. Works like [DISPLAY_OBJECTIVE](#display_objective).
+```
+HEART_LOST_OBJECTIVE([a],[location])
+```
+
+### HEART_LOST_QUICK_OBJECTIVE
+Displays an Objective message when the player lost his Dungeon Heart. Works like [QUICK_OBJECTIVE](#quick_objective).
+```
+HEART_LOST_QUICK_OBJECTIVE([a],["message"],[location])
+```
+
+### PLAY_MESSAGE
+  Plays a sound message or sound effect.
+```
+PLAY_MESSAGE([player],[type],[sound])
+```
+Where: 
+
+[player] - The name of the player who gets to hear the sound.
+
+[type] - If it is a sound effect or a speech. Accepts values `SPEECH` and `SOUND`. Speeches queue, sounds play at the same time.
+
+[sound] - The sound file to be played. Use numbers(ID's) to play sounds from the original .dat files, or a file name(between parenthesis) to play custom sounds.
+
+Example:
+```
+PLAY_MESSAGE(PLAYER0,SPEECH,107)
+```
+Example 2:
+```
+IF_ACTION_POINT(1,PLAYER0)
+	PLAY_MESSAGE(PLAYER0,SPEECH,"you_have_discovered_ruins.mp3")
+	PLAY_MESSAGE(PLAYER0,SOUND,"twinkle.wav")
+	PLAY_MESSAGE(PLAYER0,SOUND,"wizzing.wav")
+ENDIF
+```
+When using ID's to play`SOUND` or `SPEECH` from the game, or custom sound files, the sounds come from the sound.dat file. Speeches come from the speech_***.dat files, depending on the configured language. Transcripts of the speech-messages can be found <a href="https://github.com/dkfans/keeperfx/blob/master/lang/speech_eng.pot">here</a>. To hear which sounds are available use the DKSound utility from the [DKtools pack](https://keeperklan.com/downloads.php?do=file&id=116).
+
+Bundle custom sounds with the mappack or campaign to have them played. Files need to be placed in the MEDIA_LOCATION as configured in the mappack or campaign configuration file. MP3, Ogg, VOC, FLAC and WAV formats are supported. Be sure to be case sensitive (if you use capitals in the file name, use them in the script) so linux users can also play your map.
+
 ### TUTORIAL_FLASH_BUTTON
 Flashes a button on the toolar until the player selects it.
 ```
 TUTORIAL_FLASH_BUTTON([button],[duration])
 ```
-
 Where:
 
 [button] - The number of the button. Each button of the interface has corresponding unique number. More information [on this page](https://github.com/dkfans/FXInfo/wiki/Scripting-Miscellany).
@@ -2053,9 +1748,8 @@ TUTORIAL_FLASH_BUTTON(13,PLAYER0)
 ### DISPLAY_COUNTDOWN
 Displays on screen how long a specific script timer reaches the target turn.
 ```
-  DISPLAY_COUNTDOWN([player], [timer], [target], [clocktime]*)
+DISPLAY_COUNTDOWN([player], [timer], [target], [clocktime]*)
 ```
-
 Where:
 
 [player] - The player’s name, e.g. PLAYER1.
@@ -2069,240 +1763,61 @@ Where:
 ### DISPLAY_VARIABLE
 Displays a script variable on screen.
 ```
-  DISPLAY_VARIABLE([player], [variable], [target]*, [target_type]*)
+DISPLAY_VARIABLE([player], [variable], [target]*, [target_type]*)
 ```
-
 Where:
 
 [player] - The player’s name, e.g. PLAYER1.
 
-[variable] - The variable that is to be exported, e.g. SKELETONS_RAISED
+[variable] - The variable that is to be exported, e.g. SKELETONS_RAISED. See [Variables](#variables) section for more information.
 
 [target]* - If set, it would show the difference between the current amount, and the target amount.
 
 [target_type]* - Can be set to 0, 1 or 2. Set to 0 it displays how much more you need to reach the target, 1 displays how many you need to lose to reach the target, 2 is like 0 but shows negative values too.
 
 ### HIDE_VARIABLE
-Hides the variable that has been made visible with DISPLAY_VARIABLE
+Hides the variable that has been made visible with [DISPLAY_VARIABLE](#display_variable)
 ```
-  HIDE_VARIABLE
-```
-
-### QUICK_MESSAGE
-  Works like [DISPLAY_MESSAGE](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#display_message), but instead of using a string from translations, allows to type it directly.
-```
-QUICK_MESSAGE([a], "[message]", [icon])
-```
-  where:
-
-  [a] -  Message slot selection. There are 50 quick message slots, and each message you're making should use a different one. Using one message slot twice will lead to the first message being lost.
-
-  [message] -  The message string to be shown in a box. Message
-  length may be up to 1024 characters.
-
-  [icon] - The name of the Creature or Player that is shown as the sender of the message. Accepts 'None' for no icon.
-
-### DISPLAY_MESSAGE
-Displays one of the text messages from language-specific strings banks as a chat message, with a specific unit or player shown as the sender. It disappears automatically after some time.
-```
-  DISPLAY_MESSAGE([a], [icon])
-```
-  where:
-
-  [a] - The number of the message, assigned to it in .po or .pot translation file.
-
-  [icon] - The name of the Creature or Player that is shown as the sender of the message. Accepts 'None' for no icon.
-
-### PLAY_MESSAGE
-  Plays a sound message or sound effect.
-```
-PLAY_MESSAGE([player],[type],[sound])
-```
-Where: 
-
-[player] - The name of the player who gets to hear the sound.
-
-[type] - If it is a sound effect or a speech. Accepts values `SPEECH` and `SOUND`. Speeches queue, sounds play at the same time.
-
-[sound] - The sound file to be played. Use numbers(ID's) to play sounds from the original .dat files, or a file name(between parenthesis) to play custom sounds.
-
-  Example:
-```
-PLAY_MESSAGE(PLAYER0,SPEECH,107)
+HIDE_VARIABLE
 ```
 
-  Example 2:
-```
-IF_ACTION_POINT(1,PLAYER0)
-	PLAY_MESSAGE(PLAYER0,SPEECH,"you_have_discovered_ruins.mp3")
-	PLAY_MESSAGE(PLAYER0,SOUND,"twinkle.wav")
-	PLAY_MESSAGE(PLAYER0,SOUND,"wizzing.wav")
-ENDIF
-```
 
-When using ID's to play`SOUND` or `SPEECH` from the game, or custom sound files, the sounds come from the sound.dat file. Speeches come from the speech_***.dat files, depending on the configured language. Transcripts of the speech-messages can be found <a href="https://github.com/dkfans/keeperfx/blob/master/lang/speech_eng.pot">here</a>. To hear which sounds are available use the DKSound utility from the [DKtools pack](https://keeperklan.com/downloads.php?do=file&id=116).
-
-Bundle custom sounds with the mappack or campaign to have them played. Files need to be placed in the MEDIA_LOCATION as configured in the mappack or campaign configuration file. MP3, Ogg, VOC, FLAC and WAV formats are supported. Be sure to be case sensitive (if you use capitals in the file name, use them in the script) so linux users can also play your map.
-
-### QUICK_INFORMATION
-  Works like [DISPLAY_INFORMATION](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#display_information), but instead of using a string from translations, allows to type it directly.
-```
-  QUICK_INFORMATION([a],["message"],[location])
-```
-  where:
-
-  [a] -  Message slot selection. There are 50 quick message slots, and each message you're making should use a different one. Using one message slot twice will lead to the first message being lost.
-
-  ["message"] -  The message string to be shown in a box. Message
-  length may be up to 1024 characters.
-
-  [location] - Location where the view should be centered if the player clicks on the "zoom to" icon on the Message Panel. It can have the same values as in DISPLAY_INFORMATION command.
-  
-### QUICK_INFORMATION_WITH_POS
-Works like [QUICK_INFORMATION](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#quick_information), but accepts [x,y] coordinates as the position.
-```
-QUICK_INFORMATION_WITH_POS([a],[x],[y])
-```
-  where:
-
-[a] - Message slot selection. There are 50 quick message slots, and each message you're making should use a different one. Using one message slot twice will lead to the first message being lost.
-
-[x,y] - Coordinates of the map area to view when eye icon is clicked. In subtiles (range is 1..254 on default sized map).
-
-### DISPLAY_INFORMATION
-Displays one of the text messages from language-specific strings banks in an Information Box. Each Information Box stacks over previous messages, and can be removed by right clicking. It disappears automatically some time after has been read.
-```
-  DISPLAY_INFORMATION([a],[location])
-```
-  where:
-
-  [a] - The number of the message, assigned to it in .po or .pot translation file.
-
-  [location] - Location where the view should be centered if the player clicks on the "zoom to" icon on the Message Panel. It can now have the following values:
-  * PLAYERx - zoom to player's dungeon heart
-  * positive integer - zoom to Action Point of given number
-  * negative integer - zoom to Hero Gate of given number
-  * ALL_PLAYERS - zoom button will be inactive
-
-### DISPLAY_INFORMATION_WITH_POS
-
-Displays one of the text messages from language-specific strings banks in an Information Box. Each Information Box stacks over previous messages, and can be removed by right clicking. It disappears automatically some time after has been read.
-
-```
-DISPLAY_INFORMATION_WITH_POS([a],[x],[y])
-```
-  where:
-
-[a] - The number of the message, assigned to it in .po or .pot translation file.
-
-[x,y] - Coordinates of the map area to view when eye icon is clicked. In subtiles (range is 1..254 on default sized map).
-
-### QUICK_OBJECTIVE
-Works like DISPLAY_OBJECTIVE, but instead of using a string from translations, allows to type it directly.
-```
-  QUICK_OBJECTIVE([a],["message"],[location])
-```
-Parameters have the same meaning as in [QUICK_INFORMATION](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#quick_information) command.
-
-### QUICK_OBJECTIVE_WITH_POS
-Works like DISPLAY_OBJECTIVE_WITH_POS, but instead of using a string from translations, allows to type it directly.
-```
-  QUICK_OBJECTIVE_WITH_POS([a],["message"],[x],[y])
-```
-Parameters have the same meaning as in [QUICK_INFORMATION](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#quick_information) command.
-
-### DISPLAY_OBJECTIVE
-Displays one of the text messages from language-specific strings banks in an Objective Box. Each Objective Box replaces previous one, and cannot be removed from the messages list. It removes itself only after level is won or lost.
-```
-  DISPLAY_OBJECTIVE([a],[location])
-```
-  where:
-
-  [a] - The number of the message, assigned to it in .po or .pot translation file.
-
-  [location] - Location where the view should be centered if the player clicks on the "zoom to" icon on the Message Panel. It can have the same values as in [DISPLAY_INFORMATION](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#display_information) command above.
-
-### DISPLAY_OBJECTIVE_WITH_POS
-Displays one of the text messages from language-specific strings banks in an Objective Box. Each Objective Box replaces previous one, and cannot be removed from the messages list. It removes itself only after level is won or lost.
-```
-  DISPLAY_OBJECTIVE_WITH_POS([a],[x],[y])
-```
-  where:
-
-[a] - The number of the message, assigned to it in .po or .pot translation file.
-
-[x,y] - Coordinates of the map area to view when eye icon is clicked. In subtiles (range is 1..254 on default sized map).
-
-### HEART_LOST_OBJECTIVE
-Displays an Objective message when the player lost his Dungeon Heart. Works like [DISPLAY_OBJECTIVE](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#display_objective).
-```
-HEART_LOST_OBJECTIVE([a],[location])
-```
-
-### HEART_LOST_QUICK_OBJECTIVE
-Displays an Objective message when the player lost his Dungeon Heart. Works like [QUICK_OBJECTIVE](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#quick_objective).
-```
-HEART_LOST_QUICK_OBJECTIVE([a],["message"],[location])
-```
-
-### BONUS_LEVEL_TIME
-  Sets time to be displayed on "bonus timer" - on-screen time field, used mostly for bonus levels.
-  But now this command can be used to show bonus timer in any level, and may show clocktime instead of turns.
-  Setting game turns to 0 will hide the timer.
-```
-BONUS_LEVEL_TIME([turns],[clocktime]*)
-```
-Where:
-
-[turns] - The amount of game turns the timer will count down from. That's 20 per second.  
-
-[clocktime]* - Set to 1 to display the countdown in hours/minutes/seconds. Set to 0 or don't add the param to display turns.
-
-Example:
-```
-BONUS_LEVEL_TIME(12000)
-```
-
-### ADD_BONUS_TIME
-  Add or remove turns to the Bonus Level timer. Allows negative values.
-```
-ADD_BONUS_TIME([turns])
-```
 
 ## Manipulating Map
 ### REVEAL_MAP_LOCATION
-  Reveals square area of subtiles around given location, or the entire open space around it.
+Reveals square area of subtiles around given location, or the entire open space around it.
 ```
-  REVEAL_MAP_LOCATION([player],[location],[range])
+REVEAL_MAP_LOCATION([player],[location],[range])
 ```
-  Location meaning is identical to the one in [DISPLAY_OBJECTIVE](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#display_objective). Set the [range] to -1 will explore the entire open area from the location, as if your heart stood at that location start of level.
+Location meaning is identical to the one in [DISPLAY_OBJECTIVE](#display_objective). Set the [range] to -1 will explore the entire open area from the location, as if your heart stood at that location start of level.
 
-  For example, to reveal Hero Gate no.1:
+For example, to reveal Hero Gate no.1:
 ```
-  REVEAL_MAP_LOCATION(PLAYER0,-1,11)
+REVEAL_MAP_LOCATION(PLAYER0,-1,11)
 ```
 
 ### REVEAL_MAP_RECT
-  Reveals rectangular map area for given player. 
+Reveals rectangular map area for given player. 
 ```
-  REVEAL_MAP_RECT([player],[x],[y],[width],[height])
+REVEAL_MAP_RECT([player],[x],[y],[width],[height])
 ```
-  where:
+Where:
 
-  [player] - The player’s name, e.g. PLAYER1.
+[player] - The player’s name, e.g. PLAYER1.
 
-  [x,y] - Coordinates of area center point. In subtiles (range is 1..254).
+[x,y] - Coordinates of area center point. In subtiles (range is 1..254).
 
-  [width] - The width of the area in subtiles
+[width] - The width of the area in subtiles
 
-  [height] - The height of the area in subtiles
+[height] - The height of the area in subtiles
 
 ### CONCEAL_MAP_RECT
 Conceals part of the map with fog of war, opposite to [REVEAL_MAP_RECT](#reveal_map_rect)
 ```
 CONCEAL_MAP_RECT([Player], [x], [y], [Width], [Height], [hide revealed]*)
 ```
-where:
+Where:
+
 [player] - The player’s name, e.g. PLAYER1.
 
 [x,y] - Coordinates of area center point. In subtiles (range is 1..254).
@@ -2314,18 +1829,18 @@ where:
 [hide revealed]* is optional, but set to 1 or ALL also hides rocks, gems and gold. On 0 it conceals slabs that are concealed at map start.
 
 ### CHANGE_SLAB_OWNER
-  Changes the owner of a slab on the map to specified player. If it's part of a room, the entire room changes owner.
-  Will change PATH to PRETTY_PATH.
+Changes the owner of a slab on the map to specified player. If it's part of a room, the entire room changes owner.
+Will change PATH to PRETTY_PATH.
 ```
-  CHANGE_SLAB_OWNER([slab x pos],[slab y pos],[player],[fill]*)
+CHANGE_SLAB_OWNER([slab x pos],[slab y pos],[player],[fill]*)
 ```
-  where:
+Where:
 
-  [slab x pos][slab y pos] - The x and y coordinates of the slab. Range 0-85 on a normal sized map.
+[slab x pos][slab y pos] - The x and y coordinates of the slab. Range 0-85 on a normal sized map.
 
-  [player] - The player’s name, e.g. PLAYER1, of the new owner of the slab/room
+[player] - The player’s name, e.g. PLAYER1, of the new owner of the slab/room
 
-  [fill]* - Optional value, which can be set to:
+[fill]* - Optional value, which can be set to:
 * NONE   - The default, no matching of slabs, but will take entire room on ownership 
 * MATCH  - Replace only slabs of same type 
 * FLOOR  - Replace all slabs of the same type, and all adjacent attached floor slabs 
@@ -2341,17 +1856,17 @@ ENDIF
 ```
 
 ### CHANGE_SLAB_TYPE
-  Changes a slab on the map to the specified new one. It will not change an entire room, just a single slab.
+Changes a slab on the map to the specified new one. It will not change an entire room, just a single slab.
 ```
-  CHANGE_SLAB_TYPE([slab x pos],[slab y pos],[slab],[fill]*)
+CHANGE_SLAB_TYPE([slab x pos],[slab y pos],[slab],[fill]*)
 ```
-  where:
+Where:
 
-  [slab x pos],[slab y pos] - The x and y coordinates of the slab. Range 0-85 on a normal sized map.
+[slab x pos],[slab y pos] - The x and y coordinates of the slab. Range 0-85 on a normal sized map.
 
-  [slab] - The name of the new slab. Take if from `fxdata\terrain.cfg`.
+[slab] - The name of the new slab. Take if from `fxdata\terrain.cfg`.
 
-  [fill]* - Optional value, same as on CHANGE_SLAB_OWNER
+[fill]* - Optional value, same as on [CHANGE_SLAB_OWNER](#change_slab_owner)
 
 Example:
 ```
@@ -2366,7 +1881,8 @@ Changes the slabs belonging to a specific player to a custom texture
 ```
 SET_TEXTURE([player],[texture])
 ```
-Where:  
+Where:
+
 [player] - The name of the player who's slabs are changed.
 
 [texture] - The name or number of the texture to use for the player, like 'STONE_FACE'. Accepts 'None' or '-1'.
@@ -2376,11 +1892,11 @@ Allows you to lock or unlock a door on a particular slab
 ```
 SET_DOOR([lock state],[slab x pos],[slab y pos])
 ```
-  where:
+Where:
 
-  [lock state] - Either `LOCKED` or `UNLOCKED`
+[lock state] - Either `LOCKED` or `UNLOCKED`
 
-  [slab x pos][slab y pos] - The x and y coordinates of the slab. Range 0-85 on a normal sized map.
+[slab x pos], [slab y pos] - The x and y coordinates of the slab. Range 0-85 on a normal sized map.
 
 ### SET_HEART_HEALTH
 Set the Dungeon Heart health to a specific value for a player. Must be below the max health of the player.
@@ -2406,7 +1922,8 @@ Hides a specific hero gate, so that it can't be seen or heard by the player or b
 ```
 HIDE_HERO_GATE([gate number],[hidden])
 ```
-Where:  
+Where:
+
 [gate number] - The number of the hero gate to be hidden. Can be positive or negative.
 
 [hidden] - Set to 1 to hide it, and set to 0 to make it visible again.
@@ -2420,11 +1937,480 @@ Where:
 
 [object] - The object name from `fxdata\objects.cfg`
 
-[location] - The [location](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#location) you want the object to spawn. 
+[location] - The [Location](#location) you want the object to spawn. 
 
 [property] - If the objects has properties, set it. For Gold, it's the amount. If you use SPECBOX_CUSTOM to place the mystery box, it's the box number in the BOX#_ACTIVATED variable.
 
 [player]* - When used it sets the owner of the object. Leave empty or set to PLAYER_NEUTRAL to get unowned object.
+
+## Manipulating Configs
+### SET_GAME_RULE
+Allows you to make changes to door values set in `rules.cfg`. You can make them conditional with IF statements.
+```
+SET_GAME_RULE([rulename],[val1])
+```
+Where:  
+
+[rulename] - The name of the variable you want to change.
+
+[val1] - The value you want to give it.
+
+  * Not all rules are configurable. Only these are:
+
+| *rulename* | *description* |
+|:------- |:---------------- |
+| BodiesForVampire | Number of bodies the graveyard needs to create a vampire. |
+| PrisonSkeletonChance | The chance that a dying humanoid in prison creates a skeleton. |
+| GhostConvertChance | The chance that a creature dying from torture creates a ghost. |
+| TortureDeathChance | The chance a victim broken from torture dies. |
+| TortureConvertChance | The chance that a victim that survives being broken, is converted. |
+| FoodGenerationSpeed | The speed at which the hatchery produces chickens. |
+| StunEvilEnemyChance | The chance to stun a hero when imprisonment is on. |
+| StunGoodEnemyChance | The chance to stun a creature when imprisonment is on. |
+| BodyRemainsFor | Time before a body disappears and cannot be used for vampires anymore. |
+| FightHateKillValue | How much an enemy will hate you for killing a unit. Negative values for love. |
+| DungeonHeartHealHealth | How much health dungeon hearts will heal (or lose) per 8 game turns. |
+| PreserveClassicBugs | Re-enable bugs long fixed in KeeperFX. Useful for old maps. |
+| ImpWorkExperience | Sets experience gain for doing worker tasks. |
+| GemEffectiveness | Sets the percentage speed of mining gems instead of gold. |
+| RoomSellGoldBackPercent | The percentage of the room price you get back when you sell it. | 
+| PayDayGap | Game turns between pay days, normally this is 10000 turns, so 500 seconds. |
+| PayDaySpeed | The normal speed is 100%, set it to 200 to get twice as much time between pay days. |
+| PayDayProgress | Sets how far along you are to payday. |
+| DoorSellValuePercent | The percentage of gold the player gets for selling doors. |
+| TrapSellValuePercent | The percentage of gold the player gets for selling traps. |
+| HungerHealthLoss | How much health units lose when hungry. |
+| GameTurnsPerHungerHealthLoss | How often units lose health when hungry. |
+| FoodHealthGain | How much health is gained from eating. |
+| TortureHealthLoss | How much health is lost from torture. |
+| DiseaseHPTemplePercentage | Maximum health percentage when creatures are considered to be put to temple to cure of disease. |
+| PlaceTrapsOnSubtiles | Players can fit 9 traps per slab instead of just one. |
+| GameTurnsPerTortureHealthLoss | How often health is lost from torture. |
+| AlliesShareCta | Players can cast Call to Arms for free on their allies land. |
+| AlliesShareDrop | Players can drop creatures on land belonging to their allies. |
+| AlliesShareVision | Players gain the vision of their allies. |
+| BarrackMaxPartySize | How big a party can be that's created in the Barrack room. |
+| MaxThingsInHand | How many creatures and other things the players can hold in their hand. |
+| TrainingRoomMaxLevel | To which level the training room can train creatures. |
+| TorturePayday | Torturing a creature changes the cost of training for its kind, value is a percentage. |
+| TortureTrainingCost| Torturing a creature changes the cost of training for its kind, value is a percentage. |
+| TortureScavengingCost | Torturing a creature changes the cost of scavenging for its kind, value is a percentage. |
+
+  * To set PreserveClassicBugs, add up the numbers of the bugs you want to enable
+
+| *number* | *bug* | *explanation* |
+|:------- |:---------------- |:-----------|
+| 1 | RESURRECT_FOREVER | Dead units can be resurrected multiple times with specials |
+| 2 | OVERFLOW_8BIT | Creature stats when growing past 255 would go to 0 again | 
+| 4 | CLAIM_ROOM_ALL_THINGS | Claiming a room makes spells/crates on it unusable | 
+| 8 | RESURRECT_REMOVED | Fainted Units can be resurrected(copied) with a special| 
+| 16 | NO_HAND_PURGE_ON_DEFEAT | When you die you can hold on to creatures in your hand |
+| 32 | MUST_OBEY_KEEPS_NOT_DO_JOBS | Creatures refuse jobs they dislike even with Must Obey enabled |
+| 64 | BREAK_NEUTRAL_WALLS | In possession you can dig through neutral walls |
+| 128 | ALWAYS_TUNNEL_TO_RED | Heroes will always target the red keeper |
+| 256 | FULLY_HAPPY_WITH_GOLD | Any creature will be fully happy with any gold given |
+| 512 | FAINTED_IMMUNE_TO_BOULDER | Fainted units cannot be killed by boulders |
+| 1024 | REBIRTH_KEEPS_SPELLS | Vampires keep the spells they learned after resurrection |
+| 2048 | STUN_FRIENDLY_UNITS | Infighting with imprisonment on will not kill your creatures |
+| 4096 | PASSIVE_NEUTRALS | Neutral units placed in prison or torture room wander out |
+| 8192 | NEUTRAL_TORTURE_CONVERTS | Neutral torture rooms convert units into neutral units |
+
+### SET_HAND_RULE
+Specifies advanced rules to limit picking up units.
+```
+SET_HAND_RULE([player],[creature],[rule_slot],[rule_action],[rule]*,[param]*)
+```
+Where:
+
+[player] - The player’s name, e.g. PLAYER1. See [Players](#players) section for more information.
+
+[creature] - The creature name, e.g. BILE_DEMON. See [Creatures](#creatures) section for more information. Works with ANY_CREATURE.
+
+[rule_slot] - Rule slot a rule will be assigned to. There are 8 available slots per player's creature type: RULE0, RULE1, ..., RULE7
+
+[rule_action] - ALLOW or DENY. Whether creatures that match the rule should be allowed/denied from being picked up. If you just want to disable or re-enable rule already stored in a slot, use DISABLE or ENABLE and leave the last two params (rule, param) empty.
+
+[rule]* - only specify if rule_action is ALLOW/DENY. One of the following: 
+- ALWAYS - all creatures match this rule until it is disabled or overridden  
+- AGE_LOWER/AGE_HIGHER - only creatures whose time in dungeon (age) is lower/higher than [param] match this rule  
+- LEVEL_LOWER/LEVEL_HIGHER - only creatures of level lower/higher than [param] match this rule  
+- AT_ACTION_POINT - only creatures within action point [param] radius match this rule  
+- AFFECTED_BY - only creatures affected by the spell in [param] match this rule  
+- WANDERING/WORKING/FIGHTING - only creatures with these jobs match this rule  
+
+[param]* - rule parameter. See [rule] for usage info. Leave blank if rule does not use any param.
+
+Rule checks are evaluated from the highest rule index (RULE7) to lowest (RULE0) and lower rules are ignored once a match is found.
+
+Example:
+```
+IF_ACTION_POINT(4,PLAYER0)
+    QUICK_INFORMATION(6,"This is a battle to the death, destroy these units before you proceed",4)
+    SET_HAND_RULE(PLAYER0,HORNY,RULE1,DENY,AT_ACTION_POINT,4)
+    ADD_CREATURE_TO_LEVEL(PLAYER_GOOD,DWARFA,4,6,5,250)
+    SET_FLAG(PLAYER_GOOD,FLAG6,1)
+ENDIF
+IF(PLAYER_GOOD,FLAG6 == 1)
+    IF(PLAYER_GOOD,DWARFA == 0)
+        QUICK_INFORMATION(7,"With the dwarves destroyed, pick up horny and prepare for the next battle",4)
+        SET_HAND_RULE(PLAYER0,HORNY,RULE1,DISABLE)
+    ENDIF
+ENDIF
+```
+
+### SET_DOOR_CONFIGURATION
+Allows you to make changes to door values set in `trapdoor.cfg`. Look in that file for explanations on the numbers.
+```
+SET_DOOR_CONFIGURATION([doorname],[property],[value],[second value]*)
+```
+Where: 
+
+[doorname] - The name of the door as defined in `trapdoor.cfg`  
+  
+[property] - The name of the door property you want to change, as found in `trapdoor.cfg`. E.g. ManufactureRequired.
+  
+[value] - The new value you want to set it to. If you want to set the 'Crate' property, you can use both the number or the name from `objects.cfg`. If you want to set the value of the property named 'Properties', use a number you get by adding up these values:
+
+| *number* | *property* |
+|:------- |:---------------- |
+| 1 | RESIST_NON_MAGIC |
+| 2 | SECRET |
+| 4 | THICK |
+  
+[second value]* - The SymbolSprites property has 2 values to set. For other properties, do not add this parameter.
+  
+Use it to tweak doors on a per map basis. Example:
+```
+REM On this level, magic and iron doors do not give much value after several have been sold or destroyed.
+IF(PLAYER0,DOORS_DESTROYED > 5)
+    SET_DOOR_CONFIGURATION(MAGIC,SellingValue,150)
+    SET_DOOR_CONFIGURATION(IRON,SellingValue,100)
+ENDIF
+```
+
+### NEW_OBJECT_TYPE
+Adds a new object type to the list of possible objects. One that is not yet in `objects.cfg`.
+```
+NEW_OBJECT_TYPE([name])
+```
+Where:  
+
+[name] - The name you will define for the object. Used to reference it from now on.
+
+Use the 'SET_OBJECT_CONFIGURATION' script command to then configure everything about the object, and 'ADD_OBJECT_TO_LEVEL' to place it.
+The script command is processed before other ones, and as such cannot be used inside IF-statements.
+
+Example:
+```
+NEW_OBJECT_TYPE(MY_NEW_CRATE)
+SET_OBJECT_CONFIGURATION(MY_NEW_CRATE,Genre,WORKSHOPBOX)
+SET_OBJECT_CONFIGURATION(MY_NEW_CRATE,AnimationID,114)
+SET_OBJECT_CONFIGURATION(MY_NEW_CRATE,AnimationSpeed,256)
+SET_OBJECT_CONFIGURATION(MY_NEW_CRATE,MaximumSize,300)
+SET_OBJECT_CONFIGURATION(MY_NEW_CRATE,DestroyOnLava,1)
+SET_OBJECT_CONFIGURATION(MY_NEW_CRATE,MapIcon,531)
+SET_OBJECT_CONFIGURATION(MY_NEW_CRATE,Properties,CHOWNED_ON_ROOM_CLAIM)
+```
+
+### SET_OBJECT_CONFIGURATION
+Allows you to make changes to object values set in `objects.cfg`.
+```
+SET_OBJECT_CONFIGURATION([objectname],[property],[value])
+```
+Where:  
+
+[objectname] - The name of the object as defined in `objects.cfg` .
+  
+[property] - The name of the object property you want to change, as found in `objects.cfg`. E.g. DestroyOnLava.
+  
+[value] - The new value you want to set it to. If you want to set the value of the property named 'Properties', use a number you get by adding up these values:
+
+| *number* | *property* |
+|:------- |:---------------- |
+| 1 | EXISTS_ONLY_IN_ROOM |
+| 2 | DESTROYED_ON_ROOM_CLAIM |
+| 4 | CHOWNED_ON_ROOM_CLAIM |
+| 8 | DESTROYED_ON_ROOM_PLACE |
+| 16 | BUOYANT |
+| 32 | BEATING |
+| 64 | HEART |
+  
+Use it to tweak objects on a per map basis. Example:
+```
+REM On this level gold pots look like gold bags and they can be found at the bottom of water
+SET_OBJECT_CONFIGURATION(GOLD,AnimationID,933)
+SET_OBJECT_CONFIGURATION(GOLD,DestroyOnLiquid,0)
+```
+Can be used to do advanced manipulations too. Example:
+```
+REM The red flag needs health when it becomes a dungeon hearth
+SET_OBJECT_CONFIGURATION(GUARDFLAG_RED,Health,18000)
+
+REM	Spawn a guard flag at action point 3 to be a backup heart
+IF(PLAYER0,TIME_MAGE > 3)
+	ADD_OBJECT_TO_LEVEL(GUARDFLAG_RED,1,0,PLAYER0)
+	REM The red flag is now a dungeon heart, a beating heart with the update function and 18000 health
+	SET_OBJECT_CONFIGURATION(GUARDFLAG_RED,Properties,96)
+	SET_OBJECT_CONFIGURATION(GUARDFLAG_RED,UpdateFunction,UPDATE_DUNGEON_HEART)
+
+	REM The soul container is just a regular object
+	SET_OBJECT_CONFIGURATION(SOUL_CONTAINER,UpdateFunction,0)
+	SET_OBJECT_CONFIGURATION(SOUL_CONTAINER,Health,0)
+	SET_OBJECT_CONFIGURATION(SOUL_CONTAINER,Properties,4)
+ENDIF
+```
+If you have custom sprites, you can use this command to set a [custom sprite](https://github.com/dkfans/keeperfx/wiki/Adding-or-using-Custom-sprites) for an object. If it is rotatable, you could even set the direction. Use the custom sprite name and the wind direction for that.
+
+Example:
+```
+SET_OBJECT_CONFIGURATION(STATUE5,AnimationID,BANNER:NORTHWEST)
+```
+
+### NEW_TRAP_TYPE
+Adds a new trap type to the list of possible traps. One that is not yet in `trapdoor.cfg`.
+```
+NEW_TRAP_TYPE([name])
+```
+Where: 
+
+[name] - The name you will define for the trap. Used to reference it from now on.
+
+Use the 'SET_TRAP_CONFIGURATION' script command to then configure everything about the trap. It can then be made available to the player like all other traps.
+The script command is processed before other ones, and as such cannot be used inside IF-statements.
+
+### SET_TRAP_CONFIGURATION
+Allows you to make changes to trap values set in `trapdoor.cfg`. Look in that file for explanations on the numbers.
+```
+SET_TRAP_CONFIGURATION([trapname],[property],[value],[second value]*,[third value]*)
+```
+Where: 
+
+[trapname] - The name of the trap as defined in `trapdoor.cfg ` 
+  
+[property] - The name of the trap property you want to change, as found in `trapdoor.cfg`. E.g. ManufactureLevel.
+  
+[value] - The new value you want to set it to. If you want to set the 'Crate' property, you can use both the number or the name from `objects.cfg`
+  
+[second value] - Some properties have 2 or more values to set. For other properties, do not add this parameter.
+
+[third value] - The ShotVector property has 3 values to set. For other properties, do not add this parameter.
+  
+Use it to tweak traps on a per map basis.
+
+Example:
+```
+REM On this level, alarm traps are replaced by exploding barrels
+SET_TRAP_CONFIGURATION(ALARM,Shots,1)
+SET_TRAP_CONFIGURATION(ALARM,Model,931)
+SET_TRAP_CONFIGURATION(ALARM,TriggerType,2)
+SET_TRAP_CONFIGURATION(ALARM,ActivationType,5)
+SET_TRAP_CONFIGURATION(ALARM,EffectType,2)
+SET_TRAP_CONFIGURATION(ALARM,Hidden,0)
+
+REM And gas traps will hurt you from a distance.
+SET_TRAP_CONFIGURATION(POISON_GAS,Shots,5)
+SET_TRAP_CONFIGURATION(POISON_GAS,TimeBetweenShots,200)
+SET_TRAP_CONFIGURATION(POISON_GAS,TriggerType,3)
+SET_TRAP_CONFIGURATION(POISON_GAS,ActivationType,5)
+SET_TRAP_CONFIGURATION(POISON_GAS,EffectType,5)
+```
+
+### NEW_CREATURE_TYPE
+Adds a new creature type to the creature list, and loads the related config for it. So a creature that is not yet in `creatures.cfg`.
+```
+NEW_CREATURE_TYPE([name])
+```
+Where:  
+
+[name] - The name of the creature to add. Will load [name].cfg from the (campaign) creatures folder.
+
+Mapmakers can bundle their map with a config and sprite that needs to be placed in the correct folder, but without any need to modify game files.
+
+### SET_CREATURE_CONFIGURATION
+Allows you to make changes to attribute values set in the unit configuration files. E.g. `Imp.cfg`.
+```
+SET_CREATURE_CONFIGURATION([creature],[attribute],[value],[second value]*)
+```
+Where:  
+
+[creature] - Creature model to be modified.
+  
+[attribute] - The name of the creature property you want to change, as found in the [attributes] or [job] blocks in the unit configs.
+  E.g. SlapsToKill.
+  
+[value] - The new value you want to set it to. It accepts the values as used in the config files.
+
+[second value]* - If there are two values to the attribute, use this value.
+  
+Use it to tweak creatures on a per map basis.
+
+Example:
+```
+REM On this level, Bile Demons costs lots of gold and would like to sit back.
+SET_CREATURE_CONFIGURATION(BILE_DEMON,Pay,200)
+SET_CREATURE_CONFIGURATION(BILE_DEMON,AttackPreference,RANGED)
+```
+Note that changing the Health or BaseSpeed will not take immediate action on creatures already on the map.
+
+### SWAP_CREATURE
+Replaces a creature with custom creature. Allows you to replaces for example 'FLY', all preplaced ones and all that will spawn on the level, with a 'SWAMP_RAT', provided 'SWAMP_RAT' was added to 'SwapCreatures' in `creature.cfg` and a file called `swamp_rat.cfg` is placed in the creatures folder.
+
+It cannot be used inside IF statements and will do the swap before the level is loaded.
+```
+SWAP_CREATURE([new_creature],[creature])
+```
+Multiple different new creature types can be added to the `creature.cfg` file, and any number of existing units can be swapped out, this guarantees there are never more than 32 different kinds on a map, but allows for many more over the course of a campaign. At this point, only sprites (how the creature looks) that are already in the game can be used when making a swap creature config.
+
+Example:
+```
+REM Since there are no beetles on the map, swap in a super knight to be used as a landlord
+SWAP_CREATURE(LORD,BUG)
+SET_CREATURE_PROPERTY(KNIGHT,LORD,0)
+
+REM Spawn the powered up knight as the lord of the land
+IF_ACTION_POINT(1,PLAYER0)
+	ADD_CREATURE_TO_LEVEL(PLAYER_GOOD,BUG,-1,1,10,0)
+ENDIF
+```
+
+### NEW_ROOM_TYPE
+Adds a new room type to the list of possible rooms. One that is not yet in `terrain.cfg`.
+```
+NEW_ROOM_TYPE([name])
+```
+Where:  
+
+[name] - The name you will define for the room. Used to reference it from now on.
+
+Use the [SET_ROOM_CONFIGURATION](#set_room_configuration) script command to then configure everything about the room. It can then be made available to the player like all other rooms.
+The script command is processed before other ones, and as such cannot be used inside IF-statements.
+
+### SET_ROOM_CONFIGURATION
+Allows you to make changes to room values set in `terrain.cfg`. Look in that file for explanations on the numbers.
+```
+SET_ROOM_CONFIGURATION([roomname],[property],[value],[second value]*,[third value]*)
+```
+Where:
+
+[roomname] - The name of the room as defined in `terrain.cfg`  
+  
+[property] - The name of the room property you want to change, as found in `terrain.cfg`. E.g. CreatureCreation.
+  
+[value] - The new value you want to set it to. If you want to set roles, you can use numbers instead of names too.
+  
+[second value]* - Some properties have 2 or more values to set. For other properties, do not add this parameter.
+
+[third value]* - Some properties have 3 values to set. For other properties, do not add this parameter.
+  
+Use it to tweak rooms on a per map basis.
+
+  * To set Roles with numbers, add up the numbers of the role you want to enable.
+
+| *number* | *role* | *description* |
+|:------- |:---------------- |:-----------|
+| 0 | ROOM_ROLE_NONE | Can be used to disable others roles if set as first value. |
+| 1 | ROOM_ROLE_KEEPER_STORAGE | The room is a storage for keeper soul (dungeon heart). |
+| 2 | ROOM_ROLE_LAIR_STORAGE | The room is a storage for creature lair totems. | 
+| 4 | ROOM_ROLE_GOLD_STORAGE | The room is a storage for gold. | 
+| 8 | ROOM_ROLE_FOOD_STORAGE | The room is a storage for food for creatures. | 
+| 16 | ROOM_ROLE_CRATES_STORAGE | The room is a storage for crates (trap and door boxes). |
+| 32 | ROOM_ROLE_POWERS_STORAGE | The room is a storage for keeper powers (spellbooks and specials). |
+| 64 | ROOM_ROLE_PRISON | The room is a prison, forcing friends and foes to stay within. |
+| 128 | ROOM_ROLE_DEAD_STORAGE | The room is a storage for dead bodies. |
+| 256 | ROOM_ROLE_POOL_SPAWN | The room is a spawn point for creatures coming into dungeon from creature pool. |
+| 512 | ROOM_ROLE_CONDITIONAL_SPAWN | The room is a spawn point for creatures with special spawn conditions programmed. |
+| 1024 | ROOM_ROLE_SACRIFICE | The room can be used to sacrifice creatures and gain rewards. |
+| 2048 | ROOM_ROLE_PURIFY_SPELLS | The room can be used to cancel negative spells affecting creatures. |
+| 4096 | ROOM_ROLE_FOOD_SPAWN | The room is a spawn place for food. |
+| 8192 | ROOM_ROLE_CRATES_MANUFACTURE | The room is a manufacture place for trap crates. |
+| 16384 | ROOM_ROLE_RESEARCH | The room is a research place for spellbooks and rooms. |
+| 32768 | ROOM_ROLE_TORTURE | The room is a torture chamber, allowing torture of friends and foes. |
+| 65536 | ROOM_ROLE_HAPPY_PRAY | The room makes its workers increase their happiness by praying. |
+| 131072 | ROOM_ROLE_HEAL_SLEEP | The room makes its workers to heal by sleeping. |
+| 262144 | ROOM_ROLE_SCAVENGE | The room makes its workers scavenge enemy creatures. |
+| 524288 | ROOM_ROLE_TRAIN_EXP | The room makes its workers increase their experience by training. |
+| 1048576 | ROOM_ROLE_MAKE_GROUP | The room makes its workers form a group of creatures. |
+| 2097152 | ROOM_ROLE_GUARD | The room makes its workers guard the room area for enemies. |
+| 4194304 | ROOM_ROLE_POOL_LEAVE | The room is a gate which allows a creature to leave the players dungeon back to pool. |
+| 8388608 | ROOM_ROLE_PASS_WATER | The room is a bridge for use over water. |
+| 16777216 | ROOM_ROLE_PASS_LAVA | The room is a bridge for use over lava. |
+
+### SET_SACRIFICE_RECIPE
+Creates or modifies a Temple recipe.
+```
+SET_SACRIFICE_RECIPE([command],[reward],[creature1],[creature2].....[creature5])
+```
+Where:
+
+[command] - The possible commands as listed in the _sacrifices_ section in `rules.cfg`. Additionally, CUSTOMREWARD and CUSTOMPUNISH may be used. These play the respective sounds, and may increase the flag as configured for the _reward_ parameter.
+
+[reward] - The Creature, Spell or Unique function that is triggered when the Sacrifice completes, as seen in `rules.cfg`. Use FLAG0-FLAG7 to indicate which flag is raised when a player completes the sacrifice. 
+
+[creature1] to [creature5] are creature names, like HORNY. Only the first one is mandatory. 
+
+Example:
+```
+SET_SACRIFICE_RECIPE(CUSTOMREWARD, FLAG3, WIZARD, MONK)
+IF(PLAYER0,FLAG3 >= 1)
+  QUICK_INFORMATION(2, "If you give the dark gods wizards and monks, we'll give you gold", ALL_PLAYERS)
+  NEXT_COMMAND_REUSABLE
+  ADD_GOLD_TO_PLAYER(PLAYER0,666)
+  NEXT_COMMAND_REUSABLE
+  SET_FLAG(PLAYER0,FLAG3,0)
+ENDIF
+
+REM Sacrifice 5 heroes for the avatar to attack from the temple
+SET_SACRIFICE_RECIPE(MkGoodHero,AVATAR,KNIGHT,SAMURAI,WIZARD,GIANT,MONK)
+```
+
+### REMOVE_SACRIFICE_RECIPE
+Removes a Temple recipe.
+```
+REMOVE_SACRIFICE_RECIPE([creature1],[creature2].....[creature5])
+```
+Where [creature2] to [creature5] are only needed when they are used in the recipe.
+
+Example:
+```
+IF(PLAYER0,REWARDED[BILE_DEMON] >= 2)
+  QUICK_INFORMATION(1, "You have sacrificed enough spiders. No more.", LAST_EVENT)
+  REMOVE_SACRIFICE_RECIPE(SPIDER, SPIDER, SPIDER)
+ENDIF
+
+IF(PLAYER0,SACRIFICED[IMP] >= 12)
+  QUICK_INFORMATION(2, "The gods don't need any more imps.",ALL_PLAYERS)
+  REMOVE_SACRIFICE_RECIPE(IMP)
+  SET_SACRIFICE_RECIPE(NegUniqFunc,COSTLIER_IMPS,IMP)
+ENDIF
+```
+
+### SET_MUSIC
+Chooses what music track to play
+```
+SET_MUSIC([track])
+```
+Where: 
+
+[track] - The music track to be played. Numbers 2~7 select from original tracks, or a file name(between parenthesis) to set custom music.
+
+Example:
+```
+REM Play custom track when the heroes made it into the player dungeon
+IF(PLAYER0,TIMES_BROKEN_INTO >= 1)
+	SET_MUSIC("high_tension_sonata4.mp3")
+	SET_TIMER(PLAYER0,TIMER1)
+ENDIF
+REM Set it back to track 3 after at least 15 seconds and all fights are over
+IF(PLAYER0,TIMER1 > 300)
+	IF(PLAYER0,ACTIVE_BATTLES == 0)
+		SET_MUSIC(3)
+	ENDIF
+ENDIF
+```
+Bundle custom tracks with the mappack or campaign to have them played. Files need to be placed in the MEDIA_LOCATION as configured in the mappack or campaign configuration file. MP3, Ogg, VOC, FLAC and WAV formats are supported.
+Be sure to be case sensitive (if you use capitals in the file name, use them in the script) so linux users can also play your map.
+
+Note that if the player does not have the -nocd command line option enabled to play music from disk instead of cd, it will not play custom music files.
 
 ## Manipulating Creature stats
 ### SET_CREATURE_INSTANCE
@@ -2432,7 +2418,8 @@ Allows you to change which instances creatures learn at which levels.
 ```
 SET_CREATURE_INSTANCE([creature], [slot], [instance], [level gained])
 ```
-Where:  
+Where:
+
 [creature] - Creature model to be modified.
 
 [slot] - The spell slot to configure. 1~10.
@@ -2446,7 +2433,6 @@ Where:
 
 + REM Remove imps ability to teleport at level 10
 + SET_CREATURE_INSTANCE(IMP,10,NULL,0)
-
 ```
 
 ### SET_CREATURE_MAX_LEVEL
@@ -2456,6 +2442,7 @@ This command sets the maximum experience level the creature can train to. You ca
 SET_CREATURE_MAX_LEVEL([player],[creature],[max experience])
 ```
 Where:
+
 [player] - The player’s name, e.g. PLAYER1. See [Players](#players) section for more information.
 
 [creature] - The creature name, e.g. SKELETON.
@@ -2472,7 +2459,8 @@ SET_CREATURE_MAX_LEVEL(PLAYER0,HELL_HOUND,5)
 ```
 SET_CREATURE_PROPERTY([creature],[property],[enable])
 ```
-Where:  
+Where:
+
 [creature] - The creature name, e.g. BILE_DEMON.
 
 [property] - The name of the creature property you want to set, e.g. NEVER_CHICKENS. See `imp.cfg` for options.
@@ -2492,8 +2480,7 @@ SET_CREATURE_PROPERTY(GHOST,IMMUNE_TO_GAS,0)
 ```
 SET_CREATURE_TENDENCIES(PLAYER2,FLEE,1)
 ```
-  Note that a player must have prison when IMPRISON command
-  is triggered; otherwise, it won't make any change.
+Note that a player must have prison when IMPRISON command is triggered; otherwise, it won't make any change.
 
 ### CREATURE_ENTRANCE_LEVEL
 Sets the level at which units come from the portal.
@@ -2507,7 +2494,8 @@ Transfers specific creatures to the next realm.
 ```
 TRANSFER_CREATURE([player],[creature],[criterion],[count]*)
 ```
-Where:  
+Where:
+
 [player] - The name of the player who owns the creature, e.g. PLAYER1.
 
 [creature] - Creature model to be searched. Accepts 'ANY_CREATURE'.
@@ -2520,35 +2508,35 @@ Can transfer creatures for any player, including heroes. The player must be pres
 Heroes may also spawn at a hero gate if there is no hearth, it would use the hero gate with the lowest number.
 
 ### KILL_CREATURE
-  Kills given amount of creatures based on given criterion.
+Kills given amount of creatures based on given criterion.
 
 ```
-  KILL_CREATURE([player],[creature],[criterion],[count])
+KILL_CREATURE([player],[creature],[criterion],[count])
 ```
-  where:
+Where:
 
-  [player] - The player who owns creatures to be affected.
+[player] - The player who owns creatures to be affected.
 
-  [creature] - Creature model to be searched.
+[creature] - Creature model to be searched.
 
-  [criterion] - Creature selection [criterion](#criterion).
-  
-  [count] - Amount of creatures affected.
+[criterion] - Creature selection [criterion](#criterion).
+
+[count] - Amount of creatures affected.
   
 ### LEVEL_UP_CREATURE
-  Levels up given creature based on given criterion.
+Levels up given creature based on given criterion.
 ```
-  LEVEL_UP_CREATURE([player],[creature],[criterion],[levels])
+LEVEL_UP_CREATURE([player],[creature],[criterion],[levels])
 ```
-  where:
+Where:
 
-  [player] - The player who owns creatures to be affected.
+[player] - The player who owns creatures to be affected.
 
-  [creature] - Creature model to be searched.
+[creature] - Creature model to be searched.
 
-  [criterion] - Creature selection [criterion](#criterion).
+[criterion] - Creature selection [criterion](#criterion).
 
-  [levels] - Number of times the unit levels up. Allows negative values.
+[levels] - Number of times the unit levels up. Allows negative values.
 
 Example:
 ```
@@ -2572,29 +2560,29 @@ Where:
 
 [creature] - The creature name, e.g. BILE_DEMON. Includes ANY_CREATURE.
 
-[criterion] - Creature selection [criterion](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#criterion).
+[criterion] - Creature selection [Criterion](#criterion).
 
 [count] - Amount of creatures affected.
 
-[location] - The [location](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#location) you want the creature to be teleported to. Works like [other commands](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#quick_information) and accepts action points, hero gates and players.
+[location] - The [Location](#location) you want the creature to be teleported to. Works like [other commands](#quick_information) and accepts action points, hero gates and players.
 
 [effect]* - The effect to spawn. Can be any effect or effect element that is in game, like the hearts that appear when healing, or the red smoke when claiming a room. When set to 0 it shows no effect, left empty it takes a standard player color specific puff.
 Positive numbers are [Effects](https://github.com/dkfans/keeperfx/blob/master/src/thing_effects.h#L56), Negative numbers are [Effect Elements](https://github.com/dkfans/keeperfx/blob/master/src/thing_effects.h#L129). Also accepts the names as provided in `effects.toml`
 
 ### CHANGE_CREATURE_OWNER
-  Changes the owner of given creature based on given criterion.
+Changes the owner of given creature based on given criterion.
 ```
-  CHANGE_CREATURE_OWNER([player_from],[creature],[criterion],[player_to])
+CHANGE_CREATURE_OWNER([player_from],[creature],[criterion],[player_to])
 ```
-  where:
+Where:
 
-  [player_from] - The player who owns creatures to be affected.
+[player_from] - The player who owns creatures to be affected.
 
-  [creature] - Creature model to be searched.
+[creature] - Creature model to be searched.
 
-  [criterion] - Creature selection [criterion](#criterion).
+[criterion] - Creature selection [criterion](#criterion).
 
-  [player_to] - The player who will receive the creature.
+[player_to] - The player who will receive the creature.
 
 Example:
 ```
@@ -2632,7 +2620,6 @@ ENDIF
 ## Manipulating Research
 ### RESEARCH
 Changes amount of research points needed to discover an item in library. It doesn't affect research order, only amount of points. If the item never was in research list, it's added at end.
-
 ```
 RESEARCH([player],[research type],[room or spell],[a])
 ```
@@ -2651,10 +2638,9 @@ Where:
 
 [a] - The new research value. This must be a number below 16777216.
 
-
 Example:
 ```
-    RESEARCH(PLAYER1,MAGIC,POWER_CHICKEN,10000)
+RESEARCH(PLAYER1,MAGIC,POWER_CHICKEN,10000)
 ```
 
 ### RESEARCH_ORDER
@@ -2662,8 +2648,8 @@ When this command is first called, the research list for specified players is cl
 
 Example:
 ```
-   RESEARCH_ORDER(ALL_PLAYERS,ROOM,SCAVENGER,50000)
-   [...] - more RESEARCH_ORDER commands should follow.
+RESEARCH_ORDER(ALL_PLAYERS,ROOM,SCAVENGER,50000)
+[...] - more RESEARCH_ORDER commands should follow.
 ```
 
 ## Tweaking computer players
@@ -2672,6 +2658,7 @@ Example:
 - To be reviewed by a script master
 ```
 These are the values of variables used in computer player (so-called AI) control commands. Note that these can only be used on a already initialized computer player (after a [COMPUTER_PLAYER](#computer_player) command). Also, only some of available processes/events/tasks are used for a specific computer player model.
+
 **Note**: This section is not fully documented yet.
 
 Process names | Descriptions
@@ -2769,7 +2756,6 @@ Changes conditions and parameters for one of the computer processes. A process i
 ```
 SET_COMPUTER_PROCESS([player],["process name"],[priority],[data1],[data2],[data3],[data4])
 ```
-
 Where:
 
 [player] - The computer player’s name, e.g. PLAYER1. See [Players](#players) section for more information.
@@ -2785,7 +2771,6 @@ In this case, the function definition is:
 ```
 SET_COMPUTER_PROCESS([player],["process name"],[priority],[money minimum],[turn scale],[gold dug at once],[max distance])
 ```
-
 Where:
 
 ["process name"] - Can be one of the following:
@@ -2821,7 +2806,6 @@ In this case, the function definition is:
 ```
 SET_COMPUTER_PROCESS([player],["process name"],[priority],[room width],[room height],[room index],[required index])
 ```
-
 Where:
 
 ["process name"] - Can be one of the following:
@@ -2887,11 +2871,10 @@ SET_COMPUTER_PROCESS(PLAYER1,"BUILD A SCAVENGER ROOM",-10,3,3,9,8)
 ```diff
 - To be reviewed by a script master
 ```
-If no important event is occuring, the computer player searches for things that need to be done using checks. Checks are similar to IF commands which allows computer player to undertake a process under some circumstances determined by values of variables.
+If no important event is occuring, the computer player searches for things that need to be done using checks. Checks are similar to [IF](#if) commands which allows computer player to undertake a process under some circumstances determined by values of variables.
 ```
 SET_COMPUTER_CHECKS([player],["checks name"],[check every],[data1],[data2],[data3],[data4])
 ```
-
 Where:
 
 [player] - The computer player’s name, e.g. PLAYER1. See [Players](#players) section for more information.
@@ -2910,7 +2893,6 @@ Allows the player to configure the behavior of an AI for specific criteria.
 ```
 SET_COMPUTER_GLOBALS([unknown],[processes_time],[click_rate],[max_room_build_tasks],[turn_begin],[sim_before_dig],[unknown])
 ```
-
 Where:
 
 [processes_time] - game turns between performing processes
@@ -2933,7 +2915,8 @@ Event is a sudden situation that needs a process to be undertaken. Unlike checks
 ```
 SET_COMPUTER_EVENT([player],["event name"],[value3],[param1],[param2],[param3],[param4])
 ```
-Where:  
+Where:
+
 [player] - The computer player’s name, e.g. PLAYER1.  
 
 ["event name"] - Text name of the event which is being altered. See `fxdata\keepcompp.cfg`.  
@@ -2970,7 +2953,8 @@ Activates the effect of an 'Increase Level' dungeon special.
 ```
 USE_SPECIAL_INCREASE_LEVEL([player],[count])
 ```
-Where:  
+Where:
+
 [player] - The name of the player who owns the creature, e.g. PLAYER1.
 
 [count] - How many times the special is activated. Accepts negative values.
@@ -2999,7 +2983,7 @@ Opens the transfer creature special menu for the player, allowing the transfer o
 USE_SPECIAL_TRANSFER_CREATURE([player])
 ```
 
-Note that the player could - on purpose or by accident - close the menu without transferring a creature. An updated objective will close the menu. Use the CREATURES_TRANSFERRED variable to be sure a creature is transferred.
+Note that the player could - on purpose or by accident - close the menu without transferring a creature. An updated objective will close the menu. Use the CREATURES_TRANSFERRED variable (see [Variables](#variables)) to be sure a creature is transferred.
 
 ### SET_BOX_TOOLTIP
 Creates a custom tooltip for Custom special boxes.
@@ -3008,7 +2992,7 @@ SET_BOX_TOOLTIP([boxnumber],"[Custom tooltip]")
 ```
 Where:
 
-[boxnumber] - The ID of the custom box. With a new ADiKtEd or the ADD_OBJECT_TO_LEVEL command you can set a number. Multiple boxes may have the same number, and they will get the same tooltip and functionality.
+[boxnumber] - The ID of the custom box. With a new ADiKtEd or the [ADD_OBJECT_TO_LEVEL](#add_object_to_level) command you can set a number. Multiple boxes may have the same number, and they will get the same tooltip and functionality.
 
 [custom tooltip] - The text that will displayed when you hover your mouse over the Special box.
 
@@ -3037,23 +3021,23 @@ Create an Effect at a location.
 ```
 CREATE_EFFECT([effect],[location],[height]*)
 ```
-  [effect] - The effect to spawn. Can be any effect or effect element that is in game, like the hearts that appear when healing, or the red smoke when claiming a room.  
+[effect] - The effect to spawn. Can be any effect or effect element that is in game, like the hearts that appear when healing, or the red smoke when claiming a room.  
 Positive numbers are [Effects](https://github.com/dkfans/keeperfx/blob/master/src/thing_effects.h#L56), Negative numbers are [Effect Elements](https://github.com/dkfans/keeperfx/blob/master/src/thing_effects.h#L129). Also accepts the names as provided in `effects.toml`
 
-  [location] - The [location](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#location)] where the view should be centered if the player clicks on the "zoom to" icon on the Message Panel. It can have the same values as in DISPLAY_INFORMATION command.
+[location] - The [Location](#location) where the view should be centered if the player clicks on the "zoom to" icon on the Message Panel. It can have the same values as in [DISPLAY_INFORMATION](#display_information) command.
 
-  [height]* - The z-position of the effect. However, when using `-41` as the 'effect' parameter, this is the gold amount displayed instead.
+[height]* - The z-position of the effect. However, when using `-41` as the 'effect' parameter, this is the gold amount displayed instead.
 
 ### CREATE_EFFECT_AT_POS
 Create an Effect at a subtile.
 ```
 CREATE_EFFECT_AT_POS([effect],[x],[y],[height]*)
 ```
-  [effect] - The effect to spawn. Can be any effect or effect element that is in game, like the hearts that appear when healing, or the red smoke when claiming a room.  
+[effect] - The effect to spawn. Can be any effect or effect element that is in game, like the hearts that appear when healing, or the red smoke when claiming a room.  
 
- [x,y] - Coordinates of area center point. In subtiles (range is 1..254).
+[x,y] - Coordinates of area center point. In subtiles (range is 1..254).
 
- [height]* - The z-position of the effect. However, when using `-41` as the 'effect' parameter, this is the gold amount displayed instead.
+[height]* - The z-position of the effect. However, when using `-41` as the 'effect' parameter, this is the gold amount displayed instead.
 
 ### CREATE_EFFECTS_LINE
 Spawns an effect multiple times, forming a line.
@@ -3080,10 +3064,11 @@ Casts an untargeted keeper power through the level script.
 ```
 USE_POWER([caster_player],[power_name],[free])
 ```
-Where:  
+Where:
+
 [caster_player] - The player who counts as the casting player. Most spells cannot be cast by PLAYER_GOOD.
   
-[power_name] - The name of the power to cast. E.g. POWER_HOLD_AUDIENCE. Get the names from `fxdata\magic.cfg`
+[power_name] - The name of the power to cast. E.g. POWER_HOLD_AUDIENCE. Get the names from `fxdata\magic.cfg` or in [Spell names](#spell-names) section.
   
 [free] - When at 0, the price of the power is deducted from the player's gold reserves. At 1 the power is free.
 
@@ -3100,29 +3085,30 @@ Casts a keeper power at specific map location through the level script.
 ```
 USE_POWER_AT_LOCATION([caster_player],[location],[power_name],[power_level],[free])
 ```
-Where:  
+Where:
+
 [caster_player] - The player who counts as the casting player.
 
-[location] - The location you want to cast on. Works like [other commands](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#display_information) and accepts action points, hero gates and players.
+[location] - The location you want to cast on. Works like [other commands](#display_information) and accepts action points, hero gates and players.
   
-[power_name] - The name of the power to cast. E.g. POWER_CAVE_IN. Get the names from `fxdata\magic.cfg`
+[power_name] - The name of the power to cast. E.g. POWER_CAVE_IN. Get the names from `fxdata\magic.cfg` or in [Spell names](#spell-names) section.
 
 [power_level] - The charge level of the power. Range 1-9. Is ignored for powers that cannot be charged.
   
 [free] - When at 0, the price of the power is deducted from the player's gold reserves. At 1 the power is free.
-
 
 ### USE_POWER_AT_POS
 Casts a keeper power somewhere at the map through the level script.
 ```
 USE_POWER_AT_POS([caster_player],[subtile_x],[subtile_y],[power_name],[power_level],[free])
 ```
-Where:  
+Where:
+
 [caster_player] - The player who counts as the casting player.
 
 [subtile_x][subtile_y] - The subtile where the power is cast. Range 1-254.
   
-[power_name] - The name of the power to cast. E.g. POWER_CAVE_IN. Get the names from `fxdata\magic.cfg`
+[power_name] - The name of the power to cast. E.g. POWER_CAVE_IN. Get the names from `fxdata\magic.cfg` or in [Spell names](#spell-names) section.
 
 [power_level] - The charge level of the power. Range 1-9. Is ignored for powers that cannot be charged.
   
@@ -3141,20 +3127,21 @@ Casts a keeper power on a specific creature. It also accepts non-targeted powers
 ```
 USE_POWER_ON_CREATURE([player],[creature],[criterion],[caster_player],[power_name],[power_level],[free])
 ```
-  Where:  
-  [player] - The name of the player who owns the creature, e.g. PLAYER1.
-  
-  [creature] - Creature model to be searched.
-  
-  [criterion] - Creature selection [criterion](#criterion).
-  
-  [caster_player] - The player which counts as the casting player.
-  
-  [power_name] - The name of the power to cast. E.g. POWER_HEAL. Get the names from `fxdata\magic.cfg`.
+Where:
 
-  [power_level] - The charge level of the power. Range 1-9. Is ignored for powers that cannot be charged.
-    
-  [free] - When at 0, the price of the power is deducted from the players gold reserves. At 1 the power is free.
+[player] - The name of the player who owns the creature, e.g. PLAYER1.
+
+[creature] - Creature model to be searched.
+
+[criterion] - Creature selection [criterion](#criterion).
+
+[caster_player] - The player which counts as the casting player.
+
+[power_name] - The name of the power to cast. E.g. POWER_HEAL. Get the names from `fxdata\magic.cfg` or in [Spell names](#spell-names) section.
+
+[power_level] - The charge level of the power. Range 1-9. Is ignored for powers that cannot be charged.
+
+[free] - When at 0, the price of the power is deducted from the players gold reserves. At 1 the power is free.
 
 Example:
 ```
@@ -3170,14 +3157,15 @@ Casts a unit spell on a specific creature. Only abilities with actual spell effe
 ```
 USE_SPELL_ON_CREATURE([player],[creature],[criterion],[spell],[spell_level]*)
 ```
-Where:  
+Where:
+
 [player] - The name of the player who owns the creature, e.g. PLAYER1.
 
 [creature] - Creature model to be searched. Accepts 'ANY_CREATURE'.
 
 [criterion] - Creature selection [criterion](#criterion).
 
-[spell] - The spell to cast, use the spell name from `fxdata\magic.cfg`. You can only use Freeze, Armour, Rebound, Heal, Invisibility, Teleport, Speed, Slow, Fly, Sight, Light, Disease and Chicken.
+[spell] - The spell to cast, use the spell name from `fxdata\magic.cfg` or in [Spell names](#spell-names) section. You can only use Freeze, Armour, Rebound, Heal, Invisibility, Teleport, Speed, Slow, Fly, Sight, Light, Disease and Chicken.
 
 [spell_level]* - Higher level units cast some spells with more spell power. It's the spells keepers can cast too. For these spells, give the level of the creature, otherwise use 0 or leave it off.
 
@@ -3194,12 +3182,13 @@ Casts a unit spell on all of a players creatures of a type.
 ```
 USE_SPELL_ON_PLAYERS_CREATURES([player],[creature],[spell],[spell_level]*)
 ```
-Where:  
+Where:
+
 [player] - The name of the player who owns the creature, e.g. PLAYER1.
 
 [creature] - Creature model to be searched. Accepts 'ANY_CREATURE'.
 
-[spell] - The spell to cast, use the spell name from `fxdata\magic.cfg`. You can only use Freeze, Armour, Rebound, Heal, Invisibility, Teleport, Speed, Slow, Fly, Sight, Light, Disease and Chicken.
+[spell] - The spell to cast, use the spell name from `fxdata\magic.cfg` or in [Spell names](#spell-names) section. You can only use Freeze, Armour, Rebound, Heal, Invisibility, Teleport, Speed, Slow, Fly, Sight, Light, Disease and Chicken.
 
 [spell_level]* - Higher level units cast some spells with more spell power. It's the spells keepers can cast too. For these spells, give the level of the creature, otherwise use 0 or leave it off.
 
@@ -3212,37 +3201,35 @@ ADD_GOLD_TO_PLAYER(PLAYER0,5000)
 
 ## Functions
 ### DRAWFROM
-  Is not a command itself but may replace a parameter of most other commands.
-  Replaces the old RANDOM() command.
+Is not a command itself but may replace a parameter of most other commands. Replaces the old [RANDOM](#random) command.
 ```
-   DRAWFROM(a,b,c,d,e,f,g,h)
+DRAWFROM(a,b,c,d,e,f,g,h)
 ```
-  It draws at random one value or number from up to eight parameters. Examples:
+It draws at random one value or number from up to eight parameters. Examples:
 ```
-    REM Human player will have random start gold between 10000 and 15000
-    START_MONEY(PLAYER0,DRAWFROM(10000,11000,12000,13000,14000,15000))
-	
-    REM One bug type creature will be added to pool
-    ADD_CREATURE_TO_POOL(DRAWFROM(FLY,BUG,SPIDER),5)
-	
-    REM Add one of three predefined Hero parties to Hero gate 6 or 9
-    ADD_PARTY_TO_LEVEL(PLAYER0,DRAWFROM(thugs,fiends,dudes),DRAWFROM(-6,-9),1)
-```
-  It is also possible to draw a value from a range of numbers using a tilde(~). Example:
-```
-    REM Spawn a BUG at a random time at the start or near the end of the level
-    IF(PLAYER0,TIMER1 >= DRAWFROM(0~12000,72000~108000))
-        ADD_CREATURE_TO_LEVEL(PLAYER_GOOD,BUG,-1,1,1,500)
-    ENDIF
-```
-  Ranges can be combined with values. The '~' is a separate parameter. Example:
-```
-   DRAWFROM(1~4,6,8~11,13)
-```
-  A range cannot be used for hero gates, action points or any non-consecutive values.
+REM Human player will have random start gold between 10000 and 15000
+START_MONEY(PLAYER0,DRAWFROM(10000,11000,12000,13000,14000,15000))
 
-  Value represented by DRAWFROM is selected at start of a map,
-  and never changes during the gameplay.
+REM One bug type creature will be added to pool
+ADD_CREATURE_TO_POOL(DRAWFROM(FLY,BUG,SPIDER),5)
+
+REM Add one of three predefined Hero parties to Hero gate 6 or 9
+ADD_PARTY_TO_LEVEL(PLAYER0,DRAWFROM(thugs,fiends,dudes),DRAWFROM(-6,-9),1)
+```
+It is also possible to draw a value from a range of numbers using a tilde(~). Example:
+```
+REM Spawn a BUG at a random time at the start or near the end of the level
+IF(PLAYER0,TIMER1 >= DRAWFROM(0~12000,72000~108000))
+    ADD_CREATURE_TO_LEVEL(PLAYER_GOOD,BUG,-1,1,1,500)
+ENDIF
+```
+Ranges can be combined with values. The '~' is a separate parameter. Example:
+```
+DRAWFROM(1~4,6,8~11,13)
+```
+A range cannot be used for hero gates, action points or any non-consecutive values.
+
+Value represented by DRAWFROM is selected at start of a map, and never changes during the gameplay.
 
 ## Script commands added or edited after the latest release - they will only work on alpha versions
 ### ADD_EFFECT_GENERATOR_TO_LEVEL 
@@ -3254,21 +3241,21 @@ Where:
 
 [effect generator] - The effect generator name from `effects.toml`.
 
-[location] - The [location](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#location) you want the generator to spawn. 
+[location] - The [Location](#location) you want the generator to spawn. 
 
 [range] - The range within which the generator will spawn effects.
 
 ### ADD_TO_PLAYER_MODIFIER
 Allows you to increase or decrease the current value of choosen modifier for a specific player.
 
-Refers to `SET_PLAYER_MODIFIER` to know more about the modifiers.
+Refers to [SET_PLAYER_MODIFIER](#set_player_modifier) command to know more about the modifiers.
 
 Accepts `PLAYER_GOOD` and `ALL_PLAYERS`. Accepts negative values.
-
 ```
 ADD_TO_PLAYER_MODIFIER([player],[modifier],[value])
 ```
-Where:  
+Where:
+
 [player] - The player’s name, e.g. PLAYER_GOOD.
   
 [modifier] - The name of the modifier you want to manipulate.
@@ -3290,8 +3277,7 @@ ENDIF
 ```
 
 ### LEVEL_UP_PLAYERS_CREATURES
-Levels up all creatures of a specific kind for the player. ANY_CREATURE.
-
+Levels up all creatures of a specific kind for the player.
 ```
 LEVEL_UP_PLAYERS_CREATURES([player],[creature],[count])
 ```
@@ -3308,14 +3294,14 @@ Has the same effect as a 'Locate Hidden World' dungeon special.
 ```
 LOCATE_HIDDEN_WORLD
 ```
-Replaces deprecated `USE_SPECIAL_LOCATE_HIDDEN_WORLD` command.
+Replaces deprecated [USE_SPECIAL_LOCATE_HIDDEN_WORLD](#use_special_locate_hidden_world) command.
 
 ### MAKE_SAFE
 Has the same effect as a 'Make Safe' dungeon special for the player.
 ```
 MAKE_SAFE([player])
 ```
-Replaces deprecated `USE_SPECIAL_MAKE_SAFE' command.
+Replaces deprecated [USE_SPECIAL_MAKE_SAFE](#use_special_make_safe) command.
 
 ### MAKE_UNSAFE
 Removes all the fortifications of the Dungeon Wall of target player.
@@ -3328,18 +3314,19 @@ Gives a flag a true random value. Can be used to get truly random level scripts.
 ```
 RANDOMISE_FLAG([player],[flag],[max value]*)
 ```
-  where:
-  [player] - The player’s name, e.g. PLAYER1. See [Players](#players) section for more information.
+Where:
 
-  [flag] - The flag’s name. 
+[player] - The player’s name, e.g. PLAYER1. See [Players](#players) section for more information.
 
-  [max value]* - The flag will get a value ranging from 1 to this max value. If set to 0 or left empty, the current value will be used as the max value.
+[flag] - The flag’s name. 
 
-  Example:
+[max value]* - The flag will get a value ranging from 1 to this max value. If set to 0 or left empty, the current value will be used as the max value.
+
+Example 1:
 ```
-    REM Spawn a party from a random hero gate every 5 minutes
-    SET_TIMER(PLAYER_GOOD,TIMER3)
-    IF(PLAYER_GOOD,TIMER3 >= 6000)
+REM Spawn a party from a random hero gate every 5 minutes
+SET_TIMER(PLAYER_GOOD,TIMER3)
+IF(PLAYER_GOOD,TIMER3 >= 6000)
 	NEXT_COMMAND_REUSABLE
 	RANDOMISE_FLAG(PLAYER_GOOD,FLAG3,3)
 	IF(PLAYER_GOOD,FLAG3 == 1)
@@ -3382,7 +3369,8 @@ Allows you to make changes to effect generator values set in `effects.toml`. Loo
 ```
 SET_EFFECT_GENERATOR_CONFIGURATION([generator][property][value][second value]*[third value]*)
 ```
-Where:  
+Where:
+
 [generator] - The name of the effect generator as defined in `effects.toml`.  
   
 [property] - The name of the trap property you want to change, as found in `effects.toml`. E.g. SpawnHeight.  
@@ -3410,7 +3398,8 @@ Changes the sprite of the power hand to a different one.
 ```
 SET_HAND_GRAPHIC([player],[hand])
 ```
-Where:  
+Where:
+
 [player] - The name of the player who gets the different graphic, e.g. PLAYER1.
 
 [hand] - The name of the hand, as defined in `powerhands.toml`.
@@ -3422,7 +3411,8 @@ You can make them conditional with IF statements.
 ```
 SET_INCREASE_ON_EXPERIENCE([valname],[valnum])
 ```
-Where:  
+Where:
+
 [valname] - The name of the variable you want to change.
 
 [valnum] - The value you want to give it. 0 for no increase on experience. Range 0..32767.
@@ -3448,7 +3438,8 @@ Does a color swap for a player.
 ```
 SET_PLAYER_COLOR([player],[color])
 ```
-Where:  
+Where:
+
 [player] - The name of the player who gets the different color, e.g. PLAYER1.
 
 [color] - The color it will become. Accepts: 'RED, BLUE, YELLOW, GREEN, WHITE, PURPLE, ORANGE, BLACK'
@@ -3464,7 +3455,8 @@ The value is a percentage, 100 means there is no change applied. Recommended ran
 ```
 SET_PLAYER_MODIFIER([player],[modifier],[value])
 ```
-Where:  
+Where:
+
 [player] - The player’s name, e.g. PLAYER1.
   
 [modifier] - The name of the modifier you want to change.
@@ -3488,7 +3480,8 @@ Makes changes to keeper powers, as originally set in `magic.cfg`.
 ```
 SET_POWER_CONFIGURATION([power],[property],[value 1],[value 2/slot/toggle]*)
 ```
-Where:  
+Where:
+
 [power] - Power model to be modified.
   
 [property] - The name of the power property you want to change, as found in `magic.cfg`. E.g. 'Castability'.
@@ -3518,24 +3511,23 @@ Casts a keeper power on all creatures of a specific type. It also accepts non-ta
 ```
 USE_POWER_ON_PLAYERS_CREATURES([player],[creature],[caster_player],[power_name],[power_level],[free])
 ```
-  Where:  
-  [player] - The name of the player who owns the creatures, e.g. PLAYER1.
-  
-  [creature] - Creature model to be searched. Accepts 'ANY_CREATURE'.
-    
-  [caster_player] - The player which counts as the casting player.
-  
-  [power_name] - The name of the power to cast. E.g. POWER_HEAL. Get the names from `fxdata\magic.cfg`.
+Where:
 
-  [power_level] - The charge level of the power. Range 1-9. Is ignored for powers that cannot be charged.
-    
-  [free] - When at 0, the price of the power is deducted from the players gold reserves. At 1 the power is free.
+[player] - The name of the player who owns the creatures, e.g. PLAYER1.
+
+[creature] - Creature model to be searched. Accepts 'ANY_CREATURE'.
+
+[caster_player] - The player which counts as the casting player.
+
+[power_name] - The name of the power to cast. E.g. POWER_HEAL. Get the names from `fxdata\magic.cfg` or in [Spell names](#spell-names) section.
+
+[power_level] - The charge level of the power. Range 1-9. Is ignored for powers that cannot be charged.
+
+[free] - When at 0, the price of the power is deducted from the players gold reserves. At 1 the power is free.
 
 ## Deprecated
 ### SET_CREATURE_STRENGTH
-```diff
-+ Note: Although this command is functional, it is recommended to use SET_CREATURE_CONFIGURATION instead
-```
+**Note**: Although this command is functional, it is recommended to use [SET_CREATURE_CONFIGURATION](#set_creature_configuration) instead
 
 This command sets the strength of all the creatures of that type on the level. Each creature has a default strength which can be found in the `creature.txt` file, e.g. the BILE_DEMON has a strength level of 80.
 ```
@@ -3554,9 +3546,7 @@ SET_CREATURE_STRENGTH(DEMON_SPAWN,190)
 ```
 
 ### SET_CREATURE_HEALTH
-```diff
-+ Note: Although this command is functional, it is recommended to use SET_CREATURE_CONFIGURATION instead
-```
+**Note**: Although this command is functional, it is recommended to use [SET_CREATURE_CONFIGURATION](#set_creature_configuration) instead
 
 This command sets the health of all the creatures of that type on the level. Each creature has a default full health level which can be found in the `creature.txt` file, e.g. the DRAGON has a full health level of 900.
 ```
@@ -3575,9 +3565,7 @@ SET_CREATURE_HEALTH(ORC,1000)
 ```
 
 ### SET_CREATURE_ARMOUR
-```diff
-+ Note: Although this command is functional, it is recommended to use SET_CREATURE_CONFIGURATION instead
-```
+**Note**: Although this command is functional, it is recommended to use [SET_CREATURE_CONFIGURATION](#set_creature_configuration) instead
 
 This command sets the armour of all the creatures of that type on the level. Each creature has a default armour level which can be found in the `creature.txt` file, e.g. the Dark Mistress has a armour level of 50.
 ```
@@ -3596,9 +3584,7 @@ SET_CREATURE_ARMOUR(DEMON_SPAWN,60)
 ```
 
 ### SET_CREATURE_FEAR
-```diff
-+ Note: Although this command is functional, it is recommended to use SET_CREATURE_CONFIGURATION instead
-```
+**Note**: Although this command is functional, it is recommended to use [SET_CREATURE_CONFIGURATION](#set_creature_configuration) instead
 
 This command sets the fear of all the creatures of that type on the level. Each creature has a default fear which can be found in the `creature.txt` file, e.g. the FLY has a fear level of 30.
 ```
@@ -3617,40 +3603,26 @@ SET_CREATURE_FEAR(SPIDER,190)
 ```
 
 ### SET_CREATURE_FEAR_STRONGER
-```diff
-+ Note: Although this command is functional, it is recommended to use SET_CREATURE_CONFIGURATION instead
-```
-```diff
-- To be completed by a script master
-```
+**Note**: Although this command is functional, it is recommended to use [SET_CREATURE_CONFIGURATION](#set_creature_configuration) instead
 
 ### SET_CREATURE_FEAR_WOUNDED
-```diff
-+ Note: Although this command is functional, it is recommended to use SET_CREATURE_CONFIGURATION instead
-- To be completed by a script master
-```
+**Note**: Although this command is functional, it is recommended to use [SET_CREATURE_CONFIGURATION](#set_creature_configuration) instead
 
 ### SET_CREATURE_FEARSOME_FACTOR
-```diff
-+ Note: Although this command is functional, it is recommended to use SET_CREATURE_CONFIGURATION instead
-```
-```diff
-- To be completed by a script master
-```
+**Note**: Although this command is functional, it is recommended to use [SET_CREATURE_CONFIGURATION](#set_creature_configuration) instead
 
 ## Not yet documented
 ### SET_HATE([a],[a],[a]) NNN
 
 ## Removed commands
 ### RANDOM
-  The RANDOM() function of original DK has been replaced by DRAWFROM.
-  This command is currently unimplemented - use [DRAWFROM](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#drawfrom) instead.
+The RANDOM() function of original DK has been replaced by DRAWFROM.
+This command is currently unimplemented - use [DRAWFROM](#drawfrom) instead.
 
-  It is meant to be a function used in same way as DRAWFROM, but selecting
-  value each time during gameplay instead of doing it once at start of the level.
+It is meant to be a function used in same way as DRAWFROM, but selecting value each time during gameplay instead of doing it once at start of the level.
 
 ### SET_CAMPAIGN_FLAG
-Use SET_FLAG instead, because campaign_flags can be used like other flags, the only difference is that the value is not forgotten at the end of a level.
+Use [SET_FLAG](#set_flag) instead, because campaign_flags can be used like other flags, the only difference is that the value is not forgotten at the end of a level.
 
 ### ADD_TO_CAMPAIGN_FLAG
-Use ADD_TO_FLAG instead, because campaign_flags can be used like other flags, the only difference is that the value is not forgotten at the end of a level.
+Use [ADD_TO_FLAG](#add_to_flag) instead, because campaign_flags can be used like other flags, the only difference is that the value is not forgotten at the end of a level.
