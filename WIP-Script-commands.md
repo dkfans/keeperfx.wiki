@@ -1,217 +1,234 @@
 # Table of Contents
-* [Introduction to level scripts](#introduction-to-level-scripts)
-  * [Finding the level script](#finding-the-level-script)
-  * [Script layout](#script-layout)
-  * [Example maps](#example-maps)
- 
-* [Script Parameters and Variables](#script-parameters-and-variables)
-  * [Players](#players)
-  * [Creatures](#creatures)
-  * [Criterion](#criterion)
-  * [Location](#location)
-  * [Variables](#variables)
-  * [Game turns](#game-turns)
-  * [Comparisons](#comparisons)
-  * [Action points](#action-points)
-  * [Room names](#room-names)
-  * [Door names](#door-names)
-  * [Trap names](#trap-names)
-  * [DEFAULT MANUFACTURE VALUES](#default-manufacture-values)
-  * [Spell names](#spell-names)
-  * [DEFAULT RESEARCH VALUES](#default-research-values)
+<details><summary>Introduction to level scripts</summary><ul>
+  <li><a href="#finding-the-level-script"> Finding the level script </a> </li>
+  <li><a href="#script-layout"> Script layout </a> </li>
+  <li><a href="#example-maps"> Example maps </a> </li>
+</ul></details>
 
-* [Setup Commands](#setup-commands)
-  * [SET_GENERATE_SPEED](#set_generate_speed)
-  * [COMPUTER_PLAYER](#computer_player)
-  * [ALLY_PLAYERS](#ally_players)
-  * [START_MONEY](#start_money)
-  * [MAX_CREATURES](#max_creatures)
-  * [ADD_CREATURE_TO_POOL](#add_creature_to_pool)
-  * [CREATURE_AVAILABLE](#creature_available)
-  * [DEAD_CREATURES_RETURN_TO_POOL](#dead_creatures_return_to_pool)
-  * [ROOM_AVAILABLE](#room_available)
-  * [MAGIC_AVAILABLE](#magic_available)
-  * [DOOR_AVAILABLE](#door_available)
-  * [TRAP_AVAILABLE](#trap_available)
+<details><summary>Script Parameters and Variables</summary><ul>
+  <li><a href="#players"> Players </a> </li>
+  <li><a href="#creatures"> Creatures </a> </li>
+  <li><a href="#criterion"> Criterion </a> </li>
+  <li><a href="#location"> Location </a> </li>
+  <li><a href="#variables"> Variables </a> </li>
+  <li><a href="#game-turns"> Game turns </a> </li>
+  <li><a href="#comparisons"> Comparisons </a> </li>
+  <li><a href="#action-points"> Action points </a> </li>
+  <li><a href="#room-names"> Room names </a> </li>
+  <li><a href="#door-names"> Door names </a> </li>
+  <li><a href="#trap-names"> Trap names </a> </li>
+  <li><a href="#default-manufacture-values"> Default Manufacture Values </a> </li>
+  <li><a href="#spell-names"> Spell names </a> </li>
+  <li><a href="#default-research-values"> Default Research Values </a> </li>
+  </ul></details>
 
-* [Script flow control](#script-flow-control)
-  * [LEVEL_VERSION](#level_version)
-  * [REM](#rem)
-  * [WIN_GAME](#win_game)
-  * [LOSE_GAME](#lose_game)
-  * [IF](#if)
-  * [ENDIF](#endif)
-  * [IF_AVAILABLE](#if_available)
-  * [IF_CONTROLS](#if_controls)
-  * [IF_SLAB_OWNER](#if_slab_owner)
-  * [IF_SLAB_TYPE](#if_slab_type)
-  * [IF_ALLIED](#if_allied)
-  * [IF_ACTION_POINT](#if_action_point)
-  * [RESET_ACTION_POINT](#reset_action_point)
-  * [NEXT_COMMAND_REUSABLE](#next_command_reusable)
-  * [RUN_AFTER_VICTORY](#run_after_victory)
+<details><summary>Setup Commands</summary><ul>
+  <li><a href="#set_generate_speed"> SET_GENERATE_SPEED </a> </li>
+  <li><a href="#computer_player"> COMPUTER_PLAYER </a> </li>
+  <li><a href="#ally_players"> ALLY_PLAYERS </a> </li>
+  <li><a href="#start_money"> START_MONEY </a> </li>
+  <li><a href="#max_creatures"> MAX_CREATURES </a> </li>
+  <li><a href="#add_creature_to_pool"> ADD_CREATURE_TO_POOL </a> </li>
+  <li><a href="#creature_available"> CREATURE_AVAILABLE </a> </li>
+  <li><a href="#dead_creatures_return_to_pool"> DEAD_CREATURES_RETURN_TO_POOL </a> </li>
+  <li><a href="#room_available"> ROOM_AVAILABLE </a> </li>
+  <li><a href="#magic_available"> MAGIC_AVAILABLE </a> </li>
+  <li><a href="#door_available"> DOOR_AVAILABLE </a> </li>
+  <li><a href="#trap_available"> TRAP_AVAILABLE </a> </li>
+</ul></details>
 
-* [Flags and Timers](#flags-and-timers)
-  * [SET_FLAG](#set_flag)
-  * [ADD_TO_FLAG](#add_to_flag)
-  * [COMPUTE_FLAG](#compute_flag)
-  * [RANDOMISE_FLAG](#randomise_flag)
-  * [COUNT_CREATURES_AT_ACTION_POINT](#count_creatures_at_action_point)
-  * [EXPORT_VARIABLE](#export_variable)
-  * [IMPORT](#import)
-  * [SET_TIMER](#set_timer)
-  * [ADD_TO_TIMER](#add_to_timer)
-  * [DISPLAY_TIMER](#display_timer)
-  * [HIDE_TIMER](#hide_timer)
-  * [BONUS_LEVEL_TIME](#bonus_level_time)
-  * [ADD_BONUS_TIME](#add_bonus_time)
+<details><summary>Script flow control</summary><ul>
+  <li><a href="#level_version"> LEVEL_VERSION </a> </li>
+  <li><a href="#rem"> REM </a> </li>
+  <li><a href="#win_game"> WIN_GAME </a> </li>
+  <li><a href="#lose_game"> LOSE_GAME </a> </li>
+  <li><a href="#if"> IF </a> </li>
+  <li><a href="#endif"> ENDIF </a> </li>
+  <li><a href="#if_available"> IF_AVAILABLE </a> </li>
+  <li><a href="#if_controls"> IF_CONTROLS </a> </li>
+  <li><a href="#if_slab_owner"> IF_SLAB_OWNER </a> </li>
+  <li><a href="#if_slab_type"> IF_SLAB_TYPE </a> </li>
+  <li><a href="#if_allied"> IF_ALLIED </a> </li>
+  <li><a href="#if_action_point"> IF_ACTION_POINT </a> </li>
+  <li><a href="#reset_action_point"> RESET_ACTION_POINT </a> </li>
+  <li><a href="#next_command_reusable"> NEXT_COMMAND_REUSABLE </a> </li>
+  <li><a href="#run_after_victory"> RUN_AFTER_VICTORY </a> </li>
+</ul></details>
 
-* [Adding New Creatures and Parties to the Level](#adding-new-creatures-and-parties-to-the-level)
-  * [ADD_CREATURE_TO_LEVEL](#add_creature_to_level)
-  * [ADD_TUNNELLER_TO_LEVEL](#add_tunneller_to_level)
-  * [CREATE_PARTY](#create_party)
-  * [ADD_TO_PARTY](#add_to_party)
-  * [DELETE_FROM_PARTY](#delete_from_party)
-  * [ADD_TUNNELLER_PARTY_TO_LEVEL](#add_tunneller_party_to_level)
-  * [ADD_PARTY_TO_LEVEL](#add_party_to_level)
+<details><summary>Flags and Timers</summary><ul>
+  <li><a href="#set_flag"> SET_FLAG </a> </li>
+  <li><a href="#add_to_flag"> ADD_TO_FLAG </a> </li>
+  <li><a href="#compute_flag"> COMPUTE_FLAG </a> </li>
+  <li><a href="#randomise_flag"> RANDOMISE_FLAG </a> </li>
+  <li><a href="#count_creatures_at_action_point"> COUNT_CREATURES_AT_ACTION_POINT </a> </li>
+  <li><a href="#export_variable"> EXPORT_VARIABLE </a> </li>
+  <li><a href="#import"> IMPORT </a> </li>
+  <li><a href="#set_timer"> SET_TIMER </a> </li>
+  <li><a href="#add_to_timer"> ADD_TO_TIMER </a> </li>
+  <li><a href="#display_timer"> DISPLAY_TIMER </a> </li>
+  <li><a href="#hide_timer"> HIDE_TIMER </a> </li>
+  <li><a href="#bonus_level_time"> BONUS_LEVEL_TIME </a> </li>
+  <li><a href="#add_bonus_time"> ADD_BONUS_TIME </a> </li>
+</ul></details>
 
-* [Displaying information and affecting interface](#displaying-information-and-affecting-interface)
-  * [DISPLAY_OBJECTIVE](#display_objective)
-  * [DISPLAY_OBJECTIVE_WITH_POS](#display_objective_with_pos)
-  * [DISPLAY_INFORMATION](#display_information)
-  * [DISPLAY_INFORMATION_WITH_POS](#display_information_with_pos)
-  * [QUICK_OBJECTIVE](#quick_objective)
-  * [QUICK_OBJECTIVE_WITH_POS](#quick_objective_with_pos)
-  * [QUICK_INFORMATION](#quick_information)
-  * [QUICK_INFORMATION_WITH_POS](#quick_information_with_pos)
-  * [DISPLAY_MESSAGE](#display_message)
-  * [QUICK_MESSAGE](#quick_message)
-  * [HEART_LOST_OBJECTIVE](#heart_lost_objective)
-  * [HEART_LOST_QUICK_OBJECTIVE](#heart_lost_quick_objective)
-  * [PLAY_MESSAGE](#play_message)
-  * [TUTORIAL_FLASH_BUTTON](#tutorial_flash_button)
-  * [DISPLAY_COUNTDOWN](#display_countdown)
-  * [DISPLAY_VARIABLE](#display_variable)
-  * [HIDE_VARIABLE](#hide_variable)
+<details><summary>Adding New Creatures and Parties to the Level</summary><ul>
+  <li><a href="#add_creature_to_level"> ADD_CREATURE_TO_LEVEL </a> </li>
+  <li><a href="#add_tunneller_to_level"> ADD_TUNNELLER_TO_LEVEL </a> </li>
+  <li><a href="#create_party"> CREATE_PARTY </a> </li>
+  <li><a href="#add_to_party"> ADD_TO_PARTY </a> </li>
+  <li><a href="#delete_from_party"> DELETE_FROM_PARTY </a> </li>
+  <li><a href="#add_tunneller_party_to_level"> ADD_TUNNELLER_PARTY_TO_LEVEL </a> </li>
+  <li><a href="#add_party_to_level"> ADD_PARTY_TO_LEVEL </a> </li>
+</ul></details>
 
-* [Manipulating Map](#manipulating-map)
-  * [REVEAL_MAP_LOCATION](#reveal_map_location)
-  * [REVEAL_MAP_RECT](#reveal_map_rect)
-  * [CONCEAL_MAP_RECT](#conceal_map_rect)
-  * [CHANGE_SLAB_OWNER](#change_slab_owner)
-  * [CHANGE_SLAB_TYPE](#change_slab_type)
-  * [SET_TEXTURE](#set_texture)
-  * [SET_DOOR](#set_door)
-  * [SET_HEART_HEALTH](#set_heart_health)
-  * [ADD_HEART_HEALTH](#add_heart_health)
-  * [HIDE_HERO_GATE](#hide_hero_gate)
-  * [ADD_OBJECT_TO_LEVEL](#add_object_to_level)
+<details><summary>Displaying information and affecting interface</summary><ul>
+  <li><a href="#display_objective"> DISPLAY_OBJECTIVE </a> </li>
+  <li><a href="#display_objective_with_pos"> DISPLAY_OBJECTIVE_WITH_POS </a> </li>
+  <li><a href="#display_information"> DISPLAY_INFORMATION </a> </li>
+  <li><a href="#display_information_with_pos"> DISPLAY_INFORMATION_WITH_POS </a> </li>
+  <li><a href="#quick_objective"> QUICK_OBJECTIVE </a> </li>
+  <li><a href="#quick_objective_with_pos"> QUICK_OBJECTIVE_WITH_POS </a> </li>
+  <li><a href="#quick_information"> QUICK_INFORMATION </a> </li>
+  <li><a href="#quick_information_with_pos"> QUICK_INFORMATION_WITH_POS </a> </li>
+  <li><a href="#display_message"> DISPLAY_MESSAGE </a> </li>
+  <li><a href="#quick_message"> QUICK_MESSAGE </a> </li>
+  <li><a href="#heart_lost_objective"> HEART_LOST_OBJECTIVE </a> </li>
+  <li><a href="#heart_lost_quick_objective"> HEART_LOST_QUICK_OBJECTIVE </a> </li>
+  <li><a href="#play_message"> PLAY_MESSAGE </a> </li>
+  <li><a href="#tutorial_flash_button"> TUTORIAL_FLASH_BUTTON </a> </li>
+  <li><a href="#display_countdown"> DISPLAY_COUNTDOWN </a> </li>
+  <li><a href="#display_variable"> DISPLAY_VARIABLE </a> </li>
+  <li><a href="#hide_variable"> HIDE_VARIABLE </a> </li>
+</ul></details>
 
-* [Manipulating Configs](#manipulating-configs)
-  * [SET_GAME_RULE](#set_game_rule)
-  * [SET_HAND_RULE](#set_hand_rule)
-  * [SET_DOOR_CONFIGURATION](#set_door_configuration)
-  * [NEW_OBJECT_TYPE](#new_object_type)
-  * [SET_OBJECT_CONFIGURATION](#set_object_configuration)
-  * [NEW_TRAP_TYPE](#new_trap_type)
-  * [SET_TRAP_CONFIGURATION](#set_trap_configuration)
-  * [NEW_CREATURE_TYPE](#new_creature_type)
-  * [SET_CREATURE_CONFIGURATION](#set_creature_configuration)
-  * [SWAP_CREATURE](#swap_creature)
-  * [NEW_ROOM_TYPE](#new_room_type)
-  * [SET_ROOM_CONFIGURATION](#set_room_configuration)
-  * [SET_SACRIFICE_RECIPE](#set_sacrifice_recipe)
-  * [REMOVE_SACRIFICE_RECIPE](#remove_sacrifice_recipe)
-  * [SET_MUSIC](#set_music)
+<details><summary>Manipulating Map</summary><ul>
+  <li><a href="#reveal_map_location"> REVEAL_MAP_LOCATION </a> </li>
+  <li><a href="#reveal_map_rect"> REVEAL_MAP_RECT </a> </li>
+  <li><a href="#conceal_map_rect"> CONCEAL_MAP_RECT </a> </li>
+  <li><a href="#change_slab_owner"> CHANGE_SLAB_OWNER </a> </li>
+  <li><a href="#change_slab_type"> CHANGE_SLAB_TYPE </a> </li>
+  <li><a href="#set_texture"> SET_TEXTURE </a> </li>
+  <li><a href="#set_door"> SET_DOOR </a> </li>
+  <li><a href="#set_heart_health"> SET_HEART_HEALTH </a> </li>
+  <li><a href="#add_heart_health"> ADD_HEART_HEALTH </a> </li>
+  <li><a href="#hide_hero_gate"> HIDE_HERO_GATE </a> </li>
+  <li><a href="#add_object_to_level"> ADD_OBJECT_TO_LEVEL </a> </li>
+</ul></details>
 
-* [Manipulating Creature stats](#manipulating-creature-stats)
-  * [SET_CREATURE_INSTANCE](#set_creature_instance)
-  * [SET_CREATURE_MAX_LEVEL](#set_creature_max_level)
-  * [SET_CREATURE_PROPERTY](#set_creature_property)
-  * [SET_CREATURE_TENDENCIES](#set_creature_tendencies)
-  * [CREATURE_ENTRANCE_LEVEL](#creature_entrance_level)
+<details><summary>Manipulating Configs</summary><ul>
+  <li><a href="#set_game_rule"> SET_GAME_RULE </a> </li>
+  <li><a href="#set_hand_rule"> SET_HAND_RULE </a> </li>
+  <li><a href="#set_door_configuration"> SET_DOOR_CONFIGURATION </a> </li>
+  <li><a href="#new_object_type"> NEW_OBJECT_TYPE </a> </li>
+  <li><a href="#set_object_configuration"> SET_OBJECT_CONFIGURATION </a> </li>
+  <li><a href="#new_trap_type"> NEW_TRAP_TYPE </a> </li>
+  <li><a href="#set_trap_configuration"> SET_TRAP_CONFIGURATION </a> </li>
+  <li><a href="#new_creature_type"> NEW_CREATURE_TYPE </a> </li>
+  <li><a href="#set_creature_configuration"> SET_CREATURE_CONFIGURATION </a> </li>
+  <li><a href="#swap_creature"> SWAP_CREATURE </a> </li>
+  <li><a href="#new_room_type"> NEW_ROOM_TYPE </a> </li>
+  <li><a href="#set_room_configuration"> SET_ROOM_CONFIGURATION </a> </li>
+  <li><a href="#set_sacrifice_recipe"> SET_SACRIFICE_RECIPE </a> </li>
+  <li><a href="#remove_sacrifice_recipe"> REMOVE_SACRIFICE_RECIPE </a> </li>
+  <li><a href="#set_music"> SET_MUSIC </a> </li>
+</ul></details>
 
-* [Manipulating individual Creatures](#manipulating-individual-creatures)
-  * [TRANSFER_CREATURE](#transfer_creature)
-  * [KILL_CREATURE](#kill_creature)
-  * [LEVEL_UP_CREATURE](#level_up_creature)
-  * [MOVE_CREATURE](#move_creature)
-  * [CHANGE_CREATURE_OWNER](#change_creature_owner)
-  * [CHANGE_CREATURES_ANNOYANCE](#change_creatures_annoyance)
+<details><summary>Manipulating Creature stats</summary><ul>
+  <li><a href="#set_creature_instance"> SET_CREATURE_INSTANCE </a> </li>
+  <li><a href="#set_creature_max_level"> SET_CREATURE_MAX_LEVEL </a> </li>
+  <li><a href="#set_creature_property"> SET_CREATURE_PROPERTY </a> </li>
+  <li><a href="#set_creature_tendencies"> SET_CREATURE_TENDENCIES </a> </li>
+  <li><a href="#creature_entrance_level"> CREATURE_ENTRANCE_LEVEL </a> </li>
+</ul></details>
 
-* [Manipulating Research](#manipulating-research)
-  * [RESEARCH](#research)
-  * [RESEARCH_ORDER](#research_order)
+<details><summary>Manipulating individual Creatures</summary><ul>
+  <li><a href="#transfer_creature"> TRANSFER_CREATURE </a> </li>
+  <li><a href="#kill_creature"> KILL_CREATURE </a> </li>
+  <li><a href="#level_up_creature"> LEVEL_UP_CREATURE </a> </li>
+  <li><a href="#move_creature"> MOVE_CREATURE </a> </li>
+  <li><a href="#change_creature_owner"> CHANGE_CREATURE_OWNER </a> </li>
+  <li><a href="#change_creatures_annoyance"> CHANGE_CREATURES_ANNOYANCE </a> </li>
+</ul></details>
 
-* [Tweaking computer players](#tweaking-computer-players)
-  * [COMPUTER PLAYER CONTROL PARAMETERS](#computer-player-control-parameters)
-  * [SET_COMPUTER_PROCESS](#set_computer_process)
-  * [SET_COMPUTER_CHECKS](#set_computer_checks)
-  * [SET_COMPUTER_GLOBALS](#set_computer_globals)
-  * [SET_COMPUTER_EVENT](#set_computer_event)
-  * [COMPUTER_DIG_TO_LOCATION](#computer_dig_to_location)
+<details><summary>Manipulating Research</summary><ul>
+  <li><a href="#research"> RESEARCH </a> </li>
+  <li><a href="#research_order"> RESEARCH_ORDER </a> </li>
+</ul></details>
 
-* [Specials](#specials)
-  * [USE_SPECIAL_INCREASE_LEVEL](#use_special_increase_level)
-  * [USE_SPECIAL_MULTIPLY_CREATURES](#use_special_multiply_creatures)
-  * [USE_SPECIAL_MAKE_SAFE](#use_special_make_safe)
-  * [USE_SPECIAL_LOCATE_HIDDEN_WORLD](#use_special_locate_hidden_world)
-  * [USE_SPECIAL_TRANSFER_CREATURE](#use_special_transfer_creature)
-  * [SET_BOX_TOOLTIP](#set_box_tooltip)
-  * [SET_BOX_TOOLTIP_ID](#set_box_tooltip_id)
+<details><summary>Tweaking computer players</summary><ul>
+  <li><a href="#computer-player-control-parameters"> Computer Player Control Parameters </a> </li>
+  <li><a href="#set_computer_process"> SET_COMPUTER_PROCESS </a> </li>
+  <li><a href="#set_computer_checks"> SET_COMPUTER_CHECKS </a> </li>
+  <li><a href="#set_computer_globals"> SET_COMPUTER_GLOBALS </a> </li>
+  <li><a href="#set_computer_event"> SET_COMPUTER_EVENT </a> </li>
+  <li><a href="#computer_dig_to_location"> COMPUTER_DIG_TO_LOCATION </a> </li>
+</ul></details>
 
-* [Effects](#effects)
-  * [CREATE_EFFECT](#create_effect)
-  * [CREATE_EFFECT_AT_POS](#create_effect_at_pos)
-  * [CREATE_EFFECTS_LINE](#create_effects_line)
+<details><summary>Specials</summary><ul>
+  <li><a href="#use_special_increase_level"> USE_SPECIAL_INCREASE_LEVEL </a> </li>
+  <li><a href="#use_special_multiply_creatures"> USE_SPECIAL_MULTIPLY_CREATURES </a> </li>
+  <li><a href="#use_special_make_safe"> USE_SPECIAL_MAKE_SAFE </a> </li>
+  <li><a href="#use_special_locate_hidden_world"> USE_SPECIAL_LOCATE_HIDDEN_WORLD </a> </li>
+  <li><a href="#use_special_transfer_creature"> USE_SPECIAL_TRANSFER_CREATURE </a> </li>
+  <li><a href="#set_box_tooltip"> SET_BOX_TOOLTIP </a> </li>
+  <li><a href="#set_box_tooltip_id"> SET_BOX_TOOLTIP_ID </a> </li>
+</ul></details>
 
-* [Other](#other)
-  * [USE_POWER](#use_power)
-  * [USE_POWER_AT_LOCATION](#use_power_at_location)
-  * [USE_POWER_AT_POS](#use_power_at_pos)
-  * [USE_POWER_ON_CREATURE](#use_power_on_creature)
-  * [USE_SPELL_ON_CREATURE](#use_spell_on_creature)
-  * [USE_SPELL_ON_PLAYERS_CREATURES](#use_spell_on_players_creatures)
-  * [ADD_GOLD_TO_PLAYER](#add_gold_to_player)
+<details><summary>Effects</summary><ul>
+  <li><a href="#create_effect"> CREATE_EFFECT </a> </li>
+  <li><a href="#create_effect_at_pos"> CREATE_EFFECT_AT_POS </a> </li>
+  <li><a href="#create_effects_line"> CREATE_EFFECTS_LINE </a> </li>
+</ul></details>
 
-* [Functions](#functions)
-  * [DRAWFROM](#drawfrom)
+<details><summary>Other</summary><ul>
+  <li><a href="#use_power"> USE_POWER </a> </li>
+  <li><a href="#use_power_at_location"> USE_POWER_AT_LOCATION </a> </li>
+  <li><a href="#use_power_at_pos"> USE_POWER_AT_POS </a> </li>
+  <li><a href="#use_power_on_creature"> USE_POWER_ON_CREATURE </a> </li>
+  <li><a href="#use_spell_on_creature"> USE_SPELL_ON_CREATURE </a> </li>
+  <li><a href="#use_spell_on_players_creatures"> USE_SPELL_ON_PLAYERS_CREATURES </a> </li>
+  <li><a href="#add_gold_to_player"> ADD_GOLD_TO_PLAYER </a> </li>
+</ul></details>
 
-* [Script commands added or edited after the latest release - they will only work on alpha versions](#script-commands-added-or-edited-after-the-latest-release---they-will-only-work-on-alpha-versions)
-  * [ADD_EFFECT_GENERATOR_TO_LEVEL](#add_effect_generator_to_level)
-  * [ADD_TO_PLAYER_MODIFIER](#add_to_player_modifier)
-  * [LEVEL_UP_PLAYERS_CREATURES](#level_up_players_creatures)
-  * [LOCATE_HIDDEN_WORLD](#locate_hidden_world)
-  * [MAKE_SAFE](#make_safe)
-  * [MAKE_UNSAFE](#make_unsafe)
-  * [RANDOMISE_FLAG](#randomise_flag-1)
-  * [SET_EFFECT_GENERATOR_CONFIGURATION](#set_effect_generator_configuration)
-  * [SET_HAND_GRAPHIC](#set_hand_graphic)
-  * [SET_INCREASE_ON_EXPERIENCE](#set_increase_on_experience)
-  * [SET_PLAYER_COLOR](#set_player_color)
-  * [SET_PLAYER_MODIFIER](#set_player_modifier)
-  * [SET_POWER_CONFIGURATION](#set_power_configuration)
-  * [USE_POWER_ON_PLAYERS_CREATURES](#use_power_on_players_creatures)
+<details><summary>Functions</summary><ul>
+  <li><a href="#drawfrom"> DRAWFROM </a> </li>
+</ul></details>
 
-* [Deprecated](#deprecated)
-  * [SET_CREATURE_STRENGTH](#set_creature_strength)
-  * [SET_CREATURE_HEALTH](#set_creature_health)
-  * [SET_CREATURE_ARMOUR](#set_creature_armour)
-  * [SET_CREATURE_FEAR](#set_creature_fear)
-  * [SET_CREATURE_FEAR_STRONGER](#set_creature_fear_stronger)
-  * [SET_CREATURE_FEAR_WOUNDED](#set_creature_fear_wounded)
-  * [SET_CREATURE_FEARSOME_FACTOR](#set_creature_fearsome_factor)
+<details><summary>Script commands added or edited after the latest release - they will only work on alpha versions</summary><ul>
+  <li><a href="#add_effect_generator_to_level"> ADD_EFFECT_GENERATOR_TO_LEVEL </a> </li>
+  <li><a href="#add_to_player_modifier"> ADD_TO_PLAYER_MODIFIER </a> </li>
+  <li><a href="#level_up_players_creatures"> LEVEL_UP_PLAYERS_CREATURES </a> </li>
+  <li><a href="#locate_hidden_world"> LOCATE_HIDDEN_WORLD </a> </li>
+  <li><a href="#make_safe"> MAKE_SAFE </a> </li>
+  <li><a href="#make_unsafe"> MAKE_UNSAFE </a> </li>
+  <li><a href="#randomise_flag-1"> RANDOMISE_FLAG </a> </li>
+  <li><a href="#set_effect_generator_configuration"> SET_EFFECT_GENERATOR_CONFIGURATION </a> </li>
+  <li><a href="#set_hand_graphic"> SET_HAND_GRAPHIC </a> </li>
+  <li><a href="#set_increase_on_experience"> SET_INCREASE_ON_EXPERIENCE </a> </li>
+  <li><a href="#set_player_color"> SET_PLAYER_COLOR </a> </li>
+  <li><a href="#set_player_modifier"> SET_PLAYER_MODIFIER </a> </li>
+  <li><a href="#set_power_configuration"> SET_POWER_CONFIGURATION </a> </li>
+  <li><a href="#use_power_on_players_creatures"> USE_POWER_ON_PLAYERS_CREATURES </a> </li>
+</ul></details>
 
-* [Not yet documented](#not-yet-documented)
-  * [SET_HATE([a],[a],[a]) NNN](#set_hateaaa-nnn)
+<details><summary>Deprecated</summary><ul>
+  <li><a href="#set_creature_strength"> SET_CREATURE_STRENGTH </a> </li>
+  <li><a href="#set_creature_health"> SET_CREATURE_HEALTH </a> </li>
+  <li><a href="#set_creature_armour"> SET_CREATURE_ARMOUR </a> </li>
+  <li><a href="#set_creature_fear"> SET_CREATURE_FEAR </a> </li>
+  <li><a href="#set_creature_fear_stronger"> SET_CREATURE_FEAR_STRONGER </a> </li>
+  <li><a href="#set_creature_fear_wounded"> SET_CREATURE_FEAR_WOUNDED </a> </li>
+  <li><a href="#set_creature_fearsome_factor"> SET_CREATURE_FEARSOME_FACTOR </a> </li>
+  <li><a href="#random"> RANDOM </a> </li>
+  <li><a href="#set_campaign_flag"> SET_CAMPAIGN_FLAG </a> </li>
+  <li><a href="#add_to_campaign_flag"> ADD_TO_CAMPAIGN_FLAG </a> </li>
+</ul></details>
 
-* [Removed commands](#removed-commands)
-  * [RANDOM](#random)
-  * [SET_CAMPAIGN_FLAG](#set_campaign_flag)
-  * [ADD_TO_CAMPAIGN_FLAG](#add_to_campaign_flag)
+<details><summary>Not yet documented</summary><ul>
+  <li><a href="#set_hateaaa-nnn"> SET_HATE([a],[a],[a]) NNN </a> </li>
+</ul></details>
 
 ## Introduction to level scripts
-
 KeeperFX has new and updated 'level script commands'. To use the new commands include the [LEVEL_VERSION(1)](#level_version) command in your script, or KeeperFX will interpret the level as a classic DK map.
 
 The original commands reference for Dungeon Keeper script can be found here: [Dungeon Keeper Script Commands Reference](https://lubiki.keeperklan.com/dk1_docs/dk_scripting_ref.htm).
@@ -524,7 +541,7 @@ Word of Power Trap	| WORD_OF_POWER
 Lava Trap	| LAVA
 Boulder Trap	| BOULDER
 
-### DEFAULT MANUFACTURE VALUES
+### Default Manufacture Values
 These are the default manufacture values for the doors:
 
 Door | Command | Manufacture Value
@@ -569,7 +586,7 @@ Power to pick creatures	| POWER_HAND
 
 **Note**: The three last powers are given to you at start of the level, and by default you don't need library to store them.
 
-### DEFAULT RESEARCH VALUES
+### Default Research Values
 These are the default research values for the rooms:
 
 Room | Command | Research Value
@@ -658,12 +675,9 @@ COMPUTER_PLAYER(PLAYER2,1)
 ```
 
 ### ALLY_PLAYERS
-  Sets up an alliance between two players. The difference to original DK 
-  is that this command takes 3 parameters - 2 are players, and third one 
-  is the status of the alliance. Note that computer players will not break
-  the alliance by themselves, but human player may do so. So this command
-  is mostly for controlling the computer players behavior.
-  Example:
+Sets up an alliance between two players. The difference to original DK is that this command takes 3 parameters - 2 are players, and third one is the status of the alliance. Note that computer players will not break the alliance by themselves, but human player may do so. So this command is mostly for controlling the computer players behavior.
+
+Example:
 ```
 ALLY_PLAYERS([player],[player],[state])
 ```
@@ -682,9 +696,9 @@ Example:
 REM The Blue and Green keepers will not attack each other.
 ALLY_PLAYERS(PLAYER1,PLAYER2,1)
 ```
-  Note that if you enable KeeperFX commands with [LEVEL_VERSION(1)](#level_version),
-  old `ALLY_PLAYERS` commands (without the extra parameter)
-  will no longer work. Add a '1' to fix this.
+Note that if you enable KeeperFX commands with [LEVEL_VERSION(1)](#level_version),
+old `ALLY_PLAYERS` commands (without the extra parameter)
+will no longer work. Add a '1' to fix this.
 
 ### START_MONEY
 How much gold each player has at the start of the level.
@@ -738,22 +752,15 @@ ADD_CREATURE_TO_POOL(BILE_DEMON,20)
 ```
 
 ### CREATURE_AVAILABLE
-  Tells the game whether a creature of specific kind can
-  come through that player's Portal. Parameters of this
-  command are changed to original, and now look like this:
+Tells the game whether a creature of specific kind can come through that player's Portal. Parameters of this command are changed to original, and now look like this:
 ```
 CREATURE_AVAILABLE([player],[creature],[can be attracted],[amount forced])
 ```
   Where:
 
-  [can be attracted] - If set to 1, it is possible to attract
-      the creature, either by rooms or by forced attraction.
-      (so it works like 4th parameter in original command).
+[can be attracted] - If set to 1, it is possible to attract the creature, either by rooms or by forced attraction (so it works like 4th parameter in original command).
 
-  [amount forced] - Amount of creatures of that kind which
-      can be force-attracted (attracted even if player doesn't
-      have rooms required by that creature). Originally
-      there was no possibility to skip attraction conditions.
+[amount forced] - Amount of creatures of that kind which can be force-attracted (attracted even if player doesn't have rooms required by that creature). Originally there was no possibility to skip attraction conditions.
 
 ### DEAD_CREATURES_RETURN_TO_POOL
 Normally, when a creature dies, and its body vanishes, it is added to the creature pool again. This command allows you to ensure that all dead creatures are dead forever.
@@ -820,7 +827,7 @@ Example:
 REM This Speed Creature spell has been set so that it is available from the start of the level.
 MAGIC_AVAILABLE(ALL_PLAYERS,POWER_SPEED,1,1)
 
-REM This Conceal Creature spell has been set do that it needs to be researched before it becomes available.                       
+REM This Conceal Creature spell has been set do that it needs to be researched before it becomes available.
 MAGIC_AVAILABLE(ALL_PLAYERS,POWER_CONCEAL,1,0)
 ```
 
@@ -862,7 +869,8 @@ TRAP_AVAILABLE([player],[trap],[can be available],[number available])
 
 Example:
 ```
-REM The Word of Power Trap is now available to the player to manufacture and none have been given to him at the start
+REM *** The Word of Power Trap is now available to the player to manufacture
+REM *** and none have been given to him at the start
 TRAP_AVAILABLE(PLAYER1,WORD_OF_POWER,1,0)
 ```
 
@@ -1083,8 +1091,8 @@ Once any action command, such as [ADD_CREATURE_TO_LEVEL](#add_creature_to_level)
 
 Example:
 ```
-REM *** This loop adds a new hero to the level at Action Point 5 while a creature belonging to Player 0
-REM *** is within the boundaries of Action Point 5. It will only stop when the Hero Dungeon Heart has been destroyed
+REM *** This loop adds a new hero to the level at Action Point 5 while a creature belonging to Player 0 is
+REM *** within the boundaries of Action Point 5. It will only stop when the Hero Dungeon Heart has been destroyed
 
 IF_ACTION_POINT(5,PLAYER0)
   IF(PLAYER_GOOD,DUNGEON_DESTROYED==0)
@@ -1446,7 +1454,8 @@ ADD_TUNNELLER_TO_LEVEL(PLAYER_GOOD,7,ACTION_POINT,5,6,400)
 REM Add a level 4 Hero Tunneller at Action Point 3. He will tunnel towards Player 2's Dungeon Heart
 ADD_TUNNELLER_TO_LEVEL(PLAYER_GOOD,3,DUNGEON_HEART,2,4,400)
 
-REM Add a level 9 Hero Tunneller at Action Point 5. He will tunnel towards the dungeon of the player with the highest score
+REM *** Add a level 9 Hero Tunneller at Action Point 5. He will tunnel towards
+REM *** the dungeon of the player with the highest score
 ADD_TUNNELLER_TO_LEVEL(PLAYER_GOOD,5,APPROPIATE_DUNGEON,0,9,400)
 ```
 
@@ -1543,10 +1552,12 @@ If you wish to put player here, you must type player number, like 1, not player 
 
 Example:
 ```
-REM Add MY_PARTY to the level at Action Point 4 with a level 5 Tunneller as it's leader. The party will head for Action Point 1
+REM *** Add MY_PARTY to the level at Action Point 4 with a level 5 Tunneller as it's leader.
+REM *** The party will head for Action Point 1
 ADD_TUNNELLER_PARTY_TO_LEVEL(PLAYER_GOOD,MY_PARTY,4,ACTION_POINT,1,5,600)
 
-REM Add MY_PARTY to the level at Action Point 10 with a level 4 Tunneller as it's leader. The party will head for the dungeon of Player 1
+REM *** Add MY_PARTY to the level at Action Point 10 with a level 4 Tunneller as it's leader.
+REM *** The party will head for the dungeon of Player 1
 ADD_TUNNELLER_PARTY_TO_LEVEL(PLAYER_GOOD,MY_PARTY,10,DUNGEON,1,4,600)
 ```
 
@@ -2428,11 +2439,10 @@ Where:
 
 [level gained] - The level where the unit acquires the ability.
 
-```diff
-+ Example:
-
-+ REM Remove imps ability to teleport at level 10
-+ SET_CREATURE_INSTANCE(IMP,10,NULL,0)
+Example:
+```
+REM Remove imps ability to teleport at level 10
+SET_CREATURE_INSTANCE(IMP,10,NULL,0)
 ```
 
 ### SET_CREATURE_MAX_LEVEL
@@ -2653,7 +2663,7 @@ RESEARCH_ORDER(ALL_PLAYERS,ROOM,SCAVENGER,50000)
 ```
 
 ## Tweaking computer players
-### COMPUTER PLAYER CONTROL PARAMETERS
+### Computer Player Control Parameters
 ```diff
 - To be reviewed by a script master
 ```
@@ -2760,7 +2770,7 @@ Where:
 
 [player] - The computer player’s name, e.g. PLAYER1. See [Players](#players) section for more information.
 
-["process name"] - Text name of the process which is being changed. See [COMPUTER PLAYER CONTROL PARAMETERS](#computer-player-control-parameters) for more information.
+["process name"] - Text name of the process which is being changed. See [Computer Player Control Parameters](#computer-player-control-parameters) for more information.
 
 [priority] - Priority of the process. This parameter controls which process to choose if more than one process has met the conditions to be conducted.
 
@@ -2793,7 +2803,8 @@ DIG TO GREEDY GOLD2
 
 Example:
 ```
-REM Dig safely for gold if more than 1250 is in treasury; search for vein in 20 squares, wait 30 secs before the next digging
+REM *** Dig safely for gold if more than 1250 is in treasury; search for vein in 20 squares,
+REM *** wait 30 secs before the next digging
 SET_COMPUTER_PROCESS(PLAYER1,"DIG TO CLOSE GOLD",0,1250,600,5,20)
 
 REM Don't dig for gold in two hours after first time digging greedly for gold.
@@ -2879,7 +2890,7 @@ Where:
 
 [player] - The computer player’s name, e.g. PLAYER1. See [Players](#players) section for more information.
 
-["checks name"] - Text name of the check which is being altered. See [COMPUTER PLAYER CONTROL PARAMETERS](#computer-player-control-parameters) for more information.
+["checks name"] - Text name of the check which is being altered. See [Computer Player Control Parameters](#computer-player-control-parameters) for more information.
 
 [check every] - Number of turns before repeating the test.
 
@@ -3264,7 +3275,8 @@ Where:
 
 Example:
 ```
-REM Every minute, increases Strength modifier of PLAYER_GOOD by 1% and decreases Armour modifier of PLAYER_GOOD by 1%.
+REM *** Every minute, increases Strength modifier of PLAYER_GOOD by 1% and
+REM *** decreases Armour modifier of PLAYER_GOOD by 1%.
 SET_TIMER(PLAYER_GOOD,TIMER0)
 IF(PLAYER_GOOD,TIMER0 >= 1200)
 	NEXT_COMMAND_REUSABLE
@@ -3611,10 +3623,6 @@ SET_CREATURE_FEAR(SPIDER,190)
 ### SET_CREATURE_FEARSOME_FACTOR
 **Note**: Although this command is functional, it is recommended to use [SET_CREATURE_CONFIGURATION](#set_creature_configuration) instead
 
-## Not yet documented
-### SET_HATE([a],[a],[a]) NNN
-
-## Removed commands
 ### RANDOM
 The RANDOM() function of original DK has been replaced by DRAWFROM.
 This command is currently unimplemented - use [DRAWFROM](#drawfrom) instead.
@@ -3626,3 +3634,6 @@ Use [SET_FLAG](#set_flag) instead, because campaign_flags can be used like other
 
 ### ADD_TO_CAMPAIGN_FLAG
 Use [ADD_TO_FLAG](#add_to_flag) instead, because campaign_flags can be used like other flags, the only difference is that the value is not forgotten at the end of a level.
+
+## Not yet documented
+### SET_HATE([a],[a],[a]) NNN
