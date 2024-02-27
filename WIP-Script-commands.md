@@ -1,8 +1,7 @@
-# Table of Contents
+## Table of Contents
 <details><summary>Introduction to level scripts</summary><ul>
   <li><a href="#finding-the-level-script"> Finding the level script </a> </li>
   <li><a href="#script-layout"> Script layout </a> </li>
-  <li><a href="#example-maps"> Example maps </a> </li>
 </ul></details>
 
 <details><summary>Script Parameters and Variables</summary><ul>
@@ -228,6 +227,8 @@
   <li><a href="#set_hateaaa-nnn"> SET_HATE([a],[a],[a]) NNN </a> </li>
 </ul></details>
 
+[Example scripts](#example-scripts)
+
 ## Introduction to level scripts
 KeeperFX has new and updated 'level script commands'. To use the new commands include the [LEVEL_VERSION(1)](#level_version) command in your script, or KeeperFX will interpret the level as a classic DK map.
 
@@ -260,7 +261,7 @@ If you open it, you will see that it contains many commands which the game uses 
 - To be completed
 ```
 
-### Example maps
+Some [example scripts](#example-scripts) are provided at the end of this documentation.
 
 **Note**: There is a limit on how many commands can be used in a same script:
 ```
@@ -272,15 +273,12 @@ If you open it, you will see that it contains many commands which the game uses 
 ```
 You can track how many commands you have in your script by opening the Unearth log file and looking for the line "Used script resources:"
 
-Maps from Loobinex:
-Script for Level 450 - The Death Clock
-Script for Level 456 - Shores of Battle
-
 ## Script Parameters and Variables
 
 This section will describe parameters to script commands available to use in Dungeon Keeper.
 
-<details><summary><h3>Players</h3></summary>
+### Players
+
 There are six players in the game. Each has a number and colour.  
   
 Player | Player Command | Colour | Number
@@ -298,15 +296,15 @@ The name PLAYER_NEUTRAL is added as a new possible player name, but it works onl
 
 The player numbers start at 0 and not 1. The [target player] variables found in the script take the number. Other commands accept the 'player command' or 'colour'.
 
-The main (red) player is player 0 and the one you will almost always use for single player games. KeeperFX allows campaigns played from a different perspective, and multiplayer games will have the client players have non-red colours too.</details>
+The main (red) player is player 0 and the one you will almost always use for single player games. KeeperFX allows campaigns played from a different perspective, and multiplayer games will have the client players have non-red colours too.
 
-<details><summary><h3>Creatures</h3></summary>
+### Creatures
 
 All the creatures in the Dungeon Keeper have special names which you have to use when referring to them in the script.
 The following list shows you their proper name and the script name you should use.
 
 <table>
-<tr><th>Creatures </th><th>Heroes</th></tr>
+<tr><th>Creatures</th><th>Heroes</th></tr>
 <tr><td>
 
 Name | Command
@@ -360,9 +358,8 @@ The ANY_CREATURE command may be used on [creature] parameters to target a random
 Floating Spirits can be added into creature pool, but they are useless so you can avoid them.
 
 **Note**: How you design your level is up to you but when Dungeon Keeper was being developed, they made certain creatures not come through the Portals. Ghosts are created when a creature dies from torture. Skeletons are created when a creature dies in a Prison. Horned Reapers are only available through a sacrifice in the Temple and Vampires only rise from the Graveyard. Tentacles like water and are only bonuses on those levels with water. Bear this in mind when you are scripting your level.
-</details>
 
-<details><summary><h3>Criterion</h3></summary>
+### Criterion
 
 There's criteria, to be used on spells like [LEVEL_UP_CREATURE](#level_up_creature), that select a specific creature.
 
@@ -390,9 +387,8 @@ REM Red units that reach action point 3 turn blue
 NEXT_COMMAND_REUSABLE
 CHANGE_CREATURE_OWNER(PLAYER0,ANY_CREATURE,AT_ACTION_POINT[3],PLAYER1)
 ```
-</details>
 
-<details><summary><h3>Location</h3></summary>
+### Location
 
 Script commands with the [location] variable, called [where] in the old documentation, accepts the following commands:
 
@@ -403,9 +399,8 @@ Negative number | Hero Gate with that number
 Player name | Dungeon Heart of the player
 LAST_EVENT | Last triggered Custom Mystery box or sacrificed unit
 COMBAT | The location of the last battle
-</details>
 
-<details><summary><h3>Variables</h3></summary>
+### Variables
 
 Variables are names that have a number associated with them, e.g. the MONEY variable contains the amount of gold that player has. Most variables in Dungeon Keeper are individual to each player and are constantly updated with the correct information. Some, such as the FLAGS (see [SET_FLAG](#set_flag) command for more information) need to be created and updated by the script.
 
@@ -462,7 +457,7 @@ The following variables are used by Dungeon Keeper FX:
 | GHOSTS_RAISED| Number of Ghosts created in torture room |
 | SKELETONS_RAISED| Number of Skeletons created in prison |
 | VAMPIRES_RAISED| Number of Vampires created in graveyard |
-| BONUS_TIME | The current value of the BONUS_LEVEL_TIME timer |
+| BONUS_TIME | The current value of the [BONUS_LEVEL_TIME](#bonus_level_time) timer |
 | BOX#_ACTIVATED | How many times a custom special box with number # has been activated |
 | CREATURES_TRANSFERRED | How many creatures have been send to the next realm |
 | REWARDED[creature] | How many times a specific creature type has been given as a reward from the temple |
@@ -471,7 +466,6 @@ The following variables are used by Dungeon Keeper FX:
 | TIMERx | The current value of the timer. |
 | FLAGx | TThe current value of the flag. |
 | CAMPAIGN_FLAGx | The current value of the campaign flag. |
-</details>
 
 ### Game turns
 A game turn is a counter that counts how many times Dungeon Keeper has run through it’s main loop. The main loop is a series of commands which tells the game to update and then draw everything on the screen. Each time it runs through these instructions, the game turn counter increases by one and the loop is run again.
@@ -3637,3 +3631,862 @@ Use [ADD_TO_FLAG](#add_to_flag) instead, because campaign_flags can be used like
 
 ## Not yet documented
 ### SET_HATE([a],[a],[a]) NNN
+
+
+## Example scripts
+
+<details><summary>The Death Clock by Loobinex</summary>
+
+```
+LEVEL_VERSION(1)
+SET_GENERATE_SPEED(400)
+START_MONEY(PLAYER0,800)
+MAX_CREATURES(PLAYER0,18)
+
+REM ****************************************************************************
+REM Flags used:
+REM  PLAYER0,FLAG1	- Level progress
+REM						0: Starting out
+REM						1: Chosen creature
+REM						2: Power returned - countdown to hero attack started
+REM						3: Countdown is over, first wave of heroes has spawned
+REM						4: Second wave of heroes has spawned
+REM						5: Final wave of heroes has spawned. Kill everything that carries a sword to win the level.
+REM  PLAYER0,FLAG2	- Continuous spawning of thieves to steal gold.
+REM						0: Heroes have treasure room, no activity
+REM						1: Treasure room stolen, party spawned. Player must kill party.
+REM						2: Party killed, Timer 3 started. When Timer 3 reaches 2500, Spawn party and return to 1.
+REM						3: Spawning stopped.
+REM PLAYER0,FLAG3	-	1: Hero fortress found
+
+REM Timers used:
+REM   PLAYER_GOOD,TIMER1 	- From claiming dungeon until final hero attack.
+REM   PLAYER_GOOD,TIMER2 	- Hero parties spawning when yellow dungeon claimed.
+REM   PLAYER_GOOD,TIMER3 	- Continuous spawning of thieves to steal gold.
+REM   PLAYER0,TIMER4 		- Victory timer
+
+REM Action Points and Hero Gates
+REM Action Point 1 - Player portal
+REM Action Point 2 - Workshop
+REM Action Point 3 - Top left, detect player
+REM Action Point 4 - Top left, spawn tentacles on trigger of AP3
+REM Action Point 5 - Yellow dungeon entrance
+REM Action Point 6 - Yellow library
+REM Action Point 7 - Yellow workshop
+REM Action Point 8 - Yellow treasury
+REM Action Point 9 - Hero fortress north
+REM Action Point 10 - Hero fortress south
+REM Action Point 11 - Hero fortress entrance
+REM Hero Gate 1 - Near dungeon heart, left
+REM Hero Gate 2 - Near dungeon heart, right
+REM Hero Gate 3 - Decorative, near captured Orcs
+REM Hero Gate 4 - Near yellow Dungeon, left
+REM Hero Gate 5 - Near yellow Dungeon, right
+REM Hero Gate 6 - Next to hero treasury
+REM Hero Gate 7 - Hero fortress center
+REM Hero Gate 8 - Decorative, next to dwarven gold
+
+REM ****************************************************************************
+REM Initial availability
+REM ****************************************************************************
+ROOM_AVAILABLE(PLAYER0,TREASURE,1,0)
+ROOM_AVAILABLE(PLAYER0,LAIR,1,0)
+ROOM_AVAILABLE(PLAYER0,GARDEN,1,0)
+ROOM_AVAILABLE(PLAYER0,TRAINING,1,0)
+ROOM_AVAILABLE(PLAYER0,RESEARCH,1,1)
+ROOM_AVAILABLE(PLAYER0,SCAVENGER,1,1)
+ROOM_AVAILABLE(PLAYER0,BRIDGE,0,0)
+ROOM_AVAILABLE(PLAYER0,WORKSHOP,0,0)
+ROOM_AVAILABLE(PLAYER0,BARRACKS,0,0)
+ROOM_AVAILABLE(PLAYER0,GUARD_POST,0,0)
+ROOM_AVAILABLE(PLAYER0,TORTURE,0,0)
+ROOM_AVAILABLE(PLAYER0,GRAVEYARD,0,0)
+
+MAGIC_AVAILABLE(PLAYER0,POWER_SLAP,1,1)
+MAGIC_AVAILABLE(PLAYER0,POWER_HAND,0,0)
+MAGIC_AVAILABLE(PLAYER0,POWER_POSSESS,0,0)
+MAGIC_AVAILABLE(PLAYER0,POWER_IMP,0,0)
+MAGIC_AVAILABLE(PLAYER0,POWER_SIGHT,0,0)
+MAGIC_AVAILABLE(PLAYER0,POWER_HEAL_CREATURE,0,0)
+MAGIC_AVAILABLE(PLAYER0,POWER_CALL_TO_ARMS,0,0)
+MAGIC_AVAILABLE(PLAYER0,POWER_OBEY,0,0)
+MAGIC_AVAILABLE(PLAYER0,POWER_PROTECT,0,0)
+MAGIC_AVAILABLE(PLAYER0,POWER_SPEED,0,0)
+
+ADD_CREATURE_TO_POOL(FLY,1)
+ADD_CREATURE_TO_POOL(TROLL,1)
+ADD_CREATURE_TO_POOL(ORC,2)
+ADD_CREATURE_TO_POOL(DEMONSPAWN,0)
+ADD_CREATURE_TO_POOL(TENTACLE,0)
+ADD_CREATURE_TO_POOL(SPIDER,0)
+ADD_CREATURE_TO_POOL(BUG,0)
+ADD_CREATURE_TO_POOL(HELL_HOUND,2)
+ADD_CREATURE_TO_POOL(BILE_DEMON,0)
+ADD_CREATURE_TO_POOL(SORCEROR,0)
+ADD_CREATURE_TO_POOL(DARK_MISTRESS,1)
+
+CREATURE_AVAILABLE(PLAYER0,FLY,0,0)
+CREATURE_AVAILABLE(PLAYER0,TROLL,1,0)
+CREATURE_AVAILABLE(PLAYER0,ORC,1,0)
+CREATURE_AVAILABLE(PLAYER0,DEMONSPAWN,1,0)
+CREATURE_AVAILABLE(PLAYER0,TENTACLE,1,2)
+CREATURE_AVAILABLE(PLAYER0,SPIDER,1,0)
+CREATURE_AVAILABLE(PLAYER0,BUG,1,0)
+CREATURE_AVAILABLE(PLAYER0,HELL_HOUND,0,0)
+CREATURE_AVAILABLE(PLAYER0,BILE_DEMON,1,0)
+CREATURE_AVAILABLE(PLAYER0,SORCEROR,1,0)
+CREATURE_AVAILABLE(PLAYER0,DARK_MISTRESS,1,0)
+
+REM: Traps available: Lightning
+REM: Doors available: Braced, Steel, Magic
+
+REM ****************************************************************************
+REM Additional availability
+REM ****************************************************************************
+
+IF(PLAYER0,IMP >= 1)
+	MAGIC_AVAILABLE(PLAYER0,POWER_IMP,1,0)
+	TUTORIAL_FLASH_BUTTON(21,40)
+ENDIF
+
+IF(PLAYER0,TROLL >= 1)
+	ROOM_AVAILABLE(PLAYER0,WORKSHOP,1,0)
+	TUTORIAL_FLASH_BUTTON(13,40)
+	ROOM_AVAILABLE(PLAYER0,BRIDGE,1,0)
+	TUTORIAL_FLASH_BUTTON(18,40)
+	DOOR_AVAILABLE(PLAYER0,BRACED,1,0)
+	DOOR_AVAILABLE(PLAYER0,STEEL,1,0)
+ENDIF
+
+IF(PLAYER0,ORC >= 1)
+	ROOM_AVAILABLE(PLAYER0,BARRACKS,1,0)
+	TUTORIAL_FLASH_BUTTON(16,40)
+	ROOM_AVAILABLE(PLAYER0,GUARD_POST,1,0)
+	TUTORIAL_FLASH_BUTTON(19,40)
+ENDIF
+
+IF(PLAYER0,ENTRANCE >= 18)
+	PLAY_MESSAGE(PLAYER0,SOUND,168)
+	CREATURE_AVAILABLE(PLAYER0,HELL_HOUND,1,0)
+	MAX_CREATURES(PLAYER0,25)
+ENDIF
+
+IF(PLAYER0,DARK_MISTRESS >= 1)
+	ROOM_AVAILABLE(PLAYER0,TORTURE,1,0)
+	TUTORIAL_FLASH_BUTTON(17,40)
+ENDIF
+
+REM ****************************************************************************
+REM Hero Parties
+REM ****************************************************************************
+
+CREATE_PARTY(Pinata)
+	ADD_TO_PARTY(Pinata,FAIRY,6,1500,STEAL_GOLD,0)
+	ADD_TO_PARTY(Pinata,FAIRY,5,750,STEAL_GOLD,0)
+	ADD_TO_PARTY(Pinata,FAIRY,5,750,STEAL_GOLD,0)
+	ADD_TO_PARTY(Pinata,FAIRY,3,500,STEAL_GOLD,0)
+	ADD_TO_PARTY(Pinata,FAIRY,3,500,STEAL_GOLD,0)
+
+CREATE_PARTY(Candy)
+	ADD_TO_PARTY(Candy,ARCHER,6,1500,ATTACK_ENEMIES,0)
+	ADD_TO_PARTY(Candy,MONK,6,1500,ATTACK_ENEMIES,0)
+	ADD_TO_PARTY(Candy,DWARFA,6,1500,ATTACK_ENEMIES,0)
+
+CREATE_PARTY(Cake)
+	ADD_TO_PARTY(Cake,SAMURAI,7,2500,ATTACK_ENEMIES,0)
+	ADD_TO_PARTY(Cake,GIANT,6,2000,ATTACK_ENEMIES,0)
+	ADD_TO_PARTY(Cake,GIANT,6,2500,ATTACK_ENEMIES,0)
+	ADD_TO_PARTY(Cake,BARBARIAN,6,500,ATTACK_ENEMIES,0)
+	ADD_TO_PARTY(Cake,BARBARIAN,6,500,ATTACK_ENEMIES,0)
+	ADD_TO_PARTY(Cake,DWARFA,6,750,ATTACK_ENEMIES,0)
+	ADD_TO_PARTY(Cake,DWARFA,5,500,ATTACK_ENEMIES,0)
+	
+CREATE_PARTY(Shots)
+	ADD_TO_PARTY(Shots,MONK,7,750,ATTACK_ENEMIES,0)
+	ADD_TO_PARTY(Shots,ARCHER,6,750,ATTACK_ENEMIES,0)
+	ADD_TO_PARTY(Shots,DWARFA,5,500,ATTACK_ENEMIES,0)
+
+CREATE_PARTY(Surprise)
+	ADD_TO_PARTY(Surprise,SAMURAI,8,1500,ATTACK_DUNGEON_HEART,0)
+	ADD_TO_PARTY(Surprise,WIZARD,8,1500,ATTACK_DUNGEON_HEART,0)
+	ADD_TO_PARTY(Surprise,GIANT,8,1500,ATTACK_DUNGEON_HEART,0)
+	ADD_TO_PARTY(Surprise,GIANT,8,1500,ATTACK_DUNGEON_HEART,0)
+	ADD_TO_PARTY(Surprise,GIANT,8,1500,ATTACK_DUNGEON_HEART,0)
+	
+CREATE_PARTY(Snacks)
+	ADD_TO_PARTY(Snacks,DWARFA,1,50,ATTACK_DUNGEON_HEART,0)
+	ADD_TO_PARTY(Snacks,DWARFA,2,50,ATTACK_DUNGEON_HEART,0)
+	ADD_TO_PARTY(Snacks,DWARFA,3,50,ATTACK_DUNGEON_HEART,0)
+
+CREATE_PARTY(Fireworks)
+	ADD_TO_PARTY(Fireworks,WIZARD,6,100,ATTACK_DUNGEON_HEART,0)
+	ADD_TO_PARTY(Fireworks,WIZARD,5,100,ATTACK_DUNGEON_HEART,0)
+	ADD_TO_PARTY(Fireworks,MONK,7,100,ATTACK_DUNGEON_HEART,0)
+	ADD_TO_PARTY(Fireworks,MONK,6,100,ATTACK_DUNGEON_HEART,0)
+	
+CREATE_PARTY(Hangover)
+	ADD_TO_PARTY(Hangover,KNIGHT,10,10000,ATTACK_DUNGEON_HEART,0)
+	ADD_TO_PARTY(Hangover,SAMURAI,7,500,ATTACK_ENEMIES,0)
+	ADD_TO_PARTY(Hangover,SAMURAI,7,500,ATTACK_ENEMIES,0)
+	ADD_TO_PARTY(Hangover,KNIGHT,4,200,ATTACK_ENEMIES,0)
+	ADD_TO_PARTY(Hangover,KNIGHT,4,200,ATTACK_ENEMIES,0)
+	ADD_TO_PARTY(Hangover,KNIGHT,4,200,ATTACK_ENEMIES,0)
+	ADD_TO_PARTY(Hangover,KNIGHT,4,200,ATTACK_ENEMIES,0)
+	
+CREATE_PARTY(Cleanup)
+	ADD_TO_PARTY(Cleanup,SAMURAI,8,5000,ATTACK_ENEMIES,0)
+	ADD_TO_PARTY(Cleanup,KNIGHT,5,500,ATTACK_ENEMIES,0)
+	ADD_TO_PARTY(Cleanup,SAMURAI,5,500,ATTACK_ENEMIES,0)
+	ADD_TO_PARTY(Cleanup,KNIGHT,4,200,ATTACK_ENEMIES,0)
+	ADD_TO_PARTY(Cleanup,KNIGHT,4,200,ATTACK_ENEMIES,0)
+	ADD_TO_PARTY(Cleanup,KNIGHT,4,200,ATTACK_ENEMIES,0)
+	ADD_TO_PARTY(Cleanup,SAMURAI,4,200,ATTACK_ENEMIES,0)
+	
+REM ****************************************************************************
+REM Level starts here
+REM ****************************************************************************
+
+REM "Your dungeon lies in ruins and you are powerless. Fortunately the Dungeon Heart is still intact. Reclaim it to get back your strength."
+DISPLAY_OBJECTIVE(111,PLAYER0)
+
+IF(PLAYER0,FLAG1 == 0)
+	IF(PLAYER0,RESEARCH >= 12)
+		ADD_CREATURE_TO_LEVEL(PLAYER0,SORCEROR,1,1,4,250)
+		SET_FLAG(PLAYER0,FLAG1,1)
+	ENDIF
+	IF(PLAYER0,SCAVENGER >= 12)
+		ADD_CREATURE_TO_LEVEL(PLAYER0,VAMPIRE,1,1,4,250)
+		SET_FLAG(PLAYER0,FLAG1,1)
+	ENDIF
+ENDIF
+
+
+IF(PLAYER0,FLAG1 == 1)
+	MAGIC_AVAILABLE(ALL_PLAYERS,POWER_POSSESS,1,1)
+	TUTORIAL_FLASH_BUTTON(36,100)
+
+	REM: "So be it."
+	PLAY_MESSAGE(PLAYER0,SPEECH,80)
+	
+	REM: You have no chance in hell without your creature.
+	IF(PLAYER0,TOTAL_CREATURES <= 0)
+		REM "You lost your only creature. You needed it to get claim the tiles around your heart. Hopeless."
+		DISPLAY_OBJECTIVE(122,PLAYER0)
+		LOSE_GAME
+	ENDIF
+ENDIF
+
+REM: Start the timer as soon as the player has claimed the area around his dungeon.
+IF(PLAYER0,TOTAL_AREA >= 100)
+	MAGIC_AVAILABLE(ALL_PLAYERS,POWER_HAND,1,1)
+	REM "Good, you have your dungeon back, your power is returning. The heroes know, they will return to kill us all. Make the most of your final moments."
+	DISPLAY_OBJECTIVE(112,-1)
+	PLAY_MESSAGE(PLAYER0,SOUND,116)
+	BONUS_LEVEL_TIME(90000)
+	SET_TIMER(PLAYER_GOOD,TIMER1)
+	CREATURE_AVAILABLE(PLAYER0,FLY,1,0)
+	SET_FLAG(PLAYER0,FLAG1,2)
+ENDIF
+
+IF(PLAYER_GOOD,TIMER1 >= 5000)
+	REM "If you want the heroes to remember your final battle, quickly take whatever you can from their remaining forces here and the keeper they left for dead."
+	DISPLAY_OBJECTIVE(113,ALL_PLAYERS)
+ENDIF
+
+REM: To limit creatures on map, only spawn tentacles when the player is near.
+IF_ACTION_POINT(3,PLAYER0)
+	ADD_CREATURE_TO_LEVEL(PLAYER_GOOD,TENTACLE,4,3,7,2500)
+ENDIF
+
+REM: If close to the yellow dungeon, spawn the creatures there, and warn the player about having to fight heroes if he enters.
+IF_ACTION_POINT(5,PLAYER0)
+	REM "Heroes waltzed over your former rival, I'm sure they will muster a counter attack if you claim this dungeon and its riches as your own."
+	DISPLAY_OBJECTIVE(114,5)
+	ADD_CREATURE_TO_LEVEL(PLAYER_GOOD,FAIRY,6,3,5,500)
+	ADD_CREATURE_TO_LEVEL(PLAYER_GOOD,WIZARD,6,2,6,600)
+	ADD_CREATURE_TO_LEVEL(PLAYER_GOOD,DWARFA,7,4,4,400)
+	ADD_CREATURE_TO_LEVEL(PLAYER_GOOD,THIEF,8,4,4,3000)
+ENDIF
+
+REM: Claim the yellow dungeon to get access to new traps and spells found there and trigger counter attacks.
+IF_AVAILABLE(PLAYER0,LIGHTNING >= 1)
+	TRAP_AVAILABLE(PLAYER0,LIGHTNING,1,0)
+	PLAY_MESSAGE(PLAYER0,SPEECH,74)
+	TUTORIAL_FLASH_BUTTON(56,30)
+	DOOR_AVAILABLE(PLAYER0,MAGIC,1,0)
+	PLAY_MESSAGE(PLAYER0,SPEECH,73)
+	TUTORIAL_FLASH_BUTTON(61,30)
+	SET_TIMER(PLAYER_GOOD,TIMER2)
+ENDIF
+IF(PLAYER_GOOD,TIMER2 >= 5000)
+	PLAY_MESSAGE(PLAYER0,SPEECH,125)
+	ADD_PARTY_TO_LEVEL(PLAYER_GOOD,Candy,-4,1)
+	ADD_PARTY_TO_LEVEL(PLAYER_GOOD,Candy,-5,1)
+	REM "Heroes! Send in the hounds! Then have them lick your wounds, because I'm sure there are more to come."
+	DISPLAY_INFORMATION(115,5)
+ENDIF
+IF(PLAYER_GOOD,TIMER2 >= 10000)
+	ADD_PARTY_TO_LEVEL(PLAYER_GOOD,Cake,-4,1)
+	ADD_PARTY_TO_LEVEL(PLAYER_GOOD,Cake,-5,1)
+	REM "A sizeable graveyard would be useful right about now,..."
+	DISPLAY_INFORMATION(116,5)
+ENDIF
+
+REM When hero party has lost big treasure room, continuously spawn fairy party
+REM ****************************
+REM Spawn party, initialize loop
+IF(PLAYER_GOOD,TREASURE <= 24)
+	ADD_PARTY_TO_LEVEL(PLAYER_GOOD,Pinata,-6,1)
+	SET_FLAG(PLAYER0,FLAG2,1)
+ENDIF
+REM: When treasure room is stolen and tunneller defeated, start/reset timer
+IF(PLAYER0,FLAG2 == 1)
+	IF_CONTROLS(PLAYER_GOOD,TUNNELLER <= 0)
+		NEXT_COMMAND_REUSABLE
+		SET_TIMER(PLAYER_GOOD,TIMER3)
+		NEXT_COMMAND_REUSABLE
+		SET_FLAG(PLAYER0,FLAG2,2)
+	ENDIF
+ENDIF
+REM: When timer reaches 2 minutes, Spawn party reset flag.
+IF(PLAYER0,FLAG2 == 2)
+	IF(PLAYER_GOOD,TIMER3 >= 6000)
+		NEXT_COMMAND_REUSABLE
+		ADD_PARTY_TO_LEVEL(PLAYER_GOOD,Pinata,-6,1)
+		NEXT_COMMAND_REUSABLE
+		SET_FLAG(PLAYER0,FLAG2,1)
+	ENDIF
+ENDIF
+
+
+REM: When player finds the hero fortress, spawn the heroes. When fighting the second party, reinforcements arrive from central hero gate.
+IF_ACTION_POINT(11,PLAYER0)
+	SET_FLAG(PLAYER0,FLAG3,1)
+	ADD_PARTY_TO_LEVEL(PLAYER_GOOD,Shots,9,2)
+	ADD_PARTY_TO_LEVEL(PLAYER_GOOD,Shots,10,2)
+ENDIF
+IF_ACTION_POINT(9,PLAYER0)
+	IF_ACTION_POINT(10,PLAYER0)
+		ADD_PARTY_TO_LEVEL(PLAYER_GOOD,Surprise,-7,1)
+		REM "Kill all the heroes you can find. They will do the same thing to you soon enough."
+		DISPLAY_OBJECTIVE(117,-7)
+	ENDIF
+ENDIF
+REM: If not found yet, let the player know about the hero fortress.
+IF(PLAYER_GOOD,TIMER2 >= 14000)
+	IF(PLAYER0,FLAG3 == 0)
+		REM "In the east the heroes have a fortress. Why don't you go find out what it contains?"
+		DISPLAY_OBJECTIVE(118,-7)
+	ENDIF
+ENDIF
+
+REM Endgame Starting!
+REM ****************************
+IF(PLAYER_GOOD,TIMER1 >= 88800)
+	REM "Mole-man save us, they are almost here! Place more traps now or hope your little army is stronger than it looks."
+	DISPLAY_INFORMATION(119,PLAYER0)
+ENDIF
+
+REM: Spawn 50 dwarves. O, wait, two of them are giants. Also spawn final party of fairies just to be a dick.
+IF(PLAYER_GOOD,TIMER1 >= 90000)
+	ADD_PARTY_TO_LEVEL(PLAYER_GOOD,Pinata,-6,1)
+	ADD_PARTY_TO_LEVEL(PLAYER_GOOD,Snacks,-1,8)
+	ADD_PARTY_TO_LEVEL(PLAYER_GOOD,Snacks,-2,8)
+	ADD_CREATURE_TO_LEVEL(PLAYER_GOOD,GIANT,-1,1,10,0)
+	ADD_CREATURE_TO_LEVEL(PLAYER_GOOD,GIANT,-2,1,10,0)
+
+	REM: Kill left over good wizards/samurai, to not mess up the counts of next wave. Add them to final party to punish player.
+	IF_CONTROLS(PLAYER_GOOD,WIZARD >= 1)
+		KILL_CREATURE(PLAYER_GOOD,WIZARD,MOST_EXPERIENCED,10)
+		ADD_TO_PARTY(Fireworks,WIZARD,6,100,ATTACK_DUNGEON_HEART,0)
+	ENDIF
+	IF_CONTROLS(PLAYER_GOOD,SAMURAI >= 1)
+		KILL_CREATURE(PLAYER_GOOD,SAMURAI,MOST_EXPERIENCED,10)
+		ADD_TO_PARTY(Fireworks,SAMURAI,8,100,ATTACK_DUNGEON_HEART,0)
+	ENDIF
+	
+	SET_FLAG(PLAYER0,FLAG1,3)
+ENDIF
+
+REM: When a few dwarves are dead, it is time for the Wizards and Monks. Hide counter.
+IF(PLAYER0,FLAG1 == 3)
+	BONUS_LEVEL_TIME(0)
+	IF_CONTROLS(PLAYER_GOOD,DWARFA <= 30)
+		ADD_PARTY_TO_LEVEL(PLAYER_GOOD,Fireworks,-1,2)
+		ADD_PARTY_TO_LEVEL(PLAYER_GOOD,Fireworks,-2,2)
+		SET_FLAG(PLAYER0,FLAG1,4)
+	ENDIF
+ENDIF
+
+REM: When half the Wizards are dead, the final parties appears from either side.
+IF(PLAYER0,FLAG1 == 4)
+	IF_CONTROLS(PLAYER_GOOD,WIZARD <= 4)
+		ADD_PARTY_TO_LEVEL(PLAYER_GOOD,Hangover,DRAWFROM(-2,-1),1)
+		ADD_PARTY_TO_LEVEL(PLAYER_GOOD,Cleanup,DRAWFROM(-2,-1),1)
+		SET_FLAG(PLAYER0,FLAG1,5)
+	ENDIF
+ENDIF
+
+REM: If Knights and Samurai are dead, you've won in a few seconds. Kill any possible left over heroes just in case.
+IF(PLAYER0,FLAG1 == 5)
+	IF_CONTROLS(PLAYER_GOOD,KNIGHT >= 1)
+		IF_CONTROLS(PLAYER0,TOTAL_CREATURES <= 2)
+			REM "I have a bad feeling about this. You know you are supposed to kill the little white men right?"
+			DISPLAY_OBJECTIVE(120,PLAYER0)
+		ENDIF
+	ENDIF
+	IF_CONTROLS(PLAYER_GOOD,KNIGHT <= 0)
+		IF_CONTROLS(PLAYER_GOOD,SAMURAI <= 0)
+			KILL_CREATURE(PLAYER_GOOD,WIZARD,MOST_EXPERIENCED,10)
+			KILL_CREATURE(PLAYER_GOOD,MONK,MOST_EXPERIENCED,10)
+			KILL_CREATURE(PLAYER_GOOD,GIANT,MOST_EXPERIENCED,10)
+			KILL_CREATURE(PLAYER_GOOD,DWARFA,MOST_EXPERIENCED,50)
+			SET_TIMER(PLAYER0,TIMER4)
+			REM "Yes, we have some creatures left! I never doubted you for a second. Congratulations!"
+			DISPLAY_OBJECTIVE(121,PLAYER0)
+			REM "The battle is over."
+			PLAY_MESSAGE(PLAYER0,SPEECH,21)
+		ENDIF
+	ENDIF
+ENDIF
+IF(PLAYER0,TIMER4 >= 200)
+	WIN_GAME
+ENDIF
+
+REM ****************************************************************************
+REM End of file
+REM ****************************************************************************
+```
+
+</details>
+
+
+<details><summary>Shores of Battle by Loobinex</summary>
+
+```
+REM Brief: Player needs to use the rival keepers to get powerful, but he can't reach them. Claim the Destroy Walls spell from them to get access to the heroes and trigger final battles.
+
+LEVEL_VERSION(1)
+SET_GENERATE_SPEED(850)
+
+COMPUTER_PLAYER(PLAYER1,0)
+COMPUTER_PLAYER(PLAYER2,0)
+COMPUTER_PLAYER(PLAYER3,0)
+
+ALLY_PLAYERS(PLAYER1,PLAYER2,1)
+ALLY_PLAYERS(PLAYER1,PLAYER3,1)
+ALLY_PLAYERS(PLAYER2,PLAYER3,1)
+ALLY_PLAYERS(PLAYER1,PLAYER_GOOD,1)
+
+START_MONEY(PLAYER0,15000)
+START_MONEY(PLAYER1,40000)
+START_MONEY(PLAYER2,50000)
+START_MONEY(PLAYER3,40000)
+
+MAX_CREATURES(PLAYER0,25)
+MAX_CREATURES(PLAYER1,15)
+MAX_CREATURES(PLAYER2,20)
+MAX_CREATURES(PLAYER3,25)
+
+SET_CREATURE_TENDENCIES(PLAYER2,IMPRISON,1)
+SET_CREATURE_TENDENCIES(PLAYER1,FLEE,1)
+SET_CREATURE_TENDENCIES(PLAYER2,FLEE,1)
+SET_CREATURE_TENDENCIES(PLAYER3,FLEE,1)
+
+RESEARCH_ORDER(ALL_PLAYERS,MAGIC,POWER_IMP,1000)
+RESEARCH_ORDER(ALL_PLAYERS,ROOM,TREASURE,1000)
+RESEARCH_ORDER(ALL_PLAYERS,ROOM,LAIR,1000)
+RESEARCH_ORDER(ALL_PLAYERS,ROOM,GARDEN,1000)
+RESEARCH_ORDER(ALL_PLAYERS,ROOM,TRAINING,1000)
+RESEARCH_ORDER(ALL_PLAYERS,ROOM,RESEARCH,1000)
+RESEARCH_ORDER(ALL_PLAYERS,ROOM,BRIDGE,4600)
+RESEARCH_ORDER(ALL_PLAYERS,MAGIC,POWER_SPEED,5700)
+RESEARCH_ORDER(ALL_PLAYERS,MAGIC,POWER_OBEY,6000)
+RESEARCH_ORDER(ALL_PLAYERS,ROOM,GUARD_POST,6700)
+RESEARCH_ORDER(ALL_PLAYERS,ROOM,BARRACKS,8000)
+RESEARCH_ORDER(ALL_PLAYERS,MAGIC,POWER_CALL_TO_ARMS,7400)
+RESEARCH_ORDER(ALL_PLAYERS,MAGIC,POWER_CONCEAL,9400)
+RESEARCH_ORDER(ALL_PLAYERS,MAGIC,POWER_HOLD_AUDIENCE,9000)
+RESEARCH_ORDER(ALL_PLAYERS,ROOM,WORKSHOP,9000)
+RESEARCH_ORDER(ALL_PLAYERS,ROOM,PRISON,20000)
+RESEARCH_ORDER(ALL_PLAYERS,MAGIC,POWER_SIGHT,15800)
+RESEARCH_ORDER(ALL_PLAYERS,MAGIC,POWER_CAVE_IN,15000)
+RESEARCH_ORDER(ALL_PLAYERS,MAGIC,POWER_LIGHTNING,25000)
+RESEARCH_ORDER(ALL_PLAYERS,ROOM,GRAVEYARD,25000)
+RESEARCH_ORDER(ALL_PLAYERS,MAGIC,POWER_PROTECT,15000)
+RESEARCH_ORDER(ALL_PLAYERS,ROOM,SCAVENGER,27500)
+RESEARCH_ORDER(ALL_PLAYERS,MAGIC,POWER_CHICKEN,20000)
+RESEARCH_ORDER(ALL_PLAYERS,ROOM,TORTURE,25000)
+RESEARCH_ORDER(ALL_PLAYERS,MAGIC,POWER_HEAL_CREATURE,14000)
+RESEARCH_ORDER(ALL_PLAYERS,MAGIC,POWER_DISEASE,20000)
+RESEARCH_ORDER(ALL_PLAYERS,ROOM,TEMPLE,25000)
+RESEARCH_ORDER(ALL_PLAYERS,MAGIC,POWER_ARMAGEDDON,100000)
+RESEARCH_ORDER(ALL_PLAYERS,MAGIC,POWER_DESTROY_WALLS,750000)
+
+REM ****************************************************************************
+REM Flags used:
+REM  PLAYER0,FLAG1	- description
+REM						1: Keepers destroyed
+REM						2: Hero fortress breached
+REM						3: Heroes break out of own fortress
+REM  PLAYER0,FLAG2		1: Landlord spawned
+
+REM Timers used:
+REM   PLAYER0,TIMER0 	- Main timer, runs when player reaches portal limit.
+REM   PLAYER1,TIMER1 	- Counts how long blue has been defeated.
+REM   PLAYER2,TIMER2 	- Counts how long green has been defeated.
+REM   PLAYER3,TIMER3 	- Counts how long yellow has been defeated.
+REM   PLAYER_GOOD,TIMER4 	- Counts how long all keepers are defeated.
+
+REM Action Points and Hero Gates
+REM Action Point 1 - Corner behind Player 0
+REM Action Point 2 - Corner behind Player 1
+REM Action Point 3 - Corner behind Player 2
+REM Action Point 4 - Corner behind Player 3
+REM Action Point 5 - Hero heart room
+REM Action Point 6 - Tunneler exit west
+REM Action Point 7 - Hero front door
+REM Action Point 8 - Tentacle pond
+REM Action Point 9 - South lava entrance
+REM Action Point 10- In front of Hero front door
+REM Action Point 11- Player portal
+REM Hero Gate 1~4  - Hero heart rooms
+REM Hero Gate 5~6  - Outside hero heart room
+
+
+REM ****************************************************************************
+REM Initial availability
+REM ****************************************************************************
+
+ROOM_AVAILABLE(ALL_PLAYERS,TORTURE,1,0)
+ROOM_AVAILABLE(ALL_PLAYERS,BRIDGE,0,0)
+ROOM_AVAILABLE(ALL_PLAYERS,SCAVENGER,0,0)
+ROOM_AVAILABLE(ALL_PLAYERS,GRAVEYARD,0,0)
+
+ROOM_AVAILABLE(PLAYER0,TREASURE,1,1)
+ROOM_AVAILABLE(PLAYER0,LAIR,1,1)
+ROOM_AVAILABLE(PLAYER0,GARDEN,1,1)
+ROOM_AVAILABLE(PLAYER0,TRAINING,1,1)
+ROOM_AVAILABLE(PLAYER0,RESEARCH,1,1)
+ROOM_AVAILABLE(PLAYER0,WORKSHOP,1,0)
+ROOM_AVAILABLE(PLAYER0,BARRACKS,1,0)
+ROOM_AVAILABLE(PLAYER0,GUARD_POST,1,0)
+ROOM_AVAILABLE(PLAYER0,TORTURE,1,0)
+ROOM_AVAILABLE(PLAYER0,TEMPLE,1,0)
+ROOM_AVAILABLE(PLAYER0,PRISON,1,0)
+ROOM_AVAILABLE(PLAYER0,GRAVEYARD,4,0)
+
+ROOM_AVAILABLE(PLAYER1,LAIR,1,1)
+
+MAGIC_AVAILABLE(PLAYER0,POWER_CALL_TO_ARMS,1,0)
+MAGIC_AVAILABLE(PLAYER0,POWER_IMP,1,1)
+
+MAGIC_AVAILABLE(ALL_PLAYERS,POWER_HAND,1,1)
+MAGIC_AVAILABLE(ALL_PLAYERS,POWER_SLAP,1,1)
+MAGIC_AVAILABLE(ALL_PLAYERS,POWER_SIGHT,1,0)
+MAGIC_AVAILABLE(ALL_PLAYERS,POWER_HEAL_CREATURE,1,0)
+MAGIC_AVAILABLE(ALL_PLAYERS,POWER_SPEED,1,0)
+MAGIC_AVAILABLE(ALL_PLAYERS,POWER_LIGHTNING,0,0)
+MAGIC_AVAILABLE(ALL_PLAYERS,POWER_PROTECT,1,0)
+MAGIC_AVAILABLE(PLAYER0,POWER_CONCEAL,1,0)
+MAGIC_AVAILABLE(PLAYER0,POWER_DISEASE,1,0)
+MAGIC_AVAILABLE(PLAYER0,POWER_CAVE_IN,1,0)
+MAGIC_AVAILABLE(ALL_PLAYERS,POWER_CHICKEN,1,0)
+MAGIC_AVAILABLE(ALL_PLAYERS,POWER_DESTROY_WALLS,0,0)
+MAGIC_AVAILABLE(PLAYER0,POWER_HOLD_AUDIENCE,1,0)
+MAGIC_AVAILABLE(ALL_PLAYERS,POWER_ARMAGEDDON,0,0)
+MAGIC_AVAILABLE(ALL_PLAYERS,POWER_OBEY,0,0)
+
+ADD_CREATURE_TO_POOL(FLY,5)
+ADD_CREATURE_TO_POOL(BUG,6)
+ADD_CREATURE_TO_POOL(SPIDER,2)
+ADD_CREATURE_TO_POOL(TROLL,15)
+ADD_CREATURE_TO_POOL(ORC,20)
+ADD_CREATURE_TO_POOL(SORCEROR,20)
+ADD_CREATURE_TO_POOL(DEMONSPAWN,30)
+ADD_CREATURE_TO_POOL(DRAGON,20)
+ADD_CREATURE_TO_POOL(BILE_DEMON,15)
+ADD_CREATURE_TO_POOL(DARK_MISTRESS,10)
+ADD_CREATURE_TO_POOL(HELL_HOUND,0)
+ADD_CREATURE_TO_POOL(TENTACLE,0)
+
+CREATURE_AVAILABLE(ALL_PLAYERS,FLY,1,0)
+
+CREATURE_AVAILABLE(PLAYER0,SPIDER,1,0)
+CREATURE_AVAILABLE(PLAYER0,ORC,1,0)
+CREATURE_AVAILABLE(PLAYER0,SORCEROR,1,0)
+CREATURE_AVAILABLE(PLAYER0,DEMONSPAWN,1,0)
+CREATURE_AVAILABLE(PLAYER0,HELL_HOUND,1,1)
+CREATURE_AVAILABLE(PLAYER0,TENTACLE,1,0)
+
+CREATURE_AVAILABLE(PLAYER1,DRAGON,1,15)
+CREATURE_AVAILABLE(PLAYER1,DARK_MISTRESS,1,7)
+CREATURE_AVAILABLE(PLAYER1,BUG,1,0)
+
+CREATURE_AVAILABLE(PLAYER2,BILE_DEMON,1,15)
+CREATURE_AVAILABLE(PLAYER2,BUG,1,0)
+
+CREATURE_AVAILABLE(PLAYER3,TROLL,1,15)
+CREATURE_AVAILABLE(PLAYER3,ORC,1,15)
+CREATURE_AVAILABLE(PLAYER3,BUG,1,0)
+
+DOOR_AVAILABLE(ALL_PLAYERS,WOOD,1,0)
+DOOR_AVAILABLE(ALL_PLAYERS,BRACED,1,0)
+DOOR_AVAILABLE(ALL_PLAYERS,STEEL,1,0)
+DOOR_AVAILABLE(ALL_PLAYERS,MAGIC,1,0)
+TRAP_AVAILABLE(ALL_PLAYERS,ALARM,1,0)
+TRAP_AVAILABLE(ALL_PLAYERS,POISON_GAS,1,0)
+TRAP_AVAILABLE(PLAYER3,LIGHTNING,1,0)
+TRAP_AVAILABLE(PLAYER3,WORD_OF_POWER,1,0)
+TRAP_AVAILABLE(PLAYER3,BOULDER,1,0)
+
+REM ****************************************************************************
+REM Additional availability
+REM ****************************************************************************
+
+IF(PLAYER0,GRAVEYARD >= 1)
+	TUTORIAL_FLASH_BUTTON(15,100)
+ENDIF
+
+REM Computer players don't start digging until sight is researched or player draws first blood.
+IF_AVAILABLE(PLAYER0,POWER_SIGHT == 1)
+	MAGIC_AVAILABLE(ALL_PLAYERS,POWER_IMP,1,1)
+ENDIF
+IF(PLAYER0,BATTLES_WON >= 1)
+	MAGIC_AVAILABLE(ALL_PLAYERS,POWER_IMP,1,1)
+ENDIF
+
+IF(PLAYER3,DUNGEON_DESTROYED == 1)
+	TRAP_AVAILABLE(PLAYER0,LIGHTNING,1,0)
+	TRAP_AVAILABLE(PLAYER0,WORD_OF_POWER,1,0)
+ENDIF
+
+REM ****************************************************************************
+REM Hero Parties
+REM ****************************************************************************
+
+CREATE_PARTY(PrisonFood)
+	ADD_TO_PARTY(PrisonFood,DWARFA,4,1000,ATTACK_ENEMIES,0)
+	ADD_TO_PARTY(PrisonFood,DWARFA,4,1000,ATTACK_ENEMIES,0)
+	ADD_TO_PARTY(PrisonFood,DWARFA,2,3000,ATTACK_ENEMIES,0)
+	ADD_TO_PARTY(PrisonFood,ARCHER,2,3000,ATTACK_ENEMIES,0)
+	ADD_TO_PARTY(PrisonFood,ARCHER,4,1000,ATTACK_ENEMIES,0)
+	ADD_TO_PARTY(PrisonFood,ARCHER,4,1000,ATTACK_ENEMIES,0)
+
+CREATE_PARTY(scouts)
+	ADD_TO_PARTY(scouts,Giant,6,2000,ATTACK_ENEMIES,0)
+	ADD_TO_PARTY(scouts,BARBARIAN,5,1500,ATTACK_ENEMIES,0)
+	ADD_TO_PARTY(scouts,BARBARIAN,5,1500,ATTACK_ENEMIES,0)
+	ADD_TO_PARTY(scouts,ARCHER,5,1000,ATTACK_ENEMIES,0)
+	ADD_TO_PARTY(scouts,MONK,5,1500,ATTACK_ENEMIES,0)
+	ADD_TO_PARTY(scouts,MONK,5,1500,ATTACK_ENEMIES,0)
+	
+CREATE_PARTY(blue)
+	ADD_TO_PARTY(blue,SAMURAI,7,2400,ATTACK_ENEMIES,0)
+	ADD_TO_PARTY(blue,MONK,6,2000,ATTACK_ENEMIES,0)
+	ADD_TO_PARTY(blue,MONK,6,2000,ATTACK_ENEMIES,0)
+	ADD_TO_PARTY(blue,FAIRY,6,2000,ATTACK_ENEMIES,0)
+	ADD_TO_PARTY(blue,BARBARIAN,5,1500,ATTACK_ENEMIES,0)
+	ADD_TO_PARTY(blue,BARBARIAN,5,1500,ATTACK_ENEMIES,0)
+	
+CREATE_PARTY(thieves)
+	ADD_TO_PARTY(thieves,THIEF,8,8000,STEAL_GOLD,0)
+	ADD_TO_PARTY(thieves,THIEF,7,7000,STEAL_GOLD,0)
+	ADD_TO_PARTY(thieves,THIEF,6,6000,STEAL_GOLD,0)
+	ADD_TO_PARTY(thieves,THIEF,5,5000,STEAL_GOLD,0)
+	
+CREATE_PARTY(dday)
+	ADD_TO_PARTY(dday,BARBARIAN,8,2000,ATTACK_ENEMIES,0)
+	ADD_TO_PARTY(dday,ARCHER,7,2000,ATTACK_ENEMIES,0)
+	ADD_TO_PARTY(dday,ARCHER,6,2000,ATTACK_ENEMIES,0)
+	ADD_TO_PARTY(dday,GIANT,6,2000,ATTACK_ENEMIES,0)
+	ADD_TO_PARTY(dday,BARBARIAN,5,1000,ATTACK_ENEMIES,0)
+	
+CREATE_PARTY(revenge)
+	ADD_TO_PARTY(revenge,SAMURAI,9,2000,ATTACK_ENEMIES,0)
+	ADD_TO_PARTY(revenge,WIZARD,8,2000,ATTACK_ENEMIES,0)
+	ADD_TO_PARTY(revenge,WITCH,8,2000,ATTACK_ENEMIES,0)
+	ADD_TO_PARTY(revenge,FAIRY,8,2000,ATTACK_ENEMIES,0)
+	
+CREATE_PARTY(landlord)
+	ADD_TO_PARTY(landlord,KNIGHT,10,5000,ATTACK_DUNGEON_HEART,0)
+	ADD_TO_PARTY(landlord,SAMURAI,9,3000,ATTACK_DUNGEON_HEART,0)
+	ADD_TO_PARTY(landlord,SAMURAI,9,3000,ATTACK_DUNGEON_HEART,0)
+	ADD_TO_PARTY(landlord,WIZARD,9,3000,ATTACK_DUNGEON_HEART,0)
+	ADD_TO_PARTY(landlord,WIZARD,9,3000,ATTACK_DUNGEON_HEART,0)
+	ADD_TO_PARTY(landlord,ARCHER,8,2000,ATTACK_DUNGEON_HEART,0)
+	ADD_TO_PARTY(landlord,GIANT,8,2000,ATTACK_DUNGEON_HEART,0)
+	
+CREATE_PARTY(hounds)
+	ADD_TO_PARTY(hounds,HELL_HOUND,1,0,DEFEND_PARTY,0)
+	ADD_TO_PARTY(hounds,HELL_HOUND,1,0,DEFEND_PARTY,0)
+	
+REM ****************************************************************************
+REM Level starts here
+REM ****************************************************************************
+
+REM	"An ancient truce, the land divided. Kill them all, let none survive. And the heroes? We'll cross that bridge when we come to it."
+DISPLAY_OBJECTIVE(74,ALL_PLAYERS)
+
+REM Player gets a pair of hounds.
+IF(PLAYER0,TOTAL_CREATURES >= 15)
+	ADD_PARTY_TO_LEVEL(PLAYER0,hounds,11,1)
+ENDIF
+
+REM As soon as the player has access to a prison he and yellow are attacked from behind.
+IF_AVAILABLE(PLAYER0,PRISON == 1)
+	ADD_TUNNELLER_PARTY_TO_LEVEL(PLAYER_GOOD,PrisonFood,1,DUNGEON,0,4,400)
+	ADD_TUNNELLER_PARTY_TO_LEVEL(PLAYER_GOOD,PrisonFood,3,DUNGEON,0,4,400)
+ENDIF
+
+REM Timer starts to run when player has maxed his portal limit. Spawns a tunneler party to dig path from Heroes to Player dungeon.
+IF(PLAYER0,TOTAL_CREATURES >= 25)
+	REM	"As the wise man looks for a bridge the fool crosses the river."
+	DISPLAY_INFORMATION(75,ALL_PLAYERS)
+	ADD_TUNNELLER_PARTY_TO_LEVEL(PLAYER_GOOD,scouts,10,DUNGEON,0,6,600)
+	ADD_PARTY_TO_LEVEL(PLAYER_GOOD,PrisonFood,3,1)
+	SET_TIMER(PLAYER0,TIMER0)
+ENDIF
+
+REM When player is on a roll, his enemies will get more units.
+IF(PLAYER0,BATTLES_WON >= 30)
+	MAX_CREATURES(PLAYER1,25)
+	MAX_CREATURES(PLAYER2,25)
+	MAX_CREATURES(PLAYER3,35)
+	ADD_TUNNELLER_PARTY_TO_LEVEL(PLAYER_GOOD,PrisonFood,3,DUNGEON,0,4,400)
+ENDIF
+
+REM Enable claiming north-west corner when blue is destroyed. Tunneler will clear white wall blocking path. Also new tentacles added.
+IF(PLAYER1,DUNGEON_DESTROYED == 1)
+	ADD_CREATURE_TO_LEVEL(PLAYER_GOOD,TENTACLE,8,3,5,500)
+	ADD_PARTY_TO_LEVEL(PLAYER_GOOD,PrisonFood,3,2)
+	SET_TIMER(PLAYER1,TIMER1)
+ENDIF
+IF(PLAYER1,TIMER1 >= 3000)
+	ADD_TUNNELLER_PARTY_TO_LEVEL(PLAYER_GOOD,PrisonFood,6,DUNGEON,0,4,400)
+ENDIF
+
+REM Ten minutes after blue is defeated, spawn a party from behind blue dungeon.
+IF(PLAYER1,TIMER1 >= 12000)
+	ADD_TUNNELLER_PARTY_TO_LEVEL(PLAYER_GOOD,Blue,2,DUNGEON,0,6,600)
+	ADD_PARTY_TO_LEVEL(PLAYER_GOOD,PrisonFood,3,1)
+	ADD_CREATURE_TO_LEVEL(PLAYER_GOOD,TENTACLE,8,3,5,500)
+ENDIF
+
+REM Feed green some more creatures and harrass the player when green is maxed out.
+IF(PLAYER2,TOTAL_CREATURES >= 25)
+	ADD_CREATURE_TO_LEVEL(PLAYER_GOOD,ARCHER,3,6,6,666)
+	ADD_CREATURE_TO_LEVEL(PLAYER_GOOD,ARCHER,-5,3,6,666)
+	ADD_CREATURE_TO_LEVEL(PLAYER_GOOD,ARCHER,-6,3,6,666)
+ENDIF
+
+REM	Five minutes after yellow is destroyed thieves spawn to steal/bring gold.
+IF(PLAYER3,DUNGEON_DESTROYED == 1)
+	SET_TIMER(PLAYER3,TIMER3)
+ENDIF
+IF(PLAYER3,TIMER3 >= 6000)
+	ADD_PARTY_TO_LEVEL(PLAYER_GOOD,thieves,-5,1)
+	ADD_PARTY_TO_LEVEL(PLAYER_GOOD,thieves,-6,1)
+ENDIF
+
+REM If player tries to take on heroes before keepers, let him know it is futile.
+IF(PLAYER0,FLAG1 <= 0)
+	IF_ACTION_POINT(10,PLAYER0)
+		REM	"Think of these heroes as dessert. Finish your main course first: Blue, Yellow and Green. After that, turn the Lord of the Land into whipped cream."
+		DISPLAY_OBJECTIVE(76,10)
+	ENDIF
+ENDIF	
+
+REM If the rival keepers are destroyed the player gets the bridge to claim Destroy_Walls and fight the heroes.
+IF(PLAYER1,DUNGEON_DESTROYED == 1)
+	IF(PLAYER2,DUNGEON_DESTROYED == 1)
+		IF(PLAYER3,DUNGEON_DESTROYED == 1)
+			REM	"With your rivals destroyed, plunder their dungeons and breach the center."
+			DISPLAY_OBJECTIVE(77,PLAYER_GOOD)
+			ROOM_AVAILABLE(PLAYER0,BRIDGE,1,1)
+			TUTORIAL_FLASH_BUTTON(18,100)
+			SET_TIMER(PLAYER_GOOD,TIMER4)
+			SET_FLAG(PLAYER0,FLAG1,1)
+		ENDIF
+	ENDIF
+ENDIF
+
+REM The player has breached the white fortress. Final offensive commenses.
+IF_ACTION_POINT(5,PLAYER0)
+	SET_FLAG(PLAYER0,FLAG1,2)
+ENDIF
+IF(PLAYER0,FLAG1 >= 2)
+	REM	"A bridge of blood and havoc stretches from the homes of heroes to the unforgiving nightmare emerging anew. Leave none alive."
+	DISPLAY_OBJECTIVE(78,PLAYER_GOOD)
+	ADD_PARTY_TO_LEVEL(PLAYER_GOOD,dday,-1,1)
+	ADD_PARTY_TO_LEVEL(PLAYER_GOOD,dday,-2,1)
+	ADD_PARTY_TO_LEVEL(PLAYER_GOOD,dday,-3,1)
+	ADD_PARTY_TO_LEVEL(PLAYER_GOOD,dday,-4,1)
+	ADD_PARTY_TO_LEVEL(PLAYER_GOOD,revenge,1,1)
+	ADD_PARTY_TO_LEVEL(PLAYER_GOOD,revenge,2,1)
+	ADD_PARTY_TO_LEVEL(PLAYER_GOOD,revenge,3,1)
+	ADD_PARTY_TO_LEVEL(PLAYER_GOOD,revenge,4,1)
+	ADD_CREATURE_TO_LEVEL(PLAYER_GOOD,TUNNELLER,4,3,7,500)
+ENDIF
+IF(PLAYER0,FLAG1 >= 2)
+	IF_CONTROLS(PLAYER_GOOD,BARBARIAN <= 0)
+		ADD_CREATURE_TO_LEVEL(PLAYER_GOOD,FAIRY,-1,2,8,1500)
+		ADD_CREATURE_TO_LEVEL(PLAYER_GOOD,FAIRY,-2,2,8,1500)
+		ADD_CREATURE_TO_LEVEL(PLAYER_GOOD,FAIRY,-3,2,8,1500)
+		ADD_CREATURE_TO_LEVEL(PLAYER_GOOD,FAIRY,-4,2,8,1500)
+		IF_CONTROLS(PLAYER_GOOD,FAIRY <= 0)
+			ADD_PARTY_TO_LEVEL(PLAYER_GOOD,landlord,-5,1)
+			SET_FLAG(PLAYER0,FLAG2,1)
+		ENDIF
+	ENDIF
+ENDIF
+
+REM If player takes too long to take on the heroes, persuade him.
+IF(PLAYER0,FLAG1 <= 1)
+	IF(PLAYER_GOOD,TIMER4 >= 8000)
+		REM	QUICK_OBJECTIVE(4,"The heroes know conflict is imminent, destroy them now before they manage to take the offensive with a larger force.",PLAYER_GOOD)
+		DISPLAY_OBJECTIVE(79,PLAYER_GOOD)
+	ENDIF
+	IF(PLAYER_GOOD,TIMER4 >= 10000)
+		REM	QUICK_OBJECTIVE(5,"It's now or never. Kill or be killed.",PLAYER_GOOD)
+		DISPLAY_OBJECTIVE(80,PLAYER_GOOD)
+		MAGIC_AVAILABLE(PLAYER0,POWER_DESTROY_WALLS,1,1)
+	ENDIF
+	IF(PLAYER_GOOD,TIMER4 >= 12000)
+		REM	QUICK_OBJECTIVE(6,"Here they come!",PLAYER_GOOD)
+		DISPLAY_OBJECTIVE(81,PLAYER_GOOD)
+	ENDIF
+	IF(PLAYER_GOOD,TIMER4 >= 12200)
+		SET_FLAG(PLAYER0,FLAG1,3)
+	ENDIF
+ENDIF
+
+REM If player waited too long, spawn additional creatures and parties to break out.
+IF(PLAYER0,FLAG1 >= 3)
+	ADD_TUNNELLER_PARTY_TO_LEVEL(PLAYER_GOOD,Revenge,-1,DUNGEON,0,8,800)
+	ADD_TUNNELLER_PARTY_TO_LEVEL(PLAYER_GOOD,Revenge,-2,DUNGEON,0,8,800)
+	ADD_TUNNELLER_PARTY_TO_LEVEL(PLAYER_GOOD,Revenge,-3,DUNGEON,0,8,800)
+	ADD_TUNNELLER_PARTY_TO_LEVEL(PLAYER_GOOD,Revenge,-4,DUNGEON,0,8,800)
+ENDIF
+
+REM ****************************************************************************
+REM Win game
+REM ****************************************************************************
+
+IF(PLAYER0,ALL_DUNGEONS_DESTROYED >= 1)
+	KILL_CREATURE(PLAYER_GOOD,TENTACLE,MOST_EXPERIENCED,10)
+	IF_CONTROLS(PLAYER_GOOD,TOTAL_CREATURES <= 0)
+		IF(PLAYER0,FLAG2 >= 1)
+			REM	QUICK_OBJECTIVE(9,"I give your performance 2 out of 5 spleens. But I guess it's the result that counts. Victory!",ALL_PLAYERS)
+			DISPLAY_OBJECTIVE(82,ALL_PLAYERS)
+			WIN_GAME
+		ENDIF
+	ENDIF
+ENDIF
+
+REM ****************************************************************************
+REM End of file
+REM ****************************************************************************
+```
+
+</details>
