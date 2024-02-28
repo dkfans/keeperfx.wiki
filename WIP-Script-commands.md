@@ -536,7 +536,7 @@ Command | Description
 For example, instead of asking whether the player has 30 creatures, ask if the player has 30 creatures or more.
 
 ### Action points
-Action points are areas of the map that are triggered if a creature steps into it. The Action Point can only be triggered once (unless you use the RESET_ACTION_POINT command) and is player independent so you can only detect which player triggered it.
+Action points are areas of the map that are triggered if a creature steps into it. The Action Point can only be triggered once (unless you use the [RESET_ACTION_POINT](#reset_action_point) command) and is player independent so you can only detect which player triggered it.
 
 Each Action Point has a number which you will have to remember. You will use this number in the script.
 
