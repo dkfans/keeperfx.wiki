@@ -193,7 +193,7 @@
   <li><a href="#drawfrom"> DRAWFROM </a> </li>
 </ul></details>
 
-<details><summary>Script commands added or edited after the latest release - they will only work on alpha versions</summary><ul>
+<details><summary>New or Modified Script commands - they will only work on alpha versions</summary><ul>
   <li><a href="#add_effect_generator_to_level"> ADD_EFFECT_GENERATOR_TO_LEVEL </a> </li>
   <li><a href="#add_to_player_modifier"> ADD_TO_PLAYER_MODIFIER </a> </li>
   <li><a href="#level_up_players_creatures"> LEVEL_UP_PLAYERS_CREATURES </a> </li>
@@ -221,9 +221,6 @@
   <li><a href="#random"> RANDOM </a> </li>
   <li><a href="#set_campaign_flag"> SET_CAMPAIGN_FLAG </a> </li>
   <li><a href="#add_to_campaign_flag"> ADD_TO_CAMPAIGN_FLAG </a> </li>
-</ul></details>
-
-<details><summary>Not yet documented</summary><ul>
   <li><a href="#set_hateaaa-nnn"> SET_HATE([a],[a],[a]) NNN </a> </li>
 </ul></details>
 
@@ -514,11 +511,8 @@ The following variables are used by Dungeon Keeper FX:
 ### Game turns
 A game turn is a counter that counts how many times Dungeon Keeper has run through it’s main loop. The main loop is a series of commands which tells the game to update and then draw everything on the screen. Each time it runs through these instructions, the game turn counter increases by one and the loop is run again.
 
-On slower PCs, the game turns will increase slowly, while on fast machines the game turns will increase faster. To stop the game becoming too fast, there is a limit of 20 game turns a second. Bear these things in mind when you write your script so that timers are balanced on all machines.
-
-If a script command requires number of game turns as a parameter (for example delay before some action), then it must be in range from 0 to 2147483647. The maximum value is equivalent to delay of approx. 3 years, so it should be enough for all cases. To make one minute delay, you should use 1200 game turns.
-
-**Note**: The limit is 20 turns, not 12 turns how other sources claim.
+When the game runs at default speed, it will do 20 turns per second. So if you want have a one minute delay, you should use 1200 game turns.
+Players may use frameskip to make it go faster, or use the -fps command line to make it go slower. Also, when the game will lag due to performance issues or multiplayer lag, things could run slower. However, please design for the default speed and avoid maps where players feel the need to frameskip to make the level fun.
 
 ### Comparisons
 The Comparisons are symbols which you can use to compare two values. These will be mainly used by the IF commands.
