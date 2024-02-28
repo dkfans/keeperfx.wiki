@@ -257,8 +257,52 @@ You will notice that there is a .txt file included in the list. This is the scri
 If you open it, you will see that it contains many commands which the game uses to create the level. When you have looked at the example script, open the script file of your own level.
 
 ### Script layout
-```diff
-- To be completed
+
+You can enter commands into the script in any order. The script does not run like a proper program or an HTML script. Instead, KeeperFX stores it all in memory. This means that IF commands will be triggered immediately when their conditions are met. Bear this in mind when you are writing your scripts. When working with conditions that are disabled in the script, note that they are evaluated from 'top level' to 'bottom level'.
+
+```
+IF(PLAYER0,FLAG1 >= 1)
+  IF(PLAYER0,MONEY < 10000)
+    NEXT_COMMAND_REUSABLE
+    ADD_GOLD_TO_PLAYER(PLAYER0,1000)
+  ENDIF
+  SET_FLAG(PLAYER0,FLAG1,0)
+ENDIF
+```
+In this above example the player will never get 1000 gold from the script, because FLAG0 will be reset to 0 before the next script level is evaluated.
+Best practice is to indent conditions, and to remember that the script is evaluated from left to right before it is read from top to bottom.
+
+Beyond the functional, it is good to have your script readable and easy to understand. Use the [REM](#rem) function to add comments and information where applicable. Because Timers, Flags, Action Points and Hero Gates cannot be named, it is best practice to document these at or near the top of the script:
+
+```
+REM FLAGS:
+REM PLAYER_GOOD,FLAG3       - Stores when the Knight has been added to the level
+REM PLAYER0,CAMPAIGN_FLAG1  - Records in how many campaign levels the player found the hidden shrine
+
+REM TIMERS:
+REM PLAYER1,TIMER1 	- Started when Blue Keeper is killed, spawns parties from the east
+REM PLAYER2,TIMER1 	- Started when Blue Keeper is killed, spawns parties from the west
+REM PLAYER_GOOD,TIMER2  - Time between discovering the hidden treasure room and spawning a Knight
+
+REM HERO GATES:
+REM 1 - Hidden beyond the gems
+REM 2 - Central room of the fortress
+
+REM ACTION POINTS:
+REM 1 - North of the red portal
+REM 2 - At the entrance of the fortress
+```
+
+To keep the script readable and easy to look at when searching for errors, it is good practice to keep to the following format so others can look at your script without finding it incomprehensible:
+```
+- Comments
+- Setup Commands
+- Modified rules and creature statistics
+- Availability
+- Hero Parties
+- Advanced script blocks
+- Scenario
+- Victory condition
 ```
 
 Some [example scripts](#example-scripts) are provided at the end of this documentation.
@@ -271,7 +315,7 @@ Some [example scripts](#example-scripts) are provided at the end of this documen
 512 IF
 2048 script values
 ```
-You can track how many commands you have in your script by opening the Unearth log file and looking for the line "Used script resources:"
+You can track how many commands you have in your script by opening the KeeperFX log file and looking for the line "Used script resources:"
 
 ## Script Parameters and Variables
 
