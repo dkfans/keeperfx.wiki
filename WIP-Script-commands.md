@@ -3573,7 +3573,7 @@ Where:
 ### SET_CREATURE_STRENGTH
 **Note**: Although this command is functional, it is recommended to use [SET_CREATURE_CONFIGURATION](#set_creature_configuration) instead
 
-This command sets the strength of all the creatures of that type on the level. Each creature has a default strength which can be found in the `creature.txt` file, e.g. the BILE_DEMON has a strength level of 80.
+This command sets the strength of all the creatures of that type on the level. Each creature has a default strength which can be found in the `creature.cfg` file, e.g. the BILE_DEMON has a strength level of 80.
 ```
 SET_CREATURE_STRENGTH([creature],[a])
 ```
@@ -3592,7 +3592,7 @@ SET_CREATURE_STRENGTH(DEMON_SPAWN,190)
 ### SET_CREATURE_HEALTH
 **Note**: Although this command is functional, it is recommended to use [SET_CREATURE_CONFIGURATION](#set_creature_configuration) instead
 
-This command sets the health of all the creatures of that type on the level. Each creature has a default full health level which can be found in the `creature.txt` file, e.g. the DRAGON has a full health level of 900.
+This command sets the health of all the creatures of that type on the level. Each creature has a default full health level which can be found in the `creature.cfg` file, e.g. the DRAGON has a full health level of 900.
 ```
 SET_CREATURE_HEALTH([creature],[a])
 ```
@@ -3611,7 +3611,7 @@ SET_CREATURE_HEALTH(ORC,1000)
 ### SET_CREATURE_ARMOUR
 **Note**: Although this command is functional, it is recommended to use [SET_CREATURE_CONFIGURATION](#set_creature_configuration) instead
 
-This command sets the armour of all the creatures of that type on the level. Each creature has a default armour level which can be found in the `creature.txt` file, e.g. the Dark Mistress has a armour level of 50.
+This command sets the armour of all the creatures of that type on the level. Each creature has a default armour level which can be found in the `creature.cfg` file, e.g. the Dark Mistress has a armour level of 50.
 ```
 SET_CREATURE_ARMOUR([creature],[a])
 ```
@@ -3630,7 +3630,7 @@ SET_CREATURE_ARMOUR(DEMON_SPAWN,60)
 ### SET_CREATURE_FEAR
 **Note**: Although this command is functional, it is recommended to use [SET_CREATURE_CONFIGURATION](#set_creature_configuration) instead
 
-This command sets the fear of all the creatures of that type on the level. Each creature has a default fear which can be found in the `creature.txt` file, e.g. the FLY has a fear level of 30.
+This command sets the fear of all the creatures of that type on the level. Each creature has a default fear which can be found in the `creature.cfg` file, e.g. the FLY has a fear level of 30.
 ```
 SET_CREATURE_FEAR([creature],[a])
 ```
