@@ -3180,7 +3180,7 @@ Where:
 
 [caster_player] - The player which counts as the casting player.
 
-[power_name] - The name of the power to cast. E.g. POWER_HEAL. Get the names from `fxdata\magic.cfg` or in [Spell names](#spell-names) section.
+[power_name] - The name of the power to cast. E.g. POWER_HEAL_CREATURE. Get the names from `fxdata\magic.cfg` or in [Spell names](#spell-names) section.
 
 [power_level] - The charge level of the power. Range 1-9. Is ignored for powers that cannot be charged.
 
@@ -3563,7 +3563,7 @@ Where:
 
 [caster_player] - The player which counts as the casting player.
 
-[power_name] - The name of the power to cast. E.g. POWER_HEAL. Get the names from `fxdata\magic.cfg` or in [Spell names](#spell-names) section.
+[power_name] - The name of the power to cast. E.g. POWER_HEAL_CREATURE. Get the names from `fxdata\magic.cfg` or in [Spell names](#spell-names) section.
 
 [power_level] - The charge level of the power. Range 1-9. Is ignored for powers that cannot be charged.
 
