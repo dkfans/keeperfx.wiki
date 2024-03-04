@@ -7,9 +7,10 @@ KeeperFX has seriously expanded the possibilities of mapmakers by adding new com
 ## [LEVEL_VERSION(1)](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#level_version)
 
 KeeperFX can run all old level scripts the way they ran in the original game. In fact, it does so by default. Only scripts that hold the script command `LEVEL_VERSION(1)` will be interpreted as KeeperFX specific scripts.
-So, the first step to convert a script to convert a script for KeeperFX commands, is to add LEVEL_VERSION(1) to the level script.
+So, the first step to convert a script to convert a script for KeeperFX commands, is to add `LEVEL_VERSION(1)` to the level script.
 
-After that, the script commands that work differently need to be modified.
+With this done, you are free to add new scripts as listed [here](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands).  
+However, you need to modify the script commands that work differently too:
 
 ## [CREATURE_AVAILABLE](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#creature_available)
 
