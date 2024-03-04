@@ -55,3 +55,20 @@ DRAWFROM(4~10)
 ```
 
 In DK1 the `RANDOM` command would pick a value at the start of the map between the min and max value. This command name is reserved in KeeperFX for a command that would be truly random at activation. The DRAWFROM command can work the same, use a `~` to indicate a range.
+
+## [TOTAL_IMPS](https://github.com/dkfans/keeperfx/wiki/WIP-Script-commands#creatures)
+
+DK:
+```
+IF(PLAYER0,TOTAL_IMPS < 4)
+  MAGIC_AVAILABLE(PLAYER0,POWER_IMP,1,1)
+ENDIF
+```
+FX:
+```
+IF(PLAYER0,TOTAL_IMPS < 4)
+  MAGIC_AVAILABLE(PLAYER0,TOTAL_DIGGERS,1,1)
+ENDIF
+```
+
+The variable `TOTAL_IMPS` has been replaced with `TOTAL_DIGGERS`, because for hero players it may count tunnels too. If you want to know specifically how many imps a player has, convert it to `IMP`.
