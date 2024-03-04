@@ -1,3 +1,7 @@
+## Intro
+
+Every KeeperFX level needs a script file to work. This page explains how to make a script and provides an overview of all commands.
+
 ## Table of Contents
 <details><summary>Introduction to level scripts</summary><ul>
   <li><a href="#finding-the-level-script"> Finding the level script </a> </li>
@@ -226,9 +230,9 @@
 [Example scripts](#example-scripts)
 
 ## Introduction to level scripts
-KeeperFX has new and updated 'level script commands'. To use the new commands include the [LEVEL_VERSION(1)](#level_version) command in your script, or KeeperFX will interpret the level as a classic DK map.
+Every map of KeeperFX, like the original game, has a script file that describes how the game works. KeeperFX has a changed and expanded level script compared to the original game. This document assumes you are writing KeeperFX script, in which case you need to include the [LEVEL_VERSION(1)](#level_version) command in your script or KeeperFX will interpret the level as a classic DK map.
 
-The original commands reference for Dungeon Keeper script can be found here: [Dungeon Keeper Script Commands Reference](https://lubiki.keeperklan.com/dk1_docs/dk_scripting_ref.htm).
+KeeperFX can also run maps that use the original Dungeon Keeper script. The commands reference for that can be found here: [Dungeon Keeper Script Commands Reference](https://lubiki.keeperklan.com/dk1_docs/dk_scripting_ref.htm). If you want to convert Dungeon Keeper maps to KeeperFX maps follow [this guide](https://github.com/dkfans/keeperfx/wiki/Converting-a-map-to-use-KeeperFX-script-commands).
 
 ### Finding the level script
 When you first save your level, a number of files are created in the Levels directory. For example, for level 200 (the example map), the following files are created:
