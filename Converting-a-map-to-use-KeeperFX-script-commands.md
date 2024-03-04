@@ -56,6 +56,18 @@ DRAWFROM(4~10)
 
 In DK1 the `RANDOM` command would pick a value at the start of the map between the min and max value. This command name is reserved in KeeperFX for a command that would be truly random at activation. The DRAWFROM command can work the same, use a `~` to indicate a range.
 
+## [SET_CREATURE_FEAR](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#set_creature_configuration)
+
+DK:
+```
+SET_CREATURE_FEAR(BARBARIAN,20)
+```
+FX:
+```
+SET_CREATURE_CONFIGURATION(BARBARIAN,FearWounded,20)
+```
+There are multiple fear types in KeeperFX, so SET_CREATURE_FEAR, and since with KeeperFX any creature property can be modified, use the `SET_CREATURE_CONFIGURATION` script command instead. FearWounded is the variable name of what DK1 called 'Fear'.
+
 ## [TOTAL_IMPS](https://github.com/dkfans/keeperfx/wiki/WIP-Script-commands#creatures)
 
 DK:
