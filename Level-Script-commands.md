@@ -3570,8 +3570,8 @@ Use [SET_FLAG](#set_flag) instead, because campaign_flags can be used like other
 ### ADD_TO_CAMPAIGN_FLAG
 Use [ADD_TO_FLAG](#add_to_flag) instead, because campaign_flags can be used like other flags, the only difference is that the value is not forgotten at the end of a level.
 
-## Not yet documented
-### SET_HATE([a],[a],[a]) NNN
+### SET_HATE
+Script command to make a computer player hate another one, which should cause him to attack. Non-functional in both the original game and KeeperFX.
 
 
 ## Example scripts
