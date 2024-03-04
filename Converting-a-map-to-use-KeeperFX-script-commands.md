@@ -2,7 +2,8 @@
 
 Dungeon Keeper maps come with a level script that determine how the map will function. There are script commands define how much gold the player starts with, which units can come from the portal, when hero parties spawn and what the player does to win. The original script guide can be found [here](https://lubiki.keeperklan.com/dk1_docs/dk_scripting_ref.htm).
 
-KeeperFX has seriously expanded the possibilities of mapmakers by adding new commands and changing old ones. This page is for people who want to expand upon a script written for Dungeon Keeper to use KeeperFX functionality.
+KeeperFX has seriously expanded the possibilities of mapmakers by adding new commands and changing old ones.  
+This page is for people who want to expand upon a script written for Dungeon Keeper to use KeeperFX functionality.
 
 ## [LEVEL_VERSION(1)](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#level_version)
 
