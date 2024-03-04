@@ -17,7 +17,7 @@
 
 * [Creating a new campaign](Creating-a-new-campaign)
 * [Game Texts & Translation](Game-Texts-&-Translation)
-* [Level Script Commands](Level-Script-Commands)
+* [Level Script commands](Level-Script-commands)
 * [Adding or using Custom sprites](Adding-or-using-Custom-sprites)
 * [Adding or using Custom images](Adding-or-using-Custom-images)
 
