@@ -155,12 +155,11 @@
 </ul></details>
 
 <details><summary>Tweaking computer players</summary><ul>
-  <li><a href="#computer-player-control-parameters"> Computer Player Control Parameters </a> </li>
+  <li><a href="#computer_dig_to_location"> COMPUTER_DIG_TO_LOCATION </a> </li>
   <li><a href="#set_computer_process"> SET_COMPUTER_PROCESS </a> </li>
   <li><a href="#set_computer_checks"> SET_COMPUTER_CHECKS </a> </li>
   <li><a href="#set_computer_globals"> SET_COMPUTER_GLOBALS </a> </li>
   <li><a href="#set_computer_event"> SET_COMPUTER_EVENT </a> </li>
-  <li><a href="#computer_dig_to_location"> COMPUTER_DIG_TO_LOCATION </a> </li>
 </ul></details>
 
 <details><summary>Specials</summary><ul>
@@ -2695,94 +2694,6 @@ RESEARCH_ORDER(ALL_PLAYERS,ROOM,SCAVENGER,50000)
 ```
 
 ## Tweaking computer players
-### Computer Player Control Parameters
-```diff
-- To be reviewed by a script master
-```
-These are the values of variables used in computer player (so-called AI) control commands. Note that these can only be used on a already initialized computer player (after a [COMPUTER_PLAYER](#computer_player) command). Also, only some of available processes/events/tasks are used for a specific computer player model.
-
-**Note**: This section is not fully documented yet.
-
-Process names | Descriptions
--- | --
-DIG TO CLOSE GOLD	| Cautiously dig for gold. This process is used when the computer still has some gold supplies, or is undeveloped yet, and it is more crucial not to dig too far than to really get the gold.
-DIG TO GOLD	| Standard dig for gold. This process is used next after DIG TO CLOSE GOLD, when the gold supplies begin to be really short, or the computer is more developed.
-DIG TO GREEDY GOLD	| Greedly dig for gold. Computer uses this process when it ran out of gold, or is ready to attack. The search range can be far longer here.
-DIG TO GREEDY GOLD2	| Very greedly dig for gold. This is used when the computer becomes very aggresive.
-BUILD A TREASURE ROOM	| Build Treasure Room of given size. This is one of first processes conducted at start of the game.
-BUILD A LAIR ROOM	| Build a Lair of given size. This is usually third of processes conducted at start of the game.
-BUILD A LAIR ROOM 4x4	| Build a Lair of 4x4 pattern. This version of Lair building process is used for lairs smaller than 5x5.
-BUILD A HATCHERY	| Build Hatchery of given size.
-BUILD A TRAINING ROOM	| Build Training Room of given size.
-BUILD A RESEARCH ROOM	| Build Library of given size.
-BUILD A WORKSHOP ROOM	| Build Workshop of given size.
-BUILD A BARRACK ROOM	| Build Barracks of given size.
-BUILD A GRAVEYARD ROOM	| Build Graveyard of given size.
-BUILD A TEMPLE ROOM	| Build Temple of given size.
-BUILD A SCAVENGER ROOM	| Build Scavenger Room of given size.
-BUILD A TORTURE ROOM	| Build Torture Chamber of given size.
-BUILD A PRISON ROOM	| Build Prison of given size.
-BUILD ALL ROOM 4x4 | --
-BUILD ALL ROOM 3x3	| --
-MOVE CREATURE TO TRAINING	| --
-MOVE CREATURE TO BEST ROOM	| --
-COMPUTER CHECK HATES	| --
-BUILD AND DEFEND COMPUTER	| --
-ATTACK SAFE ATTACK	| --
-ATTACK PLAN 1	| --
-SIGHT OF EVIL SCARE	| --
-SIGHT OF EVIL	| --
-DIG TO AN ENTRANCE	| --
-
-Event names | Descriptions
--- | --
-EVENT PAY DAY | --
-EVENT SAVE IMPS	| --
-EVENT CHECK ROOMS FULL	| --
-EVENT MAGIC FOE	| --
-EVENT CHECK FIGHTERS	| --
-EVENT FIGHT TEST	| --
-EVENT FIGHT	| --
-EVENT LIVING SPACE FULL	| --
-EVENT TREASURE ROOM FULL	| --
-EVENT HEART UNDER ATTACK	| --
-EVENT ROOM ATTACK	| --
-EVENT DUNGEON BREACH	| --
-
-Globals names | Descriptions
--- | --
-COMPUTER_ATTACK_MAGIC	| --
-COMPUTER_WAIT_FOR_BRIDGE	| --
-COMPUTER_MAGIC_SPEED_UP	| --
-COMPUTER_DIG_TO_NEUTRAL	| --
-COMPUTER_SLAP_IMPS	| --
-COMPUTER_MOVE_CREATURES_TO_DEFEND	| --
-COMPUTER_MOVE_CREATURE_TO_POS	| --
-COMPUTER_MOVE_CREATURE_TO_ROOM	| --
-COMPUTER_PICKUP_FOR_ATTACK	| --
-COMPUTER_MAGIC_CALL_TO_ARMS	| --
-COMPUTER_DIG_TO_ATTACK	| --
-COMPUTER_DIG_TO_GOLD	| --
-COMPUTER_DIG_TO_ENTRANCE	| --
-COMPUTER_PLACE_ROOM	| --
-COMPUTER_CHECK_ROOM_DUG	| --
-COMPUTER_DIG_ROOM	| --
-COMPUTER_DIG_ROOM_PASSAGE	| --
-COMPUTER_SELL_TRAPS_AND_DOORS	| --
-
-Check names | Descriptions
--- | --
-CHECK MONEY	| --
-CHECK EXPAND ROOM	| --
-CHECK AVAILIABLE TRAP	| --
-CHECK FOR NEUTRAL PLACES	| --
-CHECK AVAILIABLE DOOR	| --
-CHECK FOR ENEMY ENTRANCES	| --
-CHECK FOR SLAP IMP	| --
-CHECK FOR SPEED UP	| --
-CHECK FOR QUICK ATTACK	| --
-CHECK TO PRETTY	| --
-CHECK FOR ENOUGH IMPS	| --
 
 Note that some processes are only used for some of the computer player types. To make sure your commands won't be inactive, you should set up the computer player type 0 (see [COMPUTER_PLAYER](#computer_player) command), e.g.
 ```
@@ -2790,10 +2701,23 @@ REM Set up standard computer player to be sure no processes will be skipped when
 COMPUTER_PLAYER(PLAYER1,0)
 ```
 
-### SET_COMPUTER_PROCESS
-```diff
-- To be reviewed by a script master
+### COMPUTER_DIG_TO_LOCATION
+Makes a computer player dig somewhere.
 ```
+COMPUTER_DIG_TO_LOCATION([player],[origin],[destination])
+```
+Where:
+
+[player] - The player’s name, e.g. PLAYER1.
+
+[origin] - The origin location, e.g. PLAYER1 or 1 to go from an action point.
+
+[destination] - The location to dig to, e.g. PLAYER0.
+
+Note that it marks the places for digging. If the computer has no imps, or the marked earth does not touch the dungeon it will not be dug out.
+
+### SET_COMPUTER_PROCESS
+
 Changes conditions and parameters for one of the computer processes. A process is started if the computer player realizes that any action is needed. Some of the processes have more than one version, and specific one is selected by checking variables inside the processes.
 ```
 SET_COMPUTER_PROCESS([player],["process name"],[priority],[data1],[data2],[data3],[data4])
@@ -2911,9 +2835,7 @@ SET_COMPUTER_PROCESS(PLAYER1,"BUILD A SCAVENGER ROOM",-10,3,3,9,8)
 ```
 
 ### SET_COMPUTER_CHECKS
-```diff
-- To be reviewed by a script master
-```
+
 If no important event is occuring, the computer player searches for things that need to be done using checks. Checks are similar to [IF](#if) commands which allows computer player to undertake a process under some circumstances determined by values of variables.
 ```
 SET_COMPUTER_CHECKS([player],["checks name"],[check every],[data1],[data2],[data3],[data4])
@@ -2929,9 +2851,6 @@ Where:
 [data1],[data2],[data3],[data4] - These parameters can have different meaning for different values of ["checks name"].
 
 ### SET_COMPUTER_GLOBALS
-```diff
-- To be reviewed by a script master
-```
 Allows the player to configure the behavior of an AI for specific criteria.
 ```
 SET_COMPUTER_GLOBALS([unknown],[processes_time],[click_rate],[max_room_build_tasks],[turn_begin],[sim_before_dig],[unknown])
@@ -2951,9 +2870,6 @@ Where:
 [min_drop_delay] - when the click rate is faster, take this as a minimum delay between dropping units
 
 ### SET_COMPUTER_EVENT
-```diff
-- To be reviewed by a script master
-```
 Event is a sudden situation that needs a process to be undertaken. Unlike checks, events are triggered by often complicated logic conditions. Both checks and events are used to test if a process should be started.
 ```
 SET_COMPUTER_EVENT([player],["event name"],[value3],[param1],[param2],[param3],[param4])
@@ -2975,19 +2891,6 @@ SET_COMPUTER_EVENT(PLAYER1,"EVENT CHECK ROOMS FULL",400,0,0,36,0)
 ```
 
 Note that without level_version(1) only Param1 and Param2 can be set.
-
-### COMPUTER_DIG_TO_LOCATION
-Makes a computer player dig somewhere.
-```
-COMPUTER_DIG_TO_LOCATION([player],[origin],[destination])
-```
-Where:
-
-[player] - The player’s name, e.g. PLAYER1.
-
-[origin] - The origin location, e.g. PLAYER1 or 1 to go from an action point.
-
-[destination] - The location to dig to, e.g. PLAYER0.
 
 ## Specials
 
