@@ -42,3 +42,16 @@ ALLY_PLAYERS(PLAYER1,PLAYER2,1)
 ```
 
 In DK1 you could only set an alliance, in KeeperFX you can set, break, lock and forbid an alliance so you need an extra parameter. Without the final `1` the command will not work.
+
+## [RANDOM](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#drawfrom)
+
+DK:
+```
+RANDOM(4,10)
+```
+FX:
+```
+DRAWFROM(4~10)
+```
+
+In DK1 the `RANDOM` command would pick a value at the start of the map between the min and max value. This command name is reserved in KeeperFX for a command that would be truly random at activation. The DRAWFROM command can work the same, use a `~` to indicate a range.
