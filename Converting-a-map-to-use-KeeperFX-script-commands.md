@@ -8,7 +8,7 @@ This page is for people who want to expand upon a script written for Dungeon Kee
 ## [LEVEL_VERSION(1)](https://github.com/dkfans/keeperfx/wiki/Level-Script-commands#level_version)
 
 KeeperFX can run all old level scripts the way they ran in the original game. In fact, it does so by default. Only scripts that hold the script command `LEVEL_VERSION(1)` will be interpreted as KeeperFX specific scripts.
-So, the first step to convert a script to convert a script for KeeperFX commands, is to add `LEVEL_VERSION(1)` to the level script.
+So, the first step to convert a script to convert a script for KeeperFX commands, is to add `LEVEL_VERSION(1)` to the script file.
 
 With this done, you are free to add new scripts as listed [here](https://github.com/dkfans/keeperfx/wiki/Level-Script-commands).  
 However, you need to modify the script commands that work differently too:
