@@ -74,7 +74,7 @@ Completely new commands added by KeeperFX and hidden key combinations that were 
 
 #### Make a screenshot
   Use the 'Shift+C' keys to make screenshot. The image may
-  be written in 'mhwanh' HSI/RAW format, or Windows BMP
+  be written in 'Portable Network Graphics' PNG format, or Windows BMP
   format. Format is chosen in KEEPERFX.CFG, 'SCREENSHOT='
   option, which may be set to 'PNG' or 'BMP'.
 
