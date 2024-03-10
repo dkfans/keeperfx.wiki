@@ -95,7 +95,8 @@ Enter all the filenames of the images making up the sprite into the json file, f
         "offset_y": 95 // Per sprite offset would override fp_offset_x
       },
       {
-        "file": "banner3fpfront0002.png"
+        "file": "banner3fpfront0002.png",
+        "frame_flags": 1 // No shadow for this particular image
       },
       {
         "file": "banner3fpfront0003.png"
@@ -134,10 +135,13 @@ They are listed as `<per frame>` then `<First Person per file>` then `<Top Down 
 * `offset_w` `fp_offset_w` `td_offset_w` - width offset (defaults to 0)
 * `offset_h`  `fp_offset_h` `td_offset_h`- height offset (defaults to 0)
 * `offset_x` `fp_offset_x` `td_offset_x` - x offset (defaults to 0)
-* `offset_y` `fp_offset_y` `td_offset_y` - y offset (defaults to 0)
+* `offset_y` `fp_offset_y` `td_offset_y` - y offset (defaults to `1 - height`)
 
 
-* `shadow_offset` `fp_shadow_offset` `td_shadow_offset` - distance between bottom line of a sprite and shadow (defaults to 0)
+* `shadow_offset` `fp_shadow_offset` `td_shadow_offset` - distance between bottom line of a sprite and shadow (defaults to y offset)
+* `frame_flags` `fp_frame_flags` `td_frame_flags` - Flags. 
+   * 1 - means no shadows
+
 
 ### Using a Custom sprite on a map
 
