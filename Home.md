@@ -2,8 +2,8 @@
 
 KeeperFX is an extensive mod for Dungeon Keeper.
 
-It is written by fans and not supported by original developer.
-It contains some of original Dungeon Keeper data, but many files
+It is written by fans and not supported by the original developer.
+It contains some of the original Dungeon Keeper data, but many files
 are also modified or remade.
 
 For more information see the [official website](https://keeperfx.net) or visit [Keeper Klan Forum](https://keeperklan.com/).
@@ -12,22 +12,21 @@ For more information see the [official website](https://keeperfx.net) or visit [
 
 You need an [official Dungeon Keeper version](https://github.com/dkfans/keeperfx/wiki#supported-dk-releases) to install KeeperFX.
 
-Please note that there are two types of releases: complete
-version and patch. You need a complete version to play the game;
-a patch is only an additional feature, which you can use by
-overwriting some files from complete version with new ones.
-Even with complete version, you still need original Dungeon
-Keeper CD (or gog/origin installation) to prepare the game for playing.
+Please note that there are two types of KeeperFX release: complete (stable)
+version and patches (alphas). You need a complete version to play the game;
+patches are for updates and fixes, which you can use by
+overwriting some files from the complete version.
+Even with the complete version, you still need the original Dungeon
+Keeper files (either the CD or a GOG/Origin/Steam installation) to prepare the game for playing.
 
 To install KeeperFX, you have to unpack the archive to
 your desired target location, and then run "launcher.exe".
-The [Launcher utility](Launcher-Application) will allow you to select source folder
-from which original DK files will be copied from. To select the
-"keeper" folder and start copying files, press "Install" button.
+The [Launcher utility](Launcher-Application) will allow you to select the source folder
+from which the original DK files will be copied from. Press the "Install" button and select the "keeper" folder and start copying files.
 
 When using the disk version, you must select the "keeper" folder 
 from the CD content list. Selecting the root folder from your CD, 
-or selecting installation folder won't be enough. 
+or selecting installation folder won't be enough.
 
 If you wish to change language, click "Settings" in the launcher
 and select it from list. Remember to save your changes. You may
@@ -48,6 +47,7 @@ files required by KeeperFX:
   * Dungeon Keeper Gold, multilingual release
   * Dungeon Keeper from GOG.com ([read more](http://www.gog.com/forum/dungeon_keeper_series/keeperfx_hires_dk1_latest_builds_and_install_instructions/page1))
   * Dungeon Keeper from EA Origin (select the data folder inside the data folder to install) 
+  * Dungeon Keeper Gold from Steam (select the "Dungeon Keeper" folder) 
 
 When you are using the original CD for KeeperFX, you must select the "keeper" folder from
 the CD content list. Selecting root folder of your CD, or selecting installation folder on disk, won't be enough.
