@@ -1126,18 +1126,6 @@ Once any action command, such as [ADD_CREATURE_TO_LEVEL](#add_creature_to_level)
 
 Example:
 ```
-REM *** This loop adds a new hero to the level at Action Point 5 while a creature belonging to Player 0 is
-REM *** within the boundaries of Action Point 5. It will only stop when the Hero Dungeon Heart has been destroyed
-
-IF_ACTION_POINT(5,PLAYER0)
-  IF(PLAYER_GOOD,DUNGEON_DESTROYED==0)
-    NEXT_COMMAND_REUSABLE
-    ADD_CREATURE_TO_LEVEL(PLAYER_GOOD,ARCHER,5,1,3,300)
-  ENDIF
-ENDIF
-```
-Example 2:
-```
 REM *** This loop adds a new hero to the level at Hero Gate 3 every 1000 game turns. This is done by
 REM *** starting a timer, adding the hero when it reaches 1000 and then resetting it again
 
