@@ -14,7 +14,7 @@ file type of the level script (.TXT file), which is explained in
 
 KeeperFX can read maps in either KFX format or Classic format. The original Dungeon Keeper can only read maps in Classic format.
 
-| Classic format | KFX format | Description
+| Classic | KFX | Description
 --- | --- | ---
 apt | aptfx | Action Point file which defines location of action points that can be referenced by the script files.
 clm | clm | Column file which determines the graphics for each subtile in the map.
