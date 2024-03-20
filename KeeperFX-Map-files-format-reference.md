@@ -1,24 +1,50 @@
 <h1><a name="mapfl_group_introduction">1.0 Introduction to map files</a></h1>
 
 <p class="std">Levels in Dungeon Keeper are written in multiple files.
-Storing&nbsp;a map in more than one file makes it easier to modify the map,
-but also may lead to problems when copying&nbsp;it, renaming or sharing
-with other people. Knowlegde of what specific files do, and how they look
-from inside is not crucial for mapmaker. Mapmaker&nbsp;only needs to know
-file format of&nbsp;the level script (.TXT&nbsp;file), which is explained in
+Storing a map in more than one file makes it easier to modify the map,
+but also may lead to problems when copying it, renaming or sharing
+with other people. Knowledge of what specific files do, and how they look
+from inside is not crucial for the mapmaker. Mapmakers only need to know the
+file type of the level script (.TXT file), which is explained in
 <a href="dk_scripting_ref.htm">Dungeon Keeper Script Commands Reference</a>.</p>
 
 <br clear="all"/>
 
+## Equivalent file types across map formats
+
+KeeperFX can read maps in either KFX format or Classic format. The original Dungeon Keeper can only read maps in Classic format.
+
+| Classic format | KFX format | Description
+--- | --- | ---
+apt | aptfx | Action Point file which defines location of action points that can be referenced by the script files.
+clm | clm | Column file which determines the graphics for each subtile in the map.
+dat | dat | Column Position Data file which determines the initial graphics at the start of the game.
+inf | inf | Level Style file which specifies the landscape style/texture set used for the map (e.g. icy, ancient, etc).
+lgt | lgtfx | Static Light file which provides extra fixed lighting effects in the map.
+lif | lof | Level Info file, lif has only map number and name, while lof contains even more level metadata.
+own | own | Ownership file which determines which player owns each subtile.
+slb | slb | Slab file which determines the type of each map tile (e.g. earth, rock, room).
+|  | slx | Map Style file which can set the tileset for individual slabs, overriding the .inf.
+tng | tngfx | Thing file which is a list of objects/entities on the map such as items, creatures, traps, doors.
+txt | txt  | Level Script file which controls victory conditions, AI behavior, room/creature availability, triggered events, and more.
+wib | wib | Wibble file which determines which subtiles have special distortion/animation effects.
+wlb | wlb | Water Lava Block file specifying the type of liquid (water or lava) present on each tile.
+
+| Editor format | Description  
+--- | ---
+adi | Adikted editor project file containing custom data used by the Adikted editor.
+une | Unearth editor project file containing custom data used by the Unearth editor.
+
+
 <h2><a name="mapfl_intro_overview">1.1 Overview of map files</a></h2>
 
-<p class="std">Levels&nbsp;are stored in .\Levels\ directory on Dungeon Keeper&nbsp;CD.
-If&nbsp;you want to modify them and use the modified ones, you will have to copy
+<p class="std">Levels are stored in .\Levels\ directory on Dungeon Keeper CD.
+If you want to modify them and use the modified ones, you will have to copy
 all the levels to your Dungeon Keeper directory.
-See&nbsp;<a href="dk_editor_hdinst.htm">Mapmakers Installation Instructions</a> for details.</p>
+See <a href="dk_editor_hdinst.htm">Mapmakers Installation Instructions</a> for details.</p>
 
 
-<p class="std">Level&nbsp;1 (the&nbsp;first level), consists of the following files:</p>
+<p class="std">Level 1 (the first level), consists of the following files:</p>
 
 <pre class="snip">map00001.apt
 map00001.clm
@@ -39,7 +65,7 @@ map00001.vsn
 map00001.wib
 map00001.wlb</pre>
 
-<p class="std">Not&nbsp;all of these files are required to play the map.
+<p class="std">Not all of these files are required to play the map.
 The crucial files are listed above. If you want to save disk space,
 or publish the map in Internet, you only require those files:</p>
 
@@ -55,14 +81,14 @@ map00001.txt
 map00001.wib
 map00001.wlb</pre>
 
-<p class="std">Rest&nbsp;of the files is not used by the game.
-Note&nbsp;that if you're using ADiKtEd to modify the map files,
+<p class="std">Rest of the files is not used by the game.
+Note that if you're using ADiKtEd to modify the map files,
 there may be another file in the list:</p>
 
 <pre class="snip">map00001.adi</pre>
 
-<p class="std">This&nbsp;file isn't used by the game, only by ADiKtEd.
-If&nbsp;you're uploading level for end users, and the uploaded version
+<p class="std">This file isn't used by the game, only by ADiKtEd.
+If you're uploading level for end users, and the uploaded version
 won't be edited anymore, then you may skip this file.</p>
 
 <br clear="all"/>
@@ -71,7 +97,7 @@ won't be edited anymore, then you may skip this file.</p>
 
 <p class="std">Several of the Dungeon Keeper files are compressed with Rob Northern
 Compression (RNC).  You can tell if a file is compressed, as the first three bytes
-will be 'R' 'N' 'C'. The fourth byte is a 1 (as&nbsp;distinct from '1').</p>
+will be 'R' 'N' 'C'. The fourth byte is a 1 (as distinct from '1').</p>
 
 <p class="std">There's a compressor/decompressor available to download in many places,
 for example on Syndicate Series Unofficial Fan Site. Source code in C is available too.
@@ -107,9 +133,9 @@ Each entry only uses the first byte, the second byte being 0.</li>
 <li class="std"><b>Notes:</b> None.</li>
 </ul>
 
-<p class="std">The&nbsp;.SLB file is basically main file of every map. It contains
+<p class="std">The .SLB file is basically main file of every map. It contains
 information about map layout - says which subtile is places on which position.
-The&nbsp;file consist of a two-byte entry for every map tile.</p>
+The file consist of a two-byte entry for every map tile.</p>
 
 <p class="std">Using .SLB file, the .CLM and .DAT files can be autogenerated.</p>
 
@@ -127,12 +153,12 @@ The exact slabs can be found in [terrain.cfg](https://github.com/dkfans/keeperfx
 only one byte (or 3 bits, in fact) is needed per tile.</li>
 </ul>
 
-<p class="std">The&nbsp;file has one byte corresponding to every subtile
+<p class="std">The file has one byte corresponding to every subtile
 on the map. It also defines the border subtiles, which are invisible.
 Border subtiles are: one at start and one at end of every column/row,
 so they are indexed 0 and 255.</p>
 
-<p class="std">Here&nbsp;is the list of proper values as C defines:</p>
+<p class="std">Here is the list of proper values as C defines:</p>
 
 <pre class="snip">#define PLAYER0                0x00
 #define PLAYER1                0x01
@@ -149,23 +175,23 @@ by the same player.</p>
 <h1><a name="mapfl_group_objlists">3.0 Object lists files</a></h1>
 
 <p class="std">These files consists of number of entries followed by the list of entries.
- Every&nbsp;entry in such file has identical length.</p>
+ Every entry in such file has identical length.</p>
 
 <p class="std">For objects which are placed on map, entries contain coordinates
  where the object is. Those coordinates are always stored in same form:</p>
 <ul>
 <li class="std"><b>For 2D coordinates:</b> 4 unsigned bytes: <b>sx tx sy ty</b><br/>
-  The&nbsp;object is placed on a subtile <b>(tx,ty)</b> and its position within subtile is <b>(sx,sy)</b>.
-  These&nbsp;are horizontal and vertical positions, counting from&nbsp;0.
-  The&nbsp;values can be also interpreted as two 16-bit values (words). In&nbsp;that case,
+  The object is placed on a subtile <b>(tx,ty)</b> and its position within subtile is <b>(sx,sy)</b>.
+  These are horizontal and vertical positions, counting from 0.
+  The values can be also interpreted as two 16-bit values (words). In that case,
   every word stores global position in the map coordinate system.</li>
 <li class="std"><b>For 3D coordinates:</b> 6 unsigned bytes: <b>sx tx sy ty sz tz</b><br/>
   The object is placed on a cube <b>(tx,ty,tz)</b> and its position within cube is <b>(sx,sy,sz)</b>.
-  The values can be also interpreted as three 16-bit values (words). It's&nbsp;same as
-  with 2D coordinates, only there's Z coord which is height. So,&nbsp;<b>tz</b> is the number
+  The values can be also interpreted as three 16-bit values (words). It's same as
+  with 2D coordinates, only there's Z coord which is height. So, <b>tz</b> is the number
   of cubes above ground level (note there is usually one cube above ground level,
-  forming a floor). There&nbsp;are up to eight cubes in total per subtile.
-  The&nbsp;<b>sz</b> gives the height within the cube.
+  forming a floor). There are up to eight cubes in total per subtile.
+  The <b>sz</b> gives the height within the cube.
 </li>
 </ul>
 
@@ -195,10 +221,10 @@ by the same player.</p>
 <p class="std"><b>Notes:</b> A table of known values is below.</p>
 
 <p class="std">Most of objects in Dungeon Keeper are things.
-These&nbsp;are all objects which generate graphics effects with bitmap (2D) images.</p>
+These are all objects which generate graphics effects with bitmap (2D) images.</p>
 
 <p class="std">Things can have various "types". Each thing type has different features.
-Here&nbsp;is a list of known types as C defines:</p>
+Here is a list of known types as C defines:</p>
 
 <pre class="snip">#define THING_TYPE_NONE        0x00
 #define THING_TYPE_ITEM        0x01
@@ -207,7 +233,7 @@ Here&nbsp;is a list of known types as C defines:</p>
 #define THING_TYPE_TRAP        0x08
 #define THING_TYPE_DOOR        0x09</pre>
 
-<p class="std">For&nbsp;every thing type, the meaning of some data is different:</p>
+<p class="std">For every thing type, the meaning of some data is different:</p>
 
 <ul>
 <li class="std">Type 1=Item/decoration</li>
@@ -654,7 +680,7 @@ so they are indexed 0 and 255.</p>
 
 <p class="std">Water and Lava Block files are used to mark where
 on the map the water and lava is located. Normally, liquid blocks
-are defined in SLB file. But&nbsp;if you will put a bridge over
+are defined in SLB file. But if you will put a bridge over
 the water or lava, the information about what it really was
 is stored here.</p>
 
@@ -687,17 +713,17 @@ is stored here.</p>
  conditions, enemy keepers actions, training mode, etc.
 * <b>Format:</b> Text file.
 * <b>Notes:</b> Description of the language can be found in
-* <a href="dk_scripting_ref.htm">Script&nbsp;Commands Reference</a>.
+* <a href="dk_scripting_ref.htm">Script Commands Reference</a>.
 
 
 <p class="std">This is a pretty simple scripting language.
-There&nbsp;are no loops or jumps, and condition testing is very basic.
-There&nbsp;are only three statement forms - conditions, commands, and condition terminators.
+There are no loops or jumps, and condition testing is very basic.
+There are only three statement forms - conditions, commands, and condition terminators.
 Conditions are naturally nested, but that's about as complicated as it gets.</p>
 
 <p class="std">Each line contains a single instruction. Whitespace in the form of
 spaces and tabs is ignored. Comments begin with <b>REM</b>.
-All unconditional commands (ie&nbsp;ones outside any condition statements) are executed
+All unconditional commands (ie ones outside any condition statements) are executed
 at the beginning of the game, then ignored.
 All conditions are checked at regular intervals.</p>
 
@@ -763,9 +789,9 @@ Using these file, these generally contain stuff not stored in the other files bu
 <h2><a name="mapfl_adi">7.1 Adikted script .ADI files</a></h2>
 
 <p class="std">This is a text file which contains ADiKtEd script for
-levels which were edited using ADiKtEd. The&nbsp;script stores commands
+levels which were edited using ADiKtEd. The script stores commands
 which are specific to ADiKtEd and cannot be used by the game or any other editor.
-Using&nbsp;this file, ADiKtEd can support some special functions, which were
+Using this file, ADiKtEd can support some special functions, which were
 originally not supported by the game, such as Graffiti or Custom Columns.</p>
 
 <br clear="all"/>
