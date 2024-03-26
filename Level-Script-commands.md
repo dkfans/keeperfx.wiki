@@ -1109,13 +1109,11 @@ ENDIF
 ### RESET_ACTION_POINT
 Once an Action Point has been triggered, it cannot be triggered again unless it has been reset by this command.
 ```
-RESET_ACTION_POINT([action point],[player]*)
+RESET_ACTION_POINT([action point])
 ```
 Where:
 
 [action point] - Action Point number. See [Action points](#action-points) section for more information.
-
-[player]* - Optional value, alpha 1.0.0.3681 and above only.
 
 Example:
 ```
@@ -3303,6 +3301,23 @@ IF(PLAYER0,FLAG3 > 1)
 	NEXT_COMMAND_REUSABLE
 	ADD_TO_FLAG(PLAYER0,FLAG3,-1)
 ENDIF
+```
+
+### RESET_ACTION_POINT
+Once an Action Point has been triggered, it cannot be triggered again unless it has been reset by this command.
+```
+RESET_ACTION_POINT([action point],[player]*)
+```
+Where:
+
+[action point] - Action Point number. See [Action points](#action-points) section for more information.
+
+[player]* - Optional value, resets the Action Point only for the player name mentioned.
+
+Example:
+```
+REM After the following line, the action point 3 can be triggered again
+RESET_ACTION_POINT(3)
 ```
 
 ### SET_EFFECT_GENERATOR_CONFIGURATION
