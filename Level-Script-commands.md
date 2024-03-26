@@ -1087,7 +1087,7 @@ ENDIF
 ```
 
 ### IF_ACTION_POINT
-Detects whether an Action Point has been trigger by one of that players creatures. The Action point is only triggered once (unless you use the [RESET_ACTION_POINT](#reset_action_point) command) and you can only detect which player triggered it.
+Detects whether an Action Point has been trigger by one of that players creatures. A player can only trigger each Action point once unless you use the [RESET_ACTION_POINT](#reset_action_point) command.
 ```
 IF_ACTION_POINT([action point],[player])
 ```
