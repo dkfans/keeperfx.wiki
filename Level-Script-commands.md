@@ -204,6 +204,7 @@ Every KeeperFX level needs a script file to work. This page explains how to make
   <li><a href="#make_safe"> MAKE_SAFE </a> </li>
   <li><a href="#make_unsafe"> MAKE_UNSAFE </a> </li>
   <li><a href="#randomise_flag-1"> RANDOMISE_FLAG </a> </li>
+  <li><a href="#reset_action_point-1"> RESET_ACTION_POINT </a> </li>
   <li><a href="#set_effect_generator_configuration"> SET_EFFECT_GENERATOR_CONFIGURATION </a> </li>
   <li><a href="#set_hand_graphic"> SET_HAND_GRAPHIC </a> </li>
   <li><a href="#set_increase_on_experience"> SET_INCREASE_ON_EXPERIENCE </a> </li>
