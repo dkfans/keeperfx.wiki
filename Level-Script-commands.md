@@ -203,6 +203,7 @@ Every KeeperFX level needs a script file to work. This page explains how to make
   <li><a href="#locate_hidden_world"> LOCATE_HIDDEN_WORLD </a> </li>
   <li><a href="#make_safe"> MAKE_SAFE </a> </li>
   <li><a href="#make_unsafe"> MAKE_UNSAFE </a> </li>
+  <li><a href="#players-1"> Players </a> </li>
   <li><a href="#randomise_flag-1"> RANDOMISE_FLAG </a> </li>
   <li><a href="#reset_action_point-1"> RESET_ACTION_POINT </a> </li>
   <li><a href="#set_effect_generator_configuration"> SET_EFFECT_GENERATOR_CONFIGURATION </a> </li>
@@ -3248,6 +3249,30 @@ Removes all the fortifications of the Dungeon Wall of target player.
 ```
 MAKE_UNSAFE([player])
 ```
+
+### Players
+
+There are nine players in the game. Each has a number and colour.  
+  
+Player | Player Command | Colour | Number
+-- | -- | -- | --
+Player 1 (single player) | PLAYER0 | RED | 0
+Player 2 (enemy) | PLAYER1 | BLUE | 1
+Player 3 (enemy) | PLAYER2 | GREEN | 2
+Player 4 (enemy) | PLAYER3 | YELLOW | 3
+Hero Dungeon | PLAYER_GOOD | WHITE | 4
+Neutral | PLAYER_NEUTRAL  | no colour/multicoloured | 5 | 
+Player 6 (enemy) | PLAYER4 | PURPLE| 6
+Player 7 (enemy) | PLAYER5 | BLACK | 7
+Player 8 (enemy) | PLAYER6 | ORANGE | 8
+All Players | ALL_PLAYERS | - | 9
+
+Neutral is used for creatures and rooms that have not been claimed by any players, e.g. unclaimed Portals and bonus creatures hidden on the level.
+The name PLAYER_NEUTRAL is added as a new possible player name, but it works only on some specific commands. Use it for example to place units or modify slabs. As Neutral players have no dungeon, you cannot query information relating to the neutral dungeon structure, for example how many neutral units there are.
+
+The player numbers start at 0 and not 1. The [target player] variables found in the script take the number. Other commands accept the 'player command' or 'colour'.
+
+The main (red) player is player 0 and the one you will almost always use for single player games. KeeperFX allows campaigns played from a different perspective, and multiplayer games will have the client players have non-red colours too.
 
 ### RANDOMISE_FLAG
 Gives a flag a true random value. Can be used to get truly random level scripts.
