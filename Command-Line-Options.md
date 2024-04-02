@@ -119,3 +119,5 @@ The command line options below are possible in the latest code, but have not bee
 **-pause_at_gameturn**  
   Pauses the game at the specified GameTurn. Useful in combination with packetload (also enables `-show_game_turns`)
 
+**-ungrab**
+  Releases the mouse
