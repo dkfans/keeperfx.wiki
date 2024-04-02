@@ -50,6 +50,7 @@ When you're entering a command, precede it with an exclamation point. So, type `
 | map.pool | [creature][#] | Sets how many creatures of that model name are in the pool |
 | mapwho.info | [stl_x] [stl_y] | Shows some info about Subtile. Cursor coordinates are used as default |
 | music.set | [track number] | Switches the music track to the one specified |
+| pause || Pauses the game |
 | place.slab | [name] | Spawns a slab with the name from terrain.cfg |
 | player.addgold | [player number] [quantity] | Adds specified quantity of offmap gold to the specified player |
 | player.heart.health | [player number] [quantity]* | Sets the health of the heart of the specified player, or displays it if no health is specified |
