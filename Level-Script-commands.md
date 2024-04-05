@@ -208,6 +208,7 @@ Every KeeperFX level needs a script file to work. This page explains how to make
   <li><a href="#reset_action_point-1"> RESET_ACTION_POINT </a> </li>
   <li><a href="#set_effect_generator_configuration"> SET_EFFECT_GENERATOR_CONFIGURATION </a> </li>
   <li><a href="#set_hand_graphic"> SET_HAND_GRAPHIC </a> </li>
+  <li><a href="#set_hand_rule-1"> SET_HAND_RULE </a> </li>
   <li><a href="#set_increase_on_experience"> SET_INCREASE_ON_EXPERIENCE </a> </li>
   <li><a href="#set_player_color"> SET_PLAYER_COLOR </a> </li>
   <li><a href="#set_player_modifier"> SET_PLAYER_MODIFIER </a> </li>
@@ -3606,6 +3607,50 @@ Use [SET_FLAG](#set_flag) instead, because campaign_flags can be used like other
 
 ### ADD_TO_CAMPAIGN_FLAG
 Use [ADD_TO_FLAG](#add_to_flag) instead, because campaign_flags can be used like other flags, the only difference is that the value is not forgotten at the end of a level.
+
+### SET_HAND_RULE
+Specifies advanced rules to limit picking up units.
+```
+SET_HAND_RULE([player],[creature],[rule_slot],[rule_action],[rule]*,[param]*)
+```
+Where:
+
+[player] - The player’s name, e.g. PLAYER1. See [Players](#players) section for more information.
+
+[creature] - The creature name, e.g. BILE_DEMON. See [Creatures](#creatures) section for more information. Works with ANY_CREATURE.
+
+[rule_slot] - Rule slot a rule will be assigned to. There are 8 available slots per player's creature type: RULE0, RULE1, ..., RULE7
+
+[rule_action] - ALLOW or DENY. Whether creatures that match the rule should be allowed/denied from being picked up. If you just want to disable or re-enable rule already stored in a slot, use DISABLE or ENABLE and leave the last two params (rule, param) empty.
+
+[rule]* - only specify if rule_action is ALLOW/DENY. One of the following: 
+- ALWAYS - all creatures match this rule until it is disabled or overridden  
+- AGE_LOWER/AGE_HIGHER - only creatures whose time in dungeon (age) is lower/higher than [param] match this rule  
+- LEVEL_LOWER/LEVEL_HIGHER - only creatures of level lower/higher than [param] match this rule  
+- AT_ACTION_POINT - only creatures within action point [param] radius match this rule  
+- AFFECTED_BY - only creatures affected by the spell in [param] match this rule  
+- WANDERING/WORKING/FIGHTING - only creatures with these jobs match this rule  
+- DROPPED_TIME_LOWER/DROPPED_TIME_HIGHER - only creatures picked up and dropped less/more turns ago match this rule
+
+[param]* - rule parameter. See [rule] for usage info. Leave blank if rule does not use any param.
+
+Rule checks are evaluated from the highest rule index (RULE7) to lowest (RULE0) and lower rules are ignored once a match is found.
+
+Example:
+```
+IF_ACTION_POINT(4,PLAYER0)
+    QUICK_INFORMATION(6,"This is a battle to the death, destroy these units before you proceed",4)
+    SET_HAND_RULE(PLAYER0,HORNY,RULE1,DENY,AT_ACTION_POINT,4)
+    ADD_CREATURE_TO_LEVEL(PLAYER_GOOD,DWARFA,4,6,5,250)
+    SET_FLAG(PLAYER_GOOD,FLAG6,1)
+ENDIF
+IF(PLAYER_GOOD,FLAG6 == 1)
+    IF(PLAYER_GOOD,DWARFA == 0)
+        QUICK_INFORMATION(7,"With the dwarves destroyed, pick up horny and prepare for the next battle",4)
+        SET_HAND_RULE(PLAYER0,HORNY,RULE1,DISABLE)
+    ENDIF
+ENDIF
+```
 
 ### SET_HATE
 Script command to make a computer player hate another one, which should cause him to attack. Non-functional in both the original game and KeeperFX.
