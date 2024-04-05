@@ -1625,13 +1625,11 @@ Where:
 ### DISPLAY_OBJECTIVE_WITH_POS
 Displays one of the text messages from language-specific strings banks in an Objective Box. Each Objective Box replaces previous one, and cannot be removed from the messages list. It removes itself only after level is won or lost.
 ```
-DISPLAY_OBJECTIVE_WITH_POS([a],["message"],[x],[y])
+DISPLAY_OBJECTIVE_WITH_POS([a],[x],[y])
 ```
 Where:
 
 [a] - The number of the message, assigned to it in .po or .pot translation file.
-
-["message"] -  The message string to be shown in a box. Message length may be up to 1024 characters.
 
 [x,y] - Coordinates of the map area to view when eye icon is clicked. In subtiles (range is 1..254 on default sized map).
 
@@ -1654,13 +1652,11 @@ DISPLAY_INFORMATION([a],[location])
 
 Displays one of the text messages from language-specific strings banks in an Information Box. Each Information Box stacks over previous messages, and can be removed by right clicking. It disappears automatically some time after has been read.
 ```
-DISPLAY_INFORMATION_WITH_POS([a],["message"],[x],[y])
+DISPLAY_INFORMATION_WITH_POS([a],[x],[y])
 ```
 Where:
 
 [a] - The number of the message, assigned to it in .po or .pot translation file.
-
-["message"] -  The message string to be shown in a box. Message length may be up to 1024 characters.
 
 [x,y] - Coordinates of the map area to view when eye icon is clicked. In subtiles (range is 1..254 on default sized map).
 
