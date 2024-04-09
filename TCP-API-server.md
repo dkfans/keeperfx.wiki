@@ -2,17 +2,15 @@ KeeperFX API
 ===
 KeeperFX has a TCP API server that can be used for inter-process communication (IPC). This means that you can make tools to interact with the game using a simple and straightforward interface.
 
-
+This page is for software developers who want to write an application that interacts with the API.
 
 ## Intro
 
-The TCP server can be enabled using the `API_ENABLED` and `API_PORT` CFG variables. By default the API is disabled, and the port is set to 5599. Set `API_ENABLED` to `ON` to enable the API.
+The TCP server can be enabled using the `API_ENABLED` and `API_PORT` CFG variables. By default the API is disabled, and the port is set to 5599. Set `API_ENABLED` to `ON` to enable the API in `KeeperFX.cfg`.
 
-The API is a simple plaintext TCP server that uses JSON for communication. Every game tick 1 message is read and handled. This might be a bit slow, but it does make sure nothing blocks and the game runs as smooth as possible.
+The API is a simple plaintext TCP server that uses JSON for communication. One message is read and handled on every game tick. This might be a bit slow, but it does make sure nothing blocks and the game runs as smooth as possible.
 
 When developing a program or tool that communicates with the KeeperFX API, you can use `telnet` to try out your commands.
-
-
 
 ## Features
 
@@ -28,22 +26,17 @@ The KeeperFX API exposes quite a few different features that you can make use of
 -   Get information about the current map (+ campaign)
 -   Get information about KeeperFX (currently only the version)
 
-
-
 ## Subscriptions
 
-The KeeperFX API implements a subscription based system for events and the change of variables. This way you can monitor when a variable in the game changes and act however you want when it gets changed. For example, you can have your 3rd party display the game gameturn every time the game notifies you the gameturn is updated. Or you can monitor when a game is won or lost.
-
-
+The KeeperFX API implements a subscription based system for events and the change of variables. This way you can monitor when a variable in the game changes and act however you want when it gets changed. For example, you can have your 3rd party tool display the game gameturn every time the game notifies you the gameturn is updated. Or you can monitor when a game is won or lost.
 
 ## How to interact with the API
 
-You simple need to code something to interact with a TCP server and send JSON string data, and then read the response. Almost all messages that are sent to the server will be given a return message with `"success": true`. 
+You simply need to code something to interact with a TCP server and send JSON string data, and then read the response. Almost all messages that are sent to the server will be given a return message with `"success": true`. 
 
 Data involving subscribed events and variables will be sent whenever they are changed. These subscription messages should not conflict with the order of return data for other actions you sent. So you do not need to care about the correct order of messages.
 
-Remember that only 1 message is handled each game turn. This is meant to protect the game from freezing. 
-
+Remember that only a single message is handled per game turn. This is meant to protect the game from freezing. 
 
 
 ## Responses
@@ -62,7 +55,6 @@ Every action that returns data will put the data in the JSON as such:
 | data | object | {} |
 
 If you are requesting the value of a variable or some specific string it will make `data` either an int or string.
-
 
 
 ## Actions
@@ -202,7 +194,7 @@ Runs a map command in the given map.
 
 This returns `"success": true` if the command was successful. 
 
-Scopes and multiline commands do NOT work (yet) ! There are some commands that do not work as a single line either, like `WIN_GAME` or `LOSE_GAME`. This will most likely be changed in the future.
+Scopes and multi-line commands do NOT work (yet) ! There are some commands that do not work as a single line either, like `WIN_GAME` or `LOSE_GAME`. This will most likely be changed in a future version.
 
 Running commands when the game is paused does not work either, and you will get a `"success": false` back with the corresponding error.
 
