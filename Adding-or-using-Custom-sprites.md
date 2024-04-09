@@ -150,7 +150,7 @@ When the sprite is available for KeeperFX, the next step is to configure an obje
 
 #### Modifying an Object for a campaign or mappack
 
-Objects in KeeperFX by default use sprites from the .dat file, defined on the AnimationID field for every object in objects.cfg. The default objects.cfg file can be found in the \fxdata folder, but if the campaign or map pack you want to use it on has custom configuration files defined, the settings in the campaign/pack specific objects.cfg will overwrite the default ones.
+Objects in KeeperFX by default use sprites from the .dat file, defined on the AnimationID field for every object in objects.cfg. The default objects.cfg file can be found in the \fxdata folder, but the campaign or map pack you want to use it on may have a custom 'object.cfg' in the folder defined on the `CONFIGS_LOCATION` of the campaign config file. When creating a pack or campaign be sure to make such a custom object.cfg file which holds just those objects that are [new or changed](https://keeperfx.net/tools/kfx-cfg-diff) compared to the defaults.
 
 The objects.cfg file - like all .cfg bundled with KeeperFX can be edited with any text editor, like notepad++.
 
@@ -182,7 +182,7 @@ AnimationID = BANNER:SOUTHWEST
 ```
 #### Changing an object with the Level Script on a single map
 
-Using the [SET_OBJECT_CONFIGURATION](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands#set_object_configuration) script command it is possible to change the AnimationID as well. You can make this conditional on map progress. Define the AnimationID as described in the previous chapter.
+Using the [SET_OBJECT_CONFIGURATION](https://github.com/dkfans/keeperfx/wiki/Level-Script-Commands#set_object_configuration) script command it is possible to change the AnimationID as well. You can make this conditional on map progress. Define the AnimationID as described in the previous chapter.
 
 An example level script:
 ```
@@ -195,6 +195,8 @@ ENDIF
 ```
 
 You can change between different Custom and default sprites, and wind directions as often as you want, provided you remain within the regular script limits.
+
+It is also possible to bundle a map specific objects.cfg, for a map with number 2345, the file would be named `map02345.objects.cfg` and should be bundled with the other level files that start with 'map02345'. Here too be sure to only include the [difference](https://keeperfx.net/tools/kfx-cfg-diff) compared to the bundled objects.cfg
 
 #### Bundled custom sprites
 
