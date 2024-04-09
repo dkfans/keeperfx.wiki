@@ -46,6 +46,11 @@ When the sprite is available for KeeperFX, the next step is to configure to be u
 
 #### Using the new image
 
-To replace an image in game, either change the configuration files or change it with a level script command. To change it in the configs, find where it is configured; If you are making a custom trap, a good chance you'll find your icon in 'trapdoor.cfg', but if you are modifying a bile demon, open 'bile_demon.cfg'. The 'creature spells' are called instances and can be found in 'creature.cfg'. Use common sense and a text editor.
+To replace an image in game, either change the configuration files or change it with a level script command.
+
+To change it in the configs, find where it is configured; If you are making a custom trap, a good chance you'll find your icon in 'trapdoor.cfg', but if you are modifying a bile demon, open 'bile_demon.cfg'. The 'creature spells' are called instances and can be found in 'creature.cfg'. Use common sense and a text editor.
+It is possible to use a map specific config. Changing a Bile Demon for map 440 you would name the file `map00440.bile_demon.cfg`.
+Be sure that custom configs only contain those [lines that differ](https://keeperfx.net/tools/kfx-cfg-diff) from the original game to ensure the map keeps working on future versions of KeeperFX.
+
 For the level script, find the corresponding script command, usually called SET_****_CONFIGURATION, which allows you to overwrite the values from the config files on a er map basis.
 In either case, replace the number of the original image, with the name of your new icon as defined in the .json file.
