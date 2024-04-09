@@ -2,12 +2,17 @@ KeeperFX API
 ===
 KeeperFX has a TCP API server that can be used for inter-process communication (IPC). This means that you can make tools to interact with the game using a simple and straightforward interface.
 
+
+
 ## Intro
+
 The TCP server can be enabled using the `API_ENABLED` and `API_PORT` CFG variables. By default the API is disabled, and the port is set to 5599. Set `API_ENABLED` to `ON` to enable the API.
 
 The API is a simple plaintext TCP server that uses JSON for communication. Every game tick 1 message is read and handled. This might be a bit slow, but it does make sure nothing blocks and the game runs as smooth as possible.
 
 When developing a program or tool that communicates with the KeeperFX API, you can use `telnet` to try out your commands.
+
+
 
 ## Features
 
@@ -23,11 +28,23 @@ The KeeperFX API exposes quite a few different features that you can make use of
 -   Get information about the current map (+ campaign)
 -   Get information about KeeperFX (currently only the version)
 
+
+
 ## Subscriptions
+
 The KeeperFX API implements a subscription based system for events and the change of variables. This way you can monitor when a variable in the game changes and act however you want when it gets changed. For example, you can have your 3rd party display the game gameturn every time the game notifies you the gameturn is updated. Or you can monitor when a game is won or lost.
 
-## How to interact with the APi
-You simple need to code something to interact with a TCP server and send JSON string data, and then read the response. Almost all messages that are sent to the server will be given a return message with `"success": true`. Data involving subscribed events and variables will be sent whenever they are changed. These subscription messages should not conflict with the order of return data for other actions you sent. So you do not need to care about the correct order of messages.
+
+
+## How to interact with the API
+
+You simple need to code something to interact with a TCP server and send JSON string data, and then read the response. Almost all messages that are sent to the server will be given a return message with `"success": true`. 
+
+Data involving subscribed events and variables will be sent whenever they are changed. These subscription messages should not conflict with the order of return data for other actions you sent. So you do not need to care about the correct order of messages.
+
+Remember that only 1 message is handled each game turn. This is meant to protect the game from freezing. 
+
+
 
 ## Responses
 
@@ -47,6 +64,7 @@ Every action that returns data will put the data in the JSON as such:
 If you are requesting the value of a variable or some specific string it will make `data` either an int or string.
 
 
+
 ## Actions
 
 ### `get_kfx_info`
@@ -56,10 +74,38 @@ Gets information about the KeeperFX instance that is active. This will return da
 |--|--|--|
 | action | string | "get_kfx_info" |
 
-Return data struct:
+**Return data struct:**
 |key|type|example return value|
 |--|--|--|
 |kfx_version|string|1.0.0|
+
+
+### `get_level_info` / `get_map_info`
+Gets information about the map that is being played. These 2 actions are synonyms. 
+
+|key|type|value|
+|--|--|--|
+| action | string | "get_level_info" or "get_map_info" |
+
+**Return data struct:**
+|key|type|example return value|
+|--|--|--|
+|level_name|string|Name of the level
+|level_number|int|The map number of this map. Ex: 123 for map00123
+|players|int|How many players are on this map|
+|mapsize_x|int|Width of the map (in slabs)|
+|mapsize_y|int|Height of the map (in slabs)|
+|is_multiplayer|bool|Whether or not this is a multiplayer level or not|
+|campaign|campaign struct|Data about the current campaign|
+
+**Campaign struct:**
+|key|type|example return value|
+|--|--|--|
+|campaign_name|string|The name of the campaign. Ex: 'Dungeon Keeper - Original Campaign'|
+|campaign_display_name|string|The display name of the campaign. Ex: 'Dungeon Keeper original campaign'|
+|campaign_fname|string|The filename of the campaign. Ex: 'keeporig'|
+|is_map_pack|bool|Whether or not this _campaign_ is actually a mappack instead.
+
 
 ###  `subscribe_var`
 Subscribe to a variable and receive messages whenever the variable changes.
@@ -79,6 +125,7 @@ Returns `"success": true` if we are now subscribed to the variable. This action 
 |UNKNOWN_VAR|Unable to map given variable to game variable|
 |SUB_FAILED|Failed to sub to variable|
 
+
 ### `unsubscribe_var`
 Unsubscribe a variable we previously subscribed to.
 
@@ -90,11 +137,13 @@ Unsubscribe a variable we previously subscribed to.
 
 Returns `"success": true` if we are now unsubscribed. This action will also return true if we are not subscribed to it.
 
+**Possible errors:**
 |error|description|
 |--|--|
 |MISSING_VAR|No variable supplied|
 |UNKNOWN_VAR|Unable to map given variable to game variable|
 |UNSUB_FAILED|Failed to unsubscribe the variable|
+
 
 ### `subscribe_event`
 Subscribe to a game event. After subscribing to this game event the API will notify us of whenever this event happens.
@@ -109,7 +158,7 @@ Returns `"success": true` if we are now subscribed to the event. This action wil
 **Possible events:**
 |event name|description|
 |--|--|
-|LOSE_GAME|When the player loses the game.|
+|LOSE_GAME|When the player loses the game|
 |WIN_GAME|When the player wins the game|
 |GAME_SAVED|When the player saves the game|
 |GAME_LOADED|When the player loads the game|
@@ -121,6 +170,7 @@ Returns `"success": true` if we are now subscribed to the event. This action wil
 |MISSING_EVENT|No event supplied|
 |STRING_TOO_LONG|The given event string is too long|
 |SUB_FAILED|Failed to sub to event|
+
 
 ### `unsubscribe_event`
 Unsubscribe from a game event. 
@@ -140,6 +190,7 @@ This follows the same events as `subscribe_event`.
 |MISSING_EVENT|No event supplied|
 |STRING_TOO_LONG|The given event string is too long|
 |SUB_FAILED|Failed to sub to event|
+
 
 ### `map_command`
 Runs a map command in the given map. 
@@ -162,6 +213,7 @@ Running commands when the game is paused does not work either, and you will get 
 |MISSING_COMMAND|You did not supply a command|
 |FAILED_TO_EXECUTE_MAP_COMMAND|The map command failed to execute. It's possible that this map command does not exist|
 
+
 ### `console_command`
 Execute a console command for the specified player.
 
@@ -180,6 +232,7 @@ This returns `"success": true` if the command was successful.
 |MISSING_COMMAND|You did not supply a command|
 |FAILED_TO_EXECUTE_CONSOLE_COMMAND|The console command failed to execute. It's possible that this map command does not exist or something else went wrong.|
 
+
 ### `get_all_player_flags`
 Get a list of all player flags. 
 
@@ -187,14 +240,7 @@ Get a list of all player flags.
 |--|--|--|
 | action | string | "get_all_player_flags" |
 
-Return flag struct
-|key|type|value|
-|--|--|--|
-|FLAG0|int|\<value\>|
-|...|int|\<value\>|
-|FLAG7|int|\<value\>|
-
-Return data struct:
+**Return data struct:**
 |key|type|example return value|
 |--|--|--|
 |PLAYER0|flag struct|{}|
@@ -202,6 +248,14 @@ Return data struct:
 |PLAYER6|flag struct|{}|
 |PLAYER_GOOD|flag struct|{}|
 |PLAYER_NEUTRAL|flag struct|{}|
+
+**Flag struct:**
+|key|type|value|
+|--|--|--|
+|FLAG0|int|\<value\>|
+|...|int|\<value\>|
+|FLAG7|int|\<value\>|
+
 
 ### `read_var`
 Get a the value of a game variable.
@@ -212,8 +266,7 @@ Get a the value of a game variable.
 | var | string | The variable name |
 | player (optional) | string/int | The player this variable belongs to. (Default: PLAYER0) |
 
-Return data:
-
+**Return data:**
 |key|type|value|
 |--|--|--|
 | success | bool | true |
@@ -225,4 +278,28 @@ Return data:
 |MISSING_VAR|No variable supplied|
 |UNKNOWN_VAR|Unable to map given variable to game variable|
 
-### 
+
+### `set_var`
+Set the value of a game variable.
+
+|key|type|value|
+|--|--|--|
+| action | string | "set_var" |
+| var | string | The variable name |
+| player (optional) | string/int | The player this variable belongs to. (Default: PLAYER0) |
+| value | int | The value this variable should be set to |
+
+**Possible variable types to update:** FLAG, CAMPAIGN_FLAG, BOX_ACTIVATED, SACRIFICED, REWARDED
+
+**Return data:**
+|key|type|value|
+|--|--|--|
+| success | bool | true |
+
+**Possible errors:**
+|error|description|
+|--|--|
+|MISSING_VAR|No variable supplied|
+|UNKNOWN_VAR|Unable to map given variable to game variable|
+|UNABLE_TO_SET_VAR|Unable to set this kind of variable (look above)|
+|VALUE_MUST_BE_INT|The given value must be an integer|
