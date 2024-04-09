@@ -89,30 +89,30 @@ Enter all the filenames of the images making up the sprite into the json file, f
   "td_shadow_offset": 0, // Offset from bottom line of a sprite how shadow should be drawn for TD view
   "fp": [ // After the configuration settings, add all the directions of first person sprites. The 'fp' name is required, and the square bracket needs closing and a comma.
     [ // Square bracket for each direction. Front, Front Right, Right, Back Right, and Back in that order. A comma after each one except the last one. Non-rotatable sprites need only one direction.
-      { // The list of the files for this direction, each file is an animation frame. If there's just one, the object does not animate. Again close each curly bracket with a comma except the last one.
-        "file": "banner3fpfront0001.png",
+      { // The list of the files for this direction, each file is an animation frame. If there's just one, the object does not animate. Again close each curly bracket with a comma except the last one. It is wise to put all files into a neat folder structure.
+        "file": "banner3/fpfront0001.png",
         "offset_x": 23, // Per sprite offset would override fp_offset_x
         "offset_y": 95 // Per sprite offset would override fp_offset_x
       },
       {
-        "file": "banner3fpfront0002.png",
+        "file": "banner3/fpfront0002.png",
         "frame_flags": 1 // No shadow for this particular image
       },
       {
-        "file": "banner3fpfront0003.png"
+        "file": "banner3/fpfront0003.png"
       }
     ] //final direction, so no comma.
   ], // next view is coming, so you need a comma.
   "td": [ //The top down files added the same way as the fist person ones, but with unique file names.
     [
       {
-        "file": "banner3tdfront0001.png"
+        "file": "banner3/tdfront0001.png"
       },
       {
-        "file": "banner3tdfront0002.png"
+        "file": "banner3/tdfront0002.png"
       },
       {
-        "file": "banner3tdfront0003.png"
+        "file": "banner3/tdfront0003.png"
       }
     ]
   ] //closing the final view.
@@ -198,19 +198,12 @@ You can change between different Custom and default sprites, and wind directions
 
 It is also possible to bundle a map specific objects.cfg, for a map with number 2345, the file would be named `map02345.objects.cfg` and should be bundled with the other level files that start with 'map02345'. Here too be sure to only include the [difference](https://keeperfx.net/tools/kfx-cfg-diff) compared to the bundled objects.cfg
 
-#### Bundled custom sprites
+## Bundled custom sprites
 
-| *name* | *file* | *thumbnail* | *rotatable* | *animated* |
-|:------- |:---------------- |:---------------- |:---------------- |:---------------- |
-| BANNER <br> BANNER_NR | [banner.zip](https://keeperfx-loobinex.keeperklan.com/customsprites/banner.zip) | ![banner thumbnail](https://keeperfx-loobinex.keeperklan.com/customsprites/banner_thumb.png) | 5 sides <br> No | No |
-| DRUID### | [druid.zip](https://keeperfx-loobinex.keeperklan.com/customsprites/druid.zip) | ![banner thumbnail](https://keeperfx-loobinex.keeperklan.com/customsprites/creatr_portrt_druid.png) | 5 sides | Yes |
-| FERN <br> FERN_SMALL <br> FERN_BROWN <br> FERN_BROWN_SMALL | [fern.zip](https://keeperfx-loobinex.keeperklan.com/customsprites/fern.zip) | ![fern thumbnail](https://keeperfx-loobinex.keeperklan.com/customsprites/fern.png) | No  | No |
-| GIMLY <br> GIMLY_NR | [gimly.zip](https://keeperfx-loobinex.keeperklan.com/customsprites/gimly.zip) | ![gimly thumbnail](https://keeperfx-loobinex.keeperklan.com/customsprites/gimly_thumb.png) | 5 sides <br> No | No |
-| GOLDEN_ARMOR <br> GOLDEN_ARMOR_NR | [goldenarmor.zip](https://keeperfx-loobinex.keeperklan.com/customsprites/goldenarmor.zip) | ![goldenarmor thumbnail](https://keeperfx-loobinex.keeperklan.com/customsprites/goldenarmor_thumb.png) | 5 sides <br> No  | No |
-| MUSHROOM_GREEN_LUM <br> MUSHROOM_RED_LUM <br> MUSHROOM_YELLOW_LUM | [mushrooms.zip](https://keeperfx-loobinex.keeperklan.com/customsprites/mushrooms.zip) | ![mushroom green thumbnail](https://keeperfx-loobinex.keeperklan.com/customsprites/mushroom_green_thumb.png) | No  | No |
-| TMAGE### | [time_mage.zip](https://keeperfx-loobinex.keeperklan.com/customsprites/time_mage.zip) | ![banner thumbnail](https://keeperfx-loobinex.keeperklan.com/customsprites/creatr_portrt_tmage.png) | 5 sides | Yes |
-| TRAP_GEM_RED<br> TRAP_GEM_GREEN<br> TRAP_GEM_BLUE<br> TRAP_GEM_YELLOW | [gemtraps.zip](https://keeperfx-loobinex.keeperklan.com/customsprites/gemtraps.zip) | ![gemtrap thumbnail](https://keeperfx-loobinex.keeperklan.com/customsprites/gemtrap.png) |  No  | Yes |
-| TRAP_GREEN <br> TRAP_PEACH <br> TRAP_YELLOW <br> TRAP_WHITE <br> TRAP_GREENPEACH | [trapcolors.zip](https://keeperfx-loobinex.keeperklan.com/customsprites/trapcolors.zip) | ![trapcolor thumbnail](https://keeperfx-loobinex.keeperklan.com/customsprites/trap_yellow.png) <br> ![trapcolor thumbnail](https://keeperfx-loobinex.keeperklan.com/customsprites/trap_peach.png) |  No  | Yes |
-| VINE_TORCH | [torches.zip](https://keeperfx-loobinex.keeperklan.com/customsprites/torches.zip) | ![vinetorch thumbnail](https://keeperfx-loobinex.keeperklan.com/customsprites/vinetorch.png) | No  | No |
-| WHITE_FLAG | [whiteflag.zip](https://keeperfx-loobinex.keeperklan.com/customsprites/whiteflag.zip) | ![whiteflag thumbnail](https://keeperfx-loobinex.keeperklan.com/customsprites/whiteflag_thumb.png) | No | Yes |
-| WIND_BANNER <br> WIND_BANNER_NR | [windbanner.zip](https://keeperfx-loobinex.keeperklan.com/customsprites/windbanner.zip) | ![windbanner thumbnail](https://keeperfx-loobinex.keeperklan.com/customsprites/windbanner_thumb.png) | 5 sides <br> No | Yes |
+KeeperFX comes bundled with several custom sprites that are free to use for mapmakers. Look for '.zip' files in the '/fxdata' folder. Some notable ones:
+* fxdata/creatures.zip
+* fxdata/decorative_objects.zip
+* fxdata/natural_features.zip
+* fxdata/trapsdoors.zip
+* fxdata/druid.zip
+* fxdata/time_mage.zip
