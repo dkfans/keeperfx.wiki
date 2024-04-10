@@ -1,5 +1,13 @@
 # Changelog:
 
+## Version: 1.0.0 
+
+https://github.com/dkfans/keeperfx/commits/Release1.0.0
+
+## Version: 0.5.0 
+
+https://github.com/dkfans/keeperfx/commits/Release050
+
 ## Version: 0.4.9 
 
 https://github.com/dkfans/keeperfx/commits/Release049
