@@ -1,5 +1,5 @@
-## Wiki
-
+## Wiki overview
+Getting Started
 * [Installing KeeperFX](Home)
 * [Troubleshooting](Troubleshooting)
 * [Where to download](Where-to-download-KeeperFX)
@@ -8,21 +8,24 @@
 * [KeeperFX Changelog](History-of-KeeperFX-releases)
 
 ***
-
+Playing
 * [New Game Controls and Commands](New-Game-Controls-and-Commands)
 * [Playing Custom Maps](Playing-Custom-Maps)
 * [Command Line Options](Command-Line-Options)
 
 ***
-
+Mapmaking
 * [Creating a new campaign](Creating-a-new-campaign)
-* [Game Texts & Translation](Game-Texts-&-Translation)
+* Creating a new level pack
+* [[Creating new levels]]
 * [Level Script commands](Level-Script-commands)
+* [Game Texts & Translation](Game-Texts-&-Translation)
+* Custom Configuration files
 * [Adding or using Custom sprites](Adding-or-using-Custom-sprites)
 * [Adding or using Custom images](Adding-or-using-Custom-images)
 
 ***
-
+Developers
 * [Building KeeperFX](Building-KeeperFX)
 * [Console Commands](Console-commands)
 * [API](API)
