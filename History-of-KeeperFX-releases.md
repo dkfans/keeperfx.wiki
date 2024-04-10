@@ -1,28 +1,48 @@
 # Changelog:
 
 ## Version: 1.0.0 
-
+### Rewrite complete, original limitations removed!
 https://github.com/dkfans/keeperfx/commits/Release1.0.0
+
+1) Thing limit gone
+2) Maps are no longer limited to being 85x85, they can be larger or smaller
+3) New units: Time Mage and Druid (are not used in old campaigns, but wait to see them in new maps)
 
 ## Version: 0.5.0 
 
 https://github.com/dkfans/keeperfx/commits/Release050
+1) Zoom out more and see further in possession
+2) Game plays in higher frame rates, without it affecting gameplay
+3) Screen flickering in possession is fixed
 
 ## Version: 0.4.9 
 
 https://github.com/dkfans/keeperfx/commits/Release049
+1) One Click: Build, Sell or Dig complete rooms with just one click.
+2) Map Packs: Now Deeper Dungeons is just one of several packs. Different rulesets per pack.
+3)Player can do more in possession, like claiming rooms, dragging and reinforcing.
 
 ## Version: 0.4.8 
 
 https://github.com/dkfans/keeperfx/commits/Release048
+1) No more random crashes/hangs on complex dungeon layouts
+2) Keepers design better dungeons
+3) Keepers don't keep Call to Arms on forever anymore
 
 ## Version: 0.4.7 U
 
 https://github.com/Loobinex/keeperfx-unofficial/commits/v1913
+1) Meteors explode on creatures
+2) Fainted units no longer block attacking their hearth
+3) No longer to dig through neutral walls in possession
 
 ## Version: 0.4.6 U
 
 https://github.com/Loobinex/keeperfx-unofficial/commits/v1850
+1) Mouse Scrolling and WASD keys
+2) Keepers are smarter in assigning creatures to rooms
+3) DragonsLover balance patch removed, back to original creature balance
+
 
 ## Version: 0.4.6
 
