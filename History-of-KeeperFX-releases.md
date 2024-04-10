@@ -20,7 +20,7 @@ https://github.com/dkfans/keeperfx/commits/Release050
 https://github.com/dkfans/keeperfx/commits/Release049
 1) One Click: Build, Sell or Dig complete rooms with just one click.
 2) Map Packs: Now Deeper Dungeons is just one of several packs. Different rulesets per pack.
-3)Player can do more in possession, like claiming rooms, dragging and reinforcing.
+3) Player can do more in possession, like claiming rooms, dragging and reinforcing.
 
 ## Version: 0.4.8 
 
