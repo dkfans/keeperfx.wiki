@@ -2343,7 +2343,16 @@ Where:
   
 Use it to tweak rooms on a per map basis.
 
-  * To set Roles with numbers, add up the numbers of the role you want to enable.
+  * To set Properties with numbers, add up the numbers of the properties you want to enable.
+
+| *number* | *property* | *description* |
+|:------- |:---------------- |:-----------|
+| 1 | HAS_NO_ENSIGN | The room does not display a room flag with. |
+| 2 | CANNOT_VANDALIZE| The room slabs cannot be attacked by creatures. | 
+| 4 | BUILD_TILL_BROKE| Computers will spend their last gold building this. | 
+| 8 | CANNOT_BE_SOLD| The room slabs cannot be sold. | 
+
+  * To set Roles with numbers, add up the numbers of the roles you want to enable.
 
 | *number* | *role* | *description* |
 |:------- |:---------------- |:-----------|
