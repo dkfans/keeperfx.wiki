@@ -445,7 +445,10 @@ Positive number | Action Point of that number
 Negative number | Hero Gate with that number
 Player name | Dungeon Heart of the player
 LAST_EVENT | Last triggered Custom Mystery box or sacrificed unit
-COMBAT | The location of the last battle
+COMBAT[player name] | The location of the last battle of the player in the brackets.
+CTA[player name] | The location where the Call to Arms spell is cast by the player.
+
+COMBAT and CTA can be used without brackets to get the human player, but this must not be used on multiplayer maps.
 
 ### Variables
 
