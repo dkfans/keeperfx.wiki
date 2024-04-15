@@ -1713,7 +1713,7 @@ DISPLAY_MESSAGE([a], [icon])
 
   [a] - The number of the message, assigned to it in .po or .pot translation file.
 
-  [icon] - The name of the Creature or Player that is shown as the sender of the message. Accepts `None` for no icon.
+  [icon] - The name of the player, creature, creature spell, Keeper spell, creature instance, room, or query icon that is shown as the sender of the message. Accepts `None` for no icon.
 
 ### QUICK_MESSAGE
   Works like [DISPLAY_MESSAGE](#display_message), but instead of using a string from translations, allows to type it directly.
@@ -1726,7 +1726,7 @@ Where:
 
 [message] -  The message string to be shown in a box. Message length may be up to 1024 characters.
 
-[icon] - The name of the Creature or Player that is shown as the sender of the message. Accepts 'None' for no icon.
+[icon] - The name of the player, creature, creature spell, Keeper spell, creature instance, room, or query icon that is shown as the sender of the message. Accepts 'None' for no icon.
 
 ### HEART_LOST_OBJECTIVE
 Displays an Objective message when the player lost his Dungeon Heart. Works like [DISPLAY_OBJECTIVE](#display_objective).
