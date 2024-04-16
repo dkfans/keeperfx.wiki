@@ -46,6 +46,7 @@ When you're entering a command, precede it with an exclamation point. So, type `
 | game.save | [saveslot][#] [name]* | Saves the game, use '0' as a save slot to get first save. More save slots available |
 | give.door | # | Gives you one door to place, type number #. So 1 is WOOD, from trapdoor.cfg |
 | give.trap | # | Gives you one trap to place, type number #. So 1 is BOULDER, from trapdoor.cfg |
+| look | [location] | Moves the camera to room, creature or script location |
 | magic.instance | [creature] [slot] [instance] | Gives a creature a spell in a specific slot. Or some other slot |
 | map.pool | [creature][#] | Sets how many creatures of that model name are in the pool |
 | mapwho.info | [stl_x] [stl_y] | Shows some info about Subtile. Cursor coordinates are used as default |
