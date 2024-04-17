@@ -6,13 +6,63 @@ This page explains how to go about modifying the config files.
 
 ## 2. How config files get stacked.
 
-Because there are huge amounts of config files, and KeeperFX is frequently expanded, we do not require each level to be bundled with all possible configurations. Instead the config files are 'stacked'. This means that there are high and low level config files. The highest level of config files is the KeeperFX defaults, which are the complete and full set of configurations.
+Because there are huge amounts of config files, and KeeperFX is frequently expanded, we do not require each level to be bundled with all possible configurations. Instead the config files are 'stacked'. This means that there are high and low level config files. The lower levels overwrite the settings of the highest levels. The highest level of config files is the KeeperFX defaults, which are the complete and full set of configurations.
 
 One level lower would be config files for a Campaign or Level pack. These configurations do not need to be complete but only hold those files and settings that are different from the defaults.
 
 A level further down is map specific config files. The settings in these will overwrite both the defaults and the campaign/pack specific config files. These are most useful however not for levels shared as 'Free levels', so as not being part of a pack or campaign.
 
 The lowest level is the 'level script', which is part of the level itself. This overwrites all earlier settings, but quickly bloats your script. Use this for small tweaks or things that need to be modified partway through the level.
+
+Example:
+***
+The default fly, `creatrs/fly.cfg` holds these attributes:
+```ini
+Armour = 10
+Dexterity = 50
+Defence = 45
+Luck = 15
+Strength = 10
+```
+
+You are playing a campaign with a custom fly config `campgns/exampl_crtr/fly.cfg`
+```ini
+Armour = 20
+Strength = 20
+```
+
+The first map of the campaign map specific config `campgns/exampl/map00201_fly.cfg`:
+```ini
+Dexterity = 25
+Strength = 10
+```
+
+A level 1 fly on this map will now have these stats:
+```ini
+Armour = 20
+Dexterity = 25
+Defence = 45
+Luck = 15
+Strength = 10
+```
+
+Then somewhere inside `campgns/exampl/map00201.txt` there is [this piece](https://github.com/dkfans/keeperfx/wiki/Level-Script-commands#set_creature_configuration) of level script:
+```
+IF(PLAYER0,BATTLES_WON > 20)
+  SET_CREATURE_CONFIGURATION(FLY,Strength,60)
+  SET_CREATURE_CONFIGURATION(FLY,Luck,40)
+ENDIF
+```
+This means that on this map, after the player has won 20 battles, the flies will now have these stats:
+```ini
+Armour = 20
+Dexterity = 25
+Defence = 45
+Luck = 40
+Strength = 60
+```
+
+***
 
 Key is that config files do not contain more information than needed, so that others can easily learn what is different, the files are easy to maintain and changes to KeeperFX over time do not break your maps.
 
