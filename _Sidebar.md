@@ -19,8 +19,8 @@ Mapmaking
 * [[Creating a new level pack]]
 * [[Creating new levels]]
 * [Level Script commands](Level-Script-commands)
+* [[Custom Configuration files]]
 * [Game Texts & Translation](Game-Texts-&-Translation)
-* Custom Configuration files
 * [Adding or using Custom sprites](Adding-or-using-Custom-sprites)
 * [Adding or using Custom images](Adding-or-using-Custom-images)
 
