@@ -94,7 +94,9 @@ There is a tool that makes such files for you found [here](https://keeperfx.net/
 
 ### 4.1 Unit configs
 
-Inside the `CREATURES_LOCATION`folder there are .cfg files for each and every unit (creature or hero) there is. The default CREATURES_LOCATION is the `/creatrs/` folder, and there are '_crtr' subfolders in the 'campgns' and 'levels' folders that hold the campaign/pack specific creatures. The file `bile_demon.cfg` will hold all information there is to know about the Bile Demon, but it is the file 'sorceror.cfg' that is for the Warlock. (Presumably because the name of the creature changed somewhere during development of DK1).
+Inside the `CREATURES_LOCATION` folder there are .cfg files for each and every unit (creature or hero) there is. The default CREATURES_LOCATION is the `/creatrs/` folder, and there are '_crtr' subfolders in the 'campgns' and 'levels' folders that hold the campaign/pack specific creatures. The file `bile_demon.cfg` will hold all information there is to know about the Bile Demon, but it is the file 'sorceror.cfg' that is for the Warlock. (Presumably because the name of the creature changed somewhere during development of DK1).
+
+The `/creatrs/imp.cfg` file holds explanations of all the different creature attributes there are. Lines starting with `;` are comments.
 
 Not all unit configs are automatically loaded in. Only those that are listed in the creature.cfg file in the `CONFIGS_LOCATION` (default: `/fxdata/`).
 ```ini
@@ -102,7 +104,9 @@ Not all unit configs are automatically loaded in. Only those that are listed in 
 ; Creatures used - note that the order is important
 Creatures = WIZARD BARBARIAN ARCHER MONK DWARFA KNIGHT AVATAR TUNNELLER WITCH GIANT FAIRY THIEF SAMURAI HORNY SKELETON TROLL DRAGON DEMONSPAWN FLY DARK_MISTRESS SORCEROR BILE_DEMON IMP BUG VAMPIRE SPIDER HELL_HOUND GHOST TENTACLE ORC FLOATING_SPIRIT TIME_MAGE DRUID
 ```
-If you were to add a 'Pony' unit, add 'PONY' to the end of that list, and it will cause 'pony.cfg' to be read by the game. Inside you will need to have this:
+If you were to add a new 'Pony' unit, add 'PONY' to the end of that list of the campaign/pack specific creature.cfg file and it will cause 'pony.cfg' to be read by the game. Again, stacked, so both from the default and the campaign/pack CREATURES_LOCATION, as well as the a map#####_pony.cfg file.
+
+Inside you will need to have this:
 ```ini
 [attributes]
 Name = PONY
@@ -110,3 +114,12 @@ Name = PONY
 That name is the name by which creatures can be added to the game in the script.
 
 Alternatively, the [NEW_CREATURE_TYPE](https://github.com/dkfans/keeperfx/wiki/Level-Script-commands#new_creature_type) script command can be used to ensure a unit config is loaded up by the game.
+
+Do note that new units require [custom sprites](https://github.com/dkfans/keeperfx/wiki/Adding-or-using-Custom-sprites), unless you make them look identical to bundled units. This is difficult and time consuming work.
+However, making slight tweaks to existing units is very quick and easy.
+
+### 4.2 Other config files
+
+Inside the `CONFIGS_LOCATION` there may be these files:
+1) The `rules.cfg`, it holds all kind of information on how the Dungeon Keeper world functions. What sacrifices come from the temple, that imps get no experience from digging and what the chance is a creature gets converted in the torture room. All information is documented in the file itself.
+2) In `creature.cfg` you can modify which creatures get loaded in the game, some basic information, and most importantly all 'Instances', which is the names of the creature abilities creatures learn when they train and their properties like how often they can be used. These instance names are used in the unit configs. On [instance0] you will find the instance properties explained.
