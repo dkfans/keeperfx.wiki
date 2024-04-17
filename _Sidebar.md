@@ -16,10 +16,10 @@ Playing
 ***
 Mapmaking
 * [Creating a new campaign](Creating-a-new-campaign)
-* [[Creating a new level pack]]
-* [[Creating new levels]]
+* [Creating a new level pack](Creating-a-new-level-pack)
+* [Creating new levels](Creating-new-levels)
 * [Level Script commands](Level-Script-commands)
-* [[Custom Configuration files]]
+* [Custom Configuration files](Custom-Configuration-files)
 * [Game Texts & Translation](Game-Texts-&-Translation)
 * [Adding or using Custom sprites](Adding-or-using-Custom-sprites)
 * [Adding or using Custom images](Adding-or-using-Custom-images)
