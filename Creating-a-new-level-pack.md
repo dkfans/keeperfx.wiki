@@ -15,7 +15,7 @@ The level pack can now be found inside the 'Free Play levels' with the name as s
 
 ## 3. Custom rules and content
 
-KeeperFX has several configuration files that determine how everything works, from which creatures exist, what abilities they have to how fast chickens spawn in your library and what Powers cost for the Keeper. This together is the 'ruleset', and if you want your maps to not have the standard KeeperFX ruleset you need to specify this in your pack config file.
+KeeperFX has several configuration files that determine how everything works, from which creatures exist, what abilities they have to how fast chickens spawn in your library and what Powers cost for the Keeper. This together is the 'ruleset', and if you want your maps to not have the standard KeeperFX ruleset you need to specify this in your [pack config file](https://github.com/dkfans/keeperfx/wiki/Custom-Configuration-files).
 
 Files or specific settings you do not include will be taken from the defaults, so only include changed settings or settings that are crucial for the balance of your campaign. Keep in mind that players are unaware of changes you make so will expect the default configuration. Make sure your changes do not frustrate the player.
 
