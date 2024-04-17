@@ -36,4 +36,27 @@ Name = POWER_IMP
 Cost = 600 600 600 600 600 600 600 600 600
 ```
 
-The 'Name' field there is not required, but makes the file more readable. There is a tool that makes such files for you found [here](https://keeperfx.net/tools/kfx-cfg-diff).
+The 'Name' field there is not required, but makes the file more readable.
+There is a tool that makes such files for you found [here](https://keeperfx.net/tools/kfx-cfg-diff).
+
+
+## 4. Possible files
+
+### 4.1 Unit configs
+
+Inside the `CREATURES_LOCATION`folder there are .cfg files for each and every unit (creature or hero) there is. The default CREATURES_LOCATION is the `/creatrs/` folder, and there are '_crtr' subfolders in the 'campgns' and 'levels' folders that hold the campaign/pack specific creatures. The file `bile_demon.cfg` will hold all information there is to know about the Bile Demon, but it is the file 'sorceror.cfg' that is for the Warlock. (Presumably because the name of the creature changed somewhere during development of DK1).
+
+Not all unit configs are automatically loaded in. Only those that are listed in the creature.cfg file in the `CONFIGS_LOCATION` (default: `/fxdata/`).
+```ini
+[common]
+; Creatures used - note that the order is important
+Creatures = WIZARD BARBARIAN ARCHER MONK DWARFA KNIGHT AVATAR TUNNELLER WITCH GIANT FAIRY THIEF SAMURAI HORNY SKELETON TROLL DRAGON DEMONSPAWN FLY DARK_MISTRESS SORCEROR BILE_DEMON IMP BUG VAMPIRE SPIDER HELL_HOUND GHOST TENTACLE ORC FLOATING_SPIRIT TIME_MAGE DRUID
+```
+If you were to add a 'Pony' unit, add 'PONY' to the end of that list, and it will cause 'pony.cfg' to be read by the game. Inside you will need to have this:
+```ini
+[attributes]
+Name = PONY
+```
+That name is the name by which creatures can be added to the game in the script.
+
+Alternatively, the [NEW_CREATURE_TYPE](https://github.com/dkfans/keeperfx/wiki/Level-Script-commands#new_creature_type) script command can be used to ensure a unit config is loaded up by the game.
