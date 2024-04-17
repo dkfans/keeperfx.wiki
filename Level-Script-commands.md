@@ -1503,7 +1503,7 @@ CREATE_PARTY(FIRST_STRIKE)
 ```
 
 ### ADD_TO_PARTY
-  This command adds a unit to a party, like it did in the original game. It comes with more objectives, and can now be used inside an IF-statement. The party leader - the unit with the highest level, or most power when equal - is the one which will follow an objective, the others will follow the leader.
+  This command adds a unit to a party. The party leader - the unit with the highest level, or most power when equal - is the one which will follow an objective, the others will follow the leader. There is a maximum of 30 party members.
 ```
 ADD_TO_PARTY([party name],[creature],[experience],[gold],[objective],[countdown])
 ```
@@ -1535,6 +1535,8 @@ These are the possible objectives:
 | STEAL_GOLD | Steal gold from the Treasure Room (amount depends on GoldHold parameter of the creature). Will avoid combat if it can.|
 | STEAL_SPELLS | Go to Library and steal one spell book. Will avoid combat if it can. |
 
+Note: In the original game this command could not be used inside an IF-statement, now it can.
+Note2: Parties used to be limited to 8 members, and while this limit is raised, it is generally a good idea to not go much beyond this amount.
 
 ### DELETE_FROM_PARTY
 Removes a unit from a defined party. Use it before the party is added to the level. When two equal units are in the party, the one that was first added will be deleted.
