@@ -16,7 +16,7 @@ Playing
 ***
 Mapmaking
 * [Creating a new campaign](Creating-a-new-campaign)
-* Creating a new level pack
+* [[Creating a new level pack]]
 * [[Creating new levels]]
 * [Level Script commands](Level-Script-commands)
 * [Game Texts & Translation](Game-Texts-&-Translation)
