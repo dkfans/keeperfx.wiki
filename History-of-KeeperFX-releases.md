@@ -29,6 +29,7 @@
 - Multiplayer map numbers can go past 255
 - Gems are now purple on the minimap to distinguish them from gold
 - Units visible on minimap no longer jump around
+
 https://github.com/dkfans/keeperfx/commits/Release1.0.0
 
 #### Version: 0.5.0 
@@ -38,6 +39,7 @@ https://github.com/dkfans/keeperfx/commits/Release1.0.0
 - Fix screen flickering in possession
 - Fix ceiling crash
 - And much more
+
 https://github.com/dkfans/keeperfx/commits/Release050
 
 #### Version: 0.4.9 
@@ -45,6 +47,7 @@ https://github.com/dkfans/keeperfx/commits/Release050
 - Map Packs: Now Deeper Dungeons is just one of several packs. Different rulesets per pack
 - Player can do more in possession, like claiming rooms, dragging and reinforcing
 - And much more
+
 https://github.com/dkfans/keeperfx/commits/Release049
 
 #### Version: 0.4.8 
@@ -52,6 +55,7 @@ https://github.com/dkfans/keeperfx/commits/Release049
 - Keepers design better dungeons
 - Keepers don't keep Call to Arms on forever anymore
 - And much more
+
 https://github.com/dkfans/keeperfx/commits/Release048
 
 #### Version: 0.4.7 (unofficial)
@@ -59,6 +63,7 @@ https://github.com/dkfans/keeperfx/commits/Release048
 - Fainted units no longer block attacking their hearth
 - No longer to dig through neutral walls in possession
 - And much more
+
 https://github.com/Loobinex/keeperfx-unofficial/commits/v1913
 
 #### Version: 0.4.6 (unofficial)
@@ -66,6 +71,7 @@ https://github.com/Loobinex/keeperfx-unofficial/commits/v1913
 - Keepers are smarter in assigning creatures to rooms
 - DragonsLover balance patch removed, back to original creature balance
 - And much more
+
 https://github.com/Loobinex/keeperfx-unofficial/commits/v1850
 
 #### Version: 0.4.6
