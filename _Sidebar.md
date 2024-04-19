@@ -2,30 +2,30 @@
 
 #### Getting Started
 - [Installing KeeperFX](Home)
+- [Launcher](Launcher-Application)
+- [Alpha versions](Download-and-Play-an-Alpha-version)
 - [Troubleshooting](Troubleshooting)
-- [Where to download](Where-to-download-KeeperFX)
-- [Launcher Application](Launcher-Application)
-- [Download and Play an Alpha version](Download-and-Play-an-Alpha-version)
-- [KeeperFX Changelog](History-of-KeeperFX-releases)
+<!-- - [Where to download](Where-to-download-KeeperFX) -->
+<!-- - [KeeperFX Changelog](History-of-KeeperFX-releases) -->
 
 #### Playing
-- [New Game Controls and Commands](New-Game-Controls-and-Commands)
+- [Game Controls](New-Game-Controls-and-Commands)
 - [Playing Custom Maps](Playing-Custom-Maps)
 - [Command Line Options](Command-Line-Options)
 
 #### Mapmaking
-- [Creating a new campaign](Creating-a-new-campaign)
-- [Creating a new level pack](Creating-a-new-level-pack)
-- [Creating new levels](Creating-new-levels)
 - [Level Script commands](Level-Script-commands)
-- [Custom Configuration files](Custom-Configuration-files)
-- [Game Texts & Translation](Game-Texts-&-Translation)
-- [Adding or using Custom sprites](Adding-or-using-Custom-sprites)
-- [Adding or using Custom images](Adding-or-using-Custom-images)
+- [Custom configuration files](Custom-Configuration-files)
+- [Creating a map](Creating-new-levels)
+- [Creating a campaign](Creating-a-new-campaign)
+- [Creating a map pack](Creating-a-new-level-pack)
+- [Game Texts & Translations](Game-Texts-&-Translation)
+- [Custom sprites](Adding-or-using-Custom-sprites)
+- [Custom images](Adding-or-using-Custom-images)
 
 #### Developers
 - [Building KeeperFX](Building-KeeperFX)
 - [Console Commands](Console-commands)
 - [API](API)
 
-  
+
