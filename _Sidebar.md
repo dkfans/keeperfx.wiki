@@ -5,8 +5,8 @@
 - [Launcher](Launcher-Application)
 - [Alpha versions](Download-and-Play-an-Alpha-version)
 - [Troubleshooting](Troubleshooting)
+- [Changelog](History-of-KeeperFX-releases)
 <!-- - [Where to download](Where-to-download-KeeperFX) -->
-<!-- - [KeeperFX Changelog](History-of-KeeperFX-releases) -->
 
 #### Playing
 - [Game Controls](New-Game-Controls-and-Commands)
