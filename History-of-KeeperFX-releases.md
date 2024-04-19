@@ -1,51 +1,74 @@
 # Changelog:
 
-## Version: 1.0.0 
-### Rewrite complete, original limitations removed!
+#### Version: 1.0.0 
+- All remaining legacy functionality from the Dungeon Keeper executable has been moved to KeeperFX.
+    * This means we are no longer limited by the original game in what we can change
+    * There can now be more than 2048 things on the map at the same time
+- Maps are no longer limited to being 85x85, they can be larger or smaller
+- New units: Time Mage and Druid (are not used in old campaigns, but wait to see them in new maps)
+- Higher frame rates
+- Fixed crashes when playing in 4k resolution
+- Improved bridge building and digging for enemy computers
+- Stopped the best computer players from instantly dropping their entire army on you
+- Removed the lowest rated campaigns that were bundled, to give new users a positive first impression
+- Bundled campaigns got higher quality landview speeches
+- Added more translations for included maps and campaigns
+- Objects can have a direction (so face east for example)
+- More customization options for mapmakers and modders.
+    * Add new creatures
+    * Level scripts can be larger, resulting in more complex scenarios
+    * Add new shots
+    * New script commands
+    * Custom music and sounds
+    * Fully configurable traps
+    * New decorative objects
+- New map textures
+- Orcs got an eating animation and the Avatar a torture animation
+- Maps can have larger hero parties
+- Improved multiplayer stability
+- Multiplayer map numbers can go past 255
+- Gems are now purple on the minimap to distinguish them from gold
+- Units visible on minimap no longer jump around
 https://github.com/dkfans/keeperfx/commits/Release1.0.0
 
-1) Thing limit gone
-2) Maps are no longer limited to being 85x85, they can be larger or smaller
-3) New units: Time Mage and Druid (are not used in old campaigns, but wait to see them in new maps)
-
-## Version: 0.5.0 
-
+#### Version: 0.5.0 
+- Decouple logic loop from graphics loop
+- Increase zoom out limit
+- Increase possession render distance
+- Fix screen flickering in possession
+- Fix ceiling crash
+- And much more
 https://github.com/dkfans/keeperfx/commits/Release050
-1) Zoom out more and see further in possession
-2) Game plays in higher frame rates, without it affecting gameplay
-3) Screen flickering in possession is fixed
 
-## Version: 0.4.9 
-
+#### Version: 0.4.9 
+- One Click: Build, Sell or Dig complete rooms with just one click
+- Map Packs: Now Deeper Dungeons is just one of several packs. Different rulesets per pack
+- Player can do more in possession, like claiming rooms, dragging and reinforcing
+- And much more
 https://github.com/dkfans/keeperfx/commits/Release049
-1) One Click: Build, Sell or Dig complete rooms with just one click.
-2) Map Packs: Now Deeper Dungeons is just one of several packs. Different rulesets per pack.
-3) Player can do more in possession, like claiming rooms, dragging and reinforcing.
 
-## Version: 0.4.8 
-
+#### Version: 0.4.8 
+- No more random crashes/hangs on complex dungeon layouts
+- Keepers design better dungeons
+- Keepers don't keep Call to Arms on forever anymore
+- And much more
 https://github.com/dkfans/keeperfx/commits/Release048
-1) No more random crashes/hangs on complex dungeon layouts
-2) Keepers design better dungeons
-3) Keepers don't keep Call to Arms on forever anymore
 
-## Version: 0.4.7 U
-
+#### Version: 0.4.7 (unofficial)
+- Meteors explode on creatures
+- Fainted units no longer block attacking their hearth
+- No longer to dig through neutral walls in possession
+- And much more
 https://github.com/Loobinex/keeperfx-unofficial/commits/v1913
-1) Meteors explode on creatures
-2) Fainted units no longer block attacking their hearth
-3) No longer to dig through neutral walls in possession
 
-## Version: 0.4.6 U
-
+#### Version: 0.4.6 (unofficial)
+- Mouse Scrolling and WASD keys
+- Keepers are smarter in assigning creatures to rooms
+- DragonsLover balance patch removed, back to original creature balance
+- And much more
 https://github.com/Loobinex/keeperfx-unofficial/commits/v1850
-1) Mouse Scrolling and WASD keys
-2) Keepers are smarter in assigning creatures to rooms
-3) DragonsLover balance patch removed, back to original creature balance
 
-
-## Version: 0.4.6
-
+#### Version: 0.4.6
   * Prepared trap placing algorithm for future improvements.
   * Increased computer player priority of training and research and decreased one for manufacture.
   * Modified picking up imps for mining to not use imps which are already mining or returning gold.
@@ -332,7 +355,7 @@ https://github.com/Loobinex/keeperfx-unofficial/commits/v1850
   * Finished integratingOGG music support made by Lukas Niemeier.
   * Fixed color ghost offsets in pannel minimap (reinforced walls and gold color).
 
-## Version: 0.4.5
+### Version: 0.4.5
   * Rewritten drawing the pannel minimap.
   * Rewritten a lot of network GUI routines.
   * Rewritten a few functions related to traps and shots.
@@ -385,7 +408,7 @@ https://github.com/Loobinex/keeperfx-unofficial/commits/v1850
   * Modified area damage to be applied on detonation of every shot.
   * Fixed problem with line of sight computation which caused word of power trap to not do any damage.
   * Started integrating OGG music support made by Lukas Niemeier.
-  * Added Czech characters to European con## Version table.
+  * Added Czech characters to European con### Version table.
   * Made more advanced scaling of parchment view.
   * Renamed spells to start with SPELL_ and shots to start with SHOT_.
   * Traps placed on strange terrain are now destroyed when depleted.
@@ -427,7 +450,7 @@ https://github.com/Loobinex/keeperfx-unofficial/commits/v1850
   * Updated computer player digging path routine.
   * Updated Ancient Keeper translations, and added German translation.
 
-## Version: 0.4.4
+### Version: 0.4.4
   * Added auto-generating possession swipe sprites.
   * Update to foe identification algorithm; creatures being dropped can no longer be treated as enemies.
   * Fixed problem with battles not being dissolved.
@@ -527,7 +550,7 @@ https://github.com/Loobinex/keeperfx-unofficial/commits/v1850
   * Fixed problem with invalid value casting causing long wait in creature doing nothing state.
   * PngPal2Raw - Finished support of JTY files, fixed for better error handling.
 
-## Version: 0.4.3
+### Version: 0.4.3
   * Rewritten some of creature tunneling code and position computation when tunneling.
   * Rewritten some of heroes attacking rooms and dropping gold code.
   * Rewritten moving creatures in workshop.
@@ -582,7 +605,7 @@ https://github.com/Loobinex/keeperfx-unofficial/commits/v1850
   * Launchwx - Removed a few unused or auto-generated files from KeeperFX installation
   * PngPal2Raw - created loading of TXT animation lists for JSPR(JTY) format support.
 
-## Version: 0.4.2
+### Version: 0.4.2
   * Launcher updated with additional options
   * More graphics data files are created from PNGs
   * Made Slap spell do be added to a player by default
@@ -613,7 +636,7 @@ https://github.com/Loobinex/keeperfx-unofficial/commits/v1850
   * Fixed and re-enabled the new pathfinding code
   * Rewritten some imps tasks which make use of pathfinding routines
 
-## Version: 0.4.1
+### Version: 0.4.1
   * Updates to land view screen
   * Integrated Post Undead Keeper campaign
   * Integrated Conquest of the Arctic campaign
@@ -677,11 +700,11 @@ https://github.com/Loobinex/keeperfx-unofficial/commits/v1850
   * Rewritten the keeper sprite drawing function
   * Rewritten creation of shot hit effects
  
-## Version: 0.4.0a
-  * Renamed 'debug ## Version' to 'heavylog ## Version'
-  * Allowed making 'debug' ## Version which is really with debug info
+### Version: 0.4.0a
+  * Renamed 'debug ### Version' to 'heavylog ### Version'
+  * Allowed making 'debug' ### Version which is really with debug info
 
-## Version: 0.4.0
+### Version: 0.4.0
   * Prepared game launcher with installation function
   * Updated some internal mechanisms, ie. columns finding
   * Made small revolution in the zooming system
@@ -693,7 +716,7 @@ https://github.com/Loobinex/keeperfx-unofficial/commits/v1850
   * Fixed the sound emitter cleanup code
   * Rewritten revealing map due to torture
   * 
-## Version: 0.3.9a
+### Version: 0.3.9a
   * Updated compound eye effect for high resolution
   * Fixed the problem with Dungeon Heart background sound
   * Updated reading keyboard in front view, also named some constants
@@ -702,7 +725,7 @@ https://github.com/Loobinex/keeperfx-unofficial/commits/v1850
   * Fixed distance computing required for certain shots to hit target
   * Fixed imps to continue their jobs after they finish a part of it
 
-## Version: 0.3.9
+### Version: 0.3.9
   * Fixed the v0.3.8c bug with freeze on computer digging for gold
   * Updated frontend menus code, some changes in network related menus
   * Updated creature statistics in Ancient Keeper
@@ -713,12 +736,12 @@ https://github.com/Loobinex/keeperfx-unofficial/commits/v1850
   * Rewritten dead bodies rotting code
   * Rewritten searching for dead bodies by imps
 
-## Version: 0.3.8c
+### Version: 0.3.8c
   * Fixed the v0.38b bug with computer keeper not digging for gold
   * Rewritten some of imps and workshop related code
   * Rewritten some of imp tasks code and gold counter
 
-## Version: 0.3.8b
+### Version: 0.3.8b
   * Updated scripts for some maps 
   * Fixed killing a creature which has an armour spell casted on
   * Improved some debugging messages
@@ -728,7 +751,7 @@ https://github.com/Loobinex/keeperfx-unofficial/commits/v1850
   * Rewritten shot reaching its target
   * Added boulder immunity to creature config files
 
-## Version: 0.3.8a
+### Version: 0.3.8a
   * Added mouse sensitivity modification option
   * Fixed crash on invalid movies video mode
   * Fixed problem with creatures standing next to lair
@@ -737,7 +760,7 @@ https://github.com/Loobinex/keeperfx-unofficial/commits/v1850
   * Fixed problem with no price when selling traps
   * Changed tunneler "relax" sprite to the one with sleeping
 
-## Version: 0.38
+### Version: 0.38
   * Switched video support library to SDL
   * Fixed duplicates level when using Multiply special
   * Created some 64-bit math, similarly to original code
@@ -749,7 +772,7 @@ https://github.com/Loobinex/keeperfx-unofficial/commits/v1850
   * Added more options to CFG files
   * Experimental TCP/IP multiplayer support
 
-## Version: 0.37c
+### Version: 0.37c
   * Fixed dungeon heart blinking if under mouse
   * It is now easier to target a creature for pick up
   * Fixed disappearing in-game speeches
@@ -762,7 +785,7 @@ https://github.com/Loobinex/keeperfx-unofficial/commits/v1850
   * Fixed linked list storing creatures who work in a room
   * Updated room selling code
 
-## Version: 0.37b
+### Version: 0.37b
   * Fixed crash on freeing swipe sprites at end of mission
   * Fixed SEEK_THE_ENEMY job (Hellhound)
   * Fixed crash when zooming in isometric (non rotable) view
@@ -770,12 +793,12 @@ https://github.com/Loobinex/keeperfx-unofficial/commits/v1850
   * Fixed invalid celebration sprite bug
   * Video modes in config file are no longer pre-defined 
 
-## Version: 0.37a
+### Version: 0.37a
   * Fixed gems appearance bug
   * Fixed selling bug
   * Fixed per-campaign creatures config bug
 
-## Version: 0.37
+### Version: 0.37
   * Rewritten computer tasks list
   * Added palette stealing protection to video driver
   * Rewritten some of creature fighting code
@@ -790,7 +813,7 @@ https://github.com/Loobinex/keeperfx-unofficial/commits/v1850
   * Creature sprite indexes are now in .CFG files
   * Campaigns can now have their own creature config files
 
-## Version: 0.36
+### Version: 0.36
   * Rewritten some of room sound playing
   * Modified saved games format (old saves won't work anymore)
   * Saved game can now be loaded even if loading campaign file fails
@@ -798,7 +821,7 @@ https://github.com/Loobinex/keeperfx-unofficial/commits/v1850
   * Improved BONUS_LEVEL_TIME() script command
   * Remade part of creature states system
 
-## Version: 0.35
+### Version: 0.35
   * Rewritten shot throwing code (for both melee combat and spells)
   * Rewritten some of Dungeon Heart behaviour
   * Programming IDE switched to Eclipse for C++
@@ -810,7 +833,7 @@ https://github.com/Loobinex/keeperfx-unofficial/commits/v1850
   * Rewritten part of scavenging code
   * Rewritten part of the polygon rendering code
 
-## Version: 0.34
+### Version: 0.34
   * Some fixups in CPU Identification code
   * Fixed Imps sacrifice code
   * Text drawing functions remade
@@ -823,7 +846,7 @@ https://github.com/Loobinex/keeperfx-unofficial/commits/v1850
   * Shift+M key now works in high scores screen
   * Fixed incorrect memory write on creature suicide
 
-## Version: 0.33
+### Version: 0.33
   * Rewritten creature killing code
   * Improved creature config files
   * Tooltip drawing code improved
@@ -838,7 +861,7 @@ https://github.com/Loobinex/keeperfx-unofficial/commits/v1850
   * Rewritten and extended creature sacrifice recipes
   * Censorship no longer bounded to german language
 
-## Version: 0.32
+### Version: 0.32
   * Added CPU identification
   * Rewritten part of spell casting code
   * Rewritten some of 'Transfer creature' code
@@ -849,7 +872,7 @@ https://github.com/Loobinex/keeperfx-unofficial/commits/v1850
   * Created .LOF Level Overview Files, levels.txt no longer used
   * Started replacing network support
 
-## Version: 0.31
+### Version: 0.31
   * Fixed disappearing creatures in zoom box
   * Updated zoom level for various resolutions
   * Rewritten even more of Hand Of Evil support
@@ -858,7 +881,7 @@ https://github.com/Loobinex/keeperfx-unofficial/commits/v1850
   * Rewritten network GUI functions
   * Changed RESEARCH and added RESEARCH_ORDER commands
 
-## Version: 0.30
+### Version: 0.30
   * Fixed Hand Of Evil support code
   * Added range to 'REVEAL_MAP_LOCATION'
   * Campaign files improved (file locations, options)
@@ -866,7 +889,7 @@ https://github.com/Loobinex/keeperfx-unofficial/commits/v1850
   * Rewritten some network support functions
   * Rewritten credits screen, added credits file
 
-## Version: 0.29
+### Version: 0.29
   * Added new script command, 'REVEAL_MAP_RECT'
   * Added new script command, 'REVEAL_MAP_LOCATION'
   * Hand of Evil code has been rewritten
@@ -874,7 +897,7 @@ https://github.com/Loobinex/keeperfx-unofficial/commits/v1850
   * Fixed problem with 'IF_AVAILABLE' command
   * Added support of multiple campaigns (not tested)
 
-## Version: 0.28b
+### Version: 0.28b
   * Rewritten more of script support, warnings added
   * Added new script command, 'PLAY_MESSAGE'
   * Added new script command, 'ADD_GOLD_TO_PLAYER'
@@ -890,7 +913,7 @@ https://github.com/Loobinex/keeperfx-unofficial/commits/v1850
   * Fixed typing mistake in hero party objectives (v0.28b)
   * Fixed ALL_DUNGEONS_DESTROYED implementation error (v0.28b)
 
-## Version: 0.27a
+### Version: 0.27a
   * Rewritten most of the world view screen
   * Allowed map numbers over 255
   * Fixed mistake in function create_room
@@ -907,7 +930,7 @@ https://github.com/Loobinex/keeperfx-unofficial/commits/v1850
   * Started work on support of QUICK_INFORMATION command
   * Fixed mistake in trap manufacture code (v0.27a)
 
-## Version: 0.26
+### Version: 0.26
   * Rewritten minimap control code, fixed for 640x480
   * Smarter WLB flags regeneration
   * Rewritten part of 'player instances' code
@@ -918,7 +941,7 @@ https://github.com/Loobinex/keeperfx-unofficial/commits/v1850
   * Fixed ending statistics when finishing loaded game
   * Computer player config file created
 
-## Version: 0.25
+### Version: 0.25
   * Fixed information button blinking
   * Rewritten part of the rendering engine
   * Fixed mouse cursor shift and scrolling at 640x480
@@ -927,7 +950,7 @@ https://github.com/Loobinex/keeperfx-unofficial/commits/v1850
   * Files created by the game are no longer read-only
   * Rewritten loading of map files
 
-## Version: 0.24
+### Version: 0.24
   * Rewritten level script analysis
   * Added warning and error messages on script loading
   * Allowed longer messages in script
@@ -936,7 +959,7 @@ https://github.com/Loobinex/keeperfx-unofficial/commits/v1850
   * Rewritten 'landscape affecting creature'
   * Added comments to CFG file
 
-## Version: 0.23a
+### Version: 0.23a
   * Fixed time counter sound in bonus levels
   * Fixed bad memory read in creatures tab code
   * Created a campaign file which stores level numbers
@@ -944,7 +967,7 @@ https://github.com/Loobinex/keeperfx-unofficial/commits/v1850
   * More inputs left when lost (screnshot, minimap zoom, etc.)
   * Renamed campaign file to load properly (the .23a release)
 
-## Version: 0.22
+### Version: 0.22
   * Reworked more of the packets processing system
   * Prepared screen resolution ring
   * Fixed problem with floating spirit on lost level
@@ -952,14 +975,14 @@ https://github.com/Loobinex/keeperfx-unofficial/commits/v1850
   * Improved quality of in-game map screen
   * Fixed a 'sudden speedup' problem when playing > 50 minutes
 
-## Version: 0.21
+### Version: 0.21
   * Video compression improved for high resolution
   * Added command line option to change player in skirmish
   * Added function of writing screenshots in BMP format
   * Reworked part of the packets processing system
   * Config file separated from original DK
 
-## Version: 0.20
+### Version: 0.20
   * Message will show if a command line option is wrong
   * Updated delay function to not use 'hlt' command
   * Fixed object tooltips to show when mouse is on something
@@ -968,38 +991,38 @@ https://github.com/Loobinex/keeperfx-unofficial/commits/v1850
   * Rewritten and fixed movie recording
   * Allowed to record movie in high resolution
 
-## Version: 0.19
+### Version: 0.19
   * Rewritten GUI events system
   * Rewritten some easter eggs
   * Fixed music support problem from v0.18
   * Game will try to continue if can't enter low-res mode
-  * Compiled using new ## Version of GCC
+  * Compiled using new ### Version of GCC
 
-## Version: 0.18
+### Version: 0.18
   * Rewritten frontend state control and menu speed
   * Added high resolution loading screen
   * Renewed video playing code and fading
 
-## Version: 0.17
+### Version: 0.17
   * Rewritten main loop and game speed control
   * Fixed screen object destructor
   * Rewritten part of mouse support
   * Made exit possibility when playing with '-level' option
 
-## Version: 0.16
+### Version: 0.16
   * Finished logging module and log file creation
 
-## Version: 0.15
+### Version: 0.15
   * Reworked the main initiation function
   * Added introduction screen by Madkill
 
-## Version: 0.14
+### Version: 0.14
   * Added some command line options from Beta
   * Reworked moon phase calculation
 
-## Version: 0.13
+### Version: 0.13
   * LbBullfrogMain() reworked
   * Command line parameters reworked and fixed a bit
 
-## Version: 0.11
+### Version: 0.11
   * Managed to make the DLL working (at last!)
