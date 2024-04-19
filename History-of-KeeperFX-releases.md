@@ -1,4 +1,4 @@
-# Changelog:
+# Changelog
 
 #### Version: 1.0.0 
 - All remaining legacy functionality from the Dungeon Keeper executable has been moved to KeeperFX.
