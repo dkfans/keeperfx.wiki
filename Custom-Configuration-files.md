@@ -128,3 +128,11 @@ Inside the `CONFIGS_LOCATION` there may be these files:
 5) Look in `objects.cfg` to find all objects that can be placed in game. If you have added a new unit, trap or power this is the place to add the linked lair, crate or spellbook. The [object0] object has the documentation.
 6) The 'terrain.cfg' file holds information about all rooms, as well as the different slabs. These are documented on [room1] and [slab0]. To modify slabs and textures you will need to edit slabset.toml, textureanim.toml, columnset.toml and cubes.cfg too. These are not documented yet.
 7) In `effects.toml` there are effect generators, effects and effect elements which can be added and edited. These are the flames, feathers, drips and sparks you will see in the game. Still hardly documented but it is easy enough to work with.
+
+## 5. Personal ruleset
+
+If you do not want to make maps to share with others, but instead want to make changes to your own game, it is advised to not modify the default configs. This is because you would be unable to keep your modified config files when you update KeeperFX.
+
+Instead, it is advised to use the `/levels/personal_cfgs/` and `/levels/personal_crtr/`folders. Make them if they do not yet exist. Edit `/levels/personal.cfg` to activate these folders once you do. Then maps you download from the workshop can be placed into `/levels/personal/`to play the maps with the changes you made.
+
+Then when you want to play other campaigns with this rule set, edit the specific campaign configs to use these folders too. To modify the original campaign edit `/campgns/keeporig.cfg`.
