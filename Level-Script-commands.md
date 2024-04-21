@@ -3180,7 +3180,8 @@ IF(PLAYER0,TIMER1 >= DRAWFROM(0~12000,72000~108000))
     ADD_CREATURE_TO_LEVEL(PLAYER_GOOD,BUG,-1,1,1,500)
 ENDIF
 ```
-Ranges can be combined with values. The '~' is a separate parameter. Example:
+Ranges can be combined with values. The '~' is a separate parameter.
+The following has the maximum 8 parameters:
 ```
 DRAWFROM(1~4,6,8~11,13)
 ```
