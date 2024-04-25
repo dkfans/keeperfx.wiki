@@ -2039,6 +2039,8 @@ Where:
 | TorturePayday | Torturing a creature changes the cost of training for its kind, value is a percentage. |
 | TortureTrainingCost| Torturing a creature changes the cost of training for its kind, value is a percentage. |
 | TortureScavengingCost | Torturing a creature changes the cost of scavenging for its kind, value is a percentage. |
+| GlobalAmbientLight | The strength of the global ambient light. 0 is full black, 10 is the default, and 32 should be the original colors of the textures. |
+| LightEnabled | Whether or not dynamic lights are enabled. |
 
   * To set PreserveClassicBugs, add up the numbers of the bugs you want to enable
 
