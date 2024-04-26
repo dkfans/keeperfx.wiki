@@ -199,6 +199,7 @@ Every KeeperFX level needs a script file to work. This page explains how to make
 <details><summary>New or Modified Script commands - they will only work on alpha versions</summary><ul>
   <li><a href="#add_effect_generator_to_level"> ADD_EFFECT_GENERATOR_TO_LEVEL </a> </li>
   <li><a href="#add_to_player_modifier"> ADD_TO_PLAYER_MODIFIER </a> </li>
+  <li><a href="#change_slab_texture"> CHANGE_SLAB_TEXTURE </a> </li>
   <li><a href="#level_up_players_creatures"> LEVEL_UP_PLAYERS_CREATURES </a> </li>
   <li><a href="#locate_hidden_world"> LOCATE_HIDDEN_WORLD </a> </li>
   <li><a href="#make_safe"> MAKE_SAFE </a> </li>
@@ -3192,6 +3193,33 @@ A range cannot be used for hero gates, action points or any non-consecutive valu
 Value represented by DRAWFROM is selected at start of a map, and never changes during the gameplay.
 
 ## Script commands added or edited after the latest release - they will only work on alpha versions
+### CHANGE_SLAB_TEXTURE
+Changes the texture (style) of a slab on the map to the specified one.
+
+```
+CHANGE_SLAB_TEXTURE([slab x pos],[slab y pos],[texture],[fill]*)
+```
+Where:
+
+[slab x pos][slab y pos] - The x and y coordinates of the slab. Range 0-85 on a normal sized map.
+
+[texture] - The name or number of the texture to set. See a map editor for possible textures.
+
+[fill]* - Optional value, which can be set to:
+* NONE   - The default, no matching of slabs
+* MATCH  - Replace only slabs of same type 
+* FLOOR  - Replace all slabs of the same type, and all adjacent attached floor slabs 
+* BRIDGE - Like Floor, but include bridges and floor attached by the bridges 
+
+Example:
+```
+REM Change all the low slabs in this area to snow
+IF(PLAYER0,GAME_TURN > 5000)
+	NEXT_COMMAND_REUSABLE
+	CHANGE_SLAB_TEXTURE(30,65,WINTER,FLOOR)
+ENDIF
+```
+
 ### ADD_EFFECT_GENERATOR_TO_LEVEL 
 Place any Effect Generator at a specific place on the map.
 ```
