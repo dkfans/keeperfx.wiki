@@ -2010,8 +2010,8 @@ Where:
 | TortureDeathChance | The chance a victim broken from torture dies. |
 | TortureConvertChance | The chance that a victim that survives being broken, is converted. |
 | FoodGenerationSpeed | The speed at which the hatchery produces chickens. |
-| StunEvilEnemyChance | The chance to stun a hero when imprisonment is on. |
-| StunGoodEnemyChance | The chance to stun a creature when imprisonment is on. |
+| StunEvilEnemyChance | The chance to stun a creature when imprisonment is on. |
+| StunGoodEnemyChance | The chance to stun a hero when imprisonment is on. |
 | BodyRemainsFor | Time before a body disappears and cannot be used for vampires anymore. |
 | FightHateKillValue | How much an enemy will hate you for killing a unit. Negative values for love. |
 | DungeonHeartHealHealth | How much health dungeon hearts will heal (or lose) per 8 game turns. |
