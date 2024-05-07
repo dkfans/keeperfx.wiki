@@ -6,7 +6,6 @@
     * There can now be more than 2048 things on the map at the same time
 - Maps are no longer limited to being 85x85, they can be larger or smaller
 - New units: Time Mage and Druid (are not used in old campaigns, but wait to see them in new maps)
-- Higher frame rates
 - Fixed crashes when playing in 4k resolution
 - Improved bridge building and digging for enemy computers
 - Stopped the best computer players from instantly dropping their entire army on you
@@ -33,7 +32,7 @@
 https://github.com/dkfans/keeperfx/commits/Release1.0.0
 
 #### Version: 0.5.0 
-- Decouple logic loop from graphics loop
+- Decouple logic loop from graphics loop (higher frame rates!)
 - Increase zoom out limit
 - Increase possession render distance
 - Fix screen flickering in possession
