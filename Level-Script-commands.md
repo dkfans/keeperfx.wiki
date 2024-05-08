@@ -110,12 +110,14 @@ Every KeeperFX level needs a script file to work. This page explains how to make
   <li><a href="#conceal_map_rect"> CONCEAL_MAP_RECT </a> </li>
   <li><a href="#change_slab_owner"> CHANGE_SLAB_OWNER </a> </li>
   <li><a href="#change_slab_type"> CHANGE_SLAB_TYPE </a> </li>
+  <li><a href="#change_slab_texture"> CHANGE_SLAB_TEXTURE </a> </li>
   <li><a href="#set_texture"> SET_TEXTURE </a> </li>
   <li><a href="#set_door"> SET_DOOR </a> </li>
   <li><a href="#set_heart_health"> SET_HEART_HEALTH </a> </li>
   <li><a href="#add_heart_health"> ADD_HEART_HEALTH </a> </li>
   <li><a href="#hide_hero_gate"> HIDE_HERO_GATE </a> </li>
   <li><a href="#add_object_to_level"> ADD_OBJECT_TO_LEVEL </a> </li>
+  <li><a href="#add_effect_generator_to_level"> ADD_EFFECT_GENERATOR_TO_LEVEL </a> </li>
 </ul></details>
 
 <details><summary>Manipulating Configs</summary><ul>
@@ -128,6 +130,8 @@ Every KeeperFX level needs a script file to work. This page explains how to make
   <li><a href="#set_trap_configuration"> SET_TRAP_CONFIGURATION </a> </li>
   <li><a href="#new_creature_type"> NEW_CREATURE_TYPE </a> </li>
   <li><a href="#set_creature_configuration"> SET_CREATURE_CONFIGURATION </a> </li>
+  <li><a href="#set_effect_generator_configuration"> SET_EFFECT_GENERATOR_CONFIGURATION </a> </li>
+  <li><a href="#set_power_configuration"> SET_POWER_CONFIGURATION </a> </li>
   <li><a href="#swap_creature"> SWAP_CREATURE </a> </li>
   <li><a href="#new_room_type"> NEW_ROOM_TYPE </a> </li>
   <li><a href="#set_room_configuration"> SET_ROOM_CONFIGURATION </a> </li>
@@ -151,6 +155,7 @@ Every KeeperFX level needs a script file to work. This page explains how to make
   <li><a href="#move_creature"> MOVE_CREATURE </a> </li>
   <li><a href="#change_creature_owner"> CHANGE_CREATURE_OWNER </a> </li>
   <li><a href="#change_creatures_annoyance"> CHANGE_CREATURES_ANNOYANCE </a> </li>
+  <li><a href="#level_up_players_creatures"> LEVEL_UP_PLAYERS_CREATURES </a> </li>
 </ul></details>
 
 <details><summary>Manipulating Research</summary><ul>
@@ -169,8 +174,6 @@ Every KeeperFX level needs a script file to work. This page explains how to make
 <details><summary>Specials</summary><ul>
   <li><a href="#use_special_increase_level"> USE_SPECIAL_INCREASE_LEVEL </a> </li>
   <li><a href="#use_special_multiply_creatures"> USE_SPECIAL_MULTIPLY_CREATURES </a> </li>
-  <li><a href="#use_special_make_safe"> USE_SPECIAL_MAKE_SAFE </a> </li>
-  <li><a href="#use_special_locate_hidden_world"> USE_SPECIAL_LOCATE_HIDDEN_WORLD </a> </li>
   <li><a href="#use_special_transfer_creature"> USE_SPECIAL_TRANSFER_CREATURE </a> </li>
   <li><a href="#set_box_tooltip"> SET_BOX_TOOLTIP </a> </li>
   <li><a href="#set_box_tooltip_id"> SET_BOX_TOOLTIP_ID </a> </li>
@@ -189,7 +192,16 @@ Every KeeperFX level needs a script file to work. This page explains how to make
   <li><a href="#use_power_on_creature"> USE_POWER_ON_CREATURE </a> </li>
   <li><a href="#use_spell_on_creature"> USE_SPELL_ON_CREATURE </a> </li>
   <li><a href="#use_spell_on_players_creatures"> USE_SPELL_ON_PLAYERS_CREATURES </a> </li>
+  <li><a href="#use_power_on_players_creatures"> USE_POWER_ON_PLAYERS_CREATURES </a> </li>
   <li><a href="#add_gold_to_player"> ADD_GOLD_TO_PLAYER </a> </li>
+  <li><a href="#add_to_player_modifier"> ADD_TO_PLAYER_MODIFIER </a> </li>
+  <li><a href="#locate_hidden_world"> LOCATE_HIDDEN_WORLD </a> </li>
+  <li><a href="#make_safe"> MAKE_SAFE </a> </li>
+  <li><a href="#make_unsafe"> MAKE_UNSAFE </a> </li>
+  <li><a href="#set_hand_graphic"> SET_HAND_GRAPHIC </a> </li>
+  <li><a href="#set_increase_on_experience"> SET_INCREASE_ON_EXPERIENCE </a> </li>
+  <li><a href="#set_player_color"> SET_PLAYER_COLOR </a> </li>
+  <li><a href="#set_player_modifier"> SET_PLAYER_MODIFIER </a> </li>
 </ul></details>
 
 <details><summary>Functions</summary><ul>
@@ -197,24 +209,6 @@ Every KeeperFX level needs a script file to work. This page explains how to make
 </ul></details>
 
 <details><summary>New or Modified Script commands - they will only work on alpha versions</summary><ul>
-  <li><a href="#add_effect_generator_to_level"> ADD_EFFECT_GENERATOR_TO_LEVEL </a> </li>
-  <li><a href="#add_to_player_modifier"> ADD_TO_PLAYER_MODIFIER </a> </li>
-  <li><a href="#change_slab_texture"> CHANGE_SLAB_TEXTURE </a> </li>
-  <li><a href="#level_up_players_creatures"> LEVEL_UP_PLAYERS_CREATURES </a> </li>
-  <li><a href="#locate_hidden_world"> LOCATE_HIDDEN_WORLD </a> </li>
-  <li><a href="#make_safe"> MAKE_SAFE </a> </li>
-  <li><a href="#make_unsafe"> MAKE_UNSAFE </a> </li>
-  <li><a href="#players-1"> Players </a> </li>
-  <li><a href="#randomise_flag-1"> RANDOMISE_FLAG </a> </li>
-  <li><a href="#reset_action_point-1"> RESET_ACTION_POINT </a> </li>
-  <li><a href="#set_effect_generator_configuration"> SET_EFFECT_GENERATOR_CONFIGURATION </a> </li>
-  <li><a href="#set_hand_graphic"> SET_HAND_GRAPHIC </a> </li>
-  <li><a href="#set_hand_rule-1"> SET_HAND_RULE </a> </li>
-  <li><a href="#set_increase_on_experience"> SET_INCREASE_ON_EXPERIENCE </a> </li>
-  <li><a href="#set_player_color"> SET_PLAYER_COLOR </a> </li>
-  <li><a href="#set_player_modifier"> SET_PLAYER_MODIFIER </a> </li>
-  <li><a href="#set_power_configuration"> SET_POWER_CONFIGURATION </a> </li>
-  <li><a href="#use_power_on_players_creatures"> USE_POWER_ON_PLAYERS_CREATURES </a> </li>
 </ul></details>
 
 <details><summary>Deprecated</summary><ul>
@@ -229,6 +223,8 @@ Every KeeperFX level needs a script file to work. This page explains how to make
   <li><a href="#set_campaign_flag"> SET_CAMPAIGN_FLAG </a> </li>
   <li><a href="#add_to_campaign_flag"> ADD_TO_CAMPAIGN_FLAG </a> </li>
   <li><a href="#set_hateaaa-nnn"> SET_HATE([a],[a],[a]) NNN </a> </li>
+  <li><a href="#use_special_locate_hidden_world"> USE_SPECIAL_LOCATE_HIDDEN_WORLD </a> </li>
+  <li><a href="#use_special_make_safe"> USE_SPECIAL_MAKE_SAFE </a> </li>
 </ul></details>
 
 [Example scripts](#example-scripts)
@@ -327,7 +323,7 @@ This section will describe parameters to script commands available to use in Dun
 
 ### Players
 
-There are six players in the game. Each has a number and colour.  
+There are nine players in the game. Each has a number and colour.  
   
 Player | Player Command | Colour | Number
 -- | -- | -- | --
@@ -337,7 +333,10 @@ Player 3 (enemy) | PLAYER2 | GREEN | 2
 Player 4 (enemy) | PLAYER3 | YELLOW | 3
 Hero Dungeon | PLAYER_GOOD | WHITE | 4
 Neutral | PLAYER_NEUTRAL  | no colour/multicoloured | 5 | 
-All Players | ALL_PLAYERS |  
+Player 6 (enemy) | PLAYER4 | PURPLE| 6
+Player 7 (enemy) | PLAYER5 | BLACK | 7
+Player 8 (enemy) | PLAYER6 | ORANGE | 8
+All Players | ALL_PLAYERS | - | 9
 
 Neutral is used for creatures and rooms that have not been claimed by any players, e.g. unclaimed Portals and bonus creatures hidden on the level.
 The name PLAYER_NEUTRAL is added as a new possible player name, but it works only on some specific commands. Use it for example to place units or modify slabs. As Neutral players have no dungeon, you cannot query information relating to the neutral dungeon structure, for example how many neutral units there are.
@@ -1116,11 +1115,13 @@ ENDIF
 ### RESET_ACTION_POINT
 Once an Action Point has been triggered, it cannot be triggered again unless it has been reset by this command.
 ```
-RESET_ACTION_POINT([action point])
+RESET_ACTION_POINT([action point],[player]*)
 ```
 Where:
 
 [action point] - Action Point number. See [Action points](#action-points) section for more information.
+
+[player]* - Optional value, resets the Action Point only for the player name mentioned.
 
 Example:
 ```
@@ -1253,16 +1254,17 @@ ENDIF
 ### RANDOMISE_FLAG
 Gives a flag a true random value. Can be used to get truly random level scripts.
 ```
-RANDOMISE_FLAG([player],[flag],[max value])
+RANDOMISE_FLAG([player],[flag],[max value]*)
 ```
 Where:
+
 [player] - The player’s name, e.g. PLAYER1. See [Players](#players) section for more information.
 
 [flag] - The flag’s name. 
 
-[max value] - The flag will get a value ranging from 1 to this max value.
+[max value]* - The flag will get a value ranging from 1 to this max value. If set to 0 or left empty, the current value will be used as the max value.
 
-Example:
+Example 1:
 ```
 REM Spawn a party from a random hero gate every 5 minutes
 SET_TIMER(PLAYER_GOOD,TIMER3)
@@ -1287,6 +1289,20 @@ IF(PLAYER_GOOD,TIMER3 >= 6000)
 		NEXT_COMMAND_REUSABLE
 		SET_TIMER(PLAYER_GOOD,TIMER3)
 	ENDIF
+ENDIF
+```
+Example 2:
+```
+REM Kill a random amount of the players dragons, but keep at least 2 alive.
+SET_FLAG(PLAYER0,FLAG2,2)
+COMPUTE_FLAG(PLAYER0,FLAG3,SET,PLAYER0,DRAGON)
+RANDOMISE_FLAG(PLAYER0,FLAG3)
+COMPUTE_FLAG(PLAYER0,FLAG3,DECREASE,PLAYER0,FLAG2)
+IF(PLAYER0,FLAG3 > 1)
+	NEXT_COMMAND_REUSABLE
+	KILL_CREATURE(PLAYER0,DRAGON,ANYWHERE,1)
+	NEXT_COMMAND_REUSABLE
+	ADD_TO_FLAG(PLAYER0,FLAG3,-1)
 ENDIF
 ```
 
@@ -1921,6 +1937,33 @@ IF_ACTION_POINT(1,PLAYER0)
 ENDIF
 ```
 
+### CHANGE_SLAB_TEXTURE
+Changes the texture (style) of a slab on the map to the specified one.
+
+```
+CHANGE_SLAB_TEXTURE([slab x pos],[slab y pos],[texture],[fill]*)
+```
+Where:
+
+[slab x pos][slab y pos] - The x and y coordinates of the slab. Range 0-85 on a normal sized map.
+
+[texture] - The name or number of the texture to set. See a map editor for possible textures.
+
+[fill]* - Optional value, which can be set to:
+* NONE   - The default, no matching of slabs
+* MATCH  - Replace only slabs of same type 
+* FLOOR  - Replace all slabs of the same type, and all adjacent attached floor slabs 
+* BRIDGE - Like Floor, but include bridges and floor attached by the bridges 
+
+Example:
+```
+REM Change all the low slabs in this area to snow
+IF(PLAYER0,GAME_TURN > 5000)
+	NEXT_COMMAND_REUSABLE
+	CHANGE_SLAB_TEXTURE(30,65,WINTER,FLOOR)
+ENDIF
+```
+
 ### SET_TEXTURE
 Changes the slabs belonging to a specific player to a custom texture
 ```
@@ -1987,6 +2030,21 @@ Where:
 [property] - If the objects has properties, set it. For Gold, it's the amount. If you use SPECBOX_CUSTOM to place the mystery box, it's the box number in the BOX#_ACTIVATED variable.
 
 [player]* - When used it sets the owner of the object. Leave empty or set to PLAYER_NEUTRAL to get unowned object.
+
+### ADD_EFFECT_GENERATOR_TO_LEVEL 
+Place any Effect Generator at a specific place on the map.
+```
+ADD_EFFECT_GENERATOR_TO_LEVEL([effect generator],[location],[range])
+```
+Where:
+
+[effect generator] - The effect generator name from `effects.toml`.
+
+[location] - The [Location](#location) you want the generator to spawn. 
+
+[range] - The range within which the generator will spawn effects.
+
+Note: It is possible and easy to create your own effect generators.
 
 ## Manipulating Configs
 ### SET_GAME_RULE
@@ -2084,6 +2142,7 @@ Where:
 - AT_ACTION_POINT - only creatures within action point [param] radius match this rule  
 - AFFECTED_BY - only creatures affected by the spell in [param] match this rule  
 - WANDERING/WORKING/FIGHTING - only creatures with these jobs match this rule  
+- DROPPED_TIME_LOWER/DROPPED_TIME_HIGHER - only creatures picked up and dropped less/more turns ago match this rule
 
 [param]* - rule parameter. See [rule] for usage info. Leave blank if rule does not use any param.
 
@@ -2298,6 +2357,66 @@ SET_CREATURE_CONFIGURATION(BILE_DEMON,Pay,200)
 SET_CREATURE_CONFIGURATION(BILE_DEMON,AttackPreference,RANGED)
 ```
 Note that changing the Health or BaseSpeed will not take immediate action on creatures already on the map.
+
+### SET_EFFECT_GENERATOR_CONFIGURATION
+Allows you to make changes to effect generator values set in `effects.toml`. Look in that file for the possible properties.
+```
+SET_EFFECT_GENERATOR_CONFIGURATION([generator][property][value][second value]*[third value]*)
+```
+Where:
+
+[generator] - The name of the effect generator as defined in `effects.toml`.  
+  
+[property] - The name of the trap property you want to change, as found in `effects.toml`. E.g. SpawnHeight.  
+  
+[value] - The new value you want to set it to. If you want to set the 'EffectModel' property, negative numbers are effect elements, positive effects. It accepts names too.
+  
+[second value]* - Some properties have 2 or more values to set. For other properties, do not add this parameter.
+
+[third value]* - Some properties have 3 values to set. For other properties, do not add this parameter.
+  
+Use it to effect generators on a per map basis, changed within IF-statements. Example:
+```
+REM A 4 second eruption happens in the lava lake where lava effect generators are placed.
+IF(PLAYER0,TIMER3 > 400)
+  SET_EFFECT_GENERATOR_CONFIGURATION(EFFECTGENERATOR_LAVA,EffectModel,EFFECT_BOULDER_BREAK_WATER)
+ENDIF
+IF(PLAYER0,TIMER3 > 480)
+  SET_EFFECT_GENERATOR_CONFIGURATION(EFFECTGENERATOR_LAVA,EffectModel,EFFECTELEMENT_LAVA_FLAME_STATIONARY)
+ENDIF
+```
+
+### SET_POWER_CONFIGURATION
+Makes changes to keeper powers, as originally set in `magic.cfg`.
+```
+SET_POWER_CONFIGURATION([power],[property],[value 1],[value 2/slot/toggle]*)
+```
+Where:
+
+[power] - Power model to be modified.
+  
+[property] - The name of the power property you want to change, as found in `magic.cfg`. E.g. 'Castability'.
+  
+[value] - The new value you want to set it to. It accepts the values as used in the config files. For 'Properties' and 'Castability' put the value between "quotation marks" if you want to set multiple values at once.
+
+[value 2/slot/toggle]* 
+  - If there are two values to the property, use this value.
+  - For Power and Cost, there are 9 slots to edit. Enter a value between 1~9 here.
+  - For Properties and Castability, leave this empty to set [value] as the only value, set to 0 to remove the value from the list of values, set to 1 to add it to the list of values.
+  
+Example:
+```
+REM Sight no longer shows the progress of the active power
+SET_POWER_CONFIGURATION(POWER_SIGHT,Properties,HAS_PROGRESS,0)
+
+REM IF the player has over 50 creatures he can blow them up with time bomb, no longer just imps.
+IF(PLAYER0,TOTAL_CREATURES > 50
+  SET_POWER_CONFIGURATION(POWER_TIME_BOMB,Castability,"ALL_GROUND OWNED_CRTRS BOUND_CRTRS NEEDS_DELAY")
+ENDIF
+
+REM It makes no sense fully charged disease is so expensive, make cheaper
+SET_POWER_CONFIGURATION(POWER_DISEASE,Cost,8600,9)
+```
 
 ### SWAP_CREATURE
 Replaces a creature with custom creature. Allows you to replaces for example 'FLY', all preplaced ones and all that will spawn on the level, with a 'SWAMP_RAT', provided 'SWAMP_RAT' was added to 'SwapCreatures' in `creature.cfg` and a file called `swamp_rat.cfg` is placed in the creatures folder.
@@ -2672,6 +2791,19 @@ IF(PLAYER0,SACRIFICED[VAMPIRE] >= 1)
 ENDIF
 ```
 
+### LEVEL_UP_PLAYERS_CREATURES
+Levels up all creatures of a specific kind for the player.
+```
+LEVEL_UP_PLAYERS_CREATURES([player],[creature],[count])
+```
+Where:
+
+[player] - The name of the player who gets leveled up creatures, e.g. PLAYER1.
+
+[creature] - Creature model that will level up. Accepts 'ANY_CREATURE'.
+
+[count] - The amount of times the creature levels up. Accepts negative values to level down.
+
 ## Manipulating Research
 ### RESEARCH
 Changes amount of research points needed to discover an item in library. It doesn't affect research order, only amount of points. If the item never was in research list, it's added at end.
@@ -2925,18 +3057,6 @@ Activates the effect of an 'Multiply Creatures' dungeon special.
 USE_SPECIAL_MULTIPLY_CREATURES([player],[count])
 ```
 
-### USE_SPECIAL_MAKE_SAFE
-Activates the effect of an 'Make Safe' dungeon special.
-```
-USE_SPECIAL_MAKE_SAFE([player])
-```
-
-### USE_SPECIAL_LOCATE_HIDDEN_WORLD
-Activates the effect of an 'Locate Hidden World' dungeon special.
-```
-USE_SPECIAL_LOCATE_HIDDEN_WORLD
-```
-
 ### USE_SPECIAL_TRANSFER_CREATURE
 Opens the transfer creature special menu for the player, allowing the transfer of a creature.
 ```
@@ -3152,86 +3272,31 @@ Where:
 
 [spell_level]* - Higher level units cast some spells with more spell power. It's the spells keepers can cast too. For these spells, give the level of the creature, otherwise use 0 or leave it off.
 
+### USE_POWER_ON_PLAYERS_CREATURES
+Casts a keeper power on all creatures of a specific type. It also accepts non-targeted powers which will simply use the location of the units. 
+```
+USE_POWER_ON_PLAYERS_CREATURES([player],[creature],[caster_player],[power_name],[power_level],[free])
+```
+Where:
+
+[player] - The name of the player who owns the creatures, e.g. PLAYER1.
+
+[creature] - Creature model to be searched. Accepts 'ANY_CREATURE'.
+
+[caster_player] - The player which counts as the casting player.
+
+[power_name] - The name of the power to cast. E.g. POWER_HEAL_CREATURE. Get the names from `fxdata\magic.cfg` or in [Spell names](#spell-names) section.
+
+[power_level] - The charge level of the power. Range 1-9. Is ignored for powers that cannot be charged.
+
+[free] - When at 0, the price of the power is deducted from the players gold reserves. At 1 the power is free.
+
 ### ADD_GOLD_TO_PLAYER
   Allows to add some off-map gold as a reward to a player.
   Example:
 ```
 ADD_GOLD_TO_PLAYER(PLAYER0,5000)
 ```
-
-## Functions
-### DRAWFROM
-Is not a command itself but may replace a parameter of most other commands. Replaces the old [RANDOM](#random) command.
-```
-DRAWFROM(a,b,c,d,e,f,g,h)
-```
-It draws at random one value or number from up to eight parameters. Examples:
-```
-REM Human player will have random start gold between 10000 and 15000
-START_MONEY(PLAYER0,DRAWFROM(10000,11000,12000,13000,14000,15000))
-
-REM One bug type creature will be added to pool
-ADD_CREATURE_TO_POOL(DRAWFROM(FLY,BUG,SPIDER),5)
-
-REM Add one of three predefined Hero parties to Hero gate 6 or 9
-ADD_PARTY_TO_LEVEL(PLAYER0,DRAWFROM(thugs,fiends,dudes),DRAWFROM(-6,-9),1)
-```
-It is also possible to draw a value from a range of numbers using a tilde(~). Example:
-```
-REM Spawn a BUG at a random time at the start or near the end of the level
-IF(PLAYER0,TIMER1 >= DRAWFROM(0~12000,72000~108000))
-    ADD_CREATURE_TO_LEVEL(PLAYER_GOOD,BUG,-1,1,1,500)
-ENDIF
-```
-Ranges can be combined with values. The '~' is a separate parameter. Combining two values between a tilde will act as three total parameters.  
-Example with the maximum eight parameters:
-```
-DRAWFROM(1~4,6,8~11,13)
-```
-A range cannot be used for hero gates, action points or any non-consecutive values.
-
-Value represented by DRAWFROM is selected at start of a map, and never changes during the gameplay.
-
-## Script commands added or edited after the latest release - they will only work on alpha versions
-### CHANGE_SLAB_TEXTURE
-Changes the texture (style) of a slab on the map to the specified one.
-
-```
-CHANGE_SLAB_TEXTURE([slab x pos],[slab y pos],[texture],[fill]*)
-```
-Where:
-
-[slab x pos][slab y pos] - The x and y coordinates of the slab. Range 0-85 on a normal sized map.
-
-[texture] - The name or number of the texture to set. See a map editor for possible textures.
-
-[fill]* - Optional value, which can be set to:
-* NONE   - The default, no matching of slabs
-* MATCH  - Replace only slabs of same type 
-* FLOOR  - Replace all slabs of the same type, and all adjacent attached floor slabs 
-* BRIDGE - Like Floor, but include bridges and floor attached by the bridges 
-
-Example:
-```
-REM Change all the low slabs in this area to snow
-IF(PLAYER0,GAME_TURN > 5000)
-	NEXT_COMMAND_REUSABLE
-	CHANGE_SLAB_TEXTURE(30,65,WINTER,FLOOR)
-ENDIF
-```
-
-### ADD_EFFECT_GENERATOR_TO_LEVEL 
-Place any Effect Generator at a specific place on the map.
-```
-ADD_EFFECT_GENERATOR_TO_LEVEL([effect generator],[location],[range])
-```
-Where:
-
-[effect generator] - The effect generator name from `effects.toml`.
-
-[location] - The [Location](#location) you want the generator to spawn. 
-
-[range] - The range within which the generator will spawn effects.
 
 ### ADD_TO_PLAYER_MODIFIER
 Allows you to increase or decrease the current value of choosen modifier for a specific player.
@@ -3264,163 +3329,22 @@ IF(PLAYER_GOOD,TIMER0 >= 1200)
 	SET_TIMER(PLAYER_GOOD,TIMER0)
 ENDIF
 ```
-
-### LEVEL_UP_PLAYERS_CREATURES
-Levels up all creatures of a specific kind for the player.
-```
-LEVEL_UP_PLAYERS_CREATURES([player],[creature],[count])
-```
-Where:
-
-[player] - The name of the player who gets leveled up creatures, e.g. PLAYER1.
-
-[creature] - Creature model that will level up. Accepts 'ANY_CREATURE'.
-
-[count] - The amount of times the creature levels up. Accepts negative values to level down.
-
 ### LOCATE_HIDDEN_WORLD
 Has the same effect as a 'Locate Hidden World' dungeon special.
 ```
 LOCATE_HIDDEN_WORLD
 ```
-Replaces deprecated [USE_SPECIAL_LOCATE_HIDDEN_WORLD](#use_special_locate_hidden_world) command.
 
 ### MAKE_SAFE
 Has the same effect as a 'Make Safe' dungeon special for the player.
 ```
 MAKE_SAFE([player])
 ```
-Replaces deprecated [USE_SPECIAL_MAKE_SAFE](#use_special_make_safe) command.
 
 ### MAKE_UNSAFE
 Removes all the fortifications of the Dungeon Wall of target player.
 ```
 MAKE_UNSAFE([player])
-```
-
-### Players
-
-There are nine players in the game. Each has a number and colour.  
-  
-Player | Player Command | Colour | Number
--- | -- | -- | --
-Player 1 (single player) | PLAYER0 | RED | 0
-Player 2 (enemy) | PLAYER1 | BLUE | 1
-Player 3 (enemy) | PLAYER2 | GREEN | 2
-Player 4 (enemy) | PLAYER3 | YELLOW | 3
-Hero Dungeon | PLAYER_GOOD | WHITE | 4
-Neutral | PLAYER_NEUTRAL  | no colour/multicoloured | 5 | 
-Player 6 (enemy) | PLAYER4 | PURPLE| 6
-Player 7 (enemy) | PLAYER5 | BLACK | 7
-Player 8 (enemy) | PLAYER6 | ORANGE | 8
-All Players | ALL_PLAYERS | - | 9
-
-Neutral is used for creatures and rooms that have not been claimed by any players, e.g. unclaimed Portals and bonus creatures hidden on the level.
-The name PLAYER_NEUTRAL is added as a new possible player name, but it works only on some specific commands. Use it for example to place units or modify slabs. As Neutral players have no dungeon, you cannot query information relating to the neutral dungeon structure, for example how many neutral units there are.
-
-The player numbers start at 0 and not 1. The [target player] variables found in the script take the number. Other commands accept the 'player command' or 'colour'.
-
-The main (red) player is player 0 and the one you will almost always use for single player games. KeeperFX allows campaigns played from a different perspective, and multiplayer games will have the client players have non-red colours too.
-
-### RANDOMISE_FLAG
-Gives a flag a true random value. Can be used to get truly random level scripts.
-```
-RANDOMISE_FLAG([player],[flag],[max value]*)
-```
-Where:
-
-[player] - The player’s name, e.g. PLAYER1. See [Players](#players) section for more information.
-
-[flag] - The flag’s name. 
-
-[max value]* - The flag will get a value ranging from 1 to this max value. If set to 0 or left empty, the current value will be used as the max value.
-
-Example 1:
-```
-REM Spawn a party from a random hero gate every 5 minutes
-SET_TIMER(PLAYER_GOOD,TIMER3)
-IF(PLAYER_GOOD,TIMER3 >= 6000)
-	NEXT_COMMAND_REUSABLE
-	RANDOMISE_FLAG(PLAYER_GOOD,FLAG3,3)
-	IF(PLAYER_GOOD,FLAG3 == 1)
-		NEXT_COMMAND_REUSABLE
-		ADD_PARTY_TO_LEVEL(PLAYER_GOOD,demo_party,-1,1)
-		NEXT_COMMAND_REUSABLE
-		SET_TIMER(PLAYER_GOOD,TIMER3)
-	ENDIF
-	IF(PLAYER_GOOD,FLAG3 == 2)
-		NEXT_COMMAND_REUSABLE
-		ADD_PARTY_TO_LEVEL(PLAYER_GOOD,demo_party,-2,1)
-		NEXT_COMMAND_REUSABLE
-		SET_TIMER(PLAYER_GOOD,TIMER3)
-	ENDIF
-	IF(PLAYER_GOOD,FLAG3 == 3)
-		NEXT_COMMAND_REUSABLE
-		ADD_PARTY_TO_LEVEL(PLAYER_GOOD,demo_party,-3,1)
-		NEXT_COMMAND_REUSABLE
-		SET_TIMER(PLAYER_GOOD,TIMER3)
-	ENDIF
-ENDIF
-```
-Example 2:
-```
-REM Kill a random amount of the players dragons, but keep at least 2 alive.
-SET_FLAG(PLAYER0,FLAG2,2)
-COMPUTE_FLAG(PLAYER0,FLAG3,SET,PLAYER0,DRAGON)
-RANDOMISE_FLAG(PLAYER0,FLAG3)
-COMPUTE_FLAG(PLAYER0,FLAG3,DECREASE,PLAYER0,FLAG2)
-IF(PLAYER0,FLAG3 > 1)
-	NEXT_COMMAND_REUSABLE
-	KILL_CREATURE(PLAYER0,DRAGON,ANYWHERE,1)
-	NEXT_COMMAND_REUSABLE
-	ADD_TO_FLAG(PLAYER0,FLAG3,-1)
-ENDIF
-```
-
-### RESET_ACTION_POINT
-Once an Action Point has been triggered, it cannot be triggered again unless it has been reset by this command.
-```
-RESET_ACTION_POINT([action point],[player]*)
-```
-Where:
-
-[action point] - Action Point number. See [Action points](#action-points) section for more information.
-
-[player]* - Optional value, resets the Action Point only for the player name mentioned.
-
-Example:
-```
-REM After the following line, the action point 3 can be triggered again
-RESET_ACTION_POINT(3)
-```
-
-### SET_EFFECT_GENERATOR_CONFIGURATION
-Allows you to make changes to effect generator values set in `effects.toml`. Look in that file for the possible properties.
-```
-SET_EFFECT_GENERATOR_CONFIGURATION([generator][property][value][second value]*[third value]*)
-```
-Where:
-
-[generator] - The name of the effect generator as defined in `effects.toml`.  
-  
-[property] - The name of the trap property you want to change, as found in `effects.toml`. E.g. SpawnHeight.  
-  
-[value] - The new value you want to set it to. If you want to set the 'EffectModel' property, negative numbers are effect elements, positive effects. It accepts names too.
-  
-[second value]* - Some properties have 2 or more values to set. For other properties, do not add this parameter.
-
-[third value]* - Some properties have 3 values to set. For other properties, do not add this parameter.
-  
-Use it to effect generators on a per map basis, changed within IF-statements. Example:
-```
-REM A 4 second eruption happens in the lava lake where lava effect generators are placed.
-IF(PLAYER0,TIMER3 > 400)
-  SET_EFFECT_GENERATOR_CONFIGURATION(EFFECTGENERATOR_LAVA,EffectModel,EFFECT_BOULDER_BREAK_WATER)
-ENDIF
-IF(PLAYER0,TIMER3 > 480)
-  SET_EFFECT_GENERATOR_CONFIGURATION(EFFECTGENERATOR_LAVA,EffectModel,EFFECTELEMENT_LAVA_FLAME_STATIONARY)
-ENDIF
-
 ```
 
 ### SET_HAND_GRAPHIC
@@ -3505,55 +3429,41 @@ Where:
 | ScavengingCost | Affects the cost for scavenging. |
 | Loyalty | Affects the loyalty, resistance to scavenging. |
 
-### SET_POWER_CONFIGURATION
-Makes changes to keeper powers, as originally set in `magic.cfg`.
+## Functions
+### DRAWFROM
+Is not a command itself but may replace a parameter of most other commands. Replaces the old [RANDOM](#random) command.
 ```
-SET_POWER_CONFIGURATION([power],[property],[value 1],[value 2/slot/toggle]*)
+DRAWFROM(a,b,c,d,e,f,g,h)
 ```
-Where:
-
-[power] - Power model to be modified.
-  
-[property] - The name of the power property you want to change, as found in `magic.cfg`. E.g. 'Castability'.
-  
-[value] - The new value you want to set it to. It accepts the values as used in the config files. For 'Properties' and 'Castability' put the value between "quotation marks" if you want to set multiple values at once.
-
-[value 2/slot/toggle]* 
-  - If there are two values to the property, use this value.
-  - For Power and Cost, there are 9 slots to edit. Enter a value between 1~9 here.
-  - For Properties and Castability, leave this empty to set [value] as the only value, set to 0 to remove the value from the list of values, set to 1 to add it to the list of values.
-  
-Example:
+It draws at random one value or number from up to eight parameters. Examples:
 ```
-REM Sight no longer shows the progress of the active power
-SET_POWER_CONFIGURATION(POWER_SIGHT,Properties,HAS_PROGRESS,0)
+REM Human player will have random start gold between 10000 and 15000
+START_MONEY(PLAYER0,DRAWFROM(10000,11000,12000,13000,14000,15000))
 
-REM IF the player has over 50 creatures he can blow them up with time bomb, no longer just imps.
-IF(PLAYER0,TOTAL_CREATURES > 50
-  SET_POWER_CONFIGURATION(POWER_TIME_BOMB,Castability,"ALL_GROUND OWNED_CRTRS BOUND_CRTRS NEEDS_DELAY")
+REM One bug type creature will be added to pool
+ADD_CREATURE_TO_POOL(DRAWFROM(FLY,BUG,SPIDER),5)
+
+REM Add one of three predefined Hero parties to Hero gate 6 or 9
+ADD_PARTY_TO_LEVEL(PLAYER0,DRAWFROM(thugs,fiends,dudes),DRAWFROM(-6,-9),1)
+```
+It is also possible to draw a value from a range of numbers using a tilde(~). Example:
+```
+REM Spawn a BUG at a random time at the start or near the end of the level
+IF(PLAYER0,TIMER1 >= DRAWFROM(0~12000,72000~108000))
+    ADD_CREATURE_TO_LEVEL(PLAYER_GOOD,BUG,-1,1,1,500)
 ENDIF
-
-REM It makes no sense fully charged disease is so expensive, make cheaper
-SET_POWER_CONFIGURATION(POWER_DISEASE,Cost,8600,9)
 ```
-### USE_POWER_ON_PLAYERS_CREATURES
-Casts a keeper power on all creatures of a specific type. It also accepts non-targeted powers which will simply use the location of the units. 
+Ranges can be combined with values. The '~' is a separate parameter. Combining two values between a tilde will act as three total parameters.  
+Example with the maximum eight parameters:
 ```
-USE_POWER_ON_PLAYERS_CREATURES([player],[creature],[caster_player],[power_name],[power_level],[free])
+DRAWFROM(1~4,6,8~11,13)
 ```
-Where:
+A range cannot be used for hero gates, action points or any non-consecutive values.
 
-[player] - The name of the player who owns the creatures, e.g. PLAYER1.
+Value represented by DRAWFROM is selected at start of a map, and never changes during the gameplay.
 
-[creature] - Creature model to be searched. Accepts 'ANY_CREATURE'.
-
-[caster_player] - The player which counts as the casting player.
-
-[power_name] - The name of the power to cast. E.g. POWER_HEAL_CREATURE. Get the names from `fxdata\magic.cfg` or in [Spell names](#spell-names) section.
-
-[power_level] - The charge level of the power. Range 1-9. Is ignored for powers that cannot be charged.
-
-[free] - When at 0, the price of the power is deducted from the players gold reserves. At 1 the power is free.
+## Script commands added or edited after the latest release
+Note: They will only work on alpha versions!
 
 ## Deprecated
 ### SET_CREATURE_STRENGTH
@@ -3653,53 +3563,14 @@ Use [SET_FLAG](#set_flag) instead, because campaign_flags can be used like other
 ### ADD_TO_CAMPAIGN_FLAG
 Use [ADD_TO_FLAG](#add_to_flag) instead, because campaign_flags can be used like other flags, the only difference is that the value is not forgotten at the end of a level.
 
-### SET_HAND_RULE
-Specifies advanced rules to limit picking up units.
-```
-SET_HAND_RULE([player],[creature],[rule_slot],[rule_action],[rule]*,[param]*)
-```
-Where:
-
-[player] - The player’s name, e.g. PLAYER1. See [Players](#players) section for more information.
-
-[creature] - The creature name, e.g. BILE_DEMON. See [Creatures](#creatures) section for more information. Works with ANY_CREATURE.
-
-[rule_slot] - Rule slot a rule will be assigned to. There are 8 available slots per player's creature type: RULE0, RULE1, ..., RULE7
-
-[rule_action] - ALLOW or DENY. Whether creatures that match the rule should be allowed/denied from being picked up. If you just want to disable or re-enable rule already stored in a slot, use DISABLE or ENABLE and leave the last two params (rule, param) empty.
-
-[rule]* - only specify if rule_action is ALLOW/DENY. One of the following: 
-- ALWAYS - all creatures match this rule until it is disabled or overridden  
-- AGE_LOWER/AGE_HIGHER - only creatures whose time in dungeon (age) is lower/higher than [param] match this rule  
-- LEVEL_LOWER/LEVEL_HIGHER - only creatures of level lower/higher than [param] match this rule  
-- AT_ACTION_POINT - only creatures within action point [param] radius match this rule  
-- AFFECTED_BY - only creatures affected by the spell in [param] match this rule  
-- WANDERING/WORKING/FIGHTING - only creatures with these jobs match this rule  
-- DROPPED_TIME_LOWER/DROPPED_TIME_HIGHER - only creatures picked up and dropped less/more turns ago match this rule
-
-[param]* - rule parameter. See [rule] for usage info. Leave blank if rule does not use any param.
-
-Rule checks are evaluated from the highest rule index (RULE7) to lowest (RULE0) and lower rules are ignored once a match is found.
-
-Example:
-```
-IF_ACTION_POINT(4,PLAYER0)
-    QUICK_INFORMATION(6,"This is a battle to the death, destroy these units before you proceed",4)
-    SET_HAND_RULE(PLAYER0,HORNY,RULE1,DENY,AT_ACTION_POINT,4)
-    ADD_CREATURE_TO_LEVEL(PLAYER_GOOD,DWARFA,4,6,5,250)
-    SET_FLAG(PLAYER_GOOD,FLAG6,1)
-ENDIF
-IF(PLAYER_GOOD,FLAG6 == 1)
-    IF(PLAYER_GOOD,DWARFA == 0)
-        QUICK_INFORMATION(7,"With the dwarves destroyed, pick up horny and prepare for the next battle",4)
-        SET_HAND_RULE(PLAYER0,HORNY,RULE1,DISABLE)
-    ENDIF
-ENDIF
-```
-
 ### SET_HATE
 Script command to make a computer player hate another one, which should cause him to attack. Non-functional in both the original game and KeeperFX.
 
+### USE_SPECIAL_LOCATE_HIDDEN_WORLD
+Replaced with LOCATE_HIDDEN_WORLD
+
+### USE_SPECIAL_MAKE_SAFE
+Replaced with MAKE_SAFE
 
 ## Example scripts
 
