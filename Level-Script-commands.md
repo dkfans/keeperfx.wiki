@@ -163,6 +163,13 @@ Every KeeperFX level needs a script file to work. This page explains how to make
   <li><a href="#research_order"> RESEARCH_ORDER </a> </li>
 </ul></details>
 
+<details><summary>Tweaking players</summary><ul>
+  <li><a href="#add_gold_to_player"> ADD_GOLD_TO_PLAYER </a> </li>
+  <li><a href="#set_player_color"> SET_PLAYER_COLOR </a> </li>
+  <li><a href="#set_player_modifier"> SET_PLAYER_MODIFIER </a> </li>
+  <li><a href="#add_to_player_modifier"> ADD_TO_PLAYER_MODIFIER </a> </li>
+</ul></details>
+
 <details><summary>Tweaking computer players</summary><ul>
   <li><a href="#computer_dig_to_location"> COMPUTER_DIG_TO_LOCATION </a> </li>
   <li><a href="#set_computer_process"> SET_COMPUTER_PROCESS </a> </li>
@@ -193,15 +200,11 @@ Every KeeperFX level needs a script file to work. This page explains how to make
   <li><a href="#use_spell_on_creature"> USE_SPELL_ON_CREATURE </a> </li>
   <li><a href="#use_spell_on_players_creatures"> USE_SPELL_ON_PLAYERS_CREATURES </a> </li>
   <li><a href="#use_power_on_players_creatures"> USE_POWER_ON_PLAYERS_CREATURES </a> </li>
-  <li><a href="#add_gold_to_player"> ADD_GOLD_TO_PLAYER </a> </li>
-  <li><a href="#add_to_player_modifier"> ADD_TO_PLAYER_MODIFIER </a> </li>
   <li><a href="#locate_hidden_world"> LOCATE_HIDDEN_WORLD </a> </li>
   <li><a href="#make_safe"> MAKE_SAFE </a> </li>
   <li><a href="#make_unsafe"> MAKE_UNSAFE </a> </li>
   <li><a href="#set_hand_graphic"> SET_HAND_GRAPHIC </a> </li>
   <li><a href="#set_increase_on_experience"> SET_INCREASE_ON_EXPERIENCE </a> </li>
-  <li><a href="#set_player_color"> SET_PLAYER_COLOR </a> </li>
-  <li><a href="#set_player_modifier"> SET_PLAYER_MODIFIER </a> </li>
 </ul></details>
 
 <details><summary>Functions</summary><ul>
@@ -2848,6 +2851,89 @@ RESEARCH_ORDER(ALL_PLAYERS,ROOM,SCAVENGER,50000)
 [...] - more RESEARCH_ORDER commands should follow.
 ```
 
+## Tweaking players
+
+### ADD_GOLD_TO_PLAYER
+  Allows to add some off-map gold as a reward to a player.
+  Example:
+```
+ADD_GOLD_TO_PLAYER(PLAYER0,5000)
+```
+
+### SET_PLAYER_COLOR
+Does a color swap for a player. 
+```
+SET_PLAYER_COLOR([player],[color])
+```
+Where:
+
+[player] - The name of the player who gets the different color, e.g. PLAYER1.
+
+[color] - The color it will become. Accepts: 'RED, BLUE, YELLOW, GREEN, WHITE, PURPLE, ORANGE, BLACK'
+
+Note: The change is only visual, and swapping PLAYER0 to Blue without Swapping PLAYER1 to another color will have 2 indistinguishable players.
+
+### SET_PLAYER_MODIFIER
+Allows you to make change to modifiers values to a specific player. Default value is set to 100.
+
+Accepts `PLAYER_GOOD` and `ALL_PLAYERS`.
+
+The value is a percentage, 100 means there is no change applied. Recommended range: 20~500.
+```
+SET_PLAYER_MODIFIER([player],[modifier],[value])
+```
+Where:
+
+[player] - The player’s name, e.g. PLAYER1.
+  
+[modifier] - The name of the modifier you want to change.
+  
+[value] - The new value you want to set it to.
+
+| *Modifier* | *Description* |
+|:---------------- |:---------------- |
+| Health | Affects maximum health, preplaced or already existing creatures aren't affected. |
+| Strength | Affects the damage of attacks strength based. |
+| Armour | Affects damage reduction, max armour is 255. |
+| SpellDamage | Affects the damage of attacks not strength based. |
+| Speed | Affects the speed, preplaced or already existing creatures aren't affected. |
+| Salary | Affects the salary. |
+| TrainingCost | Affects the cost for training. |
+| ScavengingCost | Affects the cost for scavenging. |
+| Loyalty | Affects the loyalty, resistance to scavenging. |
+
+### ADD_TO_PLAYER_MODIFIER
+Allows you to increase or decrease the current value of choosen modifier for a specific player.
+
+Refers to [SET_PLAYER_MODIFIER](#set_player_modifier) command to know more about the modifiers.
+
+Accepts `PLAYER_GOOD` and `ALL_PLAYERS`. Accepts negative values.
+```
+ADD_TO_PLAYER_MODIFIER([player],[modifier],[value])
+```
+Where:
+
+[player] - The player’s name, e.g. PLAYER_GOOD.
+  
+[modifier] - The name of the modifier you want to manipulate.
+  
+[value] - The value you want to add or substract.
+
+Example:
+```
+REM *** Every minute, increases Strength modifier of PLAYER_GOOD by 1% and
+REM *** decreases Armour modifier of PLAYER_GOOD by 1%.
+SET_TIMER(PLAYER_GOOD,TIMER0)
+IF(PLAYER_GOOD,TIMER0 >= 1200)
+	NEXT_COMMAND_REUSABLE
+	ADD_TO_PLAYER_MODIFIER(PLAYER_GOOD,Strength,1)
+	NEXT_COMMAND_REUSABLE
+	ADD_TO_PLAYER_MODIFIER(PLAYER_GOOD,Armour,-1)
+	NEXT_COMMAND_REUSABLE
+	SET_TIMER(PLAYER_GOOD,TIMER0)
+ENDIF
+```
+
 ## Tweaking computer players
 
 Note that some processes are only used for some of the computer player types. To make sure your commands won't be inactive, you should set up the computer player type 0 (see [COMPUTER_PLAYER](#computer_player) command), e.g.
@@ -3300,44 +3386,7 @@ Where:
 
 [free] - When at 0, the price of the power is deducted from the players gold reserves. At 1 the power is free.
 
-### ADD_GOLD_TO_PLAYER
-  Allows to add some off-map gold as a reward to a player.
-  Example:
-```
-ADD_GOLD_TO_PLAYER(PLAYER0,5000)
-```
 
-### ADD_TO_PLAYER_MODIFIER
-Allows you to increase or decrease the current value of choosen modifier for a specific player.
-
-Refers to [SET_PLAYER_MODIFIER](#set_player_modifier) command to know more about the modifiers.
-
-Accepts `PLAYER_GOOD` and `ALL_PLAYERS`. Accepts negative values.
-```
-ADD_TO_PLAYER_MODIFIER([player],[modifier],[value])
-```
-Where:
-
-[player] - The player’s name, e.g. PLAYER_GOOD.
-  
-[modifier] - The name of the modifier you want to manipulate.
-  
-[value] - The value you want to add or substract.
-
-Example:
-```
-REM *** Every minute, increases Strength modifier of PLAYER_GOOD by 1% and
-REM *** decreases Armour modifier of PLAYER_GOOD by 1%.
-SET_TIMER(PLAYER_GOOD,TIMER0)
-IF(PLAYER_GOOD,TIMER0 >= 1200)
-	NEXT_COMMAND_REUSABLE
-	ADD_TO_PLAYER_MODIFIER(PLAYER_GOOD,Strength,1)
-	NEXT_COMMAND_REUSABLE
-	ADD_TO_PLAYER_MODIFIER(PLAYER_GOOD,Armour,-1)
-	NEXT_COMMAND_REUSABLE
-	SET_TIMER(PLAYER_GOOD,TIMER0)
-ENDIF
-```
 ### LOCATE_HIDDEN_WORLD
 Has the same effect as a 'Locate Hidden World' dungeon special.
 ```
@@ -3395,48 +3444,6 @@ Where:
 | ExpForHittingIncreaseOnExp | Percentage ExperienceForHitting increase for every experience level. |
 | TrainingCostIncreaseOnExp | Percentage of creature training cost increase for every experience level. |
 | ScavengingCostIncreaseOnExp | Percentage of creature scavenging cost increase for every experience level. |
-
-### SET_PLAYER_COLOR
-Does a color swap for a player. 
-```
-SET_PLAYER_COLOR([player],[color])
-```
-Where:
-
-[player] - The name of the player who gets the different color, e.g. PLAYER1.
-
-[color] - The color it will become. Accepts: 'RED, BLUE, YELLOW, GREEN, WHITE, PURPLE, ORANGE, BLACK'
-
-Note: The change is only visual, and swapping PLAYER0 to Blue without Swapping PLAYER1 to another color will have 2 indistinguishable players.
-
-### SET_PLAYER_MODIFIER
-Allows you to make change to modifiers values to a specific player. Default value is set to 100.
-
-Accepts `PLAYER_GOOD` and `ALL_PLAYERS`.
-
-The value is a percentage, 100 means there is no change applied. Recommended range: 20~500.
-```
-SET_PLAYER_MODIFIER([player],[modifier],[value])
-```
-Where:
-
-[player] - The player’s name, e.g. PLAYER1.
-  
-[modifier] - The name of the modifier you want to change.
-  
-[value] - The new value you want to set it to.
-
-| *Modifier* | *Description* |
-|:---------------- |:---------------- |
-| Health | Affects maximum health, preplaced or already existing creatures aren't affected. |
-| Strength | Affects the damage of attacks strength based. |
-| Armour | Affects damage reduction, max armour is 255. |
-| SpellDamage | Affects the damage of attacks not strength based. |
-| Speed | Affects the speed, preplaced or already existing creatures aren't affected. |
-| Salary | Affects the salary. |
-| TrainingCost | Affects the cost for training. |
-| ScavengingCost | Affects the cost for scavenging. |
-| Loyalty | Affects the loyalty, resistance to scavenging. |
 
 ## Functions
 ### DRAWFROM
