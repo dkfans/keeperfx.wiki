@@ -2430,6 +2430,13 @@ REM It makes no sense fully charged disease is so expensive, make cheaper
 SET_POWER_CONFIGURATION(POWER_DISEASE,Cost,8600,9)
 ```
 
+Example 2:
+```
+REM Put time bomb on first power page, cave in not used so moved to second page
+SET_POWER_CONFIGURATION(POWER_TIME_BOMB,PanelTabIndex,9) 
+SET_POWER_CONFIGURATION(POWER_CAVE_IN,PanelTabIndex,18)
+```
+
 ### SWAP_CREATURE
 Replaces a creature with custom creature. Allows you to replaces for example 'FLY', all preplaced ones and all that will spawn on the level, with a 'SWAMP_RAT', provided 'SWAMP_RAT' was added to 'SwapCreatures' in `creature.cfg` and a file called `swamp_rat.cfg` is placed in the creatures folder.
 
