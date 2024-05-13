@@ -2861,7 +2861,7 @@ RESEARCH_ORDER(ALL_PLAYERS,ROOM,SCAVENGER,50000)
 ## Tweaking players
 
 ### ADD_GOLD_TO_PLAYER
-  Allows to add some off-map gold as a reward to a player.
+  Allows to add some off-map gold as a reward to a player. Accepts negative values too.
   Example:
 ```
 ADD_GOLD_TO_PLAYER(PLAYER0,5000)
