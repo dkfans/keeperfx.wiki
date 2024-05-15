@@ -13,7 +13,8 @@ an example would be Warcraft III reforged, ofcource the Warcraft specific stuff 
 https://www.hiveworkshop.com/threads/a-comprehensive-guide-to-mapping-in-lua.341880/
 
 ### setup ide
-the recommended ide for writing 
+the recommended ide for writing is vscode together with this lua extention
+
 https://marketplace.visualstudio.com/items?itemName=sumneko.lua
 vscode extention, point workspace to correct folder, 
 
