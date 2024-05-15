@@ -13,6 +13,8 @@ an example would be Warcraft III reforged, ofcource the Warcraft specific stuff 
 https://www.hiveworkshop.com/threads/a-comprehensive-guide-to-mapping-in-lua.341880/
 
 ### setup ide
+the recommended ide for writing 
+https://marketplace.visualstudio.com/items?itemName=sumneko.lua
 vscode extention, point workspace to correct folder, 
 
 
@@ -28,7 +30,7 @@ all native functions can be found in this file,
 https://github.com/dkfans/keeperfx/blob/d3c1fb33bd25dd01eac76385a07ae99b6040eb0f/lua/native.lua
 the file makes the IDE aware of the functions DK provides, and doubles as documentation if you want to find something
 
-the lua has support for most of the commands in the DKscript language, while also repeated in the native.lua file, the dkscript documentation could also be referenced for the overlapping ones, some commands might be changed, and not all lua commands will exist in dkscript
+the lua has support for most of the commands in the DKscript language, while also repeated in the native.lua file, the dkscript documentation could also be referenced for the overlapping ones, some commands might be changed, and some might only exist in 1 of the 2 or have an alternative way of doing so
 [[New-and-Modified-Level-Script-Commands]]
 
 
@@ -44,7 +46,7 @@ you just compare variables which you can fetch like this
 * IF_CONTROLS `PLAYER0.CONTROLS.IMP`
 * IF_SLAB_OWNER and IF_SLAB_TYPE `slb = GET_SLAB(x,y)
 slb.owner slb.type slb.style`
-* IF_ALLIED PLAYER0:ALLIED_WITH(PLAYER2)
+* IF_ALLIED PLAYER0.ALLIED_WITH(PLAYER2)
 
 
 the commands related to flags are removed to assign to a flag simply assign
