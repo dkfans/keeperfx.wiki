@@ -3300,7 +3300,7 @@ Example:
 ```
 REM If Red has a fortified wall at the breach point, blue will break it with a lvl3 cast of destroy walls
 IF_SLAB_TYPE(14,11,DRAPE_WALL)
-  USE_POWER_AT_SUBTILE(PLAYER1,44,35,POWER_DESTROY_WALLS,3,1)
+  USE_POWER_AT_POS(PLAYER1,44,35,POWER_DESTROY_WALLS,3,1)
 ENDIF
 ```
 
