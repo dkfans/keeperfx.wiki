@@ -5,7 +5,7 @@ Storing a map in more than one file makes it easier to modify the map,
 but also may lead to problems when copying it, renaming or sharing
 with other people. Knowledge of what specific files do, and how they look
 from inside is not crucial for the mapmaker. Mapmakers only need to know the
-file type of the level script (.TXT file), which is explained in the [Dungeon Keeper Script Commands Reference](https://github.com/dkfans/keeperfx/wiki/Level-Script-commands).</p>
+file type of the level script (.TXT file), which is explained in the <a href="https://github.com/dkfans/keeperfx/wiki/Level-Script-commands">Dungeon Keeper Script Commands Reference</a>.</p>
 
 <br clear="all"/>
 
