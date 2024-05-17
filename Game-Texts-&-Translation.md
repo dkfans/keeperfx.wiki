@@ -1,13 +1,15 @@
 
 # Introduction
 
-In KeeperFX, each campaign has a .dat file for each supported language. This contains the in-game messages, which are in 2 variants:
+In KeeperFX, each campaign has a .dat file for each supported language. This contains the in-game messages, which are in three variants:
 
   * Objective. Appears at the bottom of the screen in-game. There is one at the start of the game, and the final one is usually something like _"Success! This Land is Yours. Press Space to proceed to the next realm."_. There are often more posted during the game, each replacing the previous one.
 
   * Information. Is a text message in a box, very similar to Objective. When triggered, Information is visible via flashing 'i'. You may have several Information messages visible at once - they will not replace each other, but will stack. Each Information has a limited lifespan after it's been read, and will disappear after some time.
 
-Both these message types are sent via the level script file (map00xxx.txt), specific to each map. The script calls a message from that language's .dat file (e.g. text_eng.dat).
+  * Message. Appears as a chat message at the top of the screen.
+
+All of these message types are sent via the level script file (map00xxx.txt), specific to each map. The script calls a message from that language's .dat file (e.g. text_eng.dat).
 
 In KeeperFX .dat files are generated via 
 
@@ -37,6 +39,9 @@ If you are making a new campaign for KeeperFX and want it to be available in mul
 
 * [I want to convert existing .po or .pot into .dat format](Game-Texts-&-Translation#converting-po-or-pot-file-into-dat-format).  
 If you have a .po or .pot file and want to integrate it into the game.
+
+* [I want to translate an individual level](Game-Texts-&-Translation#translating individual levels).  
+If you want to translate a level, irrespective of the map pack or campaign it is part of.
 
 ##### Notification
 
@@ -148,7 +153,7 @@ If you'll send the translation to developers, you will soon be able to see the r
 
 While making levels, you do not necessarily want to start with all messages in .pot files. It is much more convenient to keep all the messages inside your level script file. Later, when your campaign is almost ready, you can easily export all strings to .pot file, in a partially automated way.
 
-So, it is best to use QUICK_INFORMATION() and QUICK_OBJECTIVE() for displaying messages while creating levels. Just remember to use QUICK_\*() commands for all the messages - don't mix them with DISPLAY_\*(), as that would make automating .pot file generation much harder.
+So, it is best to use QUICK_INFORMATION(), QUICK_OBJECTIVE(), and QUICK_MESSAGE() for displaying messages while creating levels. Just remember to use QUICK_\*() commands for all the messages - don't mix them with DISPLAY_\*(), as that would make automating .pot file generation much harder.
 
 ### Creating new translation template
 
@@ -188,6 +193,8 @@ Still, if you'd like to test your translation by yourself, here's how to do the 
 
 To convert .po or .pot file to .dat, get [KeeperFX tools](https://lubiki.keeperklan.com//html/dk_keeperfx_devel.php#tools) (or compile them from KeeperFX source code), and use [po2ngdat command line utility](https://github.com/dkfans/po2ngdat/blob/master/docs/po2ngdat_readme.txt) which can do the conversion.
 
+The [Dungeon Keeper String Editor](https://keeperfx.net/workshop/item/11/dungeon-keeper-string-editor) can also be used to convert a single .po or .pot file to .dat format; simply open it and save it as a .dat file.
+
 ### Using the .dat file in the game  
 
 If you've made the .dat file which fixes existing one, just find it in the KeeperFX folders and replace with new version.
@@ -209,3 +216,13 @@ wxMEdit is opensource software for text file editing. Download it from [wxmedit.
 For KeeperFX, this program is used to:  
 * edit .pot English template files. These are the 'master' English files containing the in-game messages & information. There is usually a distinct file for each campaign. 
 * generate new .pot English language templates (for a new campaign). This is best done by modifying a copy of gtext_eng.pot, the original campaign file, as it contains all the generic messages, descriptors, tool-tips etc that are required by all campaigns.
+
+##### Dungeon Keeper String Editor
+
+[Dungeon Keeper String Editor](https://keeperfx.net/workshop/item/11/dungeon-keeper-string-editor) can edit .dat files directly, meaning there's no need for conversion from .po or .pot. This is useful for testing changes before "finalising" them by putting them into a .po or .pot file to be included in KeeperFX, and for making level-specific .dat files (see below). It can convert .dat files to .pot translation templates, and convert .po and .pot files to dat.
+
+# Translating individual levels
+
+KeeperFX 1.1.0 and later support level-specific translations and custom strings. To use this feature, the strings need to be in .dat files for thet specific level, e.g. map00xxx.lan.dat, where 'lan' is the language code (e.g. 'eng' for English, 'jpn' for Japanese, etc). Use Dungeon Keeper String Editor to create and edit these files (use slots 1-200, for aforementioned reasons), but make sure the code page is set correctly before saving, or the results may be gibberish. Use the DISPLAY_\*() commands with the corresponding string IDs in the .dat files in the level's script. Note, however, that this cannot be used to translate the name of the level, only the text used in it, as these files are loaded with the level.
+
+If KeeperFX is set to a language a level has not been translated into, the level's strings for the map pack/campaign's default language (usually English) will be used.
