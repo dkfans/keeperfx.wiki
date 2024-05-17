@@ -5,8 +5,7 @@ Storing a map in more than one file makes it easier to modify the map,
 but also may lead to problems when copying it, renaming or sharing
 with other people. Knowledge of what specific files do, and how they look
 from inside is not crucial for the mapmaker. Mapmakers only need to know the
-file type of the level script (.TXT file), which is explained in
-<a href="dk_scripting_ref.htm">Dungeon Keeper Script Commands Reference</a>.</p>
+file type of the level script (.TXT file), which is explained in the [Dungeon Keeper Script Commands Reference](https://github.com/dkfans/keeperfx/wiki/Level-Script-commands).</p>
 
 <br clear="all"/>
 
@@ -19,6 +18,7 @@ KeeperFX can read maps in either KFX format or Classic format. The original Dung
 apt | aptfx | Action Point file which defines location of action points that can be referenced by the script files.
 clm | clm | Column file which determines the graphics for each subtile in the map.
 dat | dat | Column Position Data file which determines the initial graphics at the start of the game.
+|   | dat | Named map00xxx.lan.dat (where 'lan' is the language code), contains custom strings and translations.
 inf | inf | Level Style file which specifies the landscape style/texture set used for the map (e.g. icy, ancient, etc).
 lgt | lgtfx | Static Light file which provides extra fixed lighting effects in the map.
 lif | lof | Level Info file, lif has only map number and name, while lof contains even more level metadata.
