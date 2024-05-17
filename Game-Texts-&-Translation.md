@@ -40,7 +40,7 @@ If you are making a new campaign for KeeperFX and want it to be available in mul
 * [I want to convert existing .po or .pot into .dat format](Game-Texts-&-Translation#converting-po-or-pot-file-into-dat-format).  
 If you have a .po or .pot file and want to integrate it into the game.
 
-* [I want to translate an individual level](Game-Texts-&-Translation#translating individual levels).  
+* [I want to translate an individual level](Game-Texts-&-Translation#translating-individual-levels).  
 If you want to translate a level, irrespective of the map pack or campaign it is part of.
 
 ##### Notification
