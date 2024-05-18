@@ -19,17 +19,17 @@ This guide will try to show you how to create all the elements of KeeperFX campa
 
 ## 2. Creating levels
 
-You can create levels in any of the [editors](http://keeper.lubiki.pl/html/dk1_tools_mapedit.php):  
+You can create levels in any of the [editors](http://lubiki.keeperklan.com/html/dk1_tools_mapedit.php):  
 * Unearth, most recent editor, recommended
 * Official DK Level Editor, hard to run on modern systems
 * ADiKtEd - Another DK Level Editor  
 * UnDED - A simple editor, not recommended  
 
 Then, you have to prepare scripts for the levels. Scripts are TXT files which store instructions
- regarding the behavior of the level and its players. There is [documentation](http://keeper.lubiki.pl/dk1_docs/) available on how to do this, especially the [Dungeon Keeper Script Commands
- Reference](http://keeper.lubiki.pl/dk1_docs/dk_scripting_ref.htm) and the [KeeperFX Addendum](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands) will be very helpful for creating the script.
+ regarding the behavior of the level and its players. There is [documentation](http://lubiki.keeperklan.com/dk1_docs/) available on how to do this, especially the [Dungeon Keeper Script Commands
+ Reference](http://lubiki.keeperklan.com/dk1_docs/dk_scripting_ref.htm) and the [KeeperFX Addendum](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands) will be very helpful for creating the script.
 
-There are also some helper tools for creating scripts - visit [keeper.lubiki.pl](http://keeper.lubiki.pl/index.php) for details.  
+There are also some helper tools for creating scripts - visit [lubiki.keeperklan.com.pl](http://lubiki.keeperklan.com/index.php) for details.  
 
 Objectives and Messages can be placed in the script with QUICK_OBJECTIVE and QUICK_INFORMATION commands. If you want to make your campaign multilingual you can make a [translation template](Game-Texts-&-Translation#making-a-translation-template-for-a-new-campaign). The best time to do this is when the entire campaign is finished.
 
@@ -72,7 +72,7 @@ While selecting photos or drawing your pictures, make notice of their resolution
  the picture isn't very close to its border - otherwise, the area you wanted
  to be visible may prove to be covered by a frame window picture.
 
-If you'd like to have an example, download "KeeperFX GFX sources" [here](http://keeper.lubiki.pl/html/dk_keeperfx_devel.php).  
+If you'd like to have an example, download "KeeperFX GFX sources" [here](http://lubiki.keeperklan.com/html/dk_keeperfx_devel.php).  
 Inside the archive, you will find "keeporig_lnd" folder - files which are used
  to make Original Campaign land view are there. You may copy "viframe.png" from
  this folder, if you don't want to create your own frame window picture.
@@ -103,7 +103,7 @@ You will need the following tools:
 
 These tools are part of KeeperFX and everyone who compiles KeeperFX (ie. creates nightly builds)
  can also build them. You should be able to find a compiled version somewhere, and if not,
- you can recompile them by yourself. One of the places to download these is "KeeperFX tools" [here](http://keeper.lubiki.pl/html/dk_keeperfx_devel.php).   
+ you can recompile them by yourself. One of the places to download these is "KeeperFX tools" [here](http://lubiki.keeperklan.com/html/dk_keeperfx_devel.php).   
 You will find both mentioned tools in the package.
 
 Note that these are console tools, and they should be invoked from command line with correct
