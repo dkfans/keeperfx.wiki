@@ -2,11 +2,11 @@ KeeperFX API
 ===
 KeeperFX has a TCP API server that can be used for inter-process communication (IPC). This means that you can make tools to interact with the game using a simple and straightforward interface.
 
-This page is for software developers who want to write an application that interacts with the API.
+This page is for software developers who want to write an application that can interact with the game.
 
 ## Intro
 
-The TCP server can be enabled using the `API_ENABLED` and `API_PORT` CFG variables. By default the API is disabled, and the port is set to 5599. Set `API_ENABLED` to `ON` to enable the API in `KeeperFX.cfg`.
+The TCP server can be configured using the `API_ENABLED` and `API_PORT` variables in `keeperfx.cfg`. By default the API is disabled, and the port is set to 5599. Set `API_ENABLED` to `ON` to enable the API.
 
 The API is a simple plaintext TCP server that uses JSON for communication. One message is read and handled on every game tick. This might be a bit slow, but it does make sure nothing blocks and the game runs as smooth as possible.
 
@@ -14,9 +14,9 @@ When developing a program or tool that communicates with the KeeperFX API, you c
 
 ## Features
 
-The KeeperFX API exposes quite a few different features that you can make use of. 
+The KeeperFX API exposes quite a few different features that you can make use of: 
 
--   Execute a map command (Ex: ADD_CREATURE_TO_LEVEL, No support for scope bound commands yet, like WIN_GAME)
+-   Execute a map command (Ex: ADD_CREATURE_TO_LEVEL, Although there is no support for scope bound commands yet like WIN_GAME)
 -   Execute a console command (Ex: !frametime)
 -   Read a variable
 -   Set a variable
@@ -28,15 +28,15 @@ The KeeperFX API exposes quite a few different features that you can make use of
 
 ## Subscriptions
 
-The KeeperFX API implements a subscription based system for events and the change of variables. This way you can monitor when a variable in the game changes and act however you want when it gets changed. For example, you can have your 3rd party tool display the game gameturn every time the game notifies you the gameturn is updated. Or you can monitor when a game is won or lost.
+The KeeperFX API implements a subscription based system for events and the change of variables. This way you can monitor when a variable in the game changes and act however you want when it gets changed. For example, you can have your 3rd party tool display the amount of imps you have, by subscribing to the IMP variable and waiting for a var_update event . You can also monitor specific events like a game is won or lost.
 
 ## How to interact with the API
 
-You simply need to code something to interact with a TCP server and send JSON string data, and then read the response. Almost all messages that are sent to the server will be given a return message with `"success": true`. 
+You simply need to code something to connect with the TCP server and send JSON string data and read the response. Almost all messages that are sent to the server will be given a return message with `"success": true`. 
 
-Data involving subscribed events and variables will be sent whenever they are changed. These subscription messages should not conflict with the order of return data for other actions you sent. So you do not need to care about the correct order of messages.
+Data involving subscribed events and variables will be sent whenever they are changed. These subscription messages should not conflict with the order of return data for other actions you sent. The first response you get after you send a message will always be the corresponding response. 
 
-Remember that only a single message is handled per game turn. This is meant to protect the game from freezing. 
+Remember that only a single incoming message is handled per game turn. This is meant to protect the game from freezing. Subscriptions will be grouped and sent as multiple messages in a single game tick, after a possible response message. This way you do not need to care about the correct order of messages, and you can handle every message that isn't a response separately. 
 
 
 ## Responses
