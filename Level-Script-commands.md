@@ -805,7 +805,7 @@ ADD_CREATURE_TO_POOL(BILE_DEMON,20)
 ```
 
 ### CREATURE_AVAILABLE
-Tells the game whether a creature of specific kind can come through that player's Portal. Parameters of this command are changed to original, and now look like this:
+Tells the game whether a creature of specific kind can come through that player's Portal. Parameters of this command have been changed from the original game, and now look like this:
 ```
 CREATURE_AVAILABLE([player],[creature],[can be attracted],[amount forced])
 ```
