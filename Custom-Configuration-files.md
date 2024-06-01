@@ -31,7 +31,7 @@ Armour = 20
 Strength = 20
 ```
 
-The first map of the campaign map specific config `campgns/exampl/map00201_fly.cfg`:
+The first map of the campaign map specific config `campgns/exampl/map00201.fly.cfg`:
 ```ini
 Dexterity = 25
 Strength = 10
