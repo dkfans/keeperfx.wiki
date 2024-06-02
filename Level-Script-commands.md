@@ -213,6 +213,7 @@ Every KeeperFX level needs a script file to work. This page explains how to make
 
 <details><summary>New or Modified Script commands - they will only work on alpha versions</summary><ul>
   <li><a href="#computer_player-1"> COMPUTER_PLAYER </a> </li>
+  <li><a href="#set_creature_configuration"> SET_CREATURE_CONFIGURATION </a> </li>
 </ul></details>
 
 <details><summary>Deprecated</summary><ul>
@@ -3533,6 +3534,32 @@ COMPUTER_PLAYER(PLAYER_GOOD,9)
 REM And also, there are black roaming creatures on the map that belong to no dungeon and attack everybody.
 COMPUTER_PLAYER(PLAYER5,ROAMING)
 ```
+
+### SET_CREATURE_CONFIGURATION
+Allows you to make changes to attribute values set in the unit configuration files. E.g. `Imp.cfg`.
+```
+SET_CREATURE_CONFIGURATION([creature],[variable],[value],[second value]*)
+```
+Where:  
+
+[creature] - Creature model to be modified.
+  
+[attribute] - The name of the creature property you want to change, as found in the [attributes], [job], [attraction], [sound] or [sprites] blocks in the unit configs.
+  E.g. SlapsToKill.
+  
+[value] - The new value you want to set it to. It accepts the values as used in the config files.
+
+[second value]* - If there are two values to the attribute, use this value.
+  
+Use it to tweak creatures on a per map basis.
+
+Example:
+```
+REM On this level, Bile Demons costs lots of gold and would like to sit back.
+SET_CREATURE_CONFIGURATION(BILE_DEMON,Pay,200)
+SET_CREATURE_CONFIGURATION(BILE_DEMON,AttackPreference,RANGED)
+```
+Note that changing the Health or BaseSpeed will not take immediate action on creatures already on the map.
 
 ## Deprecated
 ### SET_CREATURE_STRENGTH
