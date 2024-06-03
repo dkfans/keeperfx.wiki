@@ -93,7 +93,7 @@ Go to the [Language folder in KeeperFX source code tree](https://github.com/dkfa
 
 After the file is clicked, right-click on the ‘Raw’ button and download the file.
 
-Similarly, download the .pot file for the campaign you wish to translate. If it is an official campaign within KeeperFX, go to the [Language folder in KeeperFX source](https://github.com/dkfans/keeperfx/tree/master/keeperfx/lang) again, and enter the folder of the campaign to download the right file. If it is a campaign which isn't shipped with KeeperFX, then you’ll need to have the English template (.pot file) from the author(s).
+Similarly, download the .pot file for the campaign you wish to translate. If it is an official campaign within KeeperFX, go to the [Language folder in KeeperFX source](https://github.com/dkfans/keeperfx/tree/master/lang) again, and enter the folder of the campaign to download the right file. If it is a campaign which isn't shipped with KeeperFX, then you’ll need to have the English template (.pot file) from the author(s).
 
 Download [POedit](Game-Texts-&-Translation#poedit) from its [official site](http://www.poedit.net/download.php).
 
