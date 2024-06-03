@@ -57,7 +57,7 @@ You will need [POedit](Game-Texts-&-Translation#poedit) (open-source translation
 
 ### Getting the files and tools you need
 
-Go to the [Language folder in KeeperFX source code tree](https://github.com/dkfans/keeperfx/tree/master/keeperfx/lang) and you will see a list of the language files for the original campaign and the various KeeperFX campaigns. Select the campaign, and find and click to show the .po file for the language you wish to correct.
+Go to the [Language folder in KeeperFX source code tree](https://github.com/dkfans/keeperfx/tree/master/lang) and you will see a list of the language files for the original campaign and the various KeeperFX campaigns. Select the campaign, and find and click to show the .po file for the language you wish to correct.
 
 Then right-click on ‘save target as’, and download the file ‘text_xxx.po’ (where xxx is the language you wish to translate into). Also download the English template file, which is usually text_eng.pot
 
