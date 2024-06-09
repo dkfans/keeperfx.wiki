@@ -21,10 +21,15 @@ vscode extention, point workspace to correct folder,
 
 
 ## triggers
-the game has multiple entrypoints from where it runs lua code
-* `function GameStart()` runs once at the start of the game
-* `function GameLoop()` runs every gametick (20 times per second)
-* `function ChatMsg(plrIdx, msg)` runs when a player sends a chat message, the player and the message text are available as parameters
+
+```	-- keep spawning randomly generated parties every 4800 turns. loops
+local party_spawn_timer = CreateTrigger()
+        TriggerRegisterTimerEvent(party_spawn_timer, 4800, true) -- true for repeating timer
+	TriggerAddCondition(party_spawn_timer, function() return (Game.wavenumber < 10) end) -- only up to wave 10
+        TriggerAddAction(party_spawn_timer, partySpawn)
+```
+
+see fxdata/lua/triggers.lua for all existing triggers
 
 ## commands 
 all native functions can be found in this file, 
