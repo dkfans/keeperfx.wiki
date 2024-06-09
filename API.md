@@ -40,7 +40,7 @@ Remember that only a single incoming message is handled per game turn. This is m
 
 ## Acknowledgement IDs (ack id)
 
-The API allows you to add an extra `ack` value to requests. This value will be returned in the response exactly as it was given. This is useful if you have a client that reads response packets asynchronously. By generating a unique ID or string and sending it with your request you can always link a response packet back to the original request.
+The API allows you to add an extra `ack` variable to requests. This variable will be returned in the response exactly as it was given. This is useful if you have a client that reads response packets asynchronously. By generating a unique ID or string and sending it with your request you can always link a response packet back to the original request.
 
 If you use a blocking TCP client you can simply read the first response after sending a request. You will not need this extra variable in this case.
 
