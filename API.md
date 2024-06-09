@@ -38,6 +38,11 @@ Data involving subscribed events and variables will be sent whenever they are ch
 
 Remember that only a single incoming message is handled per game turn. This is meant to protect the game from freezing. Subscriptions will be grouped and sent as multiple messages in a single game tick, after a possible response message. This way you do not need to care about the correct order of messages, and you can handle every message that isn't a response separately. 
 
+## Acknowledgement IDs (ack id)
+
+The API allows you to add an extra `ack` value to requests. This value will be returned in the response exactly as it was given. This is useful if you have a client that reads response packets asynchronously. By generating a unique ID or string and sending it with your request you can always link a response packet back to the original request.
+
+If you use a blocking TCP client you can simply read the first response after sending a request. You will not need this extra variable in this case.
 
 ## Responses
 
@@ -182,6 +187,16 @@ This follows the same events as `subscribe_event`.
 |MISSING_EVENT|No event supplied|
 |STRING_TOO_LONG|The given event string is too long|
 |SUB_FAILED|Failed to sub to event|
+
+
+### `unsubscribe_all`
+Unsubscribe from a all events and variable updates. 
+
+|key|type|value|
+|--|--|--|
+| action | string | "unsubscribe_event" |
+
+This always returns `"success": true`. 
 
 
 ### `map_command`
