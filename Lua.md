@@ -75,7 +75,8 @@ eg. `PLAYER0.REWARDED.IMP = 1`
 attempting to assign to a variable that's not assignable will throw an error
 
 ## savegames
-local variables inside of functions are fine to use without worrying, variables that have a scope that outlasts single function, for other stuff that needs to stay after saving/loading use flags
+
+all globals should be the global Game table, so it gets serialized
 
 
 
