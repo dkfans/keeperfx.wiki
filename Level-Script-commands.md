@@ -2234,7 +2234,7 @@ SET_OBJECT_CONFIGURATION(MY_NEW_CRATE,Properties,CHOWNED_ON_ROOM_CLAIM)
 ### SET_OBJECT_CONFIGURATION
 Allows you to make changes to object values set in `objects.cfg`.
 ```
-SET_OBJECT_CONFIGURATION([objectname],[property],[value])
+SET_OBJECT_CONFIGURATION([objectname],[property],[value],[second value]*)
 ```
 Where:  
 
@@ -2253,6 +2253,8 @@ Where:
 | 16 | BUOYANT |
 | 32 | BEATING |
 | 64 | HEART |
+
+[second value] - Some properties have 2 or more values to set. For other properties, do not add this parameter.
   
 Use it to tweak objects on a per map basis. Example:
 ```
