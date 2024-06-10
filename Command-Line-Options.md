@@ -99,6 +99,9 @@ Note that the [Launcher](https://github.com/dkfans/keeperfx/wiki/Launcher-Applic
 
 **-dbgpathfind**  
   Debug pathfinding. Will show paths the creatures follow, as lines on screen. Path for specific creature is shown as long as the creature stays visible on screen.
+
+**-config <filepath>**  
+  Load a different `keeperfx.cfg` config file
  
 ## Unreleased
 
