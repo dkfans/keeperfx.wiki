@@ -504,7 +504,7 @@ The following variables are used by Dungeon Keeper FX:
 | CREATURES_FROM_SACRIFICE| Number of creatures gained by the player through the temple |
 | CREATURES_CONVERTED| Number of creatures gained by the player through converting in the torture room |
 | EVIL_CREATURES_CONVERTED | Number of creatures gained by the player through converting in the torture room, excluding heroes and imps |
-| GOOD_CREATURES_CONVERTED | Number of heroes gained by the player through converting in the torture room |
+| GOOD_CREATURES_CONVERTED | Number of heroes gained by the player through converting in the torture room, excluding tunnellers |
 | ALL_DUNGEONS_DESTROYED | Whether all the players Dungeon Hearts has been destroyed (0 if still active, 1 if destroyed) (player independent) |
 | KEEPERS_DESTROYED| The amount of dungeon hearts destroyed by this player |
 | DOORS_DESTROYED | The number of doors belonging to the player which were sold or destroyed |
