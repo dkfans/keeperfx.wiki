@@ -128,8 +128,7 @@ extensively, be sure you understand what I mean.</p>
 <li class="std"><b>Size:</b> 2*85*85=14450</li>
 <li class="std"><b>Required?:</b> Yes.</li>
 <li class="std"><b>Description:</b> Determines type each tile is.</li>
-<li class="std"><b>Format:</b> 85 lines of 85 tiles, each having a two byte entry.
-Each entry only uses the first byte, the second byte being 0.</li>
+<li class="std"><b>Format:</b> 85 lines of 85 tiles, each having a two byte entry.</li>
 <li class="std"><b>Notes:</b> None.</li>
 </ul>
 
