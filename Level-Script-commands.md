@@ -214,6 +214,7 @@ Every KeeperFX level needs a script file to work. This page explains how to make
 <details><summary>New or Modified Script commands - they will only work on alpha versions</summary><ul>
   <li><a href="#computer_player-1"> COMPUTER_PLAYER </a> </li>
   <li><a href="#set_creature_configuration"> SET_CREATURE_CONFIGURATION </a> </li>
+  <li><a href="#variables-1"> Variables </a> </li>
 </ul></details>
 
 <details><summary>Deprecated</summary><ul>
@@ -3562,6 +3563,74 @@ SET_CREATURE_CONFIGURATION(BILE_DEMON,Pay,200)
 SET_CREATURE_CONFIGURATION(BILE_DEMON,AttackPreference,RANGED)
 ```
 Note that changing the Health or BaseSpeed will not take immediate action on creatures already on the map.
+
+### Variables
+
+Variables are names that have a number associated with them, e.g. the MONEY variable contains the amount of gold that player has. Most variables in Dungeon Keeper are individual to each player and are constantly updated with the correct information. Some, such as the FLAGS (see [SET_FLAG](#set_flag) command for more information) need to be created and updated by the script.
+
+The following variables are used by Dungeon Keeper FX:
+
+| *variable* | *description* |
+|:------- |:---------------- |
+| MONEY | The amount of money the player has |
+| GAME_TURN | The current game turn (player independent) |
+| VIEW_TYPE | What the player is currently viewing. Returns `1` when keeping, `2` in Possession, `4` on the map screen |
+| HEART_HEALTH| The amount of health the dungeon heart of the player has |
+| TOTAL_DIGGERS | The number of special diggers (Imps) that player has got |
+| TOTAL_CREATURES | The number of creatures that player has got |
+| EVIL_CREATURES | The number of evil creatures that player has got |
+| GOOD_CREATURES | The number of heroes that player has got |
+| TOTAL_RESEARCH | The amount of research points that player has got (see [Manipulating Research](#manipulating-research) section for more information) |
+| TOTAL_DOORS | The amount of doors that player has got |
+| TOTAL_DOORS_MANUFACTURED| The amount of doors the player created in the workshop |
+| TOTAL_DOORS_USED| The amount of doors the player placed on the map |
+| TOTAL_TRAPS_MANUFACTURED| The amount of traps the player created in the workshop |
+| TOTAL_TRAPS_USED| The amount of traps the player placed on the map |
+| TOTAL_MANUFACTURED| The amount of traps and doors the player created in the workshop |
+| DOORS_SOLD | How many doors the player sold |
+| TRAPS_SOLD | How many traps the player sold |
+| MANUFACTURE_GOLD | How much gold the player gained through selling traps and doors |
+| MANUFACTURED_SOLD | How many traps and doors the player sold |
+| TOTAL_AREA | The amount of tiles that player owns |
+| TOTAL_CREATURES_LEFT | The amount of creatures that have left that player's dungeon because they were annoyed |
+| TOTAL_SALARY | The amount of salary the player has payed up to this point |
+| CURRENT_SALARY | The current estimated amount of the players next payday |
+| CREATURES_ANNOYED | The number of creatures annoyed in that player's dungeon |
+| TIMES_ANNOYED_CREATURE| The number of times player did something a creature disliked |
+| TIMES_TORTURED_CREATURE| The number of times player placed any creature in torture room |
+| TIMES_LEVELUP_CREATURE| The number of times a creature gained a level in the training room |
+| ACTIVE_BATTLES | The amount of battles going on for the player. Multiple creatures can be part of a single battle. |
+| BATTLES_WON | The number of battles won by that player |
+| BATTLES_LOST | The number of battles lost by that player |
+| ROOMS_DESTROYED | The number of rooms belonging to the player which were sold or destroyed |
+| SPELLS_STOLEN | The number of spells stolen from that player |
+| TIMES_BROKEN_INTO | The number of times that players walls have been breached |
+| DUNGEON_DESTROYED | Whether that players Dungeon Heart has been destroyed (0 if still active, 1 if destroyed) |
+| CREATURES_SCAVENGED_LOST | Number of creatures lost by that player due to scavenging |
+| CREATURES_SCAVENGED_GAINED | Number of creatures gained by that player through scavenging |
+| CREATURES_SACRIFICED| Number of creatures sacrificed in the temple |
+| CREATURES_FROM_SACRIFICE| Number of creatures gained by the player through the temple |
+| CREATURES_CONVERTED| Number of creatures gained by the player through converting in the torture room |
+| EVIL_CREATURES_CONVERTED | Number of creatures gained by the player through converting in the torture room, excluding heroes and imps |
+| GOOD_CREATURES_CONVERTED | Number of heroes gained by the player through converting in the torture room, excluding tunnellers |
+| ALL_DUNGEONS_DESTROYED | Whether all the players Dungeon Hearts has been destroyed (0 if still active, 1 if destroyed) (player independent) |
+| KEEPERS_DESTROYED| The amount of dungeon hearts destroyed by this player |
+| DOORS_DESTROYED | The number of doors belonging to the player which were sold or destroyed |
+| TOTAL_GOLD_MINED | Total amount of gold mined by the player |
+| GOLD_POTS_STOLEN | Number of gold pots that were stolen from the player |
+| BREAK_IN | Amount of break-ins |
+| GHOSTS_RAISED| Number of Ghosts created in torture room |
+| SKELETONS_RAISED| Number of Skeletons created in prison |
+| VAMPIRES_RAISED| Number of Vampires created in graveyard |
+| BONUS_TIME | The current value of the [BONUS_LEVEL_TIME](#bonus_level_time) timer |
+| BOX#_ACTIVATED | How many times a custom special box with number # has been activated |
+| CREATURES_TRANSFERRED | How many creatures have been send to the next realm |
+| REWARDED[creature] | How many times a specific creature type has been given as a reward from the temple |
+| SACRIFICED[creature] | How many time a creature of a specific type is currently inside the sacrificial pool. Rewards reset it to 0 |
+| TOTAL_SCORE | The level score, based on quality of the dungeon and number of creatures |
+| TIMERx | The current value of the timer. |
+| FLAGx | TThe current value of the flag. |
+| CAMPAIGN_FLAGx | The current value of the campaign flag. |
 
 ## Deprecated
 ### SET_CREATURE_STRENGTH
