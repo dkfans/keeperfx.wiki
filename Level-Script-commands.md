@@ -215,6 +215,7 @@ Every KeeperFX level needs a script file to work. This page explains how to make
   <li><a href="#computer_player-1"> COMPUTER_PLAYER </a> </li>
   <li><a href="#set_creature_configuration"> SET_CREATURE_CONFIGURATION </a> </li>
   <li><a href="#variables-1"> Variables </a> </li>
+  <li><a href="#zoom_to_location"> ZOOM_TO_LOCATION </a> </li>
 </ul></details>
 
 <details><summary>Deprecated</summary><ul>
@@ -2039,7 +2040,7 @@ Where:
 
 [object] - The object name from `fxdata\objects.cfg`
 
-[location] - The [Location](#location) you want the object to spawn. 
+[location] - The [location](#location) you want the object to spawn. 
 
 [property] - If the objects has properties, set it. For Gold, it's the amount. If you use SPECBOX_CUSTOM to place the mystery box, it's the box number in the BOX#_ACTIVATED variable.
 
@@ -3631,6 +3632,28 @@ The following variables are used by Dungeon Keeper FX:
 | TIMERx | The current value of the timer. |
 | FLAGx | TThe current value of the flag. |
 | CAMPAIGN_FLAGx | The current value of the campaign flag. |
+
+### ZOOM_TO_LOCATION
+Moves the camera of a player to a specific location like an action point.
+```
+ZOOM_TO_LOCATION([player],[location])
+```
+Where:  
+
+[player] - The player’s name, e.g. PLAYER1. See [Players](#players) section for more information.
+  
+[location] - The [location](#location) the camera will zoom to. 
+  
+Example:
+```
+REM Show the players the heroes that will spawn at hero gate 4.
+IF(PLAYER0,TOTAL_CREATURES >= 15)
+  REM Make sure player is not in possession or on the map
+  IF(PLAYER0,VIEW_TYPE == 1)
+    ZOOM_TO_LOCATION(PLAYER0,-4)
+  ENDIF
+ENDIF
+```
 
 ## Deprecated
 ### SET_CREATURE_STRENGTH
