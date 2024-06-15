@@ -1658,7 +1658,7 @@ Where:
 
 [a] - The number of the message, assigned to it in .po or .pot translation file.
 
-[location] - Location where the view should be centered if the player clicks on the "zoom to" icon on the Message Panel. It can have the same values as in [DISPLAY_INFORMATION](#display_information) command above.
+[location] - [Location](#location) where the view should be centered if the player clicks on the "zoom to" icon on the Message Panel.
 
 ### DISPLAY_OBJECTIVE_WITH_POS
 Displays one of the text messages from language-specific strings banks in an Objective Box. Each Objective Box replaces previous one, and cannot be removed from the messages list. It removes itself only after level is won or lost.
@@ -1680,11 +1680,7 @@ DISPLAY_INFORMATION([a],[location])
 
   [a] - The number of the message, assigned to it in .po or .pot translation file.
 
-  [location] - Location where the view should be centered if the player clicks on the "zoom to" icon on the Message Panel. It can now have the following values:
-  * PLAYERx - zoom to player's dungeon heart
-  * positive integer - zoom to Action Point of given number
-  * negative integer - zoom to Hero Gate of given number
-  * ALL_PLAYERS - zoom button will be inactive
+[location] - [Location](#location) where the view should be centered if the player clicks on the "zoom to" icon on the Message Panel.
 
 ### DISPLAY_INFORMATION_WITH_POS
 
@@ -1723,7 +1719,7 @@ Where:
 
 ["message"] -  The message string to be shown in a box. Message length may be up to 1024 characters.
 
-[location] - Location where the view should be centered if the player clicks on the "zoom to" icon on the Message Panel. It can have the same values as in [DISPLAY_INFORMATION](#display_information) command.
+[location] - [Location](#location) where the view should be centered if the player clicks on the "zoom to" icon on the Message Panel. 
   
 ### QUICK_INFORMATION_WITH_POS
 Works like [QUICK_INFORMATION](#quick_information), but accepts [x,y] coordinates as the position.
@@ -2055,7 +2051,7 @@ Where:
 
 [effect generator] - The effect generator name from `effects.toml`.
 
-[location] - The [Location](#location) you want the generator to spawn. 
+[location] - The [location](#location) you want the generator to spawn. 
 
 [range] - The range within which the generator will spawn effects.
 
@@ -2762,7 +2758,7 @@ Where:
 
 [count] - Amount of creatures affected.
 
-[location] - The [Location](#location) you want the creature to be teleported to. Works like [other commands](#quick_information) and accepts action points, hero gates and players.
+[location] - The [location](#location) you want the creature to be teleported to.
 
 [effect]* - The effect to spawn. Can be any effect or effect element that is in game, like the hearts that appear when healing, or the red smoke when claiming a room. When set to 0 it shows no effect, left empty it takes a standard player color specific puff.
 Positive numbers are [Effects](https://github.com/dkfans/keeperfx/blob/master/src/thing_effects.h#L56), Negative numbers are [Effect Elements](https://github.com/dkfans/keeperfx/blob/master/src/thing_effects.h#L129). Also accepts the names as provided in `effects.toml`
@@ -3211,7 +3207,7 @@ CREATE_EFFECT([effect],[location],[height]*)
 [effect] - The effect to spawn. Can be any effect or effect element that is in game, like the hearts that appear when healing, or the red smoke when claiming a room.  
 Positive numbers are [Effects](https://github.com/dkfans/keeperfx/blob/master/src/thing_effects.h#L56), Negative numbers are [Effect Elements](https://github.com/dkfans/keeperfx/blob/master/src/thing_effects.h#L129). Also accepts the names as provided in `effects.toml`
 
-[location] - The [Location](#location) where the view should be centered if the player clicks on the "zoom to" icon on the Message Panel. It can have the same values as in [DISPLAY_INFORMATION](#display_information) command.
+[location] - The [location](#location) where the view should be centered if the player clicks on the "zoom to" icon on the Message Panel.
 
 [height]* - The z-position of the effect. However, when using `-41` as the 'effect' parameter, this is the gold amount displayed instead.
 
@@ -3276,7 +3272,7 @@ Where:
 
 [caster_player] - The player who counts as the casting player.
 
-[location] - The location you want to cast on. Works like [other commands](#display_information) and accepts action points, hero gates and players.
+[location] - The [location](#location) you want to cast on.
   
 [power_name] - The name of the power to cast. E.g. POWER_CAVE_IN. Get the names from `fxdata\magic.cfg` or in [Spell names](#spell-names) section.
 
