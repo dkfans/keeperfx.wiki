@@ -63,6 +63,10 @@ Completely new commands added by KeeperFX and hidden key combinations that were 
 #### Zoom the zoombox on the map
   You can - like always - press the +/- keys to change the zoom level of the minimap. Now, the zoom level of the zoombox on the minimap matches that zoom level. The +/- keys work on the map and during gameplay.
 
+#### Open second page
+  On some custom maps there might be more content then fits the side panel buttons, like on maps with many new trap types.
+  This is when a button appears to go to a second page. Pressing the tab-number will go to the second page. Example: Traps are tab 4, press 4 to open this tab, then press 4 again to go to the second page.
+
 #### Record a movie
   To record a FLC movie, press 'Shift+M' during the game.
   A text "REC" will appear to inform you that recording
@@ -103,6 +107,10 @@ Completely new commands added by KeeperFX and hidden key combinations that were 
 #### Drop Creatures on minimap.
   You can drop units directly on the minimap, in the top of the
   menu. This can be used to assign creatures to rooms or battle.
+
+#### Switch menu tabs.
+  With keys 1~5 you can switch tabs in the side panel. Press `2`
+  to open the 'room build' menu.
 
 #### Bookmark screen position.
   With Ctrl+1 ~ Ctrl+5 you can bookmark (remember) a screen position.
