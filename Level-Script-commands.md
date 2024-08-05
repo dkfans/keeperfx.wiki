@@ -213,6 +213,7 @@ Every KeeperFX level needs a script file to work. This page explains how to make
 
 <details><summary>New or Modified Script commands - they will only work on alpha versions</summary><ul>
   <li><a href="#computer_player-1"> COMPUTER_PLAYER </a> </li>
+  <li><a href="#if_available-1"> IF_AVAILABLE </a> </li>
   <li><a href="#set_creature_configuration-1"> SET_CREATURE_CONFIGURATION </a> </li>
   <li><a href="#set_trap_configuration-1"> SET_TRAP_CONFIGURATION </a> </li>
   <li><a href="#variables-1"> Variables </a> </li>
@@ -3536,6 +3537,29 @@ REM And also, there are black roaming creatures on the map that belong to no dun
 COMPUTER_PLAYER(PLAYER5,ROAMING)
 ```
 
+### IF_AVAILABLE
+  Checks availability of an item, and compares it to a second value. That value may be a number or variable. New option values have been added to this command:
+```
+IF_AVAILABLE([player],[variable][comparison][a])
+IF_AVAILABLE([player],[variable][comparison][player],[variable])
+```
+  Where:
+
+  [variable] -  The name of a creature, room, spell, trap or door.
+  * Checking creature availability returns how many creatures of that kind can come from portal to that player. The check includes creature pool, players creature limit and whether attraction criteria are met.
+  * Checking room availability returns whether the room can be built by a player. Cost of the room is not considered.
+  * Checking spell availability returns whether the spell can be cast by a player. Cost of the spell is not considered.
+  * Checking trap or door availability returns amount of traps and doors a player has stored, either in workshop or in off-map storage.
+  * Accepts TOTAL_CREATURES, TOTAL_DOORS and TOTAL_TRAPS
+
+  Example:
+```
+IF_AVAILABLE(PLAYER0,BOULDER > PLAYER_GOOD,TOTAL_CREATURES)
+    QUICK_OBJECTIVE(1,"You have more boulders than there are heroes left. Go make pizza.")
+    TRAP_AVAILABLE(PLAYER0,BOULDER,0,0)
+ENDIF
+```
+
 ### SET_CREATURE_CONFIGURATION
 Allows you to make changes to attribute values set in the unit configuration files. E.g. `Imp.cfg`.
 ```
@@ -3621,6 +3645,7 @@ The following variables are used by Dungeon Keeper FX:
 | TOTAL_DOORS | The amount of doors that player has got |
 | TOTAL_DOORS_MANUFACTURED| The amount of doors the player created in the workshop |
 | TOTAL_DOORS_USED| The amount of doors the player placed on the map |
+| TOTAL_TRAPS | The amount of traps that player has got |
 | TOTAL_TRAPS_MANUFACTURED| The amount of traps the player created in the workshop |
 | TOTAL_TRAPS_USED| The amount of traps the player placed on the map |
 | TOTAL_MANUFACTURED| The amount of traps and doors the player created in the workshop |
