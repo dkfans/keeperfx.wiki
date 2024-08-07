@@ -1,10 +1,18 @@
 ## How to play user-created levels in KeeperFX
 
-* Download the map from [lubiki.keeperklan.com](https://lubiki.keeperklan.com/html/dk1_maps_list.php) or [Keeper Klan forum](https://keeperklan.com/)
-* Look inside the keeperfx/levels folder to see different sub folders. Examples are 'standard', 'classic', 'legacy' and 'personal'. Extract the map into one of these subfolders.
-* If the map you downloaded already comes with a folder, extract it directly to keeperfx/levels instead.
+* Download the map from [keeperfx.net](https://keeperfx.net/workshop/browse?order_by=highest-rated&category=10), [lubiki.keeperklan.com](https://lubiki.keeperklan.com/html/dk1_maps_list.php) or [Keeper Klan forum](https://keeperklan.com/)
+* Look inside the `keeperfx/levels` folder to see different sub folders. Examples are 'standard', 'classic', 'legacy' and 'personal'. Extract the map into one of these subfolders.
+* If the map you downloaded already comes with a folder, extract it directly to `keeperfx/levels` instead.
 * Open KeeperFX, click "Free play levels". Then open the map pack you extracted your level to to find your new level.
 * Select your map from the list, and play.
+
+## How to play user-created campaigns or map packs in KeeperFX
+
+* Go to KeeperFX.net and download the [campaign](https://keeperfx.net/workshop/browse?order_by=highest-rated&category=20) or [map pack](https://keeperfx.net/workshop/browse?order_by=highest-rated&category=15).
+* Open the archive. If you see a `campgns` or `levels` folder, extract it directly into your `KeeperFX` game directory.
+* If you see different folders extract them into the correct subfolder instead. Map packs go into the `keeperfx/levels` folder. Campaigns go into  `keeperfx/campgns`.
+* Map packs you will find at the 'Free Play Levels' menu, Campaigns you will find at the 'Start New Game' menu.
+* They will be sorted in alphabetical order, but only after below the bundled campaigns or packs.
 
 ## TROUBLESHOOTING
 
