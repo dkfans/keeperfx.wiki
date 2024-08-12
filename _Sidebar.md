@@ -11,8 +11,8 @@
 #### Playing
 - [Game Controls](New-Game-Controls-and-Commands)
 - [Playing Custom Maps](Playing-Custom-Maps)
-- [Multiplayer](Multiplayer)
 - [Command Line Options](Command-Line-Options)
+- [Multiplayer](Multiplayer)
 
 #### Mapmaking
 - [Level Script commands](Level-Script-commands)
