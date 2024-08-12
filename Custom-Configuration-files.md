@@ -129,6 +129,8 @@ Inside the `CONFIGS_LOCATION` there may be these files:
 6) The 'terrain.cfg' file holds information about all rooms, as well as the different slabs. These are documented on [room1] and [slab0]. To modify slabs and textures you will need to edit slabset.toml, textureanim.toml, columnset.toml and cubes.cfg too. These are not documented yet.
 7) In `effects.toml` there are effect generators, effects and effect elements which can be added and edited. These are the flames, feathers, drips and sparks you will see in the game. Still hardly documented but it is easy enough to work with.
 
+It is also possible to [translate individual levels](https://github.com/dkfans/keeperfx/wiki/Game-Texts-&-Translation#translating-individual-levels)
+
 ## 5. Personal ruleset
 
 If you do not want to make maps to share with others, but instead want to make changes to your own game, it is advised to not modify the default configs. This is because you would be unable to keep your modified config files when you update KeeperFX.
