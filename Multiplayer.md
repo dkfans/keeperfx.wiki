@@ -14,14 +14,14 @@ you are over a couple hundred kilometer away from each other.
 - Desyncs and crashes are very possible (Please report any issues you encounter so they can get fixed)
 - IPv4 only
 
-### Multiplayer over ENET/UDP
+## Multiplayer over ENET/UDP
 
-##### To host a ENET/UDP game:
+#### To host a ENET/UDP game:
 Make sure the port 5556 is open for traffic and is forwarded to port 5556 on
 your computer. When you have started the game, click Multiplayer -> ENET/UDP ->
 Create Game.
 
-##### To join a ENET/UDP game:
+#### To join a ENET/UDP game:
 Specify a command line option -sessions [ip_address]:5556 when starting game.
 For instance, if the host's IP address is 55.83.54.187, the appropriate command
 line option is -sessions 55.83.54.187:5556
@@ -33,7 +33,7 @@ each extra address, e.g. -sessions 55.83.54.187:5555;214.43.45.67:5556
 When you have started the game, click Multiplayer -> ENET/UDP -> [select IP
 address in list] -> Join Game.
 
-### Multiplayer over TCP/IP
+## Multiplayer over TCP/IP
 
 Hosting or joining a game over TCP/IP works the same as over ENET/UDP, but with a
 key difference; Open port 5555 instead and select TCP/IP from the multiplayer
@@ -47,6 +47,6 @@ developed or maintained.
 There is a chance that new bugs in the ENET/UDP protocol are not present when using TCP/IP.
 So this might be a reason to use this protocol instead.
 
-### Finding players
+## Finding players
 
 An easy place to find people to play with is the [Keeper Klan discord](https://discord.com/invite/WxgE8WZBku). There is a channel for DK1 multiplayer. Be sure to include your location when asking because latency is very important. Also keep in mind that we are not a big community, and you might have to wait a little while for a response. People scheduling a game to play in the evening or weekend is also possible. 
