@@ -212,6 +212,7 @@ Every KeeperFX level needs a script file to work. This page explains how to make
 </ul></details>
 
 <details><summary>New or Modified Script commands - they will only work on alpha versions</summary><ul>
+  <li><a href="#add_object_to_level_at_pos"> ADD_OBJECT_TO_LEVEL_AT_POS </a> </li>
   <li><a href="#computer_player-1"> COMPUTER_PLAYER </a> </li>
   <li><a href="#if_available-1"> IF_AVAILABLE </a> </li>
   <li><a href="#set_creature_configuration-1"> SET_CREATURE_CONFIGURATION </a> </li>
@@ -1879,7 +1880,7 @@ Where:
 
 [player] - The player’s name, e.g. PLAYER1.
 
-[x,y] - Coordinates of area center point. In subtiles (range is 1..254).
+[x,y] - Coordinates of area center point. In subtiles (range is 1..254 on a normal sized map).
 
 [width] - The width of the area in subtiles
 
@@ -1894,7 +1895,7 @@ Where:
 
 [player] - The player’s name, e.g. PLAYER1.
 
-[x,y] - Coordinates of area center point. In subtiles (range is 1..254).
+[x,y] - Coordinates of area center point. In subtiles (range is 1..254 on a normal sized map).
 
 [width] - The width of the area in subtiles
 
@@ -3220,7 +3221,7 @@ CREATE_EFFECT_AT_POS([effect],[x],[y],[height]*)
 ```
 [effect] - The effect to spawn. Can be any effect or effect element that is in game, like the hearts that appear when healing, or the red smoke when claiming a room.  
 
-[x,y] - Coordinates of area center point. In subtiles (range is 1..254).
+[x,y] - Coordinates of area center point. In subtiles (range is 1..254 on a normal sized map).
 
 [height]* - The z-position of the effect. However, when using `-41` as the 'effect' parameter, this is the gold amount displayed instead.
 
@@ -3490,6 +3491,21 @@ Value represented by DRAWFROM is selected at start of a map, and never changes d
 
 ## Script commands added or edited after the latest release
 Note: They will only work on alpha versions!
+
+### ADD_OBJECT_TO_LEVEL_AT_POS
+Place any object at a subtile.
+```
+ADD_OBJECT_TO_LEVEL_AT_POS([object],[x],[y],[property],[player]*)
+```
+Where:
+
+[object] - The object name from `fxdata\objects.cfg`
+
+[x,y] - Coordinates of area center point. In subtiles (range is 1..254 on a normal sized map). 
+
+[property] - If the objects has properties, set it. For Gold, it's the amount. If you use SPECBOX_CUSTOM to place the mystery box, it's the box number in the BOX#_ACTIVATED variable.
+
+[player]* - When used it sets the owner of the object. Leave empty or set to PLAYER_NEUTRAL to get unowned object.
 
 ### COMPUTER_PLAYER
 If you have placed down an enemy dungeon heart (not a hero dungeon heart), this command tells Dungeon Keeper that a computer player needs to be assigned.
