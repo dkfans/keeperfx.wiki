@@ -3508,7 +3508,8 @@ Where:
 [player]* - When used it sets the owner of the object. Leave empty or set to PLAYER_NEUTRAL to get unowned object.
 
 ### COMPUTER_PLAYER
-If you have placed down an enemy dungeon heart (not a hero dungeon heart), this command tells Dungeon Keeper that a computer player needs to be assigned.
+If you have placed down an enemy dungeon heart, this command tells Dungeon Keeper that a computer player needs to be assigned. Can be used inside IF-statements to change personalities mid level.
+
 ```
 COMPUTER_PLAYER([player],[a])
 ```
@@ -3537,7 +3538,8 @@ Player | Description
 14	| Skirmish Peculiar: Can randomly be selected on 1 player maps, will build an onortodox dungeon shape
 15	| Skirmish Balanced: Can randomly be selected on 1 player maps, plays well rounded
 16	| Skirmish Rush: Can randomly be selected on 1 player maps, attacks quickly
-ROAMING | Roaming creatures that do not need a dungeon to function. PLAYER_GOOD is set to ROAMING by default.
+ROAMING | Roaming creatures that do not need a dungeon to function. PLAYER_GOOD is set to ROAMING by default
+OFF	| Turns the computer back into a zombie player, without any activity.
 
 Example:
 ```
