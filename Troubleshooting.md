@@ -12,7 +12,7 @@ A: The game expects the original Dungeon Keeper CD in your disk drive. However, 
 
 #### Q: I dislike how fast my mouse moves.
 
-A: KeeperFX uses the same value as Dungeon Keeper, which with High DPI mouses might feel too fast. With the launcher or by editing keeperfx.cfg you can edit the speed. The default speed is 100, set it to 69 to make it 31% slower. Or set it to '0' to use the windows native speed.
+A: KeeperFX uses the same value as Dungeon Keeper, which with High DPI mouses might feel too fast. With the launcher or by editing keeperfx.cfg you can edit the speed. The original game default speed is 100, set it to 69 to make it 31% slower. Or set it to '0' to use the windows native speed.
 
 #### Q: There game crashes as soon as I cast charged up spells.
 
@@ -45,6 +45,10 @@ A: The data files of the E.A. version are put in a data folder in a data folder 
 #### Q: I want to play KeeperFX but I do not have Microsoft Windows installed, what do I do now?
 
 A: You can use Wine. You cannot run the launcher.exe file to finalize the installation, so you need to copy [these files](https://github.com/dkfans/keeperfx/wiki/Launcher-Application#list-of-required-dungeon-keeper-files) over by hand instead. Settings can be configured by editing keeperfx.cfg with a text editor.
+
+#### Q: I want to play KeeperFX on my phone but I do not have Microsoft Windows installed, what do I do now?
+
+A: Pray you have an android phone. Then use [Winlator](https://winlator.org/), and replace the mss32.dll inside the KeeperFX folder with [this one](https://community.pcgamingwiki.com/files/file/514-miles-sound-system-mss-v60m/).
 
 #### Q: Within the first few minutes of play the game crashes. I get a message 'Runtime Error! R6028 - Unable to initialize heap.'  
 
