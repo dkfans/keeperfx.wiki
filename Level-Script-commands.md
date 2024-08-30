@@ -21,7 +21,7 @@ Every KeeperFX level needs a script file to work. This page explains how to make
   <li><a href="#door-names"> Door names </a> </li>
   <li><a href="#trap-names"> Trap names </a> </li>
   <li><a href="#default-manufacture-values"> Default Manufacture Values </a> </li>
-  <li><a href="#spell-names"> Spell names </a> </li>
+  <li><a href="#power-names"> Power names </a> </li>
   <li><a href="#default-research-values"> Default Research Values </a> </li>
   </ul></details>
 
@@ -458,7 +458,7 @@ Negative number | Hero Gate with that number
 Player name | Dungeon Heart of the player
 LAST_EVENT | Last triggered Custom Mystery box or sacrificed unit
 COMBAT[player name] | The location of the last battle of the player in the brackets.
-CTA[player name] | The location where the Call to Arms spell is cast by the player.
+CTA[player name] | The location where the Call to Arms power is cast by the player.
 
 COMBAT and CTA can be used without brackets to get the human player, but this must not be used on multiplayer maps.
 
@@ -500,7 +500,7 @@ The following variables are used by Dungeon Keeper FX:
 | BATTLES_WON | The number of battles won by that player |
 | BATTLES_LOST | The number of battles lost by that player |
 | ROOMS_DESTROYED | The number of rooms belonging to the player which were sold or destroyed |
-| SPELLS_STOLEN | The number of spells stolen from that player |
+| SPELLS_STOLEN | The number of spellbooks stolen from that player |
 | TIMES_BROKEN_INTO | The number of times that players walls have been breached |
 | DUNGEON_DESTROYED | Whether that players Dungeon Heart has been destroyed (0 if still active, 1 if destroyed) |
 | CREATURES_SCAVENGED_LOST | Number of creatures lost by that player due to scavenging |
@@ -615,8 +615,30 @@ Word of Power Trap	| WORD_OF_POWER | 20000
 Lava Trap	| LAVA | 20000
 Boulder Trap	| BOULDER | 25000
 
-### Spell names
-Spell | Command
+### Power names
+Power | Command
+-- | --
+Create Imp	| POWER_IMP
+Obey	| POWER_OBEY
+Sight of Evil	| POWER_SIGHT
+Call to Arms	| POWER_CALL_TO_ARMS
+Cave-in	| POWER_CAVE_IN
+Heal Creature	| POWER_HEAL_CREATURE
+Hold Audience	| POWER_HOLD_AUDIENCE
+Lightning Strike	| POWER_LIGHTNING
+Speed Creature	| POWER_SPEED
+Protect Creature	| POWER_PROTECT
+Conceal Creature	| POWER_CONCEAL
+Disease	| POWER_DISEASE
+Chicken	| POWER_CHICKEN
+Destroy Walls	| POWER_DESTROY_WALLS
+Armageddon	| POWER_ARMAGEDDON
+Possess creature	| POWER_POSSESS
+Ability to slap creatures	| POWER_SLAP
+Power to pick creatures	| POWER_HAND
+
+### Power names
+Power | Command
 -- | --
 Create Imp	| POWER_IMP
 Obey	| POWER_OBEY
@@ -659,9 +681,9 @@ Temple	| TEMPLE	| 25000
 Graveyard	| GRAVEYARD	| 25000
 Scavenger	| SCAVENGER	| 27500
 
-These are the default research values for spells:
+These are the default research values for powers:
 
-Spell | Command | Research Value
+power | Command | Research Value
 -- | -- | --
 Create Imp	| POWER_IMP	| 1000
 Sight of Evil	| POWER_SIGHT	| 3800
@@ -867,26 +889,26 @@ ROOM_AVAILABLE(ALL_PLAYERS,TORTURE,1,0)
 ```
 
 ### MAGIC_AVAILABLE
-This command tells the game that a specific spell is available for the player to cast.
+This command tells the game that a specific power is available for the player to cast.
 ```
-MAGIC_AVAILABLE([player],[spell],[can be available],[is available])
+MAGIC_AVAILABLE([player],[power],[can be available],[is available])
 ```
 Where:
 
 [player] - The player’s name, e.g. PLAYER1. See [Players](#players) section for more information. Works with ALL_PLAYERS.
 
-[spell] - The spell’s name, e.g. POWER_LIGHTNING. See [Spell names](#spell-names) section for more information.
+[power] - The power’s name, e.g. POWER_LIGHTNING. See [Power names](#power-names) section for more information.
 
-[can be available] - This value can be set to 0 or 1. If it is 1 then you are telling the game that the spell may be researched at some point.
+[can be available] - This value can be set to 0 or 1. If it is 1 then you are telling the game that the power may be researched at some point.
 
-[is available] - This value should either be 0 or 1. If it is 1 then the spell is available straight away. If it is 0 then the spell cannot become available until it is set to 1 or researched.
+[is available] - This value should either be 0 or 1. If it is 1 then the power is available straight away. If it is 0 then the power cannot become available until it is set to 1 or researched.
 
 Example:
 ```
-REM This Speed Creature spell has been set so that it is available from the start of the level.
+REM This Speed Creature power has been set so that it is available from the start of the level.
 MAGIC_AVAILABLE(ALL_PLAYERS,POWER_SPEED,1,1)
 
-REM This Conceal Creature spell has been set do that it needs to be researched before it becomes available.
+REM This Conceal Creature power has been set do that it needs to be researched before it becomes available.
 MAGIC_AVAILABLE(ALL_PLAYERS,POWER_CONCEAL,1,0)
 ```
 
@@ -1010,10 +1032,10 @@ IF_AVAILABLE([player],[variable][comparison][player],[variable])
 ```
   Where:
 
-  [variable] -  The name of a creature, room, spell, trap or door.
+  [variable] -  The name of a creature, room, power, trap or door.
   * Checking creature availability returns how many creatures of that kind can come from portal to that player. The check includes creature pool, players creature limit and whether attraction criteria are met.
   * Checking room availability returns whether the room can be built by a player. Cost of the room is not considered.
-  * Checking spell availability returns whether the spell can be cast by a player. Cost of the spell is not considered.
+  * Checking power availability returns whether the power can be cast by a player. Cost of the power is not considered.
   * Checking trap or door availability returns amount of traps and doors a player has stored, either in workshop or in off-map storage.
 
   Example:
@@ -1567,7 +1589,7 @@ These are the possible objectives:
 | DEFEND_ROOMS| Defend nearest owned room, not counting portals, hearts or bridges. |
 | SABOTAGE_ROOMS | Attacks the nearest rooms. Will avoid combat if it can. |
 | SNIPE_DUNGEON_HEART | Attack the nearest Dungeon Heart, and will totally ignore anything else. |
-| STEAL_GOLD | Steal gold from the Treasure Room (amount depends on GoldHold parameter of the creature). Will avoid combat if it can.|
+| STEAL_GOLD | Steal gold from the Treasure Room (amount depends on GoldHold parameter of the creature). Will avoid combat if it can. |
 | STEAL_SPELLS | Go to Library and steal one spell book. Will avoid combat if it can. |
 
 Note: In the original game this command could not be used inside an IF-statement, now it can.
@@ -1746,7 +1768,7 @@ DISPLAY_MESSAGE([a], [icon])
 
   [a] - The number of the message, assigned to it in .po or .pot translation file.
 
-  [icon] - The name of the player, creature, creature spell, Keeper spell, creature instance, room, or query icon that is shown as the sender of the message. Accepts `None` for no icon.
+  [icon] - The name of the player, creature, creature spell, Keeper power, creature instance, room, or query icon that is shown as the sender of the message. Accepts `None` for no icon.
 
 ### QUICK_MESSAGE
   Works like [DISPLAY_MESSAGE](#display_message), but instead of using a string from translations, allows to type it directly.
@@ -1759,7 +1781,7 @@ Where:
 
 [message] -  The message string to be shown in a box. Message length may be up to 1024 characters.
 
-[icon] - The name of the player, creature, creature spell, Keeper spell, creature instance, room, or query icon that is shown as the sender of the message. Accepts 'None' for no icon.
+[icon] - The name of the player, creature, creature spell, Keeper power, creature instance, room, or query icon that is shown as the sender of the message. Accepts 'None' for no icon.
 
 ### HEART_LOST_OBJECTIVE
 Displays an Objective message when the player lost his Dungeon Heart. Works like [DISPLAY_OBJECTIVE](#display_objective).
@@ -2831,20 +2853,20 @@ Where:
 ### RESEARCH
 Changes amount of research points needed to discover an item in library. It doesn't affect research order, only amount of points. If the item never was in research list, it's added at end.
 ```
-RESEARCH([player],[research type],[room or spell],[a])
+RESEARCH([player],[research type],[room or power],[a])
 ```
 Where:
 
 [player] - The player’s name, e.g. PLAYER1.
 
-[research type] - Whether it is a room or spell you are researching. Use one of the following commands:
+[research type] - Whether it is a room or power you are researching. Use one of the following commands:
 
 | Research Type | Command |
 |------- |---------------- |
 | Rooms | ROOM |
-| Spells | MAGIC |
+| Powers | MAGIC |
 
-[room or spell] - The name of the room or spell you want to adjust, e.g. TEMPLE or POWER_CHICKEN. See [Room names](#room-names) section and [Spell names](#spell-names) section for more information.
+[room or power] - The name of the room or power you want to adjust, e.g. TEMPLE or POWER_CHICKEN. See [Room names](#room-names) section and [Power names](#power-names) section for more information.
 
 [a] - The new research value. This must be a number below 16777216.
 
@@ -3256,9 +3278,9 @@ USE_POWER([caster_player],[power_name],[free])
 ```
 Where:
 
-[caster_player] - The player who counts as the casting player. Most spells cannot be cast by PLAYER_GOOD.
+[caster_player] - The player who counts as the casting player. Most powers cannot be cast by PLAYER_GOOD.
   
-[power_name] - The name of the power to cast. E.g. POWER_HOLD_AUDIENCE. Get the names from `fxdata\magic.cfg` or in [Spell names](#spell-names) section.
+[power_name] - The name of the power to cast. E.g. POWER_HOLD_AUDIENCE. Get the names from `fxdata\magic.cfg` or in [Power names](#power-names) section.
   
 [free] - When at 0, the price of the power is deducted from the player's gold reserves. At 1 the power is free.
 
@@ -3281,7 +3303,7 @@ Where:
 
 [location] - The [location](#location) you want to cast on.
   
-[power_name] - The name of the power to cast. E.g. POWER_CAVE_IN. Get the names from `fxdata\magic.cfg` or in [Spell names](#spell-names) section.
+[power_name] - The name of the power to cast. E.g. POWER_CAVE_IN. Get the names from `fxdata\magic.cfg` or in [Power names](#power-names) section.
 
 [power_level] - The charge level of the power. Range 1-9. Is ignored for powers that cannot be charged.
   
@@ -3298,7 +3320,7 @@ Where:
 
 [subtile_x][subtile_y] - The subtile where the power is cast. Range 1-254.
   
-[power_name] - The name of the power to cast. E.g. POWER_CAVE_IN. Get the names from `fxdata\magic.cfg` or in [Spell names](#spell-names) section.
+[power_name] - The name of the power to cast. E.g. POWER_CAVE_IN. Get the names from `fxdata\magic.cfg` or in [Power names](#power-names) section.
 
 [power_level] - The charge level of the power. Range 1-9. Is ignored for powers that cannot be charged.
   
@@ -3327,7 +3349,7 @@ Where:
 
 [caster_player] - The player which counts as the casting player.
 
-[power_name] - The name of the power to cast. E.g. POWER_HEAL_CREATURE. Get the names from `fxdata\magic.cfg` or in [Spell names](#spell-names) section.
+[power_name] - The name of the power to cast. E.g. POWER_HEAL_CREATURE. Get the names from `fxdata\magic.cfg` or in [Power names](#power-names) section.
 
 [power_level] - The charge level of the power. Range 1-9. Is ignored for powers that cannot be charged.
 
@@ -3355,7 +3377,7 @@ Where:
 
 [criterion] - Creature selection [criterion](#criterion).
 
-[spell] - The spell to cast, use the spell name from `fxdata\magic.cfg` or in [Spell names](#spell-names) section. You can only use Freeze, Armour, Rebound, Heal, Invisibility, Teleport, Speed, Slow, Fly, Sight, Light, Disease and Chicken.
+[spell] - The spell to cast, use the spell name from `fxdata\magic.cfg`. You can only use Freeze, Armour, Rebound, Heal, Invisibility, Teleport, Speed, Slow, Fly, Sight, Light, Disease and Chicken.
 
 [spell_level]* - Higher level units cast some spells with more spell power. It's the spells keepers can cast too. For these spells, give the level of the creature, otherwise use 0 or leave it off.
 
@@ -3378,7 +3400,7 @@ Where:
 
 [creature] - Creature model to be searched. Accepts 'ANY_CREATURE'.
 
-[spell] - The spell to cast, use the spell name from `fxdata\magic.cfg` or in [Spell names](#spell-names) section. You can only use Freeze, Armour, Rebound, Heal, Invisibility, Teleport, Speed, Slow, Fly, Sight, Light, Disease and Chicken.
+[spell] - The spell to cast, use the spell name from `fxdata\magic.cfg`. You can only use Freeze, Armour, Rebound, Heal, Invisibility, Teleport, Speed, Slow, Fly, Sight, Light, Disease and Chicken.
 
 [spell_level]* - Higher level units cast some spells with more spell power. It's the spells keepers can cast too. For these spells, give the level of the creature, otherwise use 0 or leave it off.
 
@@ -3395,7 +3417,7 @@ Where:
 
 [caster_player] - The player which counts as the casting player.
 
-[power_name] - The name of the power to cast. E.g. POWER_HEAL_CREATURE. Get the names from `fxdata\magic.cfg` or in [Spell names](#spell-names) section.
+[power_name] - The name of the power to cast. E.g. POWER_HEAL_CREATURE. Get the names from `fxdata\magic.cfg` or in [Power names](#power-names) section.
 
 [power_level] - The charge level of the power. Range 1-9. Is ignored for powers that cannot be charged.
 
@@ -3567,10 +3589,10 @@ IF_AVAILABLE([player],[variable][comparison][player],[variable])
 ```
   Where:
 
-  [variable] -  The name of a creature, room, spell, trap or door.
+  [variable] -  The name of a creature, room, power, trap or door.
   * Checking creature availability returns how many creatures of that kind can come from portal to that player. The check includes creature pool, players creature limit and whether attraction criteria are met.
   * Checking room availability returns whether the room can be built by a player. Cost of the room is not considered.
-  * Checking spell availability returns whether the spell can be cast by a player. Cost of the spell is not considered.
+  * Checking power availability returns whether the power can be cast by a player. Cost of the power is not considered.
   * Checking trap or door availability returns amount of traps and doors a player has stored, either in workshop or in off-map storage.
   * Accepts TOTAL_CREATURES, TOTAL_DOORS and TOTAL_TRAPS
 
