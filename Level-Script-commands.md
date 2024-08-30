@@ -3105,9 +3105,13 @@ Where:
 ### SET_COMPUTER_GLOBALS
 Allows the player to configure the behavior of an AI for specific criteria.
 ```
-SET_COMPUTER_GLOBALS([unknown],[processes_time],[click_rate],[max_room_build_tasks],[turn_begin],[sim_before_dig],[unknown])
+SET_COMPUTER_GLOBALS([player],[dig_stack_size],[processes_time],[click_rate],[max_room_build_tasks],[turn_begin],[sim_before_dig],[min_drop_delay])
 ```
 Where:
+
+[player] - The computer player’s name, e.g. PLAYER1. See [Players](#players) section for more information.
+
+[dig_stack_size] - how much digging a computer starts, as a percentage of the current dungeon area
 
 [processes_time] - game turns between performing processes
 
