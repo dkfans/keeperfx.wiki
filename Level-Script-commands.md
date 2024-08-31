@@ -1617,11 +1617,12 @@ Where:
 
 [player] - The name of the player, e.g. PLAYER_GOOD, that the creatures belong to. See [Players](#players) section for more information.
 
-[party name] - The name of the party. This must have been declared with the [CREATE_PARTY](#create_party) command.
+[party name] - The name of the party. This must have been declared with the [CREATE_PARTY](#create_party) command.  
+
 [action point] - The number of the Action Point where the party will appear. Positive integer value. See [Action points](#action-points) section for more information.
 If you want the party to appear at a Hero Gate, you will need to enter the Hero Gate’s number here. The number must have a minus sign in front of it to distinguish it from the normal Action Points. For example, if you want the party to appear at Hero Gate 4, the [action point] number will be -4.
 If you want the party to appear at player's Dungeon Heart, you need to enter the player's name instead of the number (see [Players](#players) section).
-
+  
 [head for] - This command tells the Tunneller what it is tunnelling to. You will specify the exact Action Point or Player number in the next command. There are a number of commands you can use:
 
 Description | Command
