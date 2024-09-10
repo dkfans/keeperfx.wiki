@@ -48,7 +48,7 @@ When you're entering a command, precede it with an exclamation point. So, type `
 | give.trap | # | Gives you one trap to place, type number #. So 1 is BOULDER, from trapdoor.cfg |
 | look | [location] | Moves the camera to room, creature or script location |
 | magic.instance | [creature] [slot] [instance] | Gives a creature a spell in a specific slot. Or some other slot |
-| map.pool | [creature][#] | Sets how many creatures of that model name are in the pool |
+| map.pool | [creature] <br> [creature][#] | Displays how many creatures of that model name are in the pool <br> Sets how many creatures of that model name are in the pool|
 | mapwho.info | [stl_x] [stl_y] | Shows some info about Subtile. Cursor coordinates are used as default |
 | music.set | [track number] | Switches the music track to the one specified |
 | pause || Pauses the game |
