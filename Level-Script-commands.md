@@ -3721,7 +3721,7 @@ The following variables are used by Dungeon Keeper FX:
 | EVIL_CREATURES_CONVERTED | Number of creatures gained by the player through converting in the torture room, excluding heroes and imps |
 | GOOD_CREATURES_CONVERTED | Number of heroes gained by the player through converting in the torture room, excluding tunnellers |
 | ALL_DUNGEONS_DESTROYED | Whether all the other players Dungeon Hearts (besides given player) are destroyed (0 if still active, 1 if destroyed) |
-| KEEPERS_DESTROYED <br> KEEPERS_DESTROYED[player] | The amount of dungeon hearts destroyed by given player. If a player name is given then it only count destroyed hearts of that player. |
+| KEEPERS_DESTROYED <br> KEEPERS_DESTROYED[player] | The amount of dungeon hearts destroyed by given player. If a player name is given then it only counts destroyed hearts of that player. |
 | DOORS_DESTROYED | The number of doors belonging to the player which were sold or destroyed |
 | TOTAL_GOLD_MINED | Total amount of gold mined by the player |
 | GOLD_POTS_STOLEN | Number of gold pots that were stolen from the player |
