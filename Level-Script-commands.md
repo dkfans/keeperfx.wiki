@@ -1592,8 +1592,11 @@ These are the possible objectives:
 | STEAL_GOLD | Steal gold from the Treasure Room (amount depends on GoldHold parameter of the creature). Will avoid combat if it can. |
 | STEAL_SPELLS | Go to Library and steal one spell book. Will avoid combat if it can. |
 
+[countdown] - Number of game turns before the leader of the party start moving to the objective. Even if this is set to zero, there usually is a little delay (approx. 200 game turns) before the leader starts moving.
+
 Note: In the original game this command could not be used inside an IF-statement, now it can.
-Note2: Parties used to be limited to 8 members, and while this limit is raised, it is generally a good idea to not go much beyond this amount.
+
+Note 2: Parties used to be limited to 8 members, and while this limit is raised, it is generally a good idea to not go much beyond this amount.
 
 ### DELETE_FROM_PARTY
 Removes a unit from a defined party. Use it before the party is added to the level. When two equal units are in the party, the one that was first added will be deleted.
