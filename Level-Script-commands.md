@@ -3632,7 +3632,6 @@ REM On this level, Bile Demons costs lots of gold and would like to sit back.
 SET_CREATURE_CONFIGURATION(BILE_DEMON,Pay,200)
 SET_CREATURE_CONFIGURATION(BILE_DEMON,AttackPreference,RANGED)
 ```
-Note that changing the Health or BaseSpeed will not take immediate action on creatures already on the map.
 
 ### SET_TRAP_CONFIGURATION
 Allows you to make changes to trap values set in `trapdoor.cfg`. Look in that file for explanations on the numbers.
