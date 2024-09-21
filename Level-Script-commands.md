@@ -217,6 +217,7 @@ Every KeeperFX level needs a script file to work. This page explains how to make
   <li><a href="#if_available-1"> IF_AVAILABLE </a> </li>
   <li><a href="#set_creature_configuration-1"> SET_CREATURE_CONFIGURATION </a> </li>
   <li><a href="#set_game_rule-1"> SET_GAME_RULE </a> </li>
+  <li><a href="#set_room_configuration-1"> SET_ROOM_CONFIGURATION </a> </li>
   <li><a href="#set_trap_configuration-1"> SET_TRAP_CONFIGURATION </a> </li>
   <li><a href="#variables-1"> Variables </a> </li>
   <li><a href="#zoom_to_location"> ZOOM_TO_LOCATION </a> </li>
@@ -3665,6 +3666,68 @@ Where:
 | 2048 | STUN_FRIENDLY_UNITS | Infighting with imprisonment on will not kill your creatures |
 | 4096 | PASSIVE_NEUTRALS | Neutral units placed in prison or torture room wander out |
 | 8192 | NEUTRAL_TORTURE_CONVERTS | Neutral torture rooms convert units into neutral units |
+
+
+### SET_ROOM_CONFIGURATION
+Allows you to make changes to room values set in `terrain.cfg`. Look in that file for explanations on the numbers.
+```
+SET_ROOM_CONFIGURATION([roomname],[property],[value],[second value]*,[third value]*)
+```
+Where:
+
+[roomname] - The name of the room as defined in `terrain.cfg`  
+  
+[property] - The name of the room property you want to change, as found in `terrain.cfg`. E.g. CreatureCreation.
+  
+[value] - The new value you want to set it to. If you want to set roles, you can use numbers instead of names too.
+  
+[second value]* - Some properties have 2 or more values to set. For other properties, do not add this parameter.
+
+[third value]* - Some properties have 3 values to set. For other properties, do not add this parameter.
+  
+Use it to tweak rooms on a per map basis.
+
+  * To set Properties with numbers, add up the numbers of the properties you want to enable.
+
+| *number* | *property* | *description* |
+|:------- |:---------------- |:-----------|
+| 1 | HAS_NO_ENSIGN | The room does not display a room flag with. |
+| 2 | CANNOT_VANDALIZE| The room slabs cannot be attacked by creatures. | 
+| 4 | BUILD_TILL_BROKE| Computers will spend their last gold building this. | 
+| 8 | CANNOT_BE_SOLD| The room slabs cannot be sold. | 
+| 16 | CANNOT_BE_CLAIMED | The room cannot be claimed. | 
+
+  * To set Roles with numbers, add up the numbers of the roles you want to enable.
+
+| *number* | *role* | *description* |
+|:------- |:---------------- |:-----------|
+| 0 | ROOM_ROLE_NONE | Can be used to disable others roles if set as first value. |
+| 1 | ROOM_ROLE_KEEPER_STORAGE | The room is a storage for keeper soul (dungeon heart). |
+| 2 | ROOM_ROLE_LAIR_STORAGE | The room is a storage for creature lair totems. | 
+| 4 | ROOM_ROLE_GOLD_STORAGE | The room is a storage for gold. | 
+| 8 | ROOM_ROLE_FOOD_STORAGE | The room is a storage for food for creatures. | 
+| 16 | ROOM_ROLE_CRATES_STORAGE | The room is a storage for crates (trap and door boxes). |
+| 32 | ROOM_ROLE_POWERS_STORAGE | The room is a storage for keeper powers (spellbooks and specials). |
+| 64 | ROOM_ROLE_PRISON | The room is a prison, forcing friends and foes to stay within. |
+| 128 | ROOM_ROLE_DEAD_STORAGE | The room is a storage for dead bodies. |
+| 256 | ROOM_ROLE_POOL_SPAWN | The room is a spawn point for creatures coming into dungeon from creature pool. |
+| 512 | ROOM_ROLE_CONDITIONAL_SPAWN | The room is a spawn point for creatures with special spawn conditions programmed. |
+| 1024 | ROOM_ROLE_SACRIFICE | The room can be used to sacrifice creatures and gain rewards. |
+| 2048 | ROOM_ROLE_PURIFY_SPELLS | The room can be used to cancel negative spells affecting creatures. |
+| 4096 | ROOM_ROLE_FOOD_SPAWN | The room is a spawn place for food. |
+| 8192 | ROOM_ROLE_CRATES_MANUFACTURE | The room is a manufacture place for trap crates. |
+| 16384 | ROOM_ROLE_RESEARCH | The room is a research place for spellbooks and rooms. |
+| 32768 | ROOM_ROLE_TORTURE | The room is a torture chamber, allowing torture of friends and foes. |
+| 65536 | ROOM_ROLE_HAPPY_PRAY | The room makes its workers increase their happiness by praying. |
+| 131072 | ROOM_ROLE_HEAL_SLEEP | The room makes its workers to heal by sleeping. |
+| 262144 | ROOM_ROLE_SCAVENGE | The room makes its workers scavenge enemy creatures. |
+| 524288 | ROOM_ROLE_TRAIN_EXP | The room makes its workers increase their experience by training. |
+| 1048576 | ROOM_ROLE_MAKE_GROUP | The room makes its workers form a group of creatures. |
+| 2097152 | ROOM_ROLE_GUARD | The room makes its workers guard the room area for enemies. |
+| 4194304 | ROOM_ROLE_POOL_LEAVE | The room is a gate which allows a creature to leave the players dungeon back to pool. |
+| 8388608 | ROOM_ROLE_PASS_WATER | The room is a bridge for use over water. |
+| 16777216 | ROOM_ROLE_PASS_LAVA | The room is a bridge for use over lava. |
+
 
 ### SET_TRAP_CONFIGURATION
 Allows you to make changes to trap values set in `trapdoor.cfg`. Look in that file for explanations on the numbers.
