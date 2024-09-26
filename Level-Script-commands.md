@@ -216,6 +216,7 @@ Every KeeperFX level needs a script file to work. This page explains how to make
   <li><a href="#computer_player-1"> COMPUTER_PLAYER </a> </li>
   <li><a href="#if_available-1"> IF_AVAILABLE </a> </li>
   <li><a href="#set_creature_configuration-1"> SET_CREATURE_CONFIGURATION </a> </li>
+  <li><a href="#set_door_configuration-1"> SET_DOOR_CONFIGURATION </a> </li>
   <li><a href="#set_game_rule-1"> SET_GAME_RULE </a> </li>
   <li><a href="#set_room_configuration-1"> SET_ROOM_CONFIGURATION </a> </li>
   <li><a href="#set_trap_configuration-1"> SET_TRAP_CONFIGURATION </a> </li>
@@ -3633,6 +3634,38 @@ Example:
 REM On this level, Bile Demons costs lots of gold and would like to sit back.
 SET_CREATURE_CONFIGURATION(BILE_DEMON,Pay,200)
 SET_CREATURE_CONFIGURATION(BILE_DEMON,AttackPreference,RANGED)
+```
+
+
+### SET_DOOR_CONFIGURATION
+Allows you to make changes to door values set in `trapdoor.cfg`. Look in that file for explanations on the numbers.
+```
+SET_DOOR_CONFIGURATION([doorname],[property],[value],[second value]*)
+```
+Where: 
+
+[doorname] - The name of the door as defined in `trapdoor.cfg`  
+  
+[property] - The name of the door property you want to change, as found in `trapdoor.cfg`. E.g. ManufactureRequired.
+  
+[value] - The new value you want to set it to. If you want to set the 'Crate' property, you can use both the number or the name from `objects.cfg`. If you want to set the value of the property named 'Properties', use a number you get by adding up these values:
+
+| *number* | *property* |
+|:------- |:---------------- |
+| 1 | RESIST_NON_MAGIC |
+| 2 | SECRET |
+| 4 | THICK |
+| 8 | MIDAS |
+  
+[second value]* - The SymbolSprites property has 2 values to set. For other properties, do not add this parameter.
+  
+Use it to tweak doors on a per map basis. Example:
+```
+REM On this level, magic and iron doors do not give much value after several have been sold or destroyed.
+IF(PLAYER0,DOORS_DESTROYED > 5)
+    SET_DOOR_CONFIGURATION(MAGIC,SellingValue,150)
+    SET_DOOR_CONFIGURATION(IRON,SellingValue,100)
+ENDIF
 ```
 
 ### SET_GAME_RULE
