@@ -586,6 +586,8 @@ Wooden Door	| WOOD
 Braced Door	| BRACED
 Steel Door	| STEEL
 Magic Door	| MAGIC
+Secret Door	| SECRET
+Midas Door	| MIDAS
 
 ### Trap names
 Trap | Command
@@ -596,6 +598,7 @@ Lightning Trap	| LIGHTNING
 Word of Power Trap	| WORD_OF_POWER
 Lava Trap	| LAVA
 Boulder Trap	| BOULDER
+Demolition Trap" | TNT
 
 ### Default Manufacture Values
 These are the default manufacture values for the doors:
