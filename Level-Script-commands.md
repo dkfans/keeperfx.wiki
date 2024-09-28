@@ -643,28 +643,6 @@ Possess creature	| POWER_POSSESS
 Ability to slap creatures	| POWER_SLAP
 Power to pick creatures	| POWER_HAND
 
-### Power names
-Power | Command
--- | --
-Create Imp	| POWER_IMP
-Obey	| POWER_OBEY
-Sight of Evil	| POWER_SIGHT
-Call to Arms	| POWER_CALL_TO_ARMS
-Cave-in	| POWER_CAVE_IN
-Heal Creature	| POWER_HEAL_CREATURE
-Hold Audience	| POWER_HOLD_AUDIENCE
-Lightning Strike	| POWER_LIGHTNING
-Speed Creature	| POWER_SPEED
-Protect Creature	| POWER_PROTECT
-Conceal Creature	| POWER_CONCEAL
-Disease	| POWER_DISEASE
-Chicken	| POWER_CHICKEN
-Destroy Walls	| POWER_DESTROY_WALLS
-Armageddon	| POWER_ARMAGEDDON
-Possess creature	| POWER_POSSESS
-Ability to slap creatures	| POWER_SLAP
-Power to pick creatures	| POWER_HAND
-
 **Note**: The three last powers are given to you at start of the level, and by default you don't need library to store them.
 
 ### Default Research Values
