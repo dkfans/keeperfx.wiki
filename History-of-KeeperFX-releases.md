@@ -1,33 +1,31 @@
 # Changelog
 
+#### Version: 1.1.0 
+
+- Three additional Keepers: Purple, Black, Orange
+- Scavenging works properly again
+- Fixed crashes in 4K resolution
+- Keepers more competent in breaking down doors
+- Gas damage nerfed back to value of original game
+- Time Bomb keeper power
+- Secret Door
+- API so that other programs can communicate with KeeperFX
+- Many new possibilities for mapmakers to make more advanced maps
+- Campaign level 8 - Tickle made easier
+- And much, much more.
+
+
 #### Version: 1.0.0 
 - All remaining legacy functionality from the Dungeon Keeper executable has been moved to KeeperFX.
     * This means we are no longer limited by the original game in what we can change
     * There can now be more than 2048 things on the map at the same time
 - Maps are no longer limited to being 85x85, they can be larger or smaller
 - New units: Time Mage and Druid (are not used in old campaigns, but wait to see them in new maps)
-- Fixed crashes when playing in 4k resolution
 - Improved bridge building and digging for enemy computers
 - Stopped the best computer players from instantly dropping their entire army on you
 - Removed the lowest rated campaigns that were bundled, to give new users a positive first impression
-- Bundled campaigns got higher quality landview speeches
-- Added more translations for included maps and campaigns
-- Objects can have a direction (so face east for example)
-- More customization options for mapmakers and modders.
-    * Add new creatures
-    * Level scripts can be larger, resulting in more complex scenarios
-    * Add new shots
-    * New script commands
-    * Custom music and sounds
-    * Fully configurable traps
-    * New decorative objects
-- New map textures
-- Orcs got an eating animation and the Avatar a torture animation
 - Maps can have larger hero parties
-- Improved multiplayer stability
-- Multiplayer map numbers can go past 255
-- Gems are now purple on the minimap to distinguish them from gold
-- Units visible on minimap no longer jump around
+- And much more
 
 https://github.com/dkfans/keeperfx/commits/Release1.0.0
 
