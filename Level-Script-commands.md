@@ -3210,7 +3210,7 @@ ADD_OBJECT_TO_LEVEL(SPECBOX_CUSTOM, 2, 4)
 ### SET_BOX_TOOLTIP_ID
 Sets a Tooltip on a custom special box, with a text from the language files.
 ```
-SET_BOX_TOOLTIP([boxnumber],[a])
+SET_BOX_TOOLTIP_ID([boxnumber],[a])
 ```
 Where:
 
