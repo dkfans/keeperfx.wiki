@@ -194,6 +194,7 @@ Every KeeperFX level needs a script file to work. This page explains how to make
 </ul></details>
 
 <details><summary>Other</summary><ul>
+  <li><a href="#zoom_to_location"> ZOOM_TO_LOCATION </a> </li>
   <li><a href="#use_power"> USE_POWER </a> </li>
   <li><a href="#use_power_at_location"> USE_POWER_AT_LOCATION </a> </li>
   <li><a href="#use_power_at_pos"> USE_POWER_AT_POS </a> </li>
@@ -213,10 +214,6 @@ Every KeeperFX level needs a script file to work. This page explains how to make
 </ul></details>
 
 <details><summary>New or Modified Script commands - they will only work on alpha versions</summary><ul>
-  <li><a href="#set_room_configuration-1"> SET_ROOM_CONFIGURATION </a> </li>
-  <li><a href="#set_trap_configuration-1"> SET_TRAP_CONFIGURATION </a> </li>
-  <li><a href="#variables-1"> Variables </a> </li>
-  <li><a href="#zoom_to_location"> ZOOM_TO_LOCATION </a> </li>
 </ul></details>
 
 <details><summary>Deprecated</summary><ul>
@@ -470,6 +467,7 @@ The following variables are used by Dungeon Keeper FX:
 |:------- |:---------------- |
 | MONEY | The amount of money the player has |
 | GAME_TURN | The current game turn (player independent) |
+| VIEW_TYPE | What the player is currently viewing. Returns `1` when keeping, `2` in Possession, `4` on the map screen |
 | HEART_HEALTH| The amount of health the dungeon heart of the player has |
 | TOTAL_DIGGERS | The number of special diggers (Imps) that player has got |
 | TOTAL_CREATURES | The number of creatures that player has got |
@@ -479,6 +477,7 @@ The following variables are used by Dungeon Keeper FX:
 | TOTAL_DOORS | The amount of doors that player has got |
 | TOTAL_DOORS_MANUFACTURED| The amount of doors the player created in the workshop |
 | TOTAL_DOORS_USED| The amount of doors the player placed on the map |
+| TOTAL_TRAPS | The amount of traps that player has got |
 | TOTAL_TRAPS_MANUFACTURED| The amount of traps the player created in the workshop |
 | TOTAL_TRAPS_USED| The amount of traps the player placed on the map |
 | TOTAL_MANUFACTURED| The amount of traps and doors the player created in the workshop |
@@ -498,18 +497,18 @@ The following variables are used by Dungeon Keeper FX:
 | BATTLES_WON | The number of battles won by that player |
 | BATTLES_LOST | The number of battles lost by that player |
 | ROOMS_DESTROYED | The number of rooms belonging to the player which were sold or destroyed |
-| SPELLS_STOLEN | The number of spellbooks stolen from that player |
+| SPELLS_STOLEN | The number of spells stolen from that player |
 | TIMES_BROKEN_INTO | The number of times that players walls have been breached |
 | DUNGEON_DESTROYED | Whether that players Dungeon Heart has been destroyed (0 if still active, 1 if destroyed) |
 | CREATURES_SCAVENGED_LOST | Number of creatures lost by that player due to scavenging |
 | CREATURES_SCAVENGED_GAINED | Number of creatures gained by that player through scavenging |
-| CREATURES_SACRIFICED| Number of creatures sacrificed in the temple |
-| CREATURES_FROM_SACRIFICE| Number of creatures gained by the player through the temple |
-| CREATURES_CONVERTED| Number of creatures gained by the player through converting in the torture room |
+| CREATURES_SACRIFICED | Number of creatures sacrificed in the temple |
+| CREATURES_FROM_SACRIFICE | Number of creatures gained by the player through the temple |
+| CREATURES_CONVERTED | Number of creatures gained by the player through converting in the torture room |
 | EVIL_CREATURES_CONVERTED | Number of creatures gained by the player through converting in the torture room, excluding heroes and imps |
 | GOOD_CREATURES_CONVERTED | Number of heroes gained by the player through converting in the torture room, excluding tunnellers |
-| ALL_DUNGEONS_DESTROYED | Whether all the players Dungeon Hearts has been destroyed (0 if still active, 1 if destroyed) (player independent) |
-| KEEPERS_DESTROYED| The amount of dungeon hearts destroyed by this player |
+| ALL_DUNGEONS_DESTROYED | Whether all the other players Dungeon Hearts (besides given player) are destroyed (0 if still active, 1 if destroyed) |
+| KEEPERS_DESTROYED <br> KEEPERS_DESTROYED[player] | The amount of dungeon hearts destroyed by given player. If a player name is given then it only counts destroyed hearts of that player. |
 | DOORS_DESTROYED | The number of doors belonging to the player which were sold or destroyed |
 | TOTAL_GOLD_MINED | Total amount of gold mined by the player |
 | GOLD_POTS_STOLEN | Number of gold pots that were stolen from the player |
@@ -2299,7 +2298,7 @@ The script command is processed before other ones, and as such cannot be used in
 ### SET_TRAP_CONFIGURATION
 Allows you to make changes to trap values set in `trapdoor.cfg`. Look in that file for explanations on the numbers.
 ```
-SET_TRAP_CONFIGURATION([trapname],[property],[value],[second value]*,[third value]*)
+SET_TRAP_CONFIGURATION([trapname],[property],[value],[second value]*,[third value]*,[fourth value]*)
 ```
 Where: 
 
@@ -2311,7 +2310,9 @@ Where:
   
 [second value] - Some properties have 2 or more values to set. For other properties, do not add this parameter.
 
-[third value] - The ShotVector property has 3 values to set. For other properties, do not add this parameter.
+[third value] - Some properties have 3 or more values to set. For other properties, do not add this parameter.
+
+[forth value] - The FlameAnimationOffset property has 4 values to set. For other properties, do not add this parameter.
   
 Use it to tweak traps on a per map basis.
 
@@ -2496,6 +2497,7 @@ Use it to tweak rooms on a per map basis.
 | 2 | CANNOT_VANDALIZE| The room slabs cannot be attacked by creatures. | 
 | 4 | BUILD_TILL_BROKE| Computers will spend their last gold building this. | 
 | 8 | CANNOT_BE_SOLD| The room slabs cannot be sold. | 
+| 16 | CANNOT_BE_CLAIMED | The room cannot be claimed. | 
 
   * To set Roles with numbers, add up the numbers of the roles you want to enable.
 
@@ -3244,6 +3246,28 @@ Where:
 [effect] - The effect to spawn. Can be any effect or effect element that is in game, like the hearts that appear when healing, or the red smoke when claiming a room. Also accepts the names as provided in `effects.toml`
 
 ## Other
+### ZOOM_TO_LOCATION
+Moves the camera of a player to a specific location like an action point.
+```
+ZOOM_TO_LOCATION([player],[location])
+```
+Where:  
+
+[player] - The player’s name, e.g. PLAYER1. See [Players](#players) section for more information.
+  
+[location] - The [location](#location) the camera will zoom to. 
+  
+Example:
+```
+REM Show the players the heroes that will spawn at hero gate 4.
+IF(PLAYER0,TOTAL_CREATURES >= 15)
+  REM Make sure player is not in possession or on the map
+  IF(PLAYER0,VIEW_TYPE == 1)
+    ZOOM_TO_LOCATION(PLAYER0,-4)
+  ENDIF
+ENDIF
+```
+
 ### USE_POWER
 Casts an untargeted keeper power through the level script.
 ```
@@ -3491,198 +3515,7 @@ Value represented by DRAWFROM is selected at start of a map, and never changes d
 ## Script commands added or edited after the latest release
 Note: They will only work on alpha versions!
 
-
-
-### SET_ROOM_CONFIGURATION
-Allows you to make changes to room values set in `terrain.cfg`. Look in that file for explanations on the numbers.
-```
-SET_ROOM_CONFIGURATION([roomname],[property],[value],[second value]*,[third value]*)
-```
-Where:
-
-[roomname] - The name of the room as defined in `terrain.cfg`  
-  
-[property] - The name of the room property you want to change, as found in `terrain.cfg`. E.g. CreatureCreation.
-  
-[value] - The new value you want to set it to. If you want to set roles, you can use numbers instead of names too.
-  
-[second value]* - Some properties have 2 or more values to set. For other properties, do not add this parameter.
-
-[third value]* - Some properties have 3 values to set. For other properties, do not add this parameter.
-  
-Use it to tweak rooms on a per map basis.
-
-  * To set Properties with numbers, add up the numbers of the properties you want to enable.
-
-| *number* | *property* | *description* |
-|:------- |:---------------- |:-----------|
-| 1 | HAS_NO_ENSIGN | The room does not display a room flag with. |
-| 2 | CANNOT_VANDALIZE| The room slabs cannot be attacked by creatures. | 
-| 4 | BUILD_TILL_BROKE| Computers will spend their last gold building this. | 
-| 8 | CANNOT_BE_SOLD| The room slabs cannot be sold. | 
-| 16 | CANNOT_BE_CLAIMED | The room cannot be claimed. | 
-
-  * To set Roles with numbers, add up the numbers of the roles you want to enable.
-
-| *number* | *role* | *description* |
-|:------- |:---------------- |:-----------|
-| 0 | ROOM_ROLE_NONE | Can be used to disable others roles if set as first value. |
-| 1 | ROOM_ROLE_KEEPER_STORAGE | The room is a storage for keeper soul (dungeon heart). |
-| 2 | ROOM_ROLE_LAIR_STORAGE | The room is a storage for creature lair totems. | 
-| 4 | ROOM_ROLE_GOLD_STORAGE | The room is a storage for gold. | 
-| 8 | ROOM_ROLE_FOOD_STORAGE | The room is a storage for food for creatures. | 
-| 16 | ROOM_ROLE_CRATES_STORAGE | The room is a storage for crates (trap and door boxes). |
-| 32 | ROOM_ROLE_POWERS_STORAGE | The room is a storage for keeper powers (spellbooks and specials). |
-| 64 | ROOM_ROLE_PRISON | The room is a prison, forcing friends and foes to stay within. |
-| 128 | ROOM_ROLE_DEAD_STORAGE | The room is a storage for dead bodies. |
-| 256 | ROOM_ROLE_POOL_SPAWN | The room is a spawn point for creatures coming into dungeon from creature pool. |
-| 512 | ROOM_ROLE_CONDITIONAL_SPAWN | The room is a spawn point for creatures with special spawn conditions programmed. |
-| 1024 | ROOM_ROLE_SACRIFICE | The room can be used to sacrifice creatures and gain rewards. |
-| 2048 | ROOM_ROLE_PURIFY_SPELLS | The room can be used to cancel negative spells affecting creatures. |
-| 4096 | ROOM_ROLE_FOOD_SPAWN | The room is a spawn place for food. |
-| 8192 | ROOM_ROLE_CRATES_MANUFACTURE | The room is a manufacture place for trap crates. |
-| 16384 | ROOM_ROLE_RESEARCH | The room is a research place for spellbooks and rooms. |
-| 32768 | ROOM_ROLE_TORTURE | The room is a torture chamber, allowing torture of friends and foes. |
-| 65536 | ROOM_ROLE_HAPPY_PRAY | The room makes its workers increase their happiness by praying. |
-| 131072 | ROOM_ROLE_HEAL_SLEEP | The room makes its workers to heal by sleeping. |
-| 262144 | ROOM_ROLE_SCAVENGE | The room makes its workers scavenge enemy creatures. |
-| 524288 | ROOM_ROLE_TRAIN_EXP | The room makes its workers increase their experience by training. |
-| 1048576 | ROOM_ROLE_MAKE_GROUP | The room makes its workers form a group of creatures. |
-| 2097152 | ROOM_ROLE_GUARD | The room makes its workers guard the room area for enemies. |
-| 4194304 | ROOM_ROLE_POOL_LEAVE | The room is a gate which allows a creature to leave the players dungeon back to pool. |
-| 8388608 | ROOM_ROLE_PASS_WATER | The room is a bridge for use over water. |
-| 16777216 | ROOM_ROLE_PASS_LAVA | The room is a bridge for use over lava. |
-
-
-### SET_TRAP_CONFIGURATION
-Allows you to make changes to trap values set in `trapdoor.cfg`. Look in that file for explanations on the numbers.
-```
-SET_TRAP_CONFIGURATION([trapname],[property],[value],[second value]*,[third value]*,[fourth value]*)
-```
-Where: 
-
-[trapname] - The name of the trap as defined in `trapdoor.cfg ` 
-  
-[property] - The name of the trap property you want to change, as found in `trapdoor.cfg`. E.g. ManufactureLevel.
-  
-[value] - The new value you want to set it to. If you want to set the 'Crate' property, you can use both the number or the name from `objects.cfg`
-  
-[second value] - Some properties have 2 or more values to set. For other properties, do not add this parameter.
-
-[third value] - Some properties have 3 or more values to set. For other properties, do not add this parameter.
-
-[forth value] - The FlameAnimationOffset property has 4 values to set. For other properties, do not add this parameter.
-  
-Use it to tweak traps on a per map basis.
-
-Example:
-```
-REM On this level, alarm traps are replaced by exploding barrels
-SET_TRAP_CONFIGURATION(ALARM,Shots,1)
-SET_TRAP_CONFIGURATION(ALARM,Model,931)
-SET_TRAP_CONFIGURATION(ALARM,TriggerType,2)
-SET_TRAP_CONFIGURATION(ALARM,ActivationType,5)
-SET_TRAP_CONFIGURATION(ALARM,EffectType,2)
-SET_TRAP_CONFIGURATION(ALARM,Hidden,0)
-
-REM And gas traps will hurt you from a distance.
-SET_TRAP_CONFIGURATION(POISON_GAS,Shots,5)
-SET_TRAP_CONFIGURATION(POISON_GAS,TimeBetweenShots,200)
-SET_TRAP_CONFIGURATION(POISON_GAS,TriggerType,3)
-SET_TRAP_CONFIGURATION(POISON_GAS,ActivationType,5)
-SET_TRAP_CONFIGURATION(POISON_GAS,EffectType,5)
-```
-
-### Variables
-
-Variables are names that have a number associated with them, e.g. the MONEY variable contains the amount of gold that player has. Most variables in Dungeon Keeper are individual to each player and are constantly updated with the correct information. Some, such as the FLAGS (see [SET_FLAG](#set_flag) command for more information) need to be created and updated by the script.
-
-The following variables are used by Dungeon Keeper FX:
-
-| *variable* | *description* |
-|:------- |:---------------- |
-| MONEY | The amount of money the player has |
-| GAME_TURN | The current game turn (player independent) |
-| VIEW_TYPE | What the player is currently viewing. Returns `1` when keeping, `2` in Possession, `4` on the map screen |
-| HEART_HEALTH| The amount of health the dungeon heart of the player has |
-| TOTAL_DIGGERS | The number of special diggers (Imps) that player has got |
-| TOTAL_CREATURES | The number of creatures that player has got |
-| EVIL_CREATURES | The number of evil creatures that player has got |
-| GOOD_CREATURES | The number of heroes that player has got |
-| TOTAL_RESEARCH | The amount of research points that player has got (see [Manipulating Research](#manipulating-research) section for more information) |
-| TOTAL_DOORS | The amount of doors that player has got |
-| TOTAL_DOORS_MANUFACTURED| The amount of doors the player created in the workshop |
-| TOTAL_DOORS_USED| The amount of doors the player placed on the map |
-| TOTAL_TRAPS | The amount of traps that player has got |
-| TOTAL_TRAPS_MANUFACTURED| The amount of traps the player created in the workshop |
-| TOTAL_TRAPS_USED| The amount of traps the player placed on the map |
-| TOTAL_MANUFACTURED| The amount of traps and doors the player created in the workshop |
-| DOORS_SOLD | How many doors the player sold |
-| TRAPS_SOLD | How many traps the player sold |
-| MANUFACTURE_GOLD | How much gold the player gained through selling traps and doors |
-| MANUFACTURED_SOLD | How many traps and doors the player sold |
-| TOTAL_AREA | The amount of tiles that player owns |
-| TOTAL_CREATURES_LEFT | The amount of creatures that have left that player's dungeon because they were annoyed |
-| TOTAL_SALARY | The amount of salary the player has payed up to this point |
-| CURRENT_SALARY | The current estimated amount of the players next payday |
-| CREATURES_ANNOYED | The number of creatures annoyed in that player's dungeon |
-| TIMES_ANNOYED_CREATURE| The number of times player did something a creature disliked |
-| TIMES_TORTURED_CREATURE| The number of times player placed any creature in torture room |
-| TIMES_LEVELUP_CREATURE| The number of times a creature gained a level in the training room |
-| ACTIVE_BATTLES | The amount of battles going on for the player. Multiple creatures can be part of a single battle. |
-| BATTLES_WON | The number of battles won by that player |
-| BATTLES_LOST | The number of battles lost by that player |
-| ROOMS_DESTROYED | The number of rooms belonging to the player which were sold or destroyed |
-| SPELLS_STOLEN | The number of spells stolen from that player |
-| TIMES_BROKEN_INTO | The number of times that players walls have been breached |
-| DUNGEON_DESTROYED | Whether that players Dungeon Heart has been destroyed (0 if still active, 1 if destroyed) |
-| CREATURES_SCAVENGED_LOST | Number of creatures lost by that player due to scavenging |
-| CREATURES_SCAVENGED_GAINED | Number of creatures gained by that player through scavenging |
-| CREATURES_SACRIFICED | Number of creatures sacrificed in the temple |
-| CREATURES_FROM_SACRIFICE | Number of creatures gained by the player through the temple |
-| CREATURES_CONVERTED | Number of creatures gained by the player through converting in the torture room |
-| EVIL_CREATURES_CONVERTED | Number of creatures gained by the player through converting in the torture room, excluding heroes and imps |
-| GOOD_CREATURES_CONVERTED | Number of heroes gained by the player through converting in the torture room, excluding tunnellers |
-| ALL_DUNGEONS_DESTROYED | Whether all the other players Dungeon Hearts (besides given player) are destroyed (0 if still active, 1 if destroyed) |
-| KEEPERS_DESTROYED <br> KEEPERS_DESTROYED[player] | The amount of dungeon hearts destroyed by given player. If a player name is given then it only counts destroyed hearts of that player. |
-| DOORS_DESTROYED | The number of doors belonging to the player which were sold or destroyed |
-| TOTAL_GOLD_MINED | Total amount of gold mined by the player |
-| GOLD_POTS_STOLEN | Number of gold pots that were stolen from the player |
-| BREAK_IN | Amount of break-ins |
-| GHOSTS_RAISED| Number of Ghosts created in torture room |
-| SKELETONS_RAISED| Number of Skeletons created in prison |
-| VAMPIRES_RAISED| Number of Vampires created in graveyard |
-| BONUS_TIME | The current value of the [BONUS_LEVEL_TIME](#bonus_level_time) timer |
-| BOX#_ACTIVATED | How many times a custom special box with number # has been activated |
-| CREATURES_TRANSFERRED | How many creatures have been send to the next realm |
-| REWARDED[creature] | How many times a specific creature type has been given as a reward from the temple |
-| SACRIFICED[creature] | How many time a creature of a specific type is currently inside the sacrificial pool. Rewards reset it to 0 |
-| TOTAL_SCORE | The level score, based on quality of the dungeon and number of creatures |
-| TIMERx | The current value of the timer. |
-| FLAGx | TThe current value of the flag. |
-| CAMPAIGN_FLAGx | The current value of the campaign flag. |
-
-### ZOOM_TO_LOCATION
-Moves the camera of a player to a specific location like an action point.
-```
-ZOOM_TO_LOCATION([player],[location])
-```
-Where:  
-
-[player] - The player’s name, e.g. PLAYER1. See [Players](#players) section for more information.
-  
-[location] - The [location](#location) the camera will zoom to. 
-  
-Example:
-```
-REM Show the players the heroes that will spawn at hero gate 4.
-IF(PLAYER0,TOTAL_CREATURES >= 15)
-  REM Make sure player is not in possession or on the map
-  IF(PLAYER0,VIEW_TYPE == 1)
-    ZOOM_TO_LOCATION(PLAYER0,-4)
-  ENDIF
-ENDIF
-```
+_No Script Commands have been added since the release of KeeperFX 1.2_
 
 ## Deprecated
 ### SET_CREATURE_STRENGTH
