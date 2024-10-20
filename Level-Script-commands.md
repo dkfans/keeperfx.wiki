@@ -117,6 +117,7 @@ Every KeeperFX level needs a script file to work. This page explains how to make
   <li><a href="#add_heart_health"> ADD_HEART_HEALTH </a> </li>
   <li><a href="#hide_hero_gate"> HIDE_HERO_GATE </a> </li>
   <li><a href="#add_object_to_level"> ADD_OBJECT_TO_LEVEL </a> </li>
+  <li><a href="#add_object_to_level_at_pos"> ADD_OBJECT_TO_LEVEL_AT_POS </a> </li>
   <li><a href="#add_effect_generator_to_level"> ADD_EFFECT_GENERATOR_TO_LEVEL </a> </li>
 </ul></details>
 
@@ -212,7 +213,6 @@ Every KeeperFX level needs a script file to work. This page explains how to make
 </ul></details>
 
 <details><summary>New or Modified Script commands - they will only work on alpha versions</summary><ul>
-  <li><a href="#add_object_to_level_at_pos"> ADD_OBJECT_TO_LEVEL_AT_POS </a> </li>
   <li><a href="#computer_player-1"> COMPUTER_PLAYER </a> </li>
   <li><a href="#if_available-1"> IF_AVAILABLE </a> </li>
   <li><a href="#set_creature_configuration-1"> SET_CREATURE_CONFIGURATION </a> </li>
@@ -704,7 +704,8 @@ SET_GENERATE_SPEED(500)
 ```
 
 ### COMPUTER_PLAYER
-If you have placed down an enemy dungeon heart (not a hero dungeon heart), this command tells Dungeon Keeper that a computer player needs to be assigned.
+If you have placed down an enemy dungeon heart, this command tells Dungeon Keeper that a computer player needs to be assigned. Can be used inside IF-statements to change personalities mid level.
+
 ```
 COMPUTER_PLAYER([player],[a])
 ```
@@ -712,7 +713,8 @@ Where:
 
 [player] - The player’s name, e.g. PLAYER1. See [Players](#players) section for more information.
 
-[a] - A single number telling the game what attitude the computer player has:
+[a] - A single number telling the game what attitude the computer player has. See table. Can also be set to 'ROAMING' to make it function like heroes.
+
 Player | Description
 -- | --
 0	| A general computer player with everything turned on. Builds rooms quickly and is aggressive.
@@ -732,11 +734,21 @@ Player | Description
 14	| Skirmish Peculiar: Can randomly be selected on 1 player maps, will build an onortodox dungeon shape
 15	| Skirmish Balanced: Can randomly be selected on 1 player maps, plays well rounded
 16	| Skirmish Rush: Can randomly be selected on 1 player maps, attacks quickly
+ROAMING | Roaming creatures that do not need a dungeon to function. PLAYER_GOOD is set to ROAMING by default
+OFF	| Turns the computer back into a zombie player, without any activity.
 
 Example:
 ```
 REM Set up and aggressive computer that uses Player 2's dungeon
 COMPUTER_PLAYER(PLAYER2,1)
+```
+
+Example 2:
+```
+REM On this map the heroes build rooms and can be defeated by killing their heart.
+COMPUTER_PLAYER(PLAYER_GOOD,9)
+REM And also, there are black roaming creatures on the map that belong to no dungeon and attack everybody.
+COMPUTER_PLAYER(PLAYER5,ROAMING)
 ```
 
 ### ALLY_PLAYERS
@@ -2053,6 +2065,21 @@ Where:
 [object] - The object name from `fxdata\objects.cfg`
 
 [location] - The [location](#location) you want the object to spawn. 
+
+[property] - If the objects has properties, set it. For Gold, it's the amount. If you use SPECBOX_CUSTOM to place the mystery box, it's the box number in the BOX#_ACTIVATED variable.
+
+[player]* - When used it sets the owner of the object. Leave empty or set to PLAYER_NEUTRAL to get unowned object.
+
+### ADD_OBJECT_TO_LEVEL_AT_POS
+Place any object at a subtile.
+```
+ADD_OBJECT_TO_LEVEL_AT_POS([object],[x],[y],[property],[player]*)
+```
+Where:
+
+[object] - The object name from `fxdata\objects.cfg`
+
+[x,y] - Coordinates of area center point. In subtiles (range is 1..254 on a normal sized map). 
 
 [property] - If the objects has properties, set it. For Gold, it's the amount. If you use SPECBOX_CUSTOM to place the mystery box, it's the box number in the BOX#_ACTIVATED variable.
 
@@ -3508,69 +3535,6 @@ Value represented by DRAWFROM is selected at start of a map, and never changes d
 
 ## Script commands added or edited after the latest release
 Note: They will only work on alpha versions!
-
-### ADD_OBJECT_TO_LEVEL_AT_POS
-Place any object at a subtile.
-```
-ADD_OBJECT_TO_LEVEL_AT_POS([object],[x],[y],[property],[player]*)
-```
-Where:
-
-[object] - The object name from `fxdata\objects.cfg`
-
-[x,y] - Coordinates of area center point. In subtiles (range is 1..254 on a normal sized map). 
-
-[property] - If the objects has properties, set it. For Gold, it's the amount. If you use SPECBOX_CUSTOM to place the mystery box, it's the box number in the BOX#_ACTIVATED variable.
-
-[player]* - When used it sets the owner of the object. Leave empty or set to PLAYER_NEUTRAL to get unowned object.
-
-### COMPUTER_PLAYER
-If you have placed down an enemy dungeon heart, this command tells Dungeon Keeper that a computer player needs to be assigned. Can be used inside IF-statements to change personalities mid level.
-
-```
-COMPUTER_PLAYER([player],[a])
-```
-Where:
-
-[player] - The player’s name, e.g. PLAYER1. See [Players](#players) section for more information.
-
-[a] - A single number telling the game what attitude the computer player has. See table. Can also be set to 'ROAMING' to make it function like heroes.
-
-Player | Description
--- | --
-0	| A general computer player with everything turned on. Builds rooms quickly and is aggressive.
-1	| Medium aggressive computer player. Builds rooms slowly.
-2	| Medium defensive computer player.
-3	| A defensive computer player that only builds rooms 3x3 tiles in size.
-4	| A defensive computer player that only builds rooms 4x4 tiles in size.
-5	| An aggressive computer player that only builds rooms 4x4 tiles in size.
-6	| General aggressive computer player.
-7	| General defensive computer player.
-8	| Constructive defensive player that builds 5x5 rooms. Doesn't dig for gold, doesn't move creatures.
-9	| A computer player which only moves creatures.
-10	| A medium computer player.
-11	| Medium aggressive computer player.
-12	| Rapid Gold Digging Computer with Imp Army.
-13	| Skirmish Defensive: Can randomly be selected on 1 player maps, turtles
-14	| Skirmish Peculiar: Can randomly be selected on 1 player maps, will build an onortodox dungeon shape
-15	| Skirmish Balanced: Can randomly be selected on 1 player maps, plays well rounded
-16	| Skirmish Rush: Can randomly be selected on 1 player maps, attacks quickly
-ROAMING | Roaming creatures that do not need a dungeon to function. PLAYER_GOOD is set to ROAMING by default
-OFF	| Turns the computer back into a zombie player, without any activity.
-
-Example:
-```
-REM Set up and aggressive computer that uses Player 2's dungeon
-COMPUTER_PLAYER(PLAYER2,1)
-```
-
-Example 2:
-```
-REM On this map the heroes build rooms and can be defeated by killing their heart.
-COMPUTER_PLAYER(PLAYER_GOOD,9)
-REM And also, there are black roaming creatures on the map that belong to no dungeon and attack everybody.
-COMPUTER_PLAYER(PLAYER5,ROAMING)
-```
 
 ### IF_AVAILABLE
   Checks availability of an item, and compares it to a second value. That value may be a number or variable. New option values have been added to this command:
