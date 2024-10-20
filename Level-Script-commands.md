@@ -213,11 +213,6 @@ Every KeeperFX level needs a script file to work. This page explains how to make
 </ul></details>
 
 <details><summary>New or Modified Script commands - they will only work on alpha versions</summary><ul>
-  <li><a href="#computer_player-1"> COMPUTER_PLAYER </a> </li>
-  <li><a href="#if_available-1"> IF_AVAILABLE </a> </li>
-  <li><a href="#set_creature_configuration-1"> SET_CREATURE_CONFIGURATION </a> </li>
-  <li><a href="#set_door_configuration-1"> SET_DOOR_CONFIGURATION </a> </li>
-  <li><a href="#set_game_rule-1"> SET_GAME_RULE </a> </li>
   <li><a href="#set_room_configuration-1"> SET_ROOM_CONFIGURATION </a> </li>
   <li><a href="#set_trap_configuration-1"> SET_TRAP_CONFIGURATION </a> </li>
   <li><a href="#variables-1"> Variables </a> </li>
@@ -1036,6 +1031,7 @@ IF_AVAILABLE([player],[variable][comparison][player],[variable])
   * Checking room availability returns whether the room can be built by a player. Cost of the room is not considered.
   * Checking power availability returns whether the power can be cast by a player. Cost of the power is not considered.
   * Checking trap or door availability returns amount of traps and doors a player has stored, either in workshop or in off-map storage.
+  * Accepts TOTAL_CREATURES, TOTAL_DOORS and TOTAL_TRAPS
 
   Example:
 ```
@@ -2112,48 +2108,7 @@ Where:
 
 [val1] - The value you want to give it.
 
-  * Not all rules are configurable. Only these are:
-
-| *rulename* | *description* |
-|:------- |:---------------- |
-| BodiesForVampire | Number of bodies the graveyard needs to create a vampire. |
-| PrisonSkeletonChance | The chance that a dying humanoid in prison creates a skeleton. |
-| GhostConvertChance | The chance that a creature dying from torture creates a ghost. |
-| TortureDeathChance | The chance a victim broken from torture dies. |
-| TortureConvertChance | The chance that a victim that survives being broken, is converted. |
-| FoodGenerationSpeed | The speed at which the hatchery produces chickens. |
-| StunEvilEnemyChance | The chance to stun a creature when imprisonment is on. |
-| StunGoodEnemyChance | The chance to stun a hero when imprisonment is on. |
-| BodyRemainsFor | Time before a body disappears and cannot be used for vampires anymore. |
-| FightHateKillValue | How much an enemy will hate you for killing a unit. Negative values for love. |
-| DungeonHeartHealHealth | How much health dungeon hearts will heal (or lose) per 8 game turns. |
-| PreserveClassicBugs | Re-enable bugs long fixed in KeeperFX. Useful for old maps. |
-| ImpWorkExperience | Sets experience gain for doing worker tasks. |
-| GemEffectiveness | Sets the percentage speed of mining gems instead of gold. |
-| RoomSellGoldBackPercent | The percentage of the room price you get back when you sell it. | 
-| PayDayGap | Game turns between pay days, normally this is 10000 turns, so 500 seconds. |
-| PayDaySpeed | The normal speed is 100%, set it to 200 to get twice as much time between pay days. |
-| PayDayProgress | Sets how far along you are to payday. |
-| DoorSellValuePercent | The percentage of gold the player gets for selling doors. |
-| TrapSellValuePercent | The percentage of gold the player gets for selling traps. |
-| HungerHealthLoss | How much health units lose when hungry. |
-| GameTurnsPerHungerHealthLoss | How often units lose health when hungry. |
-| FoodHealthGain | How much health is gained from eating. |
-| TortureHealthLoss | How much health is lost from torture. |
-| DiseaseHPTemplePercentage | Maximum health percentage when creatures are considered to be put to temple to cure of disease. |
-| PlaceTrapsOnSubtiles | Players can fit 9 traps per slab instead of just one. |
-| GameTurnsPerTortureHealthLoss | How often health is lost from torture. |
-| AlliesShareCta | Players can cast Call to Arms for free on their allies land. |
-| AlliesShareDrop | Players can drop creatures on land belonging to their allies. |
-| AlliesShareVision | Players gain the vision of their allies. |
-| BarrackMaxPartySize | How big a party can be that's created in the Barrack room. |
-| MaxThingsInHand | How many creatures and other things the players can hold in their hand. |
-| TrainingRoomMaxLevel | To which level the training room can train creatures. |
-| TorturePayday | Torturing a creature changes the cost of training for its kind, value is a percentage. |
-| TortureTrainingCost| Torturing a creature changes the cost of training for its kind, value is a percentage. |
-| TortureScavengingCost | Torturing a creature changes the cost of scavenging for its kind, value is a percentage. |
-| GlobalAmbientLight | The strength of the global ambient light. 0 is full black, 10 is the default, and 32 should be the original colors of the textures. |
-| LightEnabled | Whether or not dynamic lights are enabled. |
+  * Almost all rules are configurable, except for those in [research] and [sacrifices] blocks.
 
   * To set PreserveClassicBugs, add up the numbers of the bugs you want to enable
 
@@ -2236,6 +2191,7 @@ Where:
 | 1 | RESIST_NON_MAGIC |
 | 2 | SECRET |
 | 4 | THICK |
+| 8 | MIDAS |
   
 [second value]* - The SymbolSprites property has 2 values to set. For other properties, do not add this parameter.
   
@@ -2391,13 +2347,13 @@ Mapmakers can bundle their map with a config and sprite that needs to be placed 
 ### SET_CREATURE_CONFIGURATION
 Allows you to make changes to attribute values set in the unit configuration files. E.g. `Imp.cfg`.
 ```
-SET_CREATURE_CONFIGURATION([creature],[attribute],[value],[second value]*)
+SET_CREATURE_CONFIGURATION([creature],[variable],[value],[second value]*)
 ```
 Where:  
 
 [creature] - Creature model to be modified.
   
-[attribute] - The name of the creature property you want to change, as found in the [attributes] or [job] blocks in the unit configs.
+[attribute] - The name of the creature property you want to change, as found in the [attributes], [job], [attraction], [sound] or [sprites] blocks in the unit configs.
   E.g. SlapsToKill.
   
 [value] - The new value you want to set it to. It accepts the values as used in the config files.
@@ -2412,7 +2368,6 @@ REM On this level, Bile Demons costs lots of gold and would like to sit back.
 SET_CREATURE_CONFIGURATION(BILE_DEMON,Pay,200)
 SET_CREATURE_CONFIGURATION(BILE_DEMON,AttackPreference,RANGED)
 ```
-Note that changing the Health or BaseSpeed will not take immediate action on creatures already on the map.
 
 ### SET_EFFECT_GENERATOR_CONFIGURATION
 Allows you to make changes to effect generator values set in `effects.toml`. Look in that file for the possible properties.
@@ -3536,117 +3491,6 @@ Value represented by DRAWFROM is selected at start of a map, and never changes d
 ## Script commands added or edited after the latest release
 Note: They will only work on alpha versions!
 
-### IF_AVAILABLE
-  Checks availability of an item, and compares it to a second value. That value may be a number or variable. New option values have been added to this command:
-```
-IF_AVAILABLE([player],[variable][comparison][a])
-IF_AVAILABLE([player],[variable][comparison][player],[variable])
-```
-  Where:
-
-  [variable] -  The name of a creature, room, power, trap or door.
-  * Checking creature availability returns how many creatures of that kind can come from portal to that player. The check includes creature pool, players creature limit and whether attraction criteria are met.
-  * Checking room availability returns whether the room can be built by a player. Cost of the room is not considered.
-  * Checking power availability returns whether the power can be cast by a player. Cost of the power is not considered.
-  * Checking trap or door availability returns amount of traps and doors a player has stored, either in workshop or in off-map storage.
-  * Accepts TOTAL_CREATURES, TOTAL_DOORS and TOTAL_TRAPS
-
-  Example:
-```
-IF_AVAILABLE(PLAYER0,BOULDER > PLAYER_GOOD,TOTAL_CREATURES)
-    QUICK_OBJECTIVE(1,"You have more boulders than there are heroes left. Go make pizza.")
-    TRAP_AVAILABLE(PLAYER0,BOULDER,0,0)
-ENDIF
-```
-
-### SET_CREATURE_CONFIGURATION
-Allows you to make changes to attribute values set in the unit configuration files. E.g. `Imp.cfg`.
-```
-SET_CREATURE_CONFIGURATION([creature],[variable],[value],[second value]*)
-```
-Where:  
-
-[creature] - Creature model to be modified.
-  
-[attribute] - The name of the creature property you want to change, as found in the [attributes], [job], [attraction], [sound] or [sprites] blocks in the unit configs.
-  E.g. SlapsToKill.
-  
-[value] - The new value you want to set it to. It accepts the values as used in the config files.
-
-[second value]* - If there are two values to the attribute, use this value.
-  
-Use it to tweak creatures on a per map basis.
-
-Example:
-```
-REM On this level, Bile Demons costs lots of gold and would like to sit back.
-SET_CREATURE_CONFIGURATION(BILE_DEMON,Pay,200)
-SET_CREATURE_CONFIGURATION(BILE_DEMON,AttackPreference,RANGED)
-```
-
-
-### SET_DOOR_CONFIGURATION
-Allows you to make changes to door values set in `trapdoor.cfg`. Look in that file for explanations on the numbers.
-```
-SET_DOOR_CONFIGURATION([doorname],[property],[value],[second value]*)
-```
-Where: 
-
-[doorname] - The name of the door as defined in `trapdoor.cfg`  
-  
-[property] - The name of the door property you want to change, as found in `trapdoor.cfg`. E.g. ManufactureRequired.
-  
-[value] - The new value you want to set it to. If you want to set the 'Crate' property, you can use both the number or the name from `objects.cfg`. If you want to set the value of the property named 'Properties', use a number you get by adding up these values:
-
-| *number* | *property* |
-|:------- |:---------------- |
-| 1 | RESIST_NON_MAGIC |
-| 2 | SECRET |
-| 4 | THICK |
-| 8 | MIDAS |
-  
-[second value]* - The SymbolSprites property has 2 values to set. For other properties, do not add this parameter.
-  
-Use it to tweak doors on a per map basis. Example:
-```
-REM On this level, magic and iron doors do not give much value after several have been sold or destroyed.
-IF(PLAYER0,DOORS_DESTROYED > 5)
-    SET_DOOR_CONFIGURATION(MAGIC,SellingValue,150)
-    SET_DOOR_CONFIGURATION(IRON,SellingValue,100)
-ENDIF
-```
-
-### SET_GAME_RULE
-Allows you to make changes to door values set in `rules.cfg`. You can make them conditional with IF statements.
-```
-SET_GAME_RULE([rulename],[val1])
-```
-Where:  
-
-[rulename] - The name of the variable you want to change.
-
-[val1] - The value you want to give it.
-
-  * Almost all rules are configurable, except for those in [research] and [sacrifices] blocks.
-
-  * To set PreserveClassicBugs, add up the numbers of the bugs you want to enable
-
-| *number* | *bug* | *explanation* |
-|:------- |:---------------- |:-----------|
-| 1 | RESURRECT_FOREVER | Dead units can be resurrected multiple times with specials |
-| 2 | OVERFLOW_8BIT | Creature stats when growing past 255 would go to 0 again | 
-| 4 | CLAIM_ROOM_ALL_THINGS | Claiming a room makes spells/crates on it unusable | 
-| 8 | RESURRECT_REMOVED | Fainted Units can be resurrected(copied) with a special| 
-| 16 | NO_HAND_PURGE_ON_DEFEAT | When you die you can hold on to creatures in your hand |
-| 32 | MUST_OBEY_KEEPS_NOT_DO_JOBS | Creatures refuse jobs they dislike even with Must Obey enabled |
-| 64 | BREAK_NEUTRAL_WALLS | In possession you can dig through neutral walls |
-| 128 | ALWAYS_TUNNEL_TO_RED | Heroes will always target the red keeper |
-| 256 | FULLY_HAPPY_WITH_GOLD | Any creature will be fully happy with any gold given |
-| 512 | FAINTED_IMMUNE_TO_BOULDER | Fainted units cannot be killed by boulders |
-| 1024 | REBIRTH_KEEPS_SPELLS | Vampires keep the spells they learned after resurrection |
-| 2048 | STUN_FRIENDLY_UNITS | Infighting with imprisonment on will not kill your creatures |
-| 4096 | PASSIVE_NEUTRALS | Neutral units placed in prison or torture room wander out |
-| 8192 | NEUTRAL_TORTURE_CONVERTS | Neutral torture rooms convert units into neutral units |
 
 
 ### SET_ROOM_CONFIGURATION
