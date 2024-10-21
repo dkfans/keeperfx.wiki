@@ -1,5 +1,18 @@
 # Changelog
 
+#### Version: 1.2.0
+
+- Multiple different hero (roaming) players on a map
+- Up to 1000 units per map
+- Legacy rule set matches original game better
+- Midas Door
+- Different notifications for paydays, alarm traps and heart being attacked
+- Moon level appears when it actually is a full moon
+- Removed 'counts' from several config files
+- Many new possibilities for mapmakers to make more advanced maps
+- And much, much more.
+
+
 #### Version: 1.1.0 
 
 - Three additional Keepers: Purple, Black, Orange
