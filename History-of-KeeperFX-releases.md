@@ -12,6 +12,8 @@
 - Many new possibilities for mapmakers to make more advanced maps
 - And much, much more.
 
+https://github.com/dkfans/keeperfx/commits/Release1.2.0
+
 
 #### Version: 1.1.0 
 
@@ -27,6 +29,7 @@
 - Campaign level 8 - Tickle made easier
 - And much, much more.
 
+https://github.com/dkfans/keeperfx/commits/Release1.1.0
 
 #### Version: 1.0.0 
 - All remaining legacy functionality from the Dungeon Keeper executable has been moved to KeeperFX.
