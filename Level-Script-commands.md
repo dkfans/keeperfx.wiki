@@ -1738,7 +1738,7 @@ QUICK_INFORMATION([a],["message"],[location])
 ```
 Where:
 
-[a] -  Message slot selection. There are 50 quick message slots, and each message you're making should use a different one. Using one message slot twice will lead to the first message being lost.
+[a] -  Message slot selection. There are 256 quick message slots, and each message you're making should use a different one. Using one message slot twice will lead to the first message being lost.
 
 ["message"] -  The message string to be shown in a box. Message length may be up to 1024 characters.
 
