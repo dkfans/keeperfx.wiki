@@ -263,7 +263,7 @@ If you open it, you will see that it contains many commands which the game uses 
 
 ### Script layout
 
-You can enter commands into the script in any order. The script does not run like a proper program or an HTML script. Instead, KeeperFX stores it all in memory. This means that IF commands will be triggered immediately when their conditions are met. Bear this in mind when you are writing your scripts. When working with conditions that are disabled in the script, note that they are evaluated from 'top level' to 'bottom level'.
+You can enter commands into the script in any order. The script does not run in the same way as most other programs or HTML scripts. Instead, KeeperFX stores it all in memory. This means that code guarded by IF statements will be executed immediately when their conditions are met. Bear this in mind when you are writing your scripts. When working with conditions that are disabled in the script, note that they are evaluated from 'top level' to 'bottom level'.
 
 ```
 IF(PLAYER0,FLAG1 >= 1)
@@ -275,8 +275,21 @@ IF(PLAYER0,FLAG1 >= 1)
 ENDIF
 ```
 In this above example the player will never get 1000 gold from the script, because FLAG0 will be reset to 0 before the next script level is evaluated.
-Best practice is to indent conditions, and to remember that the script is evaluated from left to right before it is read from top to bottom.
+Best practice is to indent conditions, and to remember that the script is evaluated from left to right before it is read from top to bottom. This means that code blocks within nested IF statements are executed separately to and after the preceding block; these "subblocks" execute only after the entirety of the preceding block has been executed, and only if all preceding IF statements linked to it remain true.
 
+```
+IF(PLAYER0,FLAG0 == 1)
+    REM Main block
+    IF(PLAYER0,FLAG1 == 1)
+        REM Subblock 1
+        IF(PLAYER0,FLAG2 == 1)
+            REM Subblock 2; will not work, because subblock 1 sets condition 1 to false
+        ENDIF
+        SET_FLAG(PLAYER0,FLAG0,0)
+    ENDIF
+    REM do something; always executes, even if condition 2 is true
+ENDIF
+```
 Beyond the functional, it is good to have your script readable and easy to understand. Use the [REM](#rem) function to add comments and information where applicable. Because Timers, Flags, Action Points and Hero Gates cannot be named, it is best practice to document these at or near the top of the script:
 
 ```
