@@ -2135,7 +2135,7 @@ Where:
 | 64 | BREAK_NEUTRAL_WALLS | In possession you can dig through neutral walls |
 | 128 | ALWAYS_TUNNEL_TO_RED | Heroes will always target the red keeper |
 | 256 | FULLY_HAPPY_WITH_GOLD | Any creature will be fully happy with any gold given |
-| 512 | FAINTED_IMMUNE_TO_BOULDER | Fainted units cannot be killed by boulders |
+| 512 | FAINTED_IMMUNE_TO_BOULDER | Boulders are destroyed when hitting fainted creatures |
 | 1024 | REBIRTH_KEEPS_SPELLS | Vampires keep the spells they learned after resurrection |
 | 2048 | STUN_FRIENDLY_UNITS | Infighting with imprisonment on will not kill your creatures |
 | 4096 | PASSIVE_NEUTRALS | Neutral units placed in prison or torture room wander out |
