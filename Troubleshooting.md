@@ -39,7 +39,7 @@ A: You have to install the GOG edition of Dungeon Keeper first. Then point the [
 
 #### Q: I've bought the E.A. Origin edition of Dungeon Keeper. Why can I not finalize KeeperFX installation?
 
-A: The data files of the E.A. version are put in a data folder in a data folder so the data cannot be found. Point the launcher to the data folder in the data folder of your DK Origin installation.
+A: The data files of the E.A. version are put in a data folder in a data folder so the data cannot be found. Point the launcher to the data folder of your DK Origin installation instead of the game directory.
 
 
 #### Q: I want to play KeeperFX but I do not have Microsoft Windows installed, what do I do now?
