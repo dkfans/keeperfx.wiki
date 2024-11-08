@@ -57,7 +57,7 @@ Pointing the launcher to the Dungeon Keeper GOG or EA Origin installation folder
 
 The following languages are currently functional:
 
-   ENG ITA FRE SPA DUT GER POL SWE JAP RUS KOR
+   ENG ITA FRE SPA DUT GER POL SWE JAP RUS KOR CZE LAT
 
 The following languages are partially functional:
 
