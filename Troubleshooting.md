@@ -5,10 +5,13 @@
 
 A: It's a zip archive, which can be opened by many different archive managers. We recommend the 7zip application. Download it [here](https://www.7-zip.org/).
 
-
 #### Q: There is no game music.
 
-A: The game expects the original Dungeon Keeper CD in your disk drive. However, you can put .ogg music files in your keeperfx/music directory and play those instead. Use the launcher or command line for the game to know about them. Check /music/MusicReadme.txt for further instructions and getting the DK music files.
+A: You need to download the music files separately. Put the files into your keeperfx/music directory. Inside there is a MusicReadme.txt file with a download link to get them. The .ogg music files also come bundled with the steam and gog releases, so you can copy them to the folder if you have them. Use the launcher or command line if you want to play music directly from your original Dungeon Keeper CD.
+
+#### Q: Why are you hiding a virus or trojan in KeeperFX. My virus scanner blocks/deletes keeperfx.exe.
+
+A: We do not. KeeperFX is open source, so feel free to [read the code](https://github.com/dkfans/keeperfx) if you doubt it. KeeperFX is a new file that not many people have, so they often block it to be sure. Feel free to unblock it and report it as a false positive.
 
 #### Q: I dislike how fast my mouse moves.
 
