@@ -2126,20 +2126,20 @@ Where:
 
 | *number* | *bug* | *explanation* |
 |:------- |:---------------- |:-----------|
-| 1 | RESURRECT_FOREVER | Dead units can be resurrected multiple times with specials |
-| 2 | OVERFLOW_8BIT | Creature stats when growing past 255 would go to 0 again | 
-| 4 | CLAIM_ROOM_ALL_THINGS | Claiming a room makes spells/crates on it unusable | 
-| 8 | RESURRECT_REMOVED | Fainted Units can be resurrected(copied) with a special| 
-| 16 | NO_HAND_PURGE_ON_DEFEAT | When you die you can hold on to creatures in your hand |
-| 32 | MUST_OBEY_KEEPS_NOT_DO_JOBS | Creatures refuse jobs they dislike even with Must Obey enabled |
-| 64 | BREAK_NEUTRAL_WALLS | In possession you can dig through neutral walls |
-| 128 | ALWAYS_TUNNEL_TO_RED | Heroes will always target the red keeper |
-| 256 | FULLY_HAPPY_WITH_GOLD | Any creature will be fully happy with any gold given |
-| 512 | FAINTED_IMMUNE_TO_BOULDER | Boulders are destroyed when hitting fainted creatures |
-| 1024 | REBIRTH_KEEPS_SPELLS | Vampires keep the spells they learned after resurrection |
-| 2048 | STUN_FRIENDLY_UNITS | Infighting with imprisonment on will not kill your creatures |
-| 4096 | PASSIVE_NEUTRALS | Neutral units placed in prison or torture room wander out |
-| 8192 | NEUTRAL_TORTURE_CONVERTS | Neutral torture rooms convert units into neutral units |
+| 1 | RESURRECT_FOREVER | Dead creatures can be resurrected multiple times with specials. |
+| 2 | OVERFLOW_8BIT | Creatures stats when growing past 255 would go to 0 again. | 
+| 4 | CLAIM_ROOM_ALL_THINGS | Claiming a room makes spells/crates on it unuseable. | 
+| 8 | RESURRECT_REMOVED | Fainted creatures can be resurrected (copied) with a special. | 
+| 16 | NO_HAND_PURGE_ON_DEFEAT | When you die you can hold on to creatures in your hand. |
+| 32 | MUST_OBEY_KEEPS_NOT_DO_JOBS | Creatures refuse jobs they dislike even with 'Must Obey' enabled. |
+| 64 | BREAK_NEUTRAL_WALLS | In possession you can dig through neutral walls. |
+| 128 | ALWAYS_TUNNEL_TO_RED | Heroes will always target the red keeper. |
+| 256 | FULLY_HAPPY_WITH_GOLD | Any creature will be fully happy with any gold given. |
+| 512 | FAINTED_IMMUNE_TO_BOULDER | Boulders are destroyed when hitting fainted creatures. |
+| 1024 | REBIRTH_KEEPS_SPELLS | Vampires keep the spells they learned after resurrection. |
+| 2048 | STUN_FRIENDLY_UNITS | Infighting with imprisonment on will not kill your creatures. |
+| 4096 | PASSIVE_NEUTRALS | Neutral creatures placed in prison or torture room wander out. |
+| 8192 | NEUTRAL_TORTURE_CONVERTS | Neutral torture rooms convert creatures into neutral creatures. |
 
 ### SET_HAND_RULE
 Specifies advanced rules to limit picking up units.
