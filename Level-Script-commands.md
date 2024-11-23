@@ -214,6 +214,7 @@ Every KeeperFX level needs a script file to work. This page explains how to make
 </ul></details>
 
 <details><summary>New or Modified Script commands - they will only work on alpha versions</summary><ul>
+  <li><a href="#set_creature_configuration-1"> SET_CREATURE_CONFIGURATION </a> </li>
 </ul></details>
 
 <details><summary>Deprecated</summary><ul>
@@ -3528,7 +3529,29 @@ Value represented by DRAWFROM is selected at start of a map, and never changes d
 ## Script commands added or edited after the latest release
 Note: They will only work on alpha versions!
 
-_No Script Commands have been added since the release of KeeperFX 1.2_
+### SET_CREATURE_CONFIGURATION
+Allows you to make changes to attribute values set in the unit configuration files. E.g. `Imp.cfg`.
+```
+SET_CREATURE_CONFIGURATION([creature],[variable],[value],[second value]*)
+```
+Where:  
+
+[creature] - Creature model to be modified.
+  
+[attribute] - The name of the creature property you want to change, works on every one. E.g. Strength, SlapsToKill, Smoke.
+  
+[value] - The new value you want to set it to. It accepts the values as used in the config files. If the attribute is `Powers`, `PowersLevelRequired` or `LevelsTrainValues` it is the slot number instead (so, e.g. 4).
+
+[second value]* - If there are two values to the attribute, use this value. If [value] was a slot, this is the first value instead.
+  
+Use it to tweak creatures on a per map basis.
+
+Example:
+```
+REM On this level, Bile Demons costs lots of gold and would like to sit back.
+SET_CREATURE_CONFIGURATION(BILE_DEMON,Pay,200)
+SET_CREATURE_CONFIGURATION(BILE_DEMON,AttackPreference,RANGED)
+```
 
 ## Deprecated
 ### SET_CREATURE_STRENGTH
