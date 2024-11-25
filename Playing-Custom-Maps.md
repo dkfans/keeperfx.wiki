@@ -14,6 +14,13 @@
 * Map packs you will find at the 'Free Play Levels' menu, Campaigns you will find at the 'Start New Game' menu.
 * They will be sorted in alphabetical order, but only after below the bundled campaigns or packs.
 
+## How to play user-created multiplayer maps in KeeperFX
+
+* Go to KeeperFX.net and download the [map](https://keeperfx.net/workshop/browse?order_by=highest-rated&category=30) or [maps](https://keeperfx.net/workshop/browse?order_by=highest-rated&category=35).
+* Open the archive. If you see a `campgns` folder, extract it directly into your `KeeperFX` game directory.
+* If you see different folders extract them into the correct subfolder instead. Multiplayer maps need to go into `keeperfx/campgns/keeporig`.
+* When it does not work, be sure it is a real multiplayer map and has the lof file, see [here](#q-how-can-i-make-a-map-show-in-multiplayer-instead-of-free-play-levels).
+
 ## TROUBLESHOOTING
 
 #### Q: How do I pick a subfolder?
