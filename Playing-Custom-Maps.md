@@ -99,3 +99,4 @@ AUTHOR = Bullfrog
 DESCRIPTION = Original Deeper Dungeons multiplayer level
 DATE = 1997-09-15
 ```
+Once you have your .LOF file, you must move all of your map's files into campgns/keeporig folder.
