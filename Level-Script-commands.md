@@ -215,6 +215,11 @@ Every KeeperFX level needs a script file to work. This page explains how to make
 
 <details><summary>New or Modified Script commands - they will only work on alpha versions</summary><ul>
   <li><a href="#set_creature_configuration-1"> SET_CREATURE_CONFIGURATION </a> </li>
+  <li><a href="#use_power-1"> USE_POWER </a> </li>
+  <li><a href="#use_power_at_location-1"> USE_POWER_AT_LOCATION </a> </li>
+  <li><a href="#use_power_at_pos-1"> USE_POWER_AT_POS </a> </li>
+  <li><a href="#use_power_on_creature-1"> USE_POWER_ON_CREATURE </a> </li>
+  <li><a href="#use_power_on_players_creatures-1"> USE_POWER_ON_PLAYERS_CREATURES </a> </li>
 </ul></details>
 
 <details><summary>Deprecated</summary><ul>
@@ -3552,6 +3557,119 @@ REM On this level, Bile Demons costs lots of gold and would like to sit back.
 SET_CREATURE_CONFIGURATION(BILE_DEMON,Pay,200)
 SET_CREATURE_CONFIGURATION(BILE_DEMON,AttackPreference,RANGED)
 ```
+
+### USE_POWER
+Casts an untargeted keeper power through the level script.
+```
+USE_POWER([caster_player],[power_name],[free])
+```
+Where:
+
+[caster_player] - The player who counts as the casting player. Most powers cannot be cast by PLAYER_GOOD.
+  
+[power_name] - The name of the power to cast. E.g. POWER_HOLD_AUDIENCE. Get the names from `fxdata\magic.cfg` or in [Power names](#power-names) section.
+  
+[free] - Set to `PAID` (0) or `FREE` (1). When it is paid the price of the power is deducted from the player's gold reserves, otherwise it is free.
+
+Example:
+```
+REM Blue will end the level when at 25 units
+IF(PLAYER1,TOTAL_CREATURES >= 25)
+  USE_POWER(PLAYER1,POWER_ARMAGEDDON,1)
+ENDIF
+```
+
+### USE_POWER_AT_LOCATION
+Casts a keeper power at specific map location through the level script.
+```
+USE_POWER_AT_LOCATION([caster_player],[location],[power_name],[power_level],[free])
+```
+Where:
+
+[caster_player] - The player who counts as the casting player.
+
+[location] - The [location](#location) you want to cast on.
+  
+[power_name] - The name of the power to cast. E.g. POWER_CAVE_IN. Get the names from `fxdata\magic.cfg` or in [Power names](#power-names) section.
+
+[power_level] - The charge level of the power. Range 1-9. Is ignored for powers that cannot be charged.
+  
+[free] - Set to `PAID` (0) or `FREE` (1). When it is paid the price of the power is deducted from the player's gold reserves, otherwise it is free.
+
+### USE_POWER_AT_POS
+Casts a keeper power somewhere at the map through the level script.
+```
+USE_POWER_AT_POS([caster_player],[subtile_x],[subtile_y],[power_name],[power_level],[free])
+```
+Where:
+
+[caster_player] - The player who counts as the casting player.
+
+[subtile_x][subtile_y] - The subtile where the power is cast. Range 1-254.
+  
+[power_name] - The name of the power to cast. E.g. POWER_CAVE_IN. Get the names from `fxdata\magic.cfg` or in [Power names](#power-names) section.
+
+[power_level] - The charge level of the power. Range 1-9. Is ignored for powers that cannot be charged.
+  
+[free] - Set to `PAID` (0) or `FREE` (1). When it is paid the price of the power is deducted from the player's gold reserves, otherwise it is free.
+
+Example:
+```
+REM If Red has a fortified wall at the breach point, blue will break it with a lvl3 cast of destroy walls
+IF_SLAB_TYPE(14,11,DRAPE_WALL)
+  USE_POWER_AT_POS(PLAYER1,44,35,POWER_DESTROY_WALLS,3,1)
+ENDIF
+```
+
+### USE_POWER_ON_CREATURE
+Casts a keeper power on a specific creature. It also accepts non-targeted powers like POWER_SIGHT, which will simply use the location of the unit.
+```
+USE_POWER_ON_CREATURE([player],[creature],[criterion],[caster_player],[power_name],[power_level],[free])
+```
+Where:
+
+[player] - The name of the player who owns the creature, e.g. PLAYER1.
+
+[creature] - Creature model to be searched.
+
+[criterion] - Creature selection [criterion](#criterion).
+
+[caster_player] - The player which counts as the casting player.
+
+[power_name] - The name of the power to cast. E.g. POWER_HEAL_CREATURE. Get the names from `fxdata\magic.cfg` or in [Power names](#power-names) section.
+
+[power_level] - The charge level of the power. Range 1-9. Is ignored for powers that cannot be charged.
+
+[free] - Set to `PAID` (0) or `FREE` (1). When it is paid the price of the power is deducted from the player's gold reserves, otherwise it is free.
+
+Example:
+```
+REM Stop Red from claiming Blue tiles
+IF(PLAYER1,FLAG1 == 1)
+  NEXT_COMMAND_REUSABLE
+  USE_POWER_ON_CREATURE(PLAYER0,IMP,ON_ENEMY_GROUND,PLAYER1,POWER_CAVE_IN,1,1)
+ENDIF
+```
+
+### USE_POWER_ON_PLAYERS_CREATURES
+Casts a keeper power on all creatures of a specific type. It also accepts non-targeted powers which will simply use the location of the units. 
+```
+USE_POWER_ON_PLAYERS_CREATURES([player],[creature],[caster_player],[power_name],[power_level],[free])
+```
+Where:
+
+[player] - The name of the player who owns the creatures, e.g. PLAYER1.
+
+[creature] - Creature model to be searched. Accepts 'ANY_CREATURE'.
+
+[caster_player] - The player which counts as the casting player.
+
+[power_name] - The name of the power to cast. E.g. POWER_HEAL_CREATURE. Get the names from `fxdata\magic.cfg` or in [Power names](#power-names) section.
+
+[power_level] - The charge level of the power. Range 1-9. Is ignored for powers that cannot be charged.
+
+[free] - Set to `PAID` (0) or `FREE` (1). When it is paid the price of the power is deducted from the player's gold reserves, otherwise it is free.
+
 
 ## Deprecated
 ### SET_CREATURE_STRENGTH
