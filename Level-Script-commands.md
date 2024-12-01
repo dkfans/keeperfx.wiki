@@ -214,6 +214,7 @@ Every KeeperFX level needs a script file to work. This page explains how to make
 </ul></details>
 
 <details><summary>New or Modified Script commands - they will only work on alpha versions</summary><ul>
+  <li><a href="#place_door"> PLACE_DOOR </a> </li>
   <li><a href="#set_creature_configuration-1"> SET_CREATURE_CONFIGURATION </a> </li>
   <li><a href="#use_power-1"> USE_POWER </a> </li>
   <li><a href="#use_power_at_location-1"> USE_POWER_AT_LOCATION </a> </li>
@@ -3547,7 +3548,7 @@ Where:
   
 [slab x pos][slab y pos] - The x and y coordinates of the slab. Range 0-85 on a normal sized map.
 
-[lock state] - Either LOCKED or UNLOCKED.
+[lock state] - Either `LOCKED` or `UNLOCKED`.
   
 [free] - Set to `PAID` (0) or `FREE` (1). When it is paid the price of the power is deducted from the player's gold reserves, otherwise it is free.
 
