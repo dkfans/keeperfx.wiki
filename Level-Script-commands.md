@@ -3534,6 +3534,38 @@ Value represented by DRAWFROM is selected at start of a map, and never changes d
 ## Script commands added or edited after the latest release
 Note: They will only work on alpha versions!
 
+### PLACE_DOOR
+Places a door through the script. It needs to be placed on a valid location.
+```
+PLACE_DOOR([player],[doorname],[slab x pos],[slab y pos],[lock state],[free]
+```
+Where:
+
+[player] - The player’s name, e.g. PLAYER1, that will own the door.
+
+[doorname] - The name of the door as defined in `trapdoor.cfg`.
+  
+[slab x pos][slab y pos] - The x and y coordinates of the slab. Range 0-85 on a normal sized map.
+
+[lock state] - Either LOCKED or UNLOCKED.
+  
+[free] - Set to `PAID` (0) or `FREE` (1). When it is paid the price of the power is deducted from the player's gold reserves, otherwise it is free.
+
+Note: When using ALL_PLAYERS, it will place a door that matches the owner of the slab. Using another player will fail if the slab owner is different from the desired door owner.
+
+Example:
+```
+IF_SLAB_OWNER(33,44,PLAYER1)
+  IF_SLAB_TYPE(33,44,PRETTY_PATH)
+    IF_ACTION_POINT(3,PLAYER0)
+      QUICK_MESSAGE(1,"You are getting too close, I will place a door to keep you out",PLAYER1)
+      PLACE_DOOR(PLAYER1,STEEL,33,44,LOCKED,FREE)
+    ENDIF
+  ENDIF
+ENDIF
+```
+
+
 ### SET_CREATURE_CONFIGURATION
 Allows you to make changes to attribute values set in the unit configuration files. E.g. `Imp.cfg`.
 ```
