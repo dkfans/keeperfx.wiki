@@ -3546,9 +3546,9 @@ Positive number | Action Point of that number
 Negative number | Hero Gate with that number
 Player name | Dungeon Heart of the player
 LAST_EVENT | Last triggered Custom Mystery box or sacrificed unit
-LAST_DEATH_EVENT[player name] | The most recent location a creature with the EVENTFUL_DEATH property of the player died.
-COMBAT[player name] | The most recent location the player in the brackets had a battle.
-CTA[player name] | The location where the Call to Arms power is cast by the player.
+LAST_DEATH_EVENT[playername] | The most recent location a creature with the EVENTFUL_DEATH property of the player died.
+COMBAT[playername] | The most recent location the player in the brackets had a battle.
+CTA[playername] | The location where the Call to Arms power is cast by the player.
 
 COMBAT, LAST_DEATH_EVENT, and CTA can be used without brackets to get the human player, but this must not be used on multiplayer maps.
 
