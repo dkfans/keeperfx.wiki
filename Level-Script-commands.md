@@ -3550,7 +3550,7 @@ LAST_DEATH_EVENT[player name] | The most recent location a creature with the EVE
 COMBAT[player name] | The most recent location the player in the brackets had a battle.
 CTA[player name] | The location where the Call to Arms power is cast by the player.
 
-COMBAT and CTA can be used without brackets to get the human player, but this must not be used on multiplayer maps.
+COMBAT, LAST_DEATH_EVENT, and CTA can be used without brackets to get the human player, but this must not be used on multiplayer maps.
 
 ### PLACE_DOOR
 Places a door through the script. It needs to be placed on a valid location.
