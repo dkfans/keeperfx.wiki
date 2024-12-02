@@ -214,6 +214,7 @@ Every KeeperFX level needs a script file to work. This page explains how to make
 </ul></details>
 
 <details><summary>New or Modified Script commands - they will only work on alpha versions</summary><ul>
+  <li><a href="#location-1"> Location </a> </li>
   <li><a href="#place_door"> PLACE_DOOR </a> </li>
   <li><a href="#set_creature_configuration-1"> SET_CREATURE_CONFIGURATION </a> </li>
   <li><a href="#use_power-1"> USE_POWER </a> </li>
@@ -3534,6 +3535,22 @@ Value represented by DRAWFROM is selected at start of a map, and never changes d
 
 ## Script commands added or edited after the latest release
 Note: They will only work on alpha versions!
+
+### Location
+
+Script commands with the [location] variable, called [where] in the old documentation, accepts the following commands:
+
+Command | Description
+-- | --
+Positive number | Action Point of that number
+Negative number | Hero Gate with that number
+Player name | Dungeon Heart of the player
+LAST_EVENT | Last triggered Custom Mystery box or sacrificed unit
+LAST_DEATH_EVENT[player name] | The most recent location a creature with the EVENTFUL_DEATH property of the player died.
+COMBAT[player name] | The most recent location the player in the brackets had a battle.
+CTA[player name] | The location where the Call to Arms power is cast by the player.
+
+COMBAT and CTA can be used without brackets to get the human player, but this must not be used on multiplayer maps.
 
 ### PLACE_DOOR
 Places a door through the script. It needs to be placed on a valid location.
