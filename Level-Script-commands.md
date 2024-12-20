@@ -3201,9 +3201,9 @@ SET_BOX_TOOLTIP([boxnumber],"[Custom tooltip]")
 ```
 Where:
 
-[boxnumber] - The ID of the custom box. With a new ADiKtEd or the [ADD_OBJECT_TO_LEVEL](#add_object_to_level) command you can set a number. Multiple boxes may have the same number, and they will get the same tooltip and functionality. Adding a colon (:) will immediately show all text before the colon, and scroll text shown after. Eg. All of this is visible: But this text will scroll.
+[boxnumber] - The ID of the custom box. With a new ADiKtEd or the [ADD_OBJECT_TO_LEVEL](#add_object_to_level) command you can set a number. Multiple boxes may have the same number, and they will get the same tooltip and functionality.
 
-[custom tooltip] - The text that will displayed when you hover your mouse over the Special box.
+[custom tooltip] - The text that will be displayed when you hover your mouse over the Special box. Adding a colon (:) will immediately show all text before the colon, and scroll text shown after. Eg. "All of this is visible: But this text will scroll."
 
 Example:
 ```
