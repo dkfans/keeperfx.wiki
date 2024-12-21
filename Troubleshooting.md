@@ -13,9 +13,9 @@ A: You need to download the music files separately. Put the files into your keep
 
 A: We do not. KeeperFX is open source, so feel free to [read the code](https://github.com/dkfans/keeperfx) if you doubt it. KeeperFX is a new file that not many people have, so they often block it to be sure. Feel free to unblock it and report it as a false positive.
 
-#### Q: I dislike how fast my mouse moves.
+#### Q: I dislike how slow my mouse moves.
 
-A: KeeperFX uses the same value as Dungeon Keeper, which with High DPI mouses might feel too fast. With the launcher or by editing keeperfx.cfg you can edit the speed. The original game default speed is 100, set it to 69 to make it 31% slower. Or set it to '0' to use the windows native speed.
+A: KeeperFX uses the windows native speed (value 0) for the mouse. With the launcher or by editing keeperfx.cfg you can edit the speed. Set it to 100 to use the same speed as Dungeon Keeper had, which with High DPI mouses might feel too fast. Use any value you like, e.g. set it to 69 to make it 31% slower.
 
 #### Q: There game crashes as soon as I cast charged up spells.
 
