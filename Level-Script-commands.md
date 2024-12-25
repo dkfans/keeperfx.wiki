@@ -3638,7 +3638,7 @@ COMBAT, LAST_DEATH_EVENT, and CTA can be used without brackets to get the human 
 ### PLACE_DOOR
 Places a door through the script. It needs to be placed on a valid location.
 ```
-PLACE_DOOR([player],[doorname],[slab x pos],[slab y pos],[lock state],[free]
+PLACE_DOOR([player],[doorname],[slab x pos],[slab y pos],[lock state],[free])
 ```
 Where:
 
