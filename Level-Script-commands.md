@@ -218,6 +218,7 @@ Every KeeperFX level needs a script file to work. This page explains how to make
   <li><a href="#location-1"> Location </a> </li>
   <li><a href="#place_door"> PLACE_DOOR </a> </li>
   <li><a href="#set_creature_configuration-1"> SET_CREATURE_CONFIGURATION </a> </li>
+  <li><a href="#set_flag-1"> SET_FLAG </a> </li>
   <li><a href="#use_power-1"> USE_POWER </a> </li>
   <li><a href="#use_power_at_location-1"> USE_POWER_AT_LOCATION </a> </li>
   <li><a href="#use_power_at_pos-1"> USE_POWER_AT_POS </a> </li>
@@ -3621,7 +3622,6 @@ IF_SLAB_OWNER(33,44,PLAYER1)
 ENDIF
 ```
 
-
 ### SET_CREATURE_CONFIGURATION
 Allows you to make changes to attribute values set in the unit configuration files. E.g. `Imp.cfg`.
 ```
@@ -3645,6 +3645,43 @@ REM On this level, Bile Demons costs lots of gold and would like to sit back.
 SET_CREATURE_CONFIGURATION(BILE_DEMON,Pay,200)
 SET_CREATURE_CONFIGURATION(BILE_DEMON,AttackPreference,RANGED)
 ```
+
+### SET_FLAG
+Sets up a flag that is assigned a number.
+```
+SET_FLAG([player],[flag],[a])
+```
+Where: 
+
+[player] - The player’s name, e.g. PLAYER1.
+
+[flag] - The flag’s name. 
+
+[a] - The number assigned to the flag. This can be between -2,147,483,648 and 2,147,483,647.
+
+There's multiple Flag types: 
+| Type | *Flag names* | *Use* |
+|:------- |:------- |:------- |
+| FLAG | FLAG0 to FLAG7  | The classic flag. Will also be updated by custom sacrifice recipes. Accepts negative and very big numbers now. |
+| CAMPAIGN_FLAG | CAMPAIGN_FLAG0 to CAMPAIGN_FLAG7 | Value is not forgotten at the end of a level. |
+| BOX_ACTIVATED | BOX0_ACTIVATED to BOX255_ACTIVATED | Value is updated when you claim a custom special box with the respective number. |
+| SACRIFICED | SACRIFICED[creature] | Shows how many units of the type are currently in the temple pool. Example SACRIFICED[FLY]. |
+| TRAP_ACTIVATED | TRAP0_ACTIVATED to TRAP255_ACTIVATED | Value is updated when a trap with this `FlagNumber` is triggered. |
+| REWARDED | REWARDED[creature] | Shows how many units of the type the player has received from the temple. |
+
+Example:
+```
+IF(PLAYER0,MONEY == 0)
+  REM All units get angry now.
+  SET_FLAG(PLAYER0,SACRIFICED[VAMPIRE],2)
+ENDIF
+
+REM When player found both boxes with number 3, set the campaign flag give a unit on the next level
+IF(PLAYER0,BOX3_ACTIVATED >= 2)
+  SET_FLAG(PLAYER0,CAMPAIGN_FLAG1,1)
+ENDIF
+```
+
 
 ### USE_POWER
 Casts an untargeted keeper power through the level script.
