@@ -3586,6 +3586,7 @@ Negative number | Hero Gate with that number
 Player name | Dungeon Heart of the player
 LAST_EVENT | Last triggered Custom Mystery box or sacrificed unit
 LAST_DEATH_EVENT[playername] | The most recent location a creature with the EVENTFUL_DEATH property of the player died.
+LAST_TRAP_EVENT[playername] | The most recent location where a trap with a FlagNumber (above zero) was triggered.
 COMBAT[playername] | The most recent location the player in the brackets had a battle.
 CTA[playername] | The location where the Call to Arms power is cast by the player.
 
