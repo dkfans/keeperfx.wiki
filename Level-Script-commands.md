@@ -3537,56 +3537,11 @@ Value represented by DRAWFROM is selected at start of a map, and never changes d
 ## Script commands added or edited after the latest release
 Note: They will only work on alpha versions!
 
-<html><body>
-<!--StartFragment--><div class="markdown-heading"><h3 class="heading-element">ADD_TO_PARTY</h3><a id="user-content-add_to_party" class="anchor" aria-label="Permalink: ADD_TO_PARTY" href="https://github.com/dkfans/keeperfx/wiki/Level-Script-commands#add_to_party"><svg class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"></svg></a></div><p>This
- command adds a unit to a party. The party leader - the unit with the 
-highest level, or most power when equal - is the one which will follow 
-an objective, the others will follow the leader. There is a maximum of 
-30 party members.</p>
-<div class="snippet-clipboard-content notranslate position-relative overflow-auto"><pre class="notranslate"><code>ADD_TO_PARTY([party name],[creature],[experience],[gold],[objective],[countdown])
-</code></pre><div class="zeroclipboard-container position-absolute right-0 top-0">
-    
-  </div></div>
-<p>Where:</p>
-<p>[party name] - The name of the party. This must have been declared with the <a href="https://github.com/dkfans/keeperfx/wiki/Level-Script-commands#create_party">CREATE_PARTY</a> command.</p>
-<p>[creature] - The creature’s name, e.g. HORNY. See <a href="https://github.com/dkfans/keeperfx/wiki/Level-Script-commands#creatures">Creatures</a> section for more information.</p>
-<p>[experience] - The creature’s experience level.</p>
-<p>[gold] - The amount of gold the creatures are carrying.</p>
-<p>[objective] - The target of the creatures and where they will make 
-for when they enter the level. You will not need to specify the target 
-player yet. This will be done when you place the party on the map.</p>
-<p>These are the possible objectives:</p>
-
-objective | description
--- | --
-ATTACK_DUNGEON_HEART | Attack the nearest Dungeon Heart.
-ATTACK_ENEMIES | Attack any enemies.
-ATTACK_ROOMS | Attack the nearest rooms.
-DEFEND_HEART | Go to own heart and defend it until destroyed.
-DEFEND_LOCATION | Never do any objective.
-DEFEND_PARTY | Will not do any objective so will not assume party leadership.
-DEFEND_ROOMS | Defend nearest owned room, not counting portals, hearts or bridges.
-SABOTAGE_ROOMS | Attacks the nearest rooms. Will avoid combat if it can.
-SNIPE_DUNGEON_HEART | Attack the nearest Dungeon Heart, and will totally ignore anything else.
-STEAL_GOLD | Steal gold from the Treasure Room (amount depends on GoldHold parameter of the creature). Will avoid combat if it can.
-STEAL_SPELLS | Go to Library and steal one spell book. Will avoid combat if it can.
-
-
-<p>[countdown] - Number of game turns before the leader of the party 
-start moving to the objective. Even if this is set to zero, there 
-usually is a little delay (approx. 200 game turns) before the leader 
-starts moving.</p>
-<p>Note: In the original game this command could not be used inside an IF-statement, now it can.</p>
-<p>Note 2: Parties used to be limited to 8 members, and while this limit
- is raised, it is generally a good idea to not go much beyond this 
-amount.</p><!--EndFragment-->
-</body>
-</html>ADD_TO_PARTY
-
+### ADD_TO_PARTY
 This command adds a unit to a party. The party leader - the unit with the highest level, or most power when equal - is the one which will follow an objective, the others will follow the leader. There is a maximum of 30 party members.
-
+```
 ADD_TO_PARTY([party name],[creature],[experience],[gold],[objective],[countdown])
-
+```
 Where:
 
 [party name] - The name of the party. This must have been declared with the [CREATE_PARTY](https://github.com/dkfans/keeperfx/wiki/Level-Script-commands#create_party) command.
