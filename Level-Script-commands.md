@@ -217,6 +217,7 @@ Every KeeperFX level needs a script file to work. This page explains how to make
   <li><a href="#add_to_party-1"> ADD_TO_PARTY </a> </li>
   <li><a href="#location-1"> Location </a> </li>
   <li><a href="#place_door"> PLACE_DOOR </a> </li>
+  <li><a href="#place_trap"> PLACE_TRAP </a> </li>
   <li><a href="#set_creature_configuration-1"> SET_CREATURE_CONFIGURATION </a> </li>
   <li><a href="#set_flag-1"> SET_FLAG </a> </li>
   <li><a href="#use_power-1"> USE_POWER </a> </li>
@@ -1087,7 +1088,7 @@ IF_SLAB_OWNER([slab x pos],[slab y pos],[player])
 ```
   Where:
 
-  [slab x pos][slab y pos] - The x and y coordinates of the slab. Range 0-85 on a normal sized map.
+  [slab x pos],[slab y pos] - The x and y coordinates of the slab. Range 0-85 on a normal sized map.
 
   [player] - The player’s name, e.g. PLAYER1, to check against.
 
@@ -1098,7 +1099,7 @@ IF_SLAB_TYPE([slab x pos],[slab y pos],[slab])
 ```
   Where:
 
-  [slab x pos][slab y pos] - The x and y coordinates of the slab. Range 0-85 on a normal sized map.
+  [slab x pos],[slab y pos] - The x and y coordinates of the slab. Range 0-85 on a normal sized map.
 
   [slab] - The name of the slab to check for. Take if from `fxdata\terrain.cfg`.
 
@@ -1709,13 +1710,13 @@ Where:
 ### DISPLAY_OBJECTIVE_WITH_POS
 Displays one of the text messages from language-specific strings banks in an Objective Box. Each Objective Box replaces previous one, and cannot be removed from the messages list. It removes itself only after level is won or lost.
 ```
-DISPLAY_OBJECTIVE_WITH_POS([a],[x],[y])
+DISPLAY_OBJECTIVE_WITH_POS([a],[subtile_x],[subtile_y])
 ```
 Where:
 
 [a] - The number of the message, assigned to it in .po or .pot translation file.
 
-[x,y] - Coordinates of the map area to view when eye icon is clicked. In subtiles (range is 1..254 on default sized map).
+[subtile_x],[subtile_y] - Coordinates of the map area to view when eye icon is clicked. In subtiles (range is 1..254 on default sized map).
 
 ### DISPLAY_INFORMATION
 Displays one of the text messages from language-specific strings banks in an Information Box. Each Information Box stacks over previous messages, and can be removed by right clicking. It disappears automatically some time after has been read.
@@ -1732,13 +1733,13 @@ DISPLAY_INFORMATION([a],[location])
 
 Displays one of the text messages from language-specific strings banks in an Information Box. Each Information Box stacks over previous messages, and can be removed by right clicking. It disappears automatically some time after has been read.
 ```
-DISPLAY_INFORMATION_WITH_POS([a],[x],[y])
+DISPLAY_INFORMATION_WITH_POS([a],[subtile_x],[subtile_y])
 ```
 Where:
 
 [a] - The number of the message, assigned to it in .po or .pot translation file.
 
-[x,y] - Coordinates of the map area to view when eye icon is clicked. In subtiles (range is 1..254 on default sized map).
+[subtile_x],[subtile_y] - Coordinates of the map area to view when eye icon is clicked. In subtiles (range is 1..254 on default sized map).
 
 ### QUICK_OBJECTIVE
 Works like [DISPLAY_OBJECTIVE](#display_objective), but instead of using a string from translations, allows to type it directly.
@@ -1750,7 +1751,7 @@ Parameters have the same meaning as in [QUICK_INFORMATION](#quick_information) c
 ### QUICK_OBJECTIVE_WITH_POS
 Works like DISPLAY_OBJECTIVE_WITH_POS, but instead of using a string from translations, allows to type it directly.
 ```
-QUICK_OBJECTIVE_WITH_POS([a],["message"],[x],[y])
+QUICK_OBJECTIVE_WITH_POS([a],["message"],[subtile_x],[subtile_y])
 ```
 Parameters have the same meaning as in [QUICK_INFORMATION](#quick_information) command.
 
@@ -1770,7 +1771,7 @@ Where:
 ### QUICK_INFORMATION_WITH_POS
 Works like [QUICK_INFORMATION](#quick_information), but accepts [x,y] coordinates as the position.
 ```
-QUICK_INFORMATION_WITH_POS([a],["message"],[x],[y])
+QUICK_INFORMATION_WITH_POS([a],["message"],[subtile_x],[subtile_y])
 ```
 Where:
 
@@ -1778,7 +1779,7 @@ Where:
 
 ["message"] -  The message string to be shown in a box. Message length may be up to 1024 characters.
 
-[x,y] - Coordinates of the map area to view when eye icon is clicked. In subtiles (range is 1..254 on default sized map).
+[subtile_x],[subtile_y] - Coordinates of the map area to view when eye icon is clicked. In subtiles (range is 1..254 on default sized map).
 
 ### DISPLAY_MESSAGE
 Displays one of the text messages from language-specific strings banks as a chat message, with a specific unit or player shown as the sender. It disappears automatically after some time.
@@ -1900,7 +1901,6 @@ HIDE_VARIABLE
 ```
 
 
-
 ## Manipulating Map
 ### REVEAL_MAP_LOCATION
 Reveals square area of subtiles around given location, or the entire open space around it.
@@ -1917,13 +1917,13 @@ REVEAL_MAP_LOCATION(PLAYER0,-1,11)
 ### REVEAL_MAP_RECT
 Reveals rectangular map area for given player. 
 ```
-REVEAL_MAP_RECT([player],[x],[y],[width],[height])
+REVEAL_MAP_RECT([player],[subtile_x],[subtile_y],[width],[height])
 ```
 Where:
 
 [player] - The player’s name, e.g. PLAYER1.
 
-[x,y] - Coordinates of area center point. In subtiles (range is 1..254 on a normal sized map).
+[subtile_x],[subtile_y] - Coordinates of area center point. In subtiles (range is 1..254 on a normal sized map).
 
 [width] - The width of the area in subtiles
 
@@ -1932,13 +1932,13 @@ Where:
 ### CONCEAL_MAP_RECT
 Conceals part of the map with fog of war, opposite to [REVEAL_MAP_RECT](#reveal_map_rect)
 ```
-CONCEAL_MAP_RECT([Player], [x], [y], [Width], [Height], [hide revealed]*)
+CONCEAL_MAP_RECT([Player],[subtile_x],[subtile_y],[Width],[Height],[hide revealed]*)
 ```
 Where:
 
 [player] - The player’s name, e.g. PLAYER1.
 
-[x,y] - Coordinates of area center point. In subtiles (range is 1..254 on a normal sized map).
+[subtile_x],[subtile_y] - Coordinates of area center point. In subtiles (range is 1..254 on a normal sized map).
 
 [width] - The width of the area in subtiles
 
@@ -1954,7 +1954,7 @@ CHANGE_SLAB_OWNER([slab x pos],[slab y pos],[player],[fill]*)
 ```
 Where:
 
-[slab x pos][slab y pos] - The x and y coordinates of the slab. Range 0-85 on a normal sized map.
+[slab x pos],[slab y pos] - The x and y coordinates of the slab. Range 0-85 on a normal sized map.
 
 [player] - The player’s name, e.g. PLAYER1, of the new owner of the slab/room
 
@@ -2002,7 +2002,7 @@ CHANGE_SLAB_TEXTURE([slab x pos],[slab y pos],[texture],[fill]*)
 ```
 Where:
 
-[slab x pos][slab y pos] - The x and y coordinates of the slab. Range 0-85 on a normal sized map.
+[slab x pos],[slab y pos] - The x and y coordinates of the slab. Range 0-85 on a normal sized map.
 
 [texture] - The name or number of the texture to set. See a map editor for possible textures.
 
@@ -2041,7 +2041,7 @@ Where:
 
 [lock state] - Either `LOCKED` or `UNLOCKED`
 
-[slab x pos], [slab y pos] - The x and y coordinates of the slab. Range 0-85 on a normal sized map.
+[slab x pos],[slab y pos] - The x and y coordinates of the slab. Range 0-85 on a normal sized map.
 
 ### SET_HEART_HEALTH
 Set the Dungeon Heart health to a specific value for a player. Must be below the max health of the player.
@@ -2091,13 +2091,13 @@ Where:
 ### ADD_OBJECT_TO_LEVEL_AT_POS
 Place any object at a subtile.
 ```
-ADD_OBJECT_TO_LEVEL_AT_POS([object],[x],[y],[property],[player]*)
+ADD_OBJECT_TO_LEVEL_AT_POS([object],[subtile_x],[subtile_y],[property],[player]*)
 ```
 Where:
 
 [object] - The object name from `fxdata\objects.cfg`
 
-[x,y] - Coordinates of area center point. In subtiles (range is 1..254 on a normal sized map). 
+[subtile_x],[subtile_y] - Coordinates of area center point. In subtiles (range is 1..254 on a normal sized map). 
 
 [property] - If the objects has properties, set it. For Gold, it's the amount. If you use SPECBOX_CUSTOM to place the mystery box, it's the box number in the BOX#_ACTIVATED variable.
 
@@ -3241,11 +3241,11 @@ Positive numbers are [Effects](https://github.com/dkfans/keeperfx/blob/master/sr
 ### CREATE_EFFECT_AT_POS
 Create an Effect at a subtile.
 ```
-CREATE_EFFECT_AT_POS([effect],[x],[y],[height]*)
+CREATE_EFFECT_AT_POS([effect],[subtile_x],[subtile_y],[height]*)
 ```
 [effect] - The effect to spawn. Can be any effect or effect element that is in game, like the hearts that appear when healing, or the red smoke when claiming a room.  
 
-[x,y] - Coordinates of area center point. In subtiles (range is 1..254 on a normal sized map).
+[subtile_x],[subtile_y] - Coordinates of area center point. In subtiles (range is 1..254 on a normal sized map).
 
 [height]* - The z-position of the effect. However, when using `-41` as the 'effect' parameter, this is the gold amount displayed instead.
 
@@ -3338,7 +3338,7 @@ Where:
 
 [caster_player] - The player who counts as the casting player.
 
-[subtile_x][subtile_y] - The subtile where the power is cast. Range 1-254.
+[subtile_x],[subtile_y] - The subtile where the power is cast. Range 1-254.
   
 [power_name] - The name of the power to cast. E.g. POWER_CAVE_IN. Get the names from `fxdata\magic.cfg` or in [Power names](#power-names) section.
 
@@ -3603,11 +3603,11 @@ Where:
 
 [doorname] - The name of the door as defined in `trapdoor.cfg`.
   
-[slab x pos][slab y pos] - The x and y coordinates of the slab. Range 0-85 on a normal sized map.
+[slab x pos],[slab y pos] - The x and y coordinates of the slab. Range 0-85 on a normal sized map.
 
 [lock state] - Either `LOCKED` or `UNLOCKED`.
   
-[free] - Set to `PAID` (0) or `FREE` (1). When it is paid the price of the power is deducted from the player's gold reserves, otherwise it is free.
+[free] - Set to `PAID` (0) or `FREE` (1). When it is paid it takes a door from the players storage and fail if none available. Free always works at no cost.
 
 Note: When using ALL_PLAYERS, it will place a door that matches the owner of the slab. Using another player will fail if the slab owner is different from the desired door owner.
 
@@ -3622,6 +3622,23 @@ IF_SLAB_OWNER(33,44,PLAYER1)
   ENDIF
 ENDIF
 ```
+
+### PLACE_TRAP
+Places a trap through the script. It needs to be placed on a valid location.
+```
+PLACE_TRAP([player],[trapname],[subtile_x],[subtile_y],[free])
+```
+Where:
+
+[player] - The player’s name, e.g. PLAYER1, that will own the door.
+
+[trapname] - The name of the trap as defined in `trapdoor.cfg`.
+  
+[subtile_x],[subtile_y] - Coordinates of the map where trap is placed. In subtiles (range is 1..254 on default sized map).
+
+[free] - Set to `PAID` (0) or `FREE` (1). When it is paid it behaves exactly like when a player manually places it. Free always works at no cost and instantly arms the trap.
+
+Note: When using ALL_PLAYERS, it will place a trap that matches the owner of the slab. Using another player will fail if the slab owner is different from the desired trap owner.
 
 ### SET_CREATURE_CONFIGURATION
 Allows you to make changes to attribute values set in the unit configuration files. E.g. `Imp.cfg`.
@@ -3731,7 +3748,7 @@ Where:
 
 [caster_player] - The player who counts as the casting player.
 
-[subtile_x][subtile_y] - The subtile where the power is cast. Range 1-254.
+[subtile_x],[subtile_y] - The subtile where the power is cast. Range 1-254.
   
 [power_name] - The name of the power to cast. E.g. POWER_CAVE_IN. Get the names from `fxdata\magic.cfg` or in [Power names](#power-names) section.
 
