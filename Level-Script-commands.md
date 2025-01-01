@@ -214,6 +214,8 @@ Every KeeperFX level needs a script file to work. This page explains how to make
 </ul></details>
 
 <details><summary>New or Modified Script commands - they will only work on alpha versions</summary><ul>
+  <li><a href="#add_object_to_level-1"> ADD_OBJECT_TO_LEVEL </a> </li>
+  <li><a href="#add_object_to_level_at_pos-1"> ADD_OBJECT_TO_LEVEL_AT_POS </a> </li>
   <li><a href="#add_to_party-1"> ADD_TO_PARTY </a> </li>
   <li><a href="#location-1"> Location </a> </li>
   <li><a href="#place_door"> PLACE_DOOR </a> </li>
@@ -3537,6 +3539,42 @@ Value represented by DRAWFROM is selected at start of a map, and never changes d
 
 ## Script commands added or edited after the latest release
 Note: They will only work on alpha versions!
+
+### ADD_OBJECT_TO_LEVEL
+Place any object at a specific place on the map.
+```
+ADD_OBJECT_TO_LEVEL([object],[location],[property],[player]*,[orientation]*)
+```
+Where:
+
+[object] - The object name from `fxdata\objects.cfg`
+
+[location] - The [location](#location) you want the object to spawn. 
+
+[property] - If the objects has properties, set it. For Gold, it's the amount. If you use SPECBOX_CUSTOM to place the mystery box, it's the box number in the BOX#_ACTIVATED variable.
+
+[player]* - When used it sets the owner of the object. Leave empty or set to PLAYER_NEUTRAL to get unowned object.
+
+[orientation]* - The direction the object faces when placed. Accepts strings: `North, NorthEast, East, SouthEast, South, SouthWest, West, Northwest.`  
+Also accepts values 0~2047 where 0 is north and 1024 is south.
+
+### ADD_OBJECT_TO_LEVEL_AT_POS
+Place any object at a subtile.
+```
+ADD_OBJECT_TO_LEVEL_AT_POS([object],[subtile_x],[subtile_y],[property],[player]*,[orientation]*)
+```
+Where:
+
+[object] - The object name from `fxdata\objects.cfg`
+
+[subtile_x],[subtile_y] - Coordinates of area center point. In subtiles (range is 1..254 on a normal sized map). 
+
+[property] - If the objects has properties, set it. For Gold, it's the amount. If you use SPECBOX_CUSTOM to place the mystery box, it's the box number in the BOX#_ACTIVATED variable.
+
+[player]* - When used it sets the owner of the object. Leave empty or set to PLAYER_NEUTRAL to get unowned object.
+
+[orientation]* - The direction the object faces when placed. Accepts strings: `North, NorthEast, East, SouthEast, South, SouthWest, West, Northwest`.  
+Also accepts values 0~2047 where 0 is north and 1024 is south.
 
 ### ADD_TO_PARTY
 This command adds a unit to a party. The party leader - the unit with the highest level, or most power when equal - is the one which will follow an objective, the others will follow the leader. There is a maximum of 30 party members.
