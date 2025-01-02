@@ -3631,7 +3631,7 @@ CTA[playername] | The location where the Call to Arms power is cast by the playe
 COMBAT, LAST_DEATH_EVENT, and CTA can be used without brackets to get the human player, but this must not be used on multiplayer maps.
 
 ### PLACE_DOOR
-Places a door through the script. It needs to be placed on a valid location.
+Places a door through the script. It needs to be placed on a valid and explored location. 
 ```
 PLACE_DOOR([player],[doorname],[slab x pos],[slab y pos],[lock state],[free])
 ```
