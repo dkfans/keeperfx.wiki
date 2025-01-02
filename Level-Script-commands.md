@@ -3662,7 +3662,7 @@ ENDIF
 ```
 
 ### PLACE_TRAP
-Places a trap through the script. It needs to be placed on a valid location.
+Places a trap through the script. It needs to be placed on a valid and explored location.
 ```
 PLACE_TRAP([player],[trapname],[subtile_x],[subtile_y],[free])
 ```
