@@ -99,6 +99,12 @@ Completely new commands added by KeeperFX and hidden key combinations that were 
 #### Open Log
   Press ~ to display the keeperfx.log file. Press ~ again to close.
 
+## Commands added or edited after the latest release
+Note: They will only work on alpha versions!
+
+#### Open menu in possession
+  Press Shift+Esc to open the menu. You can now save your game. You can also press P to pause, then press Esc to open the menu.
+
 ## Dungeon Keeper commands
 
 #### Switch Screen Resolution
