@@ -3681,7 +3681,7 @@ Note: When using ALL_PLAYERS, it will place a trap that matches the owner of the
 ### SET_CREATURE_CONFIGURATION
 Allows you to make changes to attribute values set in the unit configuration files. E.g. `Imp.cfg`.
 ```
-SET_CREATURE_CONFIGURATION([creature],[variable],[value],[second value/toggle]*)
+SET_CREATURE_CONFIGURATION([creature],[variable],[value],[value 2/slot/toggle]*)
 ```
 Where:  
 
@@ -3689,12 +3689,11 @@ Where:
   
 [attribute] - The name of the creature property you want to change, works on every one. E.g. Strength, SlapsToKill, Smoke.
   
-[value] - The new value you want to set it to. It accepts the values as used in the config files. If the attribute is `Powers`, `PowersLevelRequired` or `LevelsTrainValues` it is the slot number instead (so, e.g. 4).
-
-[second value/toggle]*
+[value] - The new value you want to set it to. It accepts the values as used in the config files. 
+[value 2/slot/toggle]*
 - If there are two values to the attribute, use this value. If [value] was a slot, this is the first value instead.
+- If the `[variable]` is `Powers`, `PowersLevelRequired` or `LevelsTrainValues` it is the slot number instead (so, e.g. 4).
 - For values with jobs and SpellImmunity, leave this empty to set [value] as the only value, set to 0 to remove the value from the list of values, set to 1 to add it to the list of values.
-
   
 Use it to tweak creatures on a per map basis.
 
@@ -3709,10 +3708,13 @@ Example 2:
 ```
 REM On this level, Bile Demons sometimes like to go to the torture room, but still like to workshop.
 SET_CREATURE_CONFIGURATION(BILE_DEMON,PrimaryJobs,KINKY_TORTURE,1)
+
 REM And Mistresses no longer do, but still train
 SET_CREATURE_CONFIGURATION(DARK_MISTRESS,SecondaryJobs,KINKY_TORTURE,0)
+
 REM Orcs care only about manufacture, no longer like training
 SET_CREATURE_CONFIGURATION(ORC,PrimaryJobs,PrimaryJobs,MANUFACTURE)
+
 REM Flies like to train(8), seek the enemy(128) and fight(256), no longer explore
 SET_CREATURE_CONFIGURATION(FLY,PrimaryJobs,PrimaryJobs,392)
 ```
