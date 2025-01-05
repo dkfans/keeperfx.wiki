@@ -3713,7 +3713,7 @@ REM And Mistresses no longer do, but still train
 SET_CREATURE_CONFIGURATION(DARK_MISTRESS,SecondaryJobs,KINKY_TORTURE,0)
 
 REM Orcs care only about manufacture, no longer like training
-SET_CREATURE_CONFIGURATION(ORC,PrimaryJobs,PrimaryJobs,MANUFACTURE)
+SET_CREATURE_CONFIGURATION(ORC,PrimaryJobs,MANUFACTURE)
 
 REM Flies like to train(8), seek the enemy(128) and fight(256), no longer explore
 SET_CREATURE_CONFIGURATION(FLY,PrimaryJobs,PrimaryJobs,392)
