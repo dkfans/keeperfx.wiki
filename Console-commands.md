@@ -54,6 +54,7 @@ When you're entering a command, precede it with an exclamation point. So, type `
 | pause || Pauses the game |
 | place.slab | [name] | Spawns a slab with the name from terrain.cfg |
 | player.addgold | [player number] [quantity] | Adds specified quantity of offmap gold to the specified player |
+| player.colour | [player number] [colour] | Changes the colour of the specified player |
 | player.heart.health | [player number] [quantity]* | Sets the health of the heart of the specified player, or displays it if no health is specified |
 | player.score | PLAYER# | Displays the score of the mentioned player | 
 | player.flag | PLAYER# [#] [value]* | Displays or sets the value of script flag # of the mentioned player | 
