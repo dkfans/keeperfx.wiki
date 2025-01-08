@@ -3630,6 +3630,32 @@ CTA[playername] | The location where the Call to Arms power is cast by the playe
 
 COMBAT, LAST_DEATH_EVENT, and CTA can be used without brackets to get the human player, but this must not be used on multiplayer maps.
 
+### LOCK_POSSESSION
+Makes a player unable to exit possession mode. Does not start possession.
+```
+LOCK_POSSESSION([player],[locked state])
+```
+
+[player] - The player’s name, e.g. PLAYER1, that will be unable to exit possession.
+
+[lock state] - A Boolean value that when true (1) locks the player in possession, and when false (0) allows the player to exit again.
+
+Example:
+```
+IF(PLAYER0,VIEW_TYPE == 2)
+  QUICK_MESSAGE(13,"We are joined forever.",SKELETON)
+  SET_FLAG(PLAYER0,FLAG1,1)
+  LOCK_POSSESSION(PLAYER0,1)
+ENDIF
+
+IF(PLAYER0,FLAG1 == 1)
+  IF(PLAYER0,VIEW_TYPE == 1)
+    LOCK_POSSESSION(PLAYER0,0)
+    QUICK_INFORMATION(14,"You and your Skeleton died")
+  ENDIF
+ENDIF
+```
+
 ### PLACE_DOOR
 Places a door through the script. It needs to be placed on a valid and explored location. 
 ```
