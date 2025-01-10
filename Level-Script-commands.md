@@ -3659,7 +3659,7 @@ ENDIF
 ### PLACE_DOOR
 Places a door through the script. It needs to be placed on a valid and explored location. 
 ```
-PLACE_DOOR([player],[doorname],[slab x pos],[slab y pos],[lock state],[free])
+PLACE_DOOR([player],[doorname],[slab x pos],[slab y pos],[locked],[free])
 ```
 Where:
 
@@ -3669,9 +3669,9 @@ Where:
   
 [slab x pos],[slab y pos] - The x and y coordinates of the slab. Range 0-85 on a normal sized map.
 
-[lock state] - Either `LOCKED` or `UNLOCKED`.
+[locked] - Boolean, accepts `LOCKED` (1) or `UNLOCKED` (0).
   
-[free] - Set to `PAID` (0) or `FREE` (1). When it is paid it takes a door from the players storage and fail if none available. Free always works at no cost.
+[free] - Boolean, accepts `FREE` (1) or `PAID` (0). When it is paid it takes a door from the players storage and fail if none available. Free always works at no cost.
 
 Note: When using ALL_PLAYERS, it will place a door that matches the owner of the slab. Using another player will fail if the slab owner is different from the desired door owner.
 
@@ -3700,7 +3700,7 @@ Where:
   
 [subtile_x],[subtile_y] - Coordinates of the map where trap is placed. In subtiles (range is 1..254 on default sized map).
 
-[free] - Set to `PAID` (0) or `FREE` (1). When it is paid it behaves exactly like when a player manually places it. Free always works at no cost and instantly arms the trap.
+[free] - Boolean, accepts `FREE` (1) or `PAID` (0). When it is paid it behaves exactly like when a player manually places it. Free always works at no cost and instantly arms the trap.
 
 Note: When using ALL_PLAYERS, it will place a trap that matches the owner of the slab. Using another player will fail if the slab owner is different from the desired trap owner.
 
