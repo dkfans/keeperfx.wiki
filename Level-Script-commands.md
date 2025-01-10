@@ -219,6 +219,7 @@ Every KeeperFX level needs a script file to work. This page explains how to make
   <li><a href="#add_object_to_level_at_pos-1"> ADD_OBJECT_TO_LEVEL_AT_POS </a> </li>
   <li><a href="#add_to_party-1"> ADD_TO_PARTY </a> </li>
   <li><a href="#location-1"> Location </a> </li>
+  <li><a href="#lock_possession"> LOCK_POSSESSION </a> </li>
   <li><a href="#place_door"> PLACE_DOOR </a> </li>
   <li><a href="#place_trap"> PLACE_TRAP </a> </li>
   <li><a href="#set_creature_configuration-1"> SET_CREATURE_CONFIGURATION </a> </li>
