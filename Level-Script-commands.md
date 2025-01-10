@@ -214,7 +214,7 @@ Every KeeperFX level needs a script file to work. This page explains how to make
 </ul></details>
 
 <details><summary>New or Modified Script commands - they will only work on alpha versions</summary><ul>
-  <li><a href="#boolean_values"> Boolean values </a> </li>
+  <li><a href="#boolean-values"> Boolean values </a> </li>
   <li><a href="#add_object_to_level-1"> ADD_OBJECT_TO_LEVEL </a> </li>
   <li><a href="#add_object_to_level_at_pos-1"> ADD_OBJECT_TO_LEVEL_AT_POS </a> </li>
   <li><a href="#add_to_party-1"> ADD_TO_PARTY </a> </li>
