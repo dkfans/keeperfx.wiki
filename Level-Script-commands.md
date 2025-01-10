@@ -3664,24 +3664,24 @@ COMBAT, LAST_DEATH_EVENT, and CTA can be used without brackets to get the human 
 ### LOCK_POSSESSION
 Makes a player unable to exit possession mode. Does not start possession.
 ```
-LOCK_POSSESSION([player],[locked state])
+LOCK_POSSESSION([player],[locked])
 ```
 
 [player] - The player’s name, e.g. PLAYER1, that will be unable to exit possession.
 
-[lock state] - A Boolean value that when true (1) locks the player in possession, and when false (0) allows the player to exit again.
+[locked] - Boolean, accepts `LOCKED` (1) or `UNLOCKED` (0). When true locks the player in possession, when false allows the player to exit again.
 
 Example:
 ```
 IF(PLAYER0,VIEW_TYPE == 2)
   QUICK_MESSAGE(13,"We are joined forever.",SKELETON)
   SET_FLAG(PLAYER0,FLAG1,1)
-  LOCK_POSSESSION(PLAYER0,1)
+  LOCK_POSSESSION(PLAYER0,ENABLED)
 ENDIF
 
 IF(PLAYER0,FLAG1 == 1)
   IF(PLAYER0,VIEW_TYPE == 1)
-    LOCK_POSSESSION(PLAYER0,0)
+    LOCK_POSSESSION(PLAYER0,DISABLED)
     QUICK_INFORMATION(14,"You and your Skeleton died")
   ENDIF
 ENDIF
