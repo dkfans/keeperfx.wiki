@@ -214,6 +214,7 @@ Every KeeperFX level needs a script file to work. This page explains how to make
 </ul></details>
 
 <details><summary>New or Modified Script commands - they will only work on alpha versions</summary><ul>
+  <li><a href="#boolean_values"> Boolean values </a> </li>
   <li><a href="#add_object_to_level-1"> ADD_OBJECT_TO_LEVEL </a> </li>
   <li><a href="#add_object_to_level_at_pos-1"> ADD_OBJECT_TO_LEVEL_AT_POS </a> </li>
   <li><a href="#add_to_party-1"> ADD_TO_PARTY </a> </li>
@@ -3540,6 +3541,36 @@ Value represented by DRAWFROM is selected at start of a map, and never changes d
 ## Script commands added or edited after the latest release
 Note: They will only work on alpha versions!
 
+### Boolean values
+
+Many script commands have a variable where the player needs to put in 0 or 1. For readability the script can now also understand boolean strings.  
+The following values are understood:
+| 1 | True | Yes | On | Enable | Enabled |
+|--------|--------|--------|--------|--------|--------|
+| 0 | False | No | Off | Disable | Disabled |
+
+These commands accepts the boolean values where they previously only had 0/1:
+
+- ADD_HEART_HEALTH
+- BONUS_LEVEL_TIME
+- COMPUTE_FLAG
+- DEAD_CREATURES_RETURN_TO_POOL
+- DISPLAY_COUNTDOWN
+- DISPLAY_TIMER
+- HIDE_HERO_GATE
+- LOCK_POSSESSION
+- RUN_AFTER_VICTORY
+- SET_CREATURE_PROPERTY
+- SET_CREATURE_TENDENCIES
+
+These commands accept the same values, but allow other strings (e.g. 'Free' as '1') for the boolean field:
+
+- CONCEAL_MAP_RECT
+- PLACE_DOOR
+- PLACE_TRAP
+- USE_POWER_ON_PLAYERS_CREATURES
+
+
 ### ADD_OBJECT_TO_LEVEL
 Place any object at a specific place on the map.
 ```
@@ -3892,7 +3923,7 @@ Where:
 
 [power_level] - The charge level of the power. Range 1-9. Is ignored for powers that cannot be charged.
 
-[free] - Set to `PAID` (0) or `FREE` (1). When it is paid the price of the power is deducted from the player's gold reserves, otherwise it is free.
+[free] - Boolean, accepts `FREE` (1) or `PAID` (0). When it is paid the price of the power is deducted from the player's gold reserves, otherwise it is free.
 
 
 ## Deprecated
