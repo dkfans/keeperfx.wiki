@@ -3661,18 +3661,20 @@ Where:
 [objective] - The target of the creatures and where they will make for when they enter the level. You will not need to specify the target player yet. This will be done when you place the party on the map.
 
 These are the possible objectives:
-objective 	description
-ATTACK_DUNGEON_HEART 	Attack the nearest Dungeon Heart.
-ATTACK_ENEMIES 	Attack any enemies.
-ATTACK_ROOMS 	Attack the nearest rooms.
-DEFEND_HEART 	Go to own heart and defend it until destroyed.
-DEFEND_LOCATION 	Never do any objective.
-DEFEND_PARTY 	Will not do any objective so will not assume party leadership.
-DEFEND_ROOMS 	Defend nearest owned room, not counting portals, hearts or bridges.
-SABOTAGE_ROOMS 	Attacks the nearest rooms. Will avoid combat if it can.
-SNIPE_DUNGEON_HEART 	Attack the nearest Dungeon Heart, and will totally ignore anything else.
-STEAL_GOLD 	Steal gold from the Treasure Room (amount depends on GoldHold parameter of the creature). Will avoid combat if it can.
-STEAL_SPELLS 	Go to Library and steal one spell book. Will avoid combat if it can.
+
+| *objective* | *description* |
+|:------- |:---------------- |
+| ATTACK_DUNGEON_HEART | Attack the nearest Dungeon Heart. |
+| ATTACK_ENEMIES | Attack any enemies. |
+| ATTACK_ROOMS | Attack the nearest rooms. |
+| DEFEND_HEART | Go to own heart and defend it until destroyed. |
+| DEFEND_LOCATION | Never do any objective. |
+| DEFEND_PARTY | Will not do any objective so will not assume party leadership. |
+| DEFEND_ROOMS| Defend nearest owned room, not counting portals, hearts or bridges. |
+| SABOTAGE_ROOMS | Attacks the nearest rooms. Will avoid combat if it can. |
+| SNIPE_DUNGEON_HEART | Attack the nearest Dungeon Heart, and will totally ignore anything else. |
+| STEAL_GOLD | Steal gold from the Treasure Room (amount depends on GoldHold parameter of the creature). Will avoid combat if it can. |
+| STEAL_SPELLS | Go to Library and steal one spell book. Will avoid combat if it can. |
 
 [countdown] - Number of game turns before the leader of the party start moving to the objective, in addition to the default 400 turns. Accepts negative values down to -400 to make them act sooner.
 
