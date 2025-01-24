@@ -215,6 +215,7 @@ Every KeeperFX level needs a script file to work. This page explains how to make
 
 <details><summary>New or Modified Script commands - they will only work on alpha versions</summary><ul>
   <li><a href="#boolean-values"> Boolean values </a> </li>
+  <li><a href="#add_creature_to_level-1"> ADD_CREATURE_TO_LEVEL </a> </li>
   <li><a href="#add_object_to_level-1"> ADD_OBJECT_TO_LEVEL </a> </li>
   <li><a href="#add_object_to_level_at_pos-1"> ADD_OBJECT_TO_LEVEL_AT_POS </a> </li>
   <li><a href="#add_to_party-1"> ADD_TO_PARTY </a> </li>
@@ -3571,6 +3572,40 @@ These commands accept the same values, but allow other strings (e.g. 'Free' as '
 - PLACE_TRAP
 - USE_POWER_ON_PLAYERS_CREATURES
 
+### ADD_CREATURE_TO_LEVEL
+This command will add a number of new creatures to the level at the co-ordinates of a specifies Action Point. You cannot set where the creatures head for so you may need to use a party instead.
+```
+ADD_CREATURE_TO_LEVEL([player],[creature],[action point],[a],[experience],[gold],[spawn type]*)
+```
+Where: 
+
+[player] - The name of the player, e.g. PLAYER1, that the creatures belong to. See [Players](#players) section for more information.
+
+[creature] - The creature’s name, e.g. DRAGON. See [Creatures](#creatures) section for more information.
+
+[action point] - The number of the Action Point where the creatures will appear. Positive integer value. See [Action points](#action-points) section for more information.
+If you want a creature to appear at a Hero Gate, you will need to enter the Hero Gate’s number here. The number must have a minus sign in front of it to distinguish it from the normal Action Points. For example, if you want the creature to appear at Hero Gate 4, the [action point] number will be -4.
+If you want a creature to appear at player's Dungeon Heart, you need to enter the player's name instead of the number (see [Players](#players) section).
+
+[a] - The number of creatures that will appear at the Action Point. This can be any number but remember that you can only have up to 255 creatures on the map at any one time so this number should not be too high.
+
+[experience] - The experience level of the creatures.
+
+[gold] - The amount of gold carried by the creatures.
+
+[spawn type]* - Optional value determining how the creature spawns, which can be set to:
+
+* DEFAULT - The behavior it has without the param. This means at action point heroes will fall from ceilings, and at hero gates they jump in.
+* NONE - The behaviors non-roaming creatures show when they enter at an action point: nothing
+* JUMP - The behavior units do at a hero gate, jumping in.
+* FALL - Falling from the ceiling with a short delay and rocks.
+* INIT / INITIALIZE - Looks like 'NONE', but acts like the unit is preplaced on the map. Can be used to assign units to rooms like guard post and prisons.
+
+Example:
+```
+REM Add 7 level 4 Hero Wizards who are carrying 400 gold at Action Point 3
+ADD_CREATURE_TO_LEVEL(PLAYER_GOOD,WIZARD,3,7,4,400)
+```
 
 ### ADD_OBJECT_TO_LEVEL
 Place any object at a specific place on the map.
