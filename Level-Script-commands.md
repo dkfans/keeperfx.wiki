@@ -224,6 +224,7 @@ Every KeeperFX level needs a script file to work. This page explains how to make
   <li><a href="#place_door"> PLACE_DOOR </a> </li>
   <li><a href="#place_trap"> PLACE_TRAP </a> </li>
   <li><a href="#set_creature_configuration-1"> SET_CREATURE_CONFIGURATION </a> </li>
+  <li><a href="#set_digger"> SET_DIGGER </a> </li>
   <li><a href="#set_flag-1"> SET_FLAG </a> </li>
   <li><a href="#use_power-1"> USE_POWER </a> </li>
   <li><a href="#use_power_at_location-1"> USE_POWER_AT_LOCATION </a> </li>
@@ -3816,6 +3817,28 @@ SET_CREATURE_CONFIGURATION(ORC,PrimaryJobs,MANUFACTURE)
 
 REM Flies like to train(8), seek the enemy(128) and fight(256), no longer explore
 SET_CREATURE_CONFIGURATION(FLY,PrimaryJobs,PrimaryJobs,392)
+```
+
+### SET_DIGGER
+Determines which digger creature takes the top spot in the creature menu.
+```
+SET_DIGGER([player],[creature])
+```
+Where:
+
+[player] - The player’s name, e.g. PLAYER1, that will get a different main digger.
+
+[creature] - The creature name, e.g. BILE_DEMON.
+
+Example:
+```
+REM Friendship with imps is over, now beetles are my best friend
+IF(PLAYER0,SACRIFICED[IMP] > 16)
+  SET_CREATURE_PROPERTY(IMP,SPECIAL_DIGGER,0)
+  SET_CREATURE_PROPERTY(BUG,DIGGING_CREATURE,1)
+  SET_DIGGER(PLAYER0,BUG)
+  QUICK_OBJECTIVE(1,"Your imps refuse to do any more work. Luckily your beetles will step up.")
+ENDIF
 ```
 
 ### SET_FLAG
