@@ -1432,7 +1432,7 @@ MAX_CREATURES(PLAYER0,IMPORT(PLAYER1,CAMPAIGN_FLAG1))
 ```
 
 ### SET_TIMER
-Sets up a timer that increases by 1 every game turn from when it was triggered.
+Sets up a timer that increases by 1 every game turn from when it was triggered. There are 20 game turns per second when the game runs on default speed.
 ```
 SET_TIMER([player],[timer])
 ```
