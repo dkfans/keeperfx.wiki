@@ -1950,7 +1950,7 @@ Where:
 
 [height] - The height of the area in subtiles
 
-[hide revealed]* is optional, but set to 1 or ALL also hides rocks, gems and gold. On 0 it conceals slabs that are concealed at map start.
+[hide revealed]* is optional. Set to 0 to conceal slabs that are typically concealed at map start, but including neutral portals. Set to 1 or ALL to also hide impenetrable rock, gems and gold. 
 
 ### CHANGE_SLAB_OWNER
 Changes the owner of a slab on the map to specified player. If it's part of a room, the entire room changes owner.
