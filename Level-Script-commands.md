@@ -3004,7 +3004,7 @@ Where:
 
 [player] - The computer player’s name, e.g. PLAYER1. See [Players](#players) section for more information.
 
-["process name"] - Text name of the process which is being changed. See [Computer Player Control Parameters](#computer-player-control-parameters) for more information.
+["process name"] - Text name of the process which is being changed. See `fxdata\keepcompp.cfg` for more information.
 
 [priority] - Priority of the process. This parameter controls which process to choose if more than one process has met the conditions to be conducted.
 
@@ -3122,7 +3122,7 @@ Where:
 
 [player] - The computer player’s name, e.g. PLAYER1. See [Players](#players) section for more information.
 
-["checks name"] - Text name of the check which is being altered. See [Computer Player Control Parameters](#computer-player-control-parameters) for more information.
+["checks name"] - Text name of the check which is being altered. See `fxdata\keepcompp.cfg`. for more information.
 
 [check every] - Number of turns before repeating the test.
 
@@ -3160,7 +3160,7 @@ Where:
 
 [player] - The computer player’s name, e.g. PLAYER1.  
 
-["event name"] - Text name of the event which is being altered. See `fxdata\keepcompp.cfg`.  
+["event name"] - Text name of the event which is being altered. See `fxdata\keepcompp.cfg` for more information.  
 
 [value3] - Updates the third number listed at Values. (test_interval)  
 
