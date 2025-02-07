@@ -74,6 +74,8 @@ eg. `PLAYER0.REWARDED.IMP = 1`
 
 attempting to assign to a variable that's not assignable will throw an error
 
+commands that select a creature by criteria in DKScript now take a Creature directly, to still fetch them by criteria you can use getCreatureByCriterion
+
 ## savegames
 
 all globals should be the global Game table, so it gets serialized
