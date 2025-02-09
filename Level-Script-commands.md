@@ -231,6 +231,7 @@ Every KeeperFX level needs a script file to work. This page explains how to make
   <li><a href="#use_power_at_pos-1"> USE_POWER_AT_POS </a> </li>
   <li><a href="#use_power_on_creature-1"> USE_POWER_ON_CREATURE </a> </li>
   <li><a href="#use_power_on_players_creatures-1"> USE_POWER_ON_PLAYERS_CREATURES </a> </li>
+  <li><a href="#variables-1"> Variables </a> </li>
 </ul></details>
 
 <details><summary>Deprecated</summary><ul>
@@ -3990,6 +3991,15 @@ Where:
 
 [free] - Boolean, accepts `FREE` (1) or `PAID` (0). When it is paid the price of the power is deducted from the player's gold reserves, otherwise it is free.
 
+### Variables
+
+Variables are names that have a number associated with them, e.g. the MONEY variable contains the amount of gold that player has. Most variables in Dungeon Keeper are individual to each player and are constantly updated with the correct information. Some, such as the FLAGS (see [SET_FLAG](#set_flag) command for more information) need to be created and updated by the script.
+
+The following variables are used by Dungeon Keeper FX:
+
+| *variable* | *description* |
+|:------- |:---------------- |
+| TOTAL_SLAPS | The amount of times the player slapped anything. |
 
 ## Deprecated
 ### SET_CREATURE_STRENGTH
