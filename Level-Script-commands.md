@@ -4178,3 +4178,18 @@ IF(PLAYER_GOOD,BARRACKS == 0)
 ENDIF
 ```
 </details>
+<details><summary>Limit imps to a fixed amount</summary>
+
+```
+REM When the player reaches 15 imps, he can no longer make imps. Tell him the first time.
+IF(PLAYER0,TOTAL_IMP >= 15)
+	QUICK_OBJECTIVE(5,"Having 15 imps is the maximum")
+	NEXT_COMMAND_REUSABLE
+	MAGIC_AVAILABLE(PLAYER1,POWER_IMP,0,0)
+ENDIF
+IF(PLAYER0,TOTAL_IMP < 15)
+	NEXT_COMMAND_REUSABLE
+	MAGIC_AVAILABLE(PLAYER1,POWER_IMP,0,0)
+ENDIF
+```
+</details>
