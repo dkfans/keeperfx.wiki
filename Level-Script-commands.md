@@ -1797,7 +1797,7 @@ DISPLAY_MESSAGE([a], [icon])
 
   [a] - The number of the message, assigned to it in .po or .pot translation file.
 
-  [icon] - The name of the player, creature, creature spell, Keeper power, creature instance, room, or query icon that is shown as the sender of the message. Accepts `None` for no icon.
+  [icon] - The name of the player, creature, creature spell, Keeper power, creature instance, room, or creature query panel icon that is shown as the sender of the message, as named in their respective .cfg file. Accepts `None` for no icon.
 
 ### QUICK_MESSAGE
   Works like [DISPLAY_MESSAGE](#display_message), but instead of using a string from translations, allows to type it directly.
