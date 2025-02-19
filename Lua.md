@@ -33,7 +33,7 @@ see fxdata/lua/triggers.lua for all existing triggers
 
 ## commands 
 all native functions can be found in this file, 
-https://github.com/dkfans/keeperfx/blob/d3c1fb33bd25dd01eac76385a07ae99b6040eb0f/lua/native.lua
+https://github.com/PieterVdc/keeperfx/blob/lua/config/fxdata/lua/native.lua
 the file makes the IDE aware of the functions DK provides, and doubles as documentation if you want to find something
 
 the lua has support for most of the commands in the DKscript language, while also repeated in the native.lua file, the dkscript documentation could also be referenced for the overlapping ones, some commands might be changed, and some might only exist in 1 of the 2 or have an alternative way of doing so
