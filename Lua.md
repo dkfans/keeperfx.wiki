@@ -72,7 +72,7 @@ end
 in the sample eventData.stl_x,eventData.stl_y are used
 
 note, not all spells target specific units, in that case Thing would be nil
-same with the subtile for spells like POWER_ARMAGEDDON and POWER_OBEY, those affect the entire level, thus making Thig stl_x stl_y all nil
+same with the subtile for spells like POWER_ARMAGEDDON and POWER_OBEY, those affect the entire level, thus making Thing, stl_x, stl_y all nil
 
 
 
