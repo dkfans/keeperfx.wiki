@@ -4,32 +4,77 @@ currently lua is not complete, and not yet usable in keeperfx, wip code for it i
 https://github.com/dkfans/keeperfx/pull/2043
 the documentation itself is also wip and bound to change
 
-the lua version keeperfx uses is 5.1 for the base language see the lua documentation,
+keeperfx uses luajit wich is based on the 5.1 of the lua language see the lua documentation, or any other 
 this page will only go over the keeperfx specific implementation
 https://www.lua.org/manual/5.1/
-
-lua is used in a lot of places, documentation of those games could also prove useful
-an example would be Warcraft III reforged, ofcource the Warcraft specific stuff won't apply to Dungeon keeper, but might still prove usefull
-https://www.hiveworkshop.com/threads/a-comprehensive-guide-to-mapping-in-lua.341880/
 
 ### setup ide
 the recommended ide for writing is vscode together with this lua extention
 
 https://marketplace.visualstudio.com/items?itemName=sumneko.lua
-vscode extention, point workspace to correct folder, 
+vscode extention, point workspace to correct folder, TODO say where
+change from 5.4 to luajit TODO say where
 
 
 
 ## triggers
+The logic in the scripts will be based on events that happen within the game,
+all of the triggers can be found in fxdata/lua/triggers.lua
+Here we'll show an example of 1 simple trigger, in this case when a unit gets slapped, something will happen as the location of the slap
+```
+function ThingToDoWhenSlapIsCast(eventData,triggerData)
+  ThingToDoAtSlapPosition(eventData.stl_x,eventData.stl_y)
+end
 
-```	-- keep spawning randomly generated parties every 4800 turns. loops
-local party_spawn_timer = CreateTrigger()
-        TriggerRegisterTimerEvent(party_spawn_timer, 4800, true) -- true for repeating timer
-	TriggerAddCondition(party_spawn_timer, function() return (Game.wavenumber < 10) end) -- only up to wave 10
-        TriggerAddAction(party_spawn_timer, partySpawn)
+function OnGameStart()
+  RegisterPowerCastEvent(ThingToDoWhenSlapIsCast, "POWER_SLAP")
+end
+```
+the OnGameStart is a fixed function that will always trigger when the level starts, here you could call the initial setup of everything in the level, and create the base set of triggers, most of them will be created here, but if your logic requires it they can definitely be added inside of functions called by other triggers
+
+
+```
+---@param action function|string the function to call when the event happens
+---@param powerKind? power_kind the spell type that triggers the event
+---@return Trigger
+function RegisterPowerCastEvent(action,powerKind)
+    local trigData = {PowerKind = powerKind}
+    local trigger = CreateTrigger("PowerCast",action,trigData)
+    if powerKind then
+        TriggerAddCondition(trigger, function(eventData,triggerData) return eventData.PowerKind == triggerData.PowerKind end)
+    end
+    return trigger
+end
 ```
 
-see fxdata/lua/triggers.lua for all existing triggers
+in the function you can see the event type that can trigger this event is "PowerCast", powerKind being optional and if not left out, it has an extra condition to only trigger when the triggers powerkind matches the one in of the event
+
+you can then find the ProcessEvent to find all event related data available to the script
+```
+--- Called when a spell is cast on a unit
+--- @param pwkind power_kind
+--- @param caster Player
+--- @param target_thing Creature
+--- @param stl_x integer
+--- @param stl_y integer
+--- @param splevel integer
+function OnPowerCast(pwkind, caster, target_thing, stl_x, stl_y, splevel)
+    local eventData = {}
+    eventData.Thing = target_thing
+    eventData.PowerKind = pwkind
+    eventData.Player = caster
+    eventData.stl_x = stl_x
+    eventData.stl_y = stl_y
+    eventData.splevel = splevel
+    ProcessEvent("PowerCast",eventData)
+end
+```
+in the sample eventData.stl_x,eventData.stl_y are used
+
+note, not all spells target specific units, in that case Thing would be nil
+same with the subtile for spells like POWER_ARMAGEDDON and POWER_OBEY, those affect the entire level, thus making Thig stl_x stl_y all nil
+
+
 
 ## commands 
 all native functions can be found in this file, 
