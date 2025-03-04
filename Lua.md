@@ -1,80 +1,88 @@
-# Wip Lua documentation
-## introduction
-currently lua is not complete, and not yet usable in keeperfx, wip code for it in this PR
-https://github.com/dkfans/keeperfx/pull/2043
-the documentation itself is also wip and bound to change
+# Lua Documentation (WIP)
 
-keeperfx uses luajit wich is based on the 5.1 of the lua language see the lua documentation, or any other 
-this page will only go over the keeperfx specific implementation
-https://www.lua.org/manual/5.1/
+## Introduction
+Lua support in KeeperFX is currently incomplete and not yet functional. The work-in-progress implementation is available in [this PR](https://github.com/dkfans/keeperfx/pull/2043). This documentation is also a work in progress and subject to change.
 
-### setup ide
-the recommended ide for writing is vscode together with this lua extention
+KeeperFX uses LuaJIT, which is based on Lua 5.1. For general Lua language reference, see the [official Lua 5.1 manual](https://www.lua.org/manual/5.1/). This document focuses specifically on KeeperFX's Lua implementation.
 
-https://marketplace.visualstudio.com/items?itemName=sumneko.lua
-vscode extention, point workspace to correct folder, TODO say where
-change from 5.4 to luajit TODO say where
+## Setup IDE
+The recommended IDE for writing Lua scripts in KeeperFX is **VS Code** with the [sumneko Lua extension](https://marketplace.visualstudio.com/items?itemName=sumneko.lua).
 
+### Steps to Set Up:
+1. Install the Lua extension in VS Code.
+2. Set the workspace folder and path. **(TODO: more detail)**
+3. Change the Lua runtime to LuaJIT:
+   - Open **VS Code Settings** (`Ctrl + ,`).
+   - Search for "Lua › Runtime › Version."
+   - Set it to **LuaJIT**.
 
+## Triggers
+Lua scripts in KeeperFX are event-driven, meaning they respond to in-game events (triggers). All available triggers are defined in `fxdata/lua/triggers.lua`**(TODO: Make link to final file in github)**.
 
-## triggers
-The logic in the scripts will be based on events that happen within the game,
-all of the triggers can be found in fxdata/lua/triggers.lua
-Here we'll show an example of 1 simple trigger, in this case when a unit gets slapped, something will happen as the location of the slap
-```
-function ThingToDoWhenSlapIsCast(eventData,triggerData)
-  ThingToDoAtSlapPosition(eventData.stl_x,eventData.stl_y)
+### Example: Detecting a Creature Being Slapped
+The following example listens for when a creature is slapped and executes an action at the slap's location:
+
+```lua
+function ThingToDoWhenSlapIsCast(eventData, triggerData)
+  ThingToDoAtSlapPosition(eventData.stl_x, eventData.stl_y)
 end
 
 function OnGameStart()
   RegisterPowerCastEvent(ThingToDoWhenSlapIsCast, "POWER_SLAP")
 end
 ```
-the OnGameStart is a fixed function that will always trigger when the level starts, here you could call the initial setup of everything in the level, and create the base set of triggers, most of them will be created here, but if your logic requires it they can definitely be added inside of functions called by other triggers
 
+- `OnGameStart` is a fixed function that runs at level start. It is commonly used to set up triggers.
+- `RegisterPowerCastEvent` binds an event listener for when a spell is cast.
 
-```
----@param action function|string the function to call when the event happens
----@param powerKind? power_kind the spell type that triggers the event
+### Registering an Event Listener
+The function below registers an event trigger for a spell being cast:
+
+```lua
+---@param action function|string Function to call when the event occurs
+---@param powerKind? power_kind Optional: Specific spell type that triggers the event
 ---@return Trigger
-function RegisterPowerCastEvent(action,powerKind)
+function RegisterPowerCastEvent(action, powerKind)
     local trigData = {PowerKind = powerKind}
-    local trigger = CreateTrigger("PowerCast",action,trigData)
+    local trigger = CreateTrigger("PowerCast", action, trigData)
     if powerKind then
-        TriggerAddCondition(trigger, function(eventData,triggerData) return eventData.PowerKind == triggerData.PowerKind end)
+        TriggerAddCondition(trigger, function(eventData, triggerData)
+            return eventData.PowerKind == triggerData.PowerKind
+        end)
     end
     return trigger
 end
 ```
 
-in the function you can see the event type that can trigger this event is "PowerCast", powerKind being optional and if not left out, it has an extra condition to only trigger when the triggers powerkind matches the one in of the event
+- The event type is **"PowerCast"**.
+- If `powerKind` is specified, the event will only trigger for that spell type.
+- Use `ProcessEvent` to access event data.
 
-you can then find the ProcessEvent to find all event related data available to the script
-```
+### Event Data Structure
+
+```lua
 --- Called when a spell is cast on a unit
---- @param pwkind power_kind
---- @param caster Player
---- @param target_thing Creature
---- @param stl_x integer
---- @param stl_y integer
---- @param splevel integer
+--- @param pwkind power_kind Spell type
+--- @param caster Player Caster of the spell
+--- @param target_thing Creature Target creature (if applicable)
+--- @param stl_x integer X-coordinate (if applicable)
+--- @param stl_y integer Y-coordinate (if applicable)
+--- @param splevel integer Spell level
 function OnPowerCast(pwkind, caster, target_thing, stl_x, stl_y, splevel)
-    local eventData = {}
-    eventData.Thing = target_thing
-    eventData.PowerKind = pwkind
-    eventData.Player = caster
-    eventData.stl_x = stl_x
-    eventData.stl_y = stl_y
-    eventData.splevel = splevel
-    ProcessEvent("PowerCast",eventData)
+    local eventData = {
+        Thing = target_thing,
+        PowerKind = pwkind,
+        Player = caster,
+        stl_x = stl_x,
+        stl_y = stl_y,
+        splevel = splevel
+    }
+    ProcessEvent("PowerCast", eventData)
 end
 ```
-in the sample eventData.stl_x,eventData.stl_y are used
 
-note, not all spells target specific units, in that case Thing would be nil
-same with the subtile for spells like POWER_ARMAGEDDON and POWER_OBEY, those affect the entire level, thus making Thing, stl_x, stl_y all nil
-
-
+**Note:**
+- Not all spells target specific units or locations, those values would then just be `nil`
 
 ## commands 
 all native functions can be found in this file, 
