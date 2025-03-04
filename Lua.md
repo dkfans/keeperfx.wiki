@@ -54,11 +54,11 @@ function RegisterPowerCastEvent(action, powerKind)
 end
 ```
 
-- The event type is **"PowerCast"**.
 - If `powerKind` is specified, the event will only trigger for that spell type.
-- Use `ProcessEvent` to access event data.
+- The event type is **"PowerCast"**.
 
-### Event Data Structure
+the `OnPowerCast` has more details on all the data that is accessible related to the event
+
 
 ```lua
 --- Called when a spell is cast on a unit
