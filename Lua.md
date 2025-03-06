@@ -7,6 +7,7 @@ KeeperFX uses LuaJIT, which is based on Lua 5.1. For general Lua language refere
 
 ## Setup IDE
 The recommended IDE for writing Lua scripts in KeeperFX is **VS Code** with the [sumneko Lua extension](https://marketplace.visualstudio.com/items?itemName=sumneko.lua).
+
 **Note:**
 - This is the second one when searching for lua extension in vscode, the first one isn't as comprehensive as the sumneko one
 
