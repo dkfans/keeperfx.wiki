@@ -226,6 +226,7 @@ Every KeeperFX level needs a script file to work. This page explains how to make
   <li><a href="#set_creature_configuration-1"> SET_CREATURE_CONFIGURATION </a> </li>
   <li><a href="#set_digger"> SET_DIGGER </a> </li>
   <li><a href="#set_flag-1"> SET_FLAG </a> </li>
+  <li><a href="#set_game_rule-1"> SET_GAME_RULE </a> </li>
   <li><a href="#use_power-1"> USE_POWER </a> </li>
   <li><a href="#use_power_at_location-1"> USE_POWER_AT_LOCATION </a> </li>
   <li><a href="#use_power_at_pos-1"> USE_POWER_AT_POS </a> </li>
@@ -3876,6 +3877,28 @@ REM When player found both boxes with number 3, set the campaign flag give a uni
 IF(PLAYER0,BOX3_ACTIVATED >= 2)
   SET_FLAG(PLAYER0,CAMPAIGN_FLAG1,1)
 ENDIF
+```
+
+### SET_GAME_RULE
+Allows you to make changes to door values set in `rules.cfg`. You can make them conditional with IF statements.
+```
+SET_GAME_RULE([rulename],[val1])
+```
+Where:  
+
+[rulename] - The name of the variable you want to change.
+
+[val1] - The value you want to give it.
+
+  * Almost all rules are configurable, except for those in [research] and [sacrifices] blocks.
+
+  * To set multiple bugs with `PreserveClassicBugs`, put them between quotation marks.
+
+
+Example:
+```
+SET_GAME_RULE(ImpWorkExperience,"200")
+SET_GAME_RULE(PreserveClassicBugs,"RESURRECT_FOREVER FULLY_HAPPY_WITH_GOLD")
 ```
 
 
