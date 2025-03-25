@@ -227,6 +227,7 @@ Every KeeperFX level needs a script file to work. This page explains how to make
   <li><a href="#set_digger"> SET_DIGGER </a> </li>
   <li><a href="#set_flag-1"> SET_FLAG </a> </li>
   <li><a href="#set_game_rule-1"> SET_GAME_RULE </a> </li>
+  <li><a href="#set_room_configuration-1"> SET_ROOM_CONFIGURATION </a> </li>
   <li><a href="#use_power-1"> USE_POWER </a> </li>
   <li><a href="#use_power_at_location-1"> USE_POWER_AT_LOCATION </a> </li>
   <li><a href="#use_power_at_pos-1"> USE_POWER_AT_POS </a> </li>
@@ -3783,19 +3784,20 @@ Note: When using ALL_PLAYERS, it will place a trap that matches the owner of the
 ### SET_CREATURE_CONFIGURATION
 Allows you to make changes to attribute values set in the unit configuration files. E.g. `Imp.cfg`.
 ```
-SET_CREATURE_CONFIGURATION([creature],[variable],[value],[value 2/slot/toggle]*)
+SET_CREATURE_CONFIGURATION([creature],[attribute],[value],[value2/slot/toggle]*)
 ```
 Where:  
 
 [creature] - Creature model to be modified.
   
-[attribute] - The name of the creature property you want to change, works on every one. E.g. Strength, SlapsToKill, Smoke.
+[attribute] - The name of the creature attribute you want to change, works on every one. E.g. Strength, SlapsToKill, Smoke.
   
-[value] - The new value you want to set it to. It accepts the values as used in the config files. 
-[value 2/slot/toggle]*
+[value] - The new value you want to set it to. It accepts the values as used in the config files.  
+
+[value2/slot/toggle]*
 - If there are two values to the attribute, use this value. If [value] was a slot, this is the first value instead.
-- If the `[variable]` is `Powers`, `PowersLevelRequired` or `LevelsTrainValues` it is the slot number instead (so, e.g. 4).
-- For values with jobs and SpellImmunity, leave this empty to set [value] as the only value, set to 0 to remove the value from the list of values, set to 1 to add it to the list of values.
+- If the `[attribute]` is `Powers`, `PowersLevelRequired` or `LevelsTrainValues` it is the slot number instead (so, e.g. 4).
+- For values with jobs and SpellImmunity, leave this empty to set [value] as the only value. Or set to 0 to remove the value from the list of values. Or set to 1 to add it to the list of values.
   
 Use it to tweak creatures on a per map basis.
 
@@ -3880,15 +3882,15 @@ ENDIF
 ```
 
 ### SET_GAME_RULE
-Allows you to make changes to door values set in `rules.cfg`. You can make them conditional with IF statements.
+Allows you to make changes to game rules set in `rules.cfg`. You can make them conditional with IF statements.
 ```
-SET_GAME_RULE([rulename],[val1])
+SET_GAME_RULE([rulename],[value])
 ```
 Where:  
 
-[rulename] - The name of the variable you want to change.
+[rulename] - The name of the attribute you want to change.
 
-[val1] - The value you want to give it.
+[value] - The value you want to give it.
 
   * Almost all rules are configurable, except for those in [research] and [sacrifices] blocks.
 
@@ -3899,6 +3901,34 @@ Example:
 ```
 SET_GAME_RULE(ImpWorkExperience,"200")
 SET_GAME_RULE(PreserveClassicBugs,"RESURRECT_FOREVER FULLY_HAPPY_WITH_GOLD")
+```
+
+### SET_ROOM_CONFIGURATION
+Allows you to make changes to room values set in `terrain.cfg`. Look in that file for explanations on the attributes.
+```
+SET_ROOM_CONFIGURATION([roomname],[attribute],[value],[value2/toggle]*,[value3]*)
+```
+Where:
+
+[roomname] - The name of the room as defined in `terrain.cfg`  
+  
+[attribute] - The name of the room attribute you want to change, as found in `terrain.cfg`. E.g. CreatureCreation.
+  
+[value] - The new value you want to set it to. To configure multiple `Properties` or `Roles`, put them between quotation marks.
+  
+[value2/toggle]*
+- Some attributes have 2 or more values to set. Use this parameter for a second value.
+- If [value] is a single value of `Properties` or `Roles` leave this empty to set [value] as the only value. Or set to 0 to remove the value from the list of values. Or set to 1 to add it to the list of values.
+
+[value3]* - Some attributes have 3 or more values to set. If not do not add this parameter.
+  
+Use it to tweak rooms on a per map basis.
+Example:
+```
+REM Bridges do not work on lava on this level
+SET_ROOM_CONFIGURATION(BRIDGE,Roles,ROOM_ROLE_PASS_LAVA,0)
+REM Temple is a special room on this map
+SET_ROOM_CONFIGURATION(TEMPLE,Properties,"CANNOT_VANDALIZE HAS_NO_ENSIGN CANNOT_BE_CLAIMED CANNOT_BE_SOLD")
 ```
 
 
