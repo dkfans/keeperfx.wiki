@@ -3884,7 +3884,7 @@ ENDIF
 ### SET_GAME_RULE
 Allows you to make changes to game rules set in `rules.cfg`. You can make them conditional with IF statements.
 ```
-SET_GAME_RULE([rulename],[value])
+SET_GAME_RULE([rulename],[value],[toggle]*)
 ```
 Where:  
 
@@ -3895,6 +3895,8 @@ Where:
   * Almost all rules are configurable, except for those in [research] and [sacrifices] blocks.
 
   * To set multiple bugs with `PreserveClassicBugs`, put them between quotation marks.
+
+[toggle]* - If [value] is a single value of `PreserveClassicBugs` leave this empty to set [value] as the only value. Or set to 0 to remove the value from the list of values. Or set to 1 to add it to the list of values.
 
 
 Example:
