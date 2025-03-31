@@ -3895,7 +3895,7 @@ Where:
 
   * Almost all rules are configurable, except for those in [research] and [sacrifices] blocks.
 
-  * To set multiple bugs with `PreserveClassicBugs`, put them between quotation marks.
+  * To set multiple bugs with `PreserveClassicBugs`, put them between quotation marks. `None` is a valid value.
 
 [toggle]* - If [value] is a single value of `PreserveClassicBugs` leave this empty to set [value] as the only value. Or set to 0 to remove the value from the list of values. Or set to 1 to add it to the list of values.
 
