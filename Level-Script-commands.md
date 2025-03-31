@@ -227,6 +227,7 @@ Every KeeperFX level needs a script file to work. This page explains how to make
   <li><a href="#set_digger"> SET_DIGGER </a> </li>
   <li><a href="#set_flag-1"> SET_FLAG </a> </li>
   <li><a href="#set_game_rule-1"> SET_GAME_RULE </a> </li>
+  <li><a href="#set_object_configuration-1"> SET_OBJECT_CONFIGURATION </a> </li>
   <li><a href="#set_room_configuration-1"> SET_ROOM_CONFIGURATION </a> </li>
   <li><a href="#use_power-1"> USE_POWER </a> </li>
   <li><a href="#use_power_at_location-1"> USE_POWER_AT_LOCATION </a> </li>
@@ -3898,11 +3899,60 @@ Where:
 
 [toggle]* - If [value] is a single value of `PreserveClassicBugs` leave this empty to set [value] as the only value. Or set to 0 to remove the value from the list of values. Or set to 1 to add it to the list of values.
 
-
 Example:
 ```
 SET_GAME_RULE(ImpWorkExperience,"200")
 SET_GAME_RULE(PreserveClassicBugs,"RESURRECT_FOREVER FULLY_HAPPY_WITH_GOLD")
+```
+
+### SET_OBJECT_CONFIGURATION
+Allows you to make changes to object values set in `objects.cfg`.
+```
+SET_OBJECT_CONFIGURATION([objectname],[attribute],[value],[value2/toggle]*)
+```
+Where:  
+
+[objectname] - The name of the object as defined in `objects.cfg` .
+  
+[attribute] - The name of the attribute you want to change, as found in `objects.cfg`. E.g. DestroyOnLava.
+  
+[value] - The new value you want to set it to. To configure multiple `Properties`, put them between quotation marks. `None` is a valid value.
+
+[value2/toggle]*
+
+- Some attributes have 2 or more values to set. Use this parameter for a second value.
+- If [value] is a single value of `Properties` leave this empty to set [value] as the only value. Or set to 0 to remove the value from the list of values. Or set to 1 to add it to the list of values.
+
+  
+Use it to tweak objects on a per map basis. Example:
+```
+REM On this level gold pots look like gold bags and they can be found at the bottom of water
+SET_OBJECT_CONFIGURATION(GOLD,AnimationID,933)
+SET_OBJECT_CONFIGURATION(GOLD,DestroyOnLiquid,0)
+```
+Can be used to do advanced manipulations too. Example:
+```
+REM The red flag needs health when it becomes a dungeon hearth
+SET_OBJECT_CONFIGURATION(GUARDFLAG_RED,Health,18000)
+
+REM	Spawn a guard flag at action point 3 to be a backup heart
+IF(PLAYER0,TIME_MAGE > 3)
+	ADD_OBJECT_TO_LEVEL(GUARDFLAG_RED,1,0,PLAYER0)
+	REM The red flag is now a dungeon heart, a beating heart with the update function and 18000 health
+	SET_OBJECT_CONFIGURATION(GUARDFLAG_RED,Properties,96)
+	SET_OBJECT_CONFIGURATION(GUARDFLAG_RED,UpdateFunction,UPDATE_DUNGEON_HEART)
+
+	REM The soul container is just a regular object
+	SET_OBJECT_CONFIGURATION(SOUL_CONTAINER,UpdateFunction,0)
+	SET_OBJECT_CONFIGURATION(SOUL_CONTAINER,Health,0)
+	SET_OBJECT_CONFIGURATION(SOUL_CONTAINER,Properties,"CHOWNED_ON_ROOM_CLAIM DESTROYED_ON_ROOM_PLACE")
+ENDIF
+```
+If you have custom sprites, you can use this command to set a [custom sprite](https://github.com/dkfans/keeperfx/wiki/Adding-or-using-Custom-sprites) for an object. If it is rotatable, you could even set the direction. Use the custom sprite name and the wind direction for that.
+
+Example:
+```
+SET_OBJECT_CONFIGURATION(STATUE5,AnimationID,BANNER:NORTHWEST)
 ```
 
 ### SET_ROOM_CONFIGURATION
