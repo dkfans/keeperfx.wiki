@@ -3966,7 +3966,7 @@ Where:
   
 [attribute] - The name of the room attribute you want to change, as found in `terrain.cfg`. E.g. CreatureCreation.
   
-[value] - The new value you want to set it to. To configure multiple `Properties` or `Roles`, put them between quotation marks.
+[value] - The new value you want to set it to. To configure multiple `Properties` or `Roles`, put them between quotation marks. `None` is a valid value.
   
 [value2/toggle]*
 - Some attributes have 2 or more values to set. Use this parameter for a second value.
