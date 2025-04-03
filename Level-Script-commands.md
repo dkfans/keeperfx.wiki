@@ -225,6 +225,7 @@ Every KeeperFX level needs a script file to work. This page explains how to make
   <li><a href="#place_trap"> PLACE_TRAP </a> </li>
   <li><a href="#set_creature_configuration-1"> SET_CREATURE_CONFIGURATION </a> </li>
   <li><a href="#set_digger"> SET_DIGGER </a> </li>
+  <li><a href="#set_door_configuration-1"> SET_DOOR_CONFIGURATION </a> </li>
   <li><a href="#set_flag-1"> SET_FLAG </a> </li>
   <li><a href="#set_game_rule-1"> SET_GAME_RULE </a> </li>
   <li><a href="#set_object_configuration-1"> SET_OBJECT_CONFIGURATION </a> </li>
@@ -3846,6 +3847,32 @@ IF(PLAYER0,SACRIFICED[IMP] > 16)
 ENDIF
 ```
 
+### SET_DOOR_CONFIGURATION
+Allows you to make changes to door values set in `trapdoor.cfg`. Look in that file for explanations on the numbers.
+```
+SET_DOOR_CONFIGURATION([doorname],[attribute],[value],[second value]*)
+```
+Where: 
+
+[doorname] - The name of the door as defined in `trapdoor.cfg`  
+  
+[attribute] - The name of the door attributeyou want to change, as found in `trapdoor.cfg`. E.g. ManufactureRequired.
+  
+[value] - The new value you want to set it to.
+To give the `Properties` attribute multiple values, put them between quotation marks. `None` is a valid value.
+  
+[second value]* - The SymbolSprites property has 2 values to set. For other properties, do not add this parameter.
+  
+Use it to tweak doors on a per map basis. Example:
+```
+REM On this level, magic and iron doors do not give much value after several have been sold or destroyed.
+IF(PLAYER0,DOORS_DESTROYED > 5)
+    SET_DOOR_CONFIGURATION(MAGIC,SellingValue,150)
+    SET_DOOR_CONFIGURATION(IRON,SellingValue,100)
+    SET_DOOR_CONFIGURATION(WOOD,Properties,"RESIST_NON_MAGIC MIDAS")
+ENDIF
+```
+
 ### SET_FLAG
 Sets up a flag that is assigned a number.
 ```
@@ -3916,7 +3943,8 @@ Where:
   
 [attribute] - The name of the attribute you want to change, as found in `objects.cfg`. E.g. DestroyOnLava.
   
-[value] - The new value you want to set it to. To configure multiple `Properties`, put them between quotation marks. `None` is a valid value.
+[value] - The new value you want to set it to.
+To give the `Properties` attribute multiple values, put them between quotation marks. `None` is a valid value.
 
 [value2/toggle]*
 
