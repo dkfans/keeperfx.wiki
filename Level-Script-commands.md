@@ -2382,7 +2382,7 @@ Mapmakers can bundle their map with a config and sprite that needs to be placed 
 ### SET_CREATURE_CONFIGURATION
 Allows you to make changes to attribute values set in the unit configuration files. E.g. `Imp.cfg`.
 ```
-SET_CREATURE_CONFIGURATION([creature],[variable],[value],[second value]*)
+SET_CREATURE_CONFIGURATION([creature],[variable],[value],[second value]*,[third value]*)
 ```
 Where:  
 
@@ -2394,6 +2394,8 @@ Where:
 [value] - The new value you want to set it to. It accepts the values as used in the config files.
 
 [second value]* - If there are two values to the attribute, use this value.
+
+[third value]* - If there are three values to the attribute, use this value.
   
 Use it to tweak creatures on a per map basis.
 
@@ -2402,6 +2404,12 @@ Example:
 REM On this level, Bile Demons costs lots of gold and would like to sit back.
 SET_CREATURE_CONFIGURATION(BILE_DEMON,Pay,200)
 SET_CREATURE_CONFIGURATION(BILE_DEMON,AttackPreference,RANGED)
+```
+
+```
+REM Bile Demon needs 9 workshop slabs as third room requirement
+SET_CREATURE_CONFIGURATION(BILE_DEMON,EntranceRoom,GARDEN,LAIR,WORKSHOP)
+SET_CREATURE_CONFIGURATION(BILE_DEMON,RoomSlabsRequired,25,25,9)
 ```
 
 ### SET_EFFECT_GENERATOR_CONFIGURATION
