@@ -3144,7 +3144,7 @@ Where:
 ### SET_COMPUTER_GLOBALS
 Allows the player to configure the behavior of an AI for specific criteria.
 ```
-SET_COMPUTER_GLOBALS([player],[dig_stack_size],[processes_time],[click_rate],[max_room_build_tasks],[turn_begin],[sim_before_dig],[min_drop_delay])
+SET_COMPUTER_GLOBALS([player],[dig_stack_size],[processes_time],[click_rate],[max_room_build_tasks],[turn_begin],[sim_before_dig],[min_drop_delay]*)
 ```
 Where:
 
@@ -3162,7 +3162,7 @@ Where:
 
 [sim_before_dig] - simulate outcome before starting action
 
-[min_drop_delay] - when the click rate is faster, take this as a minimum delay between dropping units
+[min_drop_delay]* - when the click rate is faster, take this as a minimum delay between dropping units. Optional.
 
 ### SET_COMPUTER_EVENT
 Event is a sudden situation that needs a process to be undertaken. Unlike checks, events are triggered by often complicated logic conditions. Both checks and events are used to test if a process should be started.
