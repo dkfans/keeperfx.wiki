@@ -87,55 +87,104 @@ end
 **Note:**
 - Not all spells target specific units or locations, those values would then just be `nil`
 
-## commands 
-all native functions can be found in this file, 
-https://github.com/PieterVdc/keeperfx/blob/lua/config/fxdata/lua/native.lua
-the file makes the IDE aware of the functions DK provides, and doubles as documentation if you want to find something
 
-the lua has support for most of the commands in the DKscript language, while also repeated in the native.lua file, the dkscript documentation could also be referenced for the overlapping ones, some commands might be changed, and some might only exist in 1 of the 2 or have an alternative way of doing so
-[[Level-Script-Commands]]
+## Commands
 
+All native functions can be found in [native.lua](https://github.com/PieterVdc/keeperfx/blob/lua/config/fxdata/lua/native.lua)  
+**(TODO: Update link to point to final file on GitHub)**
 
-the flow control is also different
-`NEXT_COMMAND_REUSABLE` is not a thing in lua, all commands are always reusable in lua
-you have to control flow in other ways, GameStart for example will generally only be run once, so all initialization code goes there
+This file serves two purposes:
+- It informs the IDE about the native functions provided by DK.
+- It acts as a reference for available Lua functions.
 
-the special IF's in dkscript are also replaced with different syntax
-you just compare variables which you can fetch like this
-* PLAYER0.MONEY
-* IF_ACTION_POINT todo
-* IF_AVAILABLE `PLAYER0.AVAILABLE.WORKSHOP`
-* IF_CONTROLS `PLAYER0.CONTROLS.IMP`
-* IF_SLAB_OWNER and IF_SLAB_TYPE `slb = GET_SLAB(x,y)
-slb.owner slb.type slb.style`
-* IF_ALLIED PLAYER0.ALLIED_WITH(PLAYER2)
+Lua supports most of the commands from the original DKScript language. While many are duplicated in `native.lua`, you can also consult the [[DKScript command documentation](https://keeperfx.net/wiki/Level-Script-Commands)](https://keeperfx.net/wiki/Level-Script-Commands) for reference. Keep in mind:
+- Some commands have different syntax or behavior.
+- Some commands are unique to either DKScript or Lua.
+- Alternatives may exist for DKScript-only features.
 
+### Flow Control
 
-the commands related to flags are removed to assign to a flag simply assign
-`PLAYER0.FLAG0 = 1`
-calculations can also be done in lua, so no need for COMPUTE_FLAG either
-`PLAYER0.CAMPAIGN_FLAG2 = PLAYER0.MONEY + 75 * PLAYER0.IMP`
+Flow control works differently in Lua compared to DKScript:
 
-the assignable variables, are regular flags 
-eg. `PLAYER0.FLAG0 = 1`
+- `NEXT_COMMAND_REUSABLE` is not needed — all Lua commands are reusable.
+- Use standard Lua logic and structure for flow control.
+- Initialization code typically goes in `GameStart`, which runs once at the beginning.
 
-campaign flags
-eg. `PLAYER0.CAMPAIGN_FLAG2 = 1`´
+### Conditional Checks
 
-sacrificed creatures
-eg. `PLAYER0.SACRIFICED.IMP = 1`
+Special `IF` statements in DKScript are replaced with standard Lua expressions. Examples:
 
-and temple rewarded creatures
-eg. `PLAYER0.REWARDED.IMP = 1`
+- **Player variables**:  
+  `PLAYER0.MONEY`
 
-attempting to assign to a variable that's not assignable will throw an error
+- **Action Point trigger**:  
+  ```lua
+  RegisterOnActionPointEvent(function()
+      Add_party_to_level(PLAYER_GOOD, "PARTY2", 1, 1)
+  end, 2, PLAYER0)
+  ```
 
-commands that select a creature by criteria in DKScript now take a Creature directly, to still fetch them by criteria you can use getCreatureByCriterion
+- **Checks**:
+  ```lua
+  PLAYER0:AVAILABLE("WORKSHOP")
+  PLAYER0:CONTROLS("IMP")
+  ```
 
-## savegames
+- **Slab properties**:
+  ```lua
+  local slab = GET_SLAB(x, y)
+  slab.owner
+  slab.type
+  slab.style
+  ```
 
-all globals should be the global Game table, so it gets serialized
+- **Allied check**:
+  ```lua
+  PLAYER0:ALLIED_WITH(PLAYER2)
+  ```
 
+### Flags and Variables
 
+Flag-related commands from DKScript have been removed. You can directly assign values to flags in Lua:
 
+- **Regular flags**:
+  ```lua
+  PLAYER0.FLAG0 = 1
+  ```
 
+- **Campaign flags**:
+  ```lua
+  PLAYER0.CAMPAIGN_FLAG2 = 1
+  ```
+
+- **Sacrificed creatures**:
+  ```lua
+  PLAYER0.SACRIFICED.IMP = 1
+  ```
+
+- **Temple-rewarded creatures**:
+  ```lua
+  PLAYER0.REWARDED.IMP = 1
+  ```
+
+- **Math operations**:
+  ```lua
+  PLAYER0.CAMPAIGN_FLAG2 = PLAYER0.MONEY + 75 * PLAYER0.IMP
+  ```
+
+> ⚠️ Assigning to an invalid or read-only variable will throw an error.
+
+### Creature Selection
+
+In Lua, commands that operate on creatures now take a `Creature` object directly.  
+To select creatures by criteria (as DKScript allows), use:
+
+```lua
+getCreatureByCriterion(...)
+```
+
+---
+
+## Savegames
+
+All global variables should be stored inside the global `Game` table to ensure they are serialized correctly with the savegame system.
