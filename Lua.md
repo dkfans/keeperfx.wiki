@@ -266,25 +266,9 @@ RegisterOnActionPointEvent(function() Display_information(42, PLAYER0) end, 3, P
 | `PLAYER0.CAMPAIGN_FLAG2` | A campaign-wide persistent flag                        |
 
 these are the same as Dkscript, so find full list [in dkscript document](https://github.com/dkfans/keeperfx/wiki/Level-Script-commands#variables)
-
-> 💡 Use `Game.someDescriptiveName` for custom flags instead of `FLAG0` where possible.
-
-																						 
-
-																			   
-																			   
-																			   
-																			   
-											   
-																			 
-
-																																						   
-
-   
+																																			   
 
 ## Utility Functions
-
-												
 
 ```lua
 -- Get a creature by criteria
@@ -298,8 +282,6 @@ if Is_actionpoint_activated_by_player(PLAYER0, 3) then
   -- do something...
 end
 ```
-
-   
 
 ## IDE Type Hinting
 Thanks to annotations in `native.lua`, the Lua language server supports:
