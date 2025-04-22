@@ -171,8 +171,19 @@ Flag-related commands from DKScript have been removed. You can directly assign v
   ```lua
   PLAYER0.CAMPAIGN_FLAG2 = PLAYER0.MONEY + 75 * PLAYER0.IMP
   ```
-
+  
 > ⚠️ Assigning to an invalid or read-only variable will throw an error.
+
+> 💡 **Note on naming**:  
+> While fields like `PLAYER0.FLAG0` are supported (and sometimes necessary when mixing Lua with DKScript), they are not recommended for standalone Lua scripting. Use more descriptive names to make your code easier to read and maintain.  
+> For example, instead of:
+> ```lua
+> PLAYER0.FLAG0 = roundCounter
+> ```
+> Prefer:
+> ```lua
+> Game.roundCounter = roundCounter
+> ```
 
 ### Creature Selection
 
