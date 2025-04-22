@@ -239,8 +239,8 @@ Creature_available(PLAYER1, "TROLL", true, 2)
 ### 🤖 Spawning Creatures & Parties
 
 ```lua
-															
-Add_creature_to_level(PLAYER0, "DRAGON", 1, 3, 200)
+--when spawning a creature you could store it in a variable, this var can then later be used to do things with said unit
+local dragon = Add_creature_to_level(PLAYER0, "DRAGON", 1, 3, 200)
 
 														 
 Create_party("RAIDERS")
@@ -251,16 +251,10 @@ Add_tunneller_party_to_level(PLAYER0, "RAIDERS", 2, "DUNGEON", 1, 5, 0)
 ### 🧠 Scripting Logic
 
 ```lua
-												  
-RegisterOnActionPointEvent(function()
-    Display_information(42, PLAYER0)
-end, 3, PLAYER0)
+--when one of PLAYER0's units enters actionpoint 3, show message 42
+RegisterOnActionPointEvent(function() Display_information(42, PLAYER0) end, 3, PLAYER0)
 
-										   
-if PLAYER0.TIMER0 > 600 and not Game.eventTriggered then
-    Game.eventTriggered = true
-    Win_game(PLAYER0)
-end
+
 ```
 
 ## Field Reference: Player Variables
@@ -270,6 +264,8 @@ end
 | `PLAYER0.IMP`            | Number of imps controlled                              |
 | `PLAYER0.FLAG0`          | General-purpose flag (avoid if not needed)            |
 | `PLAYER0.CAMPAIGN_FLAG2` | A campaign-wide persistent flag                        |
+
+these are the same as Dkscript, so find full list [in dkscript document](https://github.com/dkfans/keeperfx/wiki/Level-Script-commands#variables)
 
 > 💡 Use `Game.someDescriptiveName` for custom flags instead of `FLAG0` where possible.
 
