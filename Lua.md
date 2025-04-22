@@ -193,6 +193,91 @@ To select creatures by criteria (as DKScript allows), use:
 ```lua
 getCreatureByCriterion(...)
 ```
+## 🧪 Examples by Category
+
+### 🎮 Game Setup
+
+```lua
+-- Set how often new creatures are generated (every 300 turns)
+Set_generate_speed(300)
+
+-- Give PLAYER0 7500 gold at the start
+Start_money(PLAYER0, 7500)
+
+-- Allow PLAYER1 to attract Trolls even without the required room
+Creature_available(PLAYER1, "TROLL", true, 2)
+```
+
+### 🤖 Spawning Creatures & Parties
+
+```lua
+-- Add a level 3 Dragon carrying 200 gold to an action point
+Add_creature_to_level(PLAYER0, "DRAGON", 1, 3, 200)
+
+-- Add a party with a tunneler that digs toward the enemy
+Create_party("RAIDERS")
+Add_to_party("RAIDERS", "TUNNELLER", 5, 0, "ATTACK_DUNGEON_HEART", 0)
+Add_tunneller_party_to_level(PLAYER0, "RAIDERS", 2, "DUNGEON", 1, 5, 0)
+```
+
+### 🧠 Scripting Logic
+
+```lua
+-- Run something when an action point is triggered
+RegisterOnActionPointEvent(function()
+    Display_information(42, PLAYER0)
+end, 3, PLAYER0)
+
+-- Conditional logic using timers and flags
+if PLAYER0.TIMER0 > 600 and not Game.eventTriggered then
+    Game.eventTriggered = true
+    Win_game(PLAYER0)
+end
+```
+
+---
+
+## 📖 Field Reference: Player Variables
+
+Based on the `Player` class in `native.lua`, you can add a **reference table** like this:
+
+| Field Name             | Description                                        |
+|------------------------|----------------------------------------------------|
+| `PLAYER0.MONEY`        | Amount of gold the player currently has            |
+| `PLAYER0.IMP`          | Number of imps controlled                          |
+| `PLAYER0.FLAG0`        | A general-purpose flag (use `Game.someFlag` instead if possible) |
+| `PLAYER0.CAMPAIGN_FLAG2` | A campaign-wide persistent flag                |
+
+> 💡 **Tip**: Prefer using `Game.someDescriptiveName` for custom flags and state instead of `PLAYER0.FLAG0`, unless you need compatibility with DKScript.
+
+---
+
+## 🧰 Utility Functions
+
+Highlight handy ones users might not know about:
+
+```lua
+-- Get a creature by criteria (e.g. most experienced imp)
+local imp = Get_creature_by_criterion(PLAYER0, "IMP", "MOST_EXPERIENCED")
+
+-- Reveal a map area to the player
+Reveal_map_location(PLAYER0, 1, 9)
+
+-- Check if an action point was activated
+if Is_actionpoint_activated_by_player(PLAYER0, 3) then
+    -- do something...
+end
+```
+
+---
+
+## ✨ IDE Type Hinting
+
+Since `native.lua` includes detailed annotations, remind users they get:
+- Autocompletion
+- Type inference
+- Hover tooltips in VS Code (with Lua language server)
+
 
 ---
 
