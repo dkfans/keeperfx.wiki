@@ -84,3 +84,4 @@ When you're entering a command, precede it with an exclamation point. So, type `
 | volume.music | # | Set music volume values |
 | ver || Shows game version number |
 | zoomto | [stl_x] [stl_y] | Zooms to the specified co-ordinates |
+| lua | [code] | executes the provided lua code |
