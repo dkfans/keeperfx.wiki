@@ -250,6 +250,64 @@ if Is_actionpoint_activated_by_player(PLAYER0, 3) then
 end
 ```
 
+##cfg functions
+example custom keeperpower
+
+in the cfg some functions 
+```ini
+[power7]
+Name = POWER_TELEPORT_ORC
+...
+UseFunction = magic_use_power_teleport_orc_to_heart
+```
+
+in templates.lua you'll find the possible fields that take functions, these will be structured as cfgname_block_field
+so in this case
+cfgname magic
+block [powerX]
+field UseFunction
+so
+``Magic_power_UseFunction_template``
+```lua
+-- -first check if the power is castable, then call the Pay_for_power fuction to pay,
+--- if the player doesn't havve the gold said function will return false, implement it in a way that makes it return early in that case
+---@param player Player player who cast the power
+---@param power_kind power_kind what power was cast
+---@param power_level integer how much the power was charged up
+---@param stl_x integer|nil the x coordinate of the tile where the power was cast, will be nil for powers that are cast on the entire level
+---@param stl_y integer|nil the y coordinate of the tile where the power was cast, will be nil for powers that are cast on the entire level
+---@param thing Thing|nil the thing that was hit by the power, will be nil for powers that are cast on the entire level or on a tile
+---@param is_free boolean if the power should be cast for free (no gold cost)
+---@return -1|0|1 if the power was cast successfully 1, if it failed -1, if it was cast but the power didn't do anything 0
+function Magic_power_UseFunction_template(player,power_kind,power_level,stl_x,stl_y,thing,is_free) return 0 end
+```
+
+to implement this function make a function that uses the same parameters
+
+```lua
+---this will teleport orcs to the heart of the caster
+function magic_use_power_teleport_orc_to_heart(player,power_kind,power_level,stl_x,stl_y,thing,is_free)
+
+    if (thing.model ~= "ORC") then
+        -- 0 means power simply doesn't have a valid target, so so simply does nothing
+        return 0
+    end
+
+    --pay for the power, the function will return false if the player doesn't have enough gold
+    if (not Pay_for_power(player, power_kind, power_level, is_free)) then
+
+        -- -1 means it failed, and will make a reject sound
+        return -1
+    end
+
+    --player here is used as a location, so it will teleport the player to the heart
+    thing:Teleport_creature(player, "EFFECT_EXPLOSION_4")
+
+    -- 1 means it was cast successfully
+    return 1
+end
+```
+
 ## IDE Type Hinting
 Thanks to annotations in `native.lua`, the Lua language server supports:
 																		
@@ -258,7 +316,6 @@ Thanks to annotations in `native.lua`, the Lua language server supports:
 - Type checking
 
 This improves the experience in VS Code significantly.
-   
 
 ## Savegames
 All persistent data should be stored in the global `Game` table:
