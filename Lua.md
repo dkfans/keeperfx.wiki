@@ -107,12 +107,7 @@ end
 
 
 ## Commands
-All native functions can be found in [`native.lua`](https://github.com/PieterVdc/keeperfx/blob/lua/config/fxdata/lua/native.lua)  
-**(TODO: Replace with permalink once merged)**
-
-																																
-														
-
+All native functions can be found in [`native.lua`](https://github.com/dkfans/keeperfx/blob/master/config/fxdata/lua/native.lua)
 This file serves two purposes:
 - It informs the IDE about the native functions provided by DK.
 - It acts as a reference for available Lua functions.
@@ -123,16 +118,12 @@ KeeperFX Lua supports most commands from the original DKScript language. While m
 - There are alternative approaches for some DKScript-only features.
 
 ### Flow Control
-
-														   
-
 - `NEXT_COMMAND_REUSABLE` is not needed — all Lua commands are reusable.
 - Use standard Lua flow control (`if`, `while`, `for`, etc.).
 - Use `OnGameStart()` for initialization logic.
 
 ### Conditional Checks
-
-																						 
+																		 
 
 - **Player variables**:  
   `PLAYER0.MONEY`
@@ -146,13 +137,13 @@ KeeperFX Lua supports most commands from the original DKScript language. While m
 
 - **Checks**:
   ```lua
-  PLAYER0:AVAILABLE("WORKSHOP")
-  PLAYER0:CONTROLS("IMP")
+  PLAYER0:available("WORKSHOP")
+  PLAYER0:controls("IMP")
   ```
 
 - **Slab properties**:
   ```lua
-  local slab = GET_SLAB(x, y)
+  local slab = Get_slab(x, y)
   slab.owner
   slab.type
   slab.style
@@ -160,12 +151,10 @@ KeeperFX Lua supports most commands from the original DKScript language. While m
 
 - **Allied check**:
   ```lua
-  PLAYER0:ALLIED_WITH(PLAYER2)
+  PLAYER0:allied_with(PLAYER2)
   ```
 
 ### Flags and Variables
-
-																									  
 
 - **Regular flags**:
   ```lua
@@ -177,44 +166,28 @@ KeeperFX Lua supports most commands from the original DKScript language. While m
   PLAYER0.CAMPAIGN_FLAG2 = 1
   ```
 
-- **Sacrificed creatures**:
-  ```lua
-  PLAYER0.SACRIFICED.IMP = 1
-  ```
-
-- **Temple-rewarded creatures**:
-  ```lua
-  PLAYER0.REWARDED.IMP = 1
-  ```
-
 - **Math operations**:
   ```lua
   PLAYER0.CAMPAIGN_FLAG2 = PLAYER0.MONEY + 75 * PLAYER0.IMP
   ```
 
-> ⚠️ Assigning to an invalid or read-only variable will throw an error.
+>  Assigning to an invalid or read-only variable will throw an error.
 
 							
-> 💡 **Note on naming**: Avoid using generic flags like `PLAYER0.FLAG0` unless necessary. Prefer descriptive names:
-						  
-		
-							  
-	 
-		 
+>  **Note on naming**: Avoid using generic flags like `PLAYER0.FLAG0` unless necessary. Prefer descriptive names:
+ 
 > ```lua
 > Game.roundCounter = roundCounter
 > ```
 
 ### Working with Creatures
-- To select a creature by criteria:
+- Manipulating individual creatures:
   ```lua
+  --multiple ways to get them, the Get_creature_by_criterion functions similar to how they were fetched in dkscript
   local imp = Get_creature_by_criterion(PLAYER0, "IMP", "MOST_EXPERIENCED")
-  ```
-
-- To interact with them:
-  ```lua
+  -- then interact with them
   imp:Creature_walk_to(50, 50)
-  imp:levelUp(2)
+  imp:level_up(2)
   imp:Kill_creature()
   ```
 
@@ -225,14 +198,9 @@ KeeperFX Lua supports most commands from the original DKScript language. While m
 
 ### 🎮 Game Setup
 
-```lua
-															  
-Set_generate_speed(300)
-
-									  
-Start_money(PLAYER0, 7500)
-
-																 
+```lua													  
+Set_generate_speed(300)			  
+Start_money(PLAYER0, 7500)															 
 Creature_available(PLAYER1, "TROLL", true, 2)
 ```
 
@@ -253,7 +221,6 @@ Add_tunneller_party_to_level(PLAYER0, "RAIDERS", 2, "DUNGEON", 1, 5, 0)
 ```lua
 --when one of PLAYER0's units enters actionpoint 3, show message 42
 RegisterOnActionPointEvent(function() Display_information(42, PLAYER0) end, 3, PLAYER0)
-
 
 ```
 
