@@ -234,23 +234,7 @@ RegisterOnActionPointEvent(function() Display_information(42, PLAYER0) end, 3, P
 
 these are the same as Dkscript, so find full list [in dkscript document](https://github.com/dkfans/keeperfx/wiki/Level-Script-commands#variables)
 																																			   
-
-## Utility Functions
-
-```lua
--- Get a creature by criteria
-local imp = Get_creature_by_criterion(PLAYER0, "IMP", "MOST_EXPERIENCED")
-
--- Reveal map area
-Reveal_map_location(PLAYER0, 1, 9)
-
--- Check action point
-if Is_actionpoint_activated_by_player(PLAYER0, 3) then
-  -- do something...
-end
-```
-
-##cfg functions
+## cfg functions
 example custom keeperpower
 
 in the cfg some functions 
