@@ -11,7 +11,7 @@
   - [Working with Creatures](#working-with-creatures)
 - [Examples by Category](#examples-by-category)
 - [Field Reference: Player Variables](#field-reference-player-variables)
-- [Utility Functions](#utility-functions)
+- [cfg-functions](#cfg-functions)
 - [IDE Type Hinting](#ide-type-hinting)
 - [Savegames](#savegames)
 
@@ -234,7 +234,7 @@ RegisterOnActionPointEvent(function() Display_information(42, PLAYER0) end, 3, P
 
 these are the same as Dkscript, so find full list [in dkscript document](https://github.com/dkfans/keeperfx/wiki/Level-Script-commands#variables)
 																																			   
-## cfg functions
+## cfg-functions
 example custom keeperpower
 
 in the cfg some functions 
