@@ -11,13 +11,18 @@ Making new maps can be done with the [Unearth map editor](https://keeperfx.net/w
 
 ### 3. Making a level script
 
-Each level needs a script to function. A very basic script can be generated from 'Unearth', but to make a fun map you need to write your own script.  
-Find it on the [Script Command page](https://github.com/dkfans/keeperfx/wiki/Level-Script-commands).
+Each level needs a script to function. Dungeon Keeper has it's own script language with script commands we call DK script. KeeperFX has expanded this script with many new commands to give the mapmaker more options in mapmaking. It is a simple script language, and quite easy to learn. A very basic DK script can be generated from 'Unearth'. If your map has number 707, your DK script can be found in `map00707.txt`.
+
+Information on writing DK script can be found on the [DK Level Script page](https://github.com/dkfans/keeperfx/wiki/Level-Script-commands).
+
+In 2025 KeeperFX added support for the Lua programming language. With it is is possible to make maps fully in Lua, or [add Lua components](https://github.com/dkfans/keeperfx/wiki/Level-Script-commands#run_lua_code) in a map mostly made with DK script. It allows for very advanced map scenarios, but it requires programming in Lua language. If your map has number 707, your Lua script can be found in `map00707.lua`.
+
+Information on using Lua to make levels can be found on the [Lua Level Script page](https://github.com/dkfans/keeperfx/wiki/Lua-level-script).
 
 
 ### 4. Map specific content, rules and configurations
 
-Maps can be bundled with translation files, custom configuration files and sprites. These files need to be bundled in the same folder with the other map files and starting with the map number. This means if you have a level with number 707, where you have `map00707.txt` for your script file, you could have:  
+Maps can be bundled with translation files, custom configuration files and sprites. These files need to be bundled in the same folder with the other map files and starting with the map number. This means if you have a level with number 707, where you have `map00707.txt` for your DK script file, you could have:  
 
 - Language files named `map00707.eng.dat` for English or `map00707.dut.dat` for Dutch.
 - Config files like `map00707.objects.cfg` or `map00707.effects.toml`.
