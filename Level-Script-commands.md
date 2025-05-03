@@ -3840,7 +3840,7 @@ Calls a lua function from a lua file.
 RUN_LUA_CODE("[function]")
 ```
 While it is possible to make KeeperFX maps fully with Lua script, it is also still possible to make a map mostly in Dungeon Keeper script, and just use LUA for those things that are hard or impossible to do with the DK-script.  
-For information on LUA scripting itself, see the LUA wiki page.
+For information on LUA scripting itself, see the [Lua Level script page](https://github.com/dkfans/keeperfx/wiki/Lua-level-script).
 
 Example `map####.txt file`:
 ```
