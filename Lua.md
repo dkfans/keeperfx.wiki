@@ -37,8 +37,7 @@ The recommended IDE for writing Lua scripts in KeeperFX is **VS Code** with the 
    - Set it to **LuaJIT**.
 
 ## Triggers
-Lua scripts in KeeperFX are event-driven, meaning they respond to in-game events (triggers). All available triggers are defined in `fxdata/lua/triggers.lua`.  
-**(TODO: Replace with permalink once merged)**
+Lua scripts in KeeperFX are event-driven, meaning they respond to in-game events (triggers). All available triggers are defined in [fxdata/lua/triggers/Events.lua](https://github.com/dkfans/keeperfx/blob/master/config/fxdata/lua/triggers/Events.lua).  
 
 ### Example: Detecting a Creature Being Slapped
 																										   
@@ -107,8 +106,8 @@ end
 
 
 ## Commands
-All native functions can be found in [`native.lua`](https://github.com/dkfans/keeperfx/blob/master/config/fxdata/lua/native.lua)
-This file serves two purposes:
+All native bindings to the game can be found in [`fxdata/lua/bindings`](https://github.com/dkfans/keeperfx/tree/master/config/fxdata/lua/bindings) folder
+This folder serves two purposes:
 - It informs the IDE about the native functions provided by DK.
 - It acts as a reference for available Lua functions.
 
