@@ -18,7 +18,7 @@
 ---
 
 ## Introduction
-Lua support in KeeperFX is currently incomplete and not yet functional. The work-in-progress implementation is available in [this PR](https://github.com/dkfans/keeperfx/pull/2043). This documentation is also a work in progress and subject to change.
+Lua support in KeeperFX is currently in early stages. It is available in the alphas, not yet in the stable. This documentation is also a work in progress and subject to change.
 
 KeeperFX uses LuaJIT, which is based on Lua 5.1. For general Lua language reference, see the [official Lua 5.1 manual](https://www.lua.org/manual/5.1/). This document focuses specifically on KeeperFX's Lua implementation.
 
