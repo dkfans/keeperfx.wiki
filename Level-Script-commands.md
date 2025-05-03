@@ -223,6 +223,7 @@ Every KeeperFX level needs a script file to work. This page explains how to make
   <li><a href="#lock_possession"> LOCK_POSSESSION </a> </li>
   <li><a href="#place_door"> PLACE_DOOR </a> </li>
   <li><a href="#place_trap"> PLACE_TRAP </a> </li>
+  <li><a href="#run_lua_code"> RUN_LUA_CODE </a> </li>
   <li><a href="#set_creature_configuration-1"> SET_CREATURE_CONFIGURATION </a> </li>
   <li><a href="#set_digger"> SET_DIGGER </a> </li>
   <li><a href="#set_door_configuration-1"> SET_DOOR_CONFIGURATION </a> </li>
@@ -3831,6 +3832,32 @@ SET_CREATURE_CONFIGURATION(ORC,PrimaryJobs,MANUFACTURE)
 
 REM Flies like to train(8), seek the enemy(128) and fight(256), no longer explore
 SET_CREATURE_CONFIGURATION(FLY,PrimaryJobs,PrimaryJobs,392)
+```
+
+### RUN_LUA_CODE
+Calls a lua function from a lua file.
+```
+RUN_LUA_CODE("[function]")
+```
+While it is possible to make KeeperFX maps fully with Lua script, it is also still possible to make a map mostly in Dungeon Keeper script, and just use LUA for those things that are hard or impossible to do with the DK-script.  
+For information on LUA scripting itself, see the LUA wiki page.
+
+Example `map####.txt file`:
+```
+REM Change an entire area to lava once the player reaches action point 3
+IF_ACTION_POINT(3,PLAYER0)
+  RUN_LUA_CODE("TurnToLava(10,20,15,30)")
+ENDIF
+```
+Example `map####.lua file`:
+```lua
+function TurnToLava(a,b,c,d)
+    for x = a,b,1 do
+        for y = c,d,1 do
+            Change_slab_type(x, y, "LAVA", "NONE")
+        end
+    end
+end
 ```
 
 ### SET_DIGGER
