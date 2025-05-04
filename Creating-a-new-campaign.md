@@ -19,17 +19,15 @@ This guide will try to show you how to create all the elements of KeeperFX campa
 
 ## 2. Creating levels
 
+How to create levels is fully explained on [this page](https://github.com/dkfans/keeperfx/wiki/Creating-new-levels).
+
 You can create levels in any of the [editors](http://lubiki.keeperklan.com/html/dk1_tools_mapedit.php):  
 * Unearth, most recent editor, recommended
 * Official DK Level Editor, hard to run on modern systems
 * ADiKtEd - Another DK Level Editor  
 * UnDED - A simple editor, not recommended  
 
-Then, you have to prepare scripts for the levels. Scripts are TXT files which store instructions
- regarding the behavior of the level and its players. There is [documentation](http://lubiki.keeperklan.com/dk1_docs/) available on how to do this, especially the [Dungeon Keeper Script Commands
- Reference](http://lubiki.keeperklan.com/dk1_docs/dk_scripting_ref.htm) and the [KeeperFX Addendum](https://github.com/dkfans/keeperfx/wiki/New-and-Modified-Level-Script-Commands) will be very helpful for creating the script.
-
-There are also some helper tools for creating scripts - visit [lubiki.keeperklan.com.pl](http://lubiki.keeperklan.com/index.php) for details.  
+Then, you have to prepare scripts for the levels. Scripts are commands which store instructions regarding the behavior of the level and its players. The [DK Level Script page](https://github.com/dkfans/keeperfx/wiki/Level-Script-commands) will be very helpful for creating the script.
 
 Objectives and Messages can be placed in the script with QUICK_OBJECTIVE and QUICK_INFORMATION commands. If you want to make your campaign multilingual you can make a [translation template](Game-Texts-&-Translation#making-a-translation-template-for-a-new-campaign). The best time to do this is when the entire campaign is finished.
 
