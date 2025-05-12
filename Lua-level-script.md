@@ -132,7 +132,7 @@ KeeperFX Lua supports most commands from the original DKScript language. While m
 - **Action Point trigger**:  
   ```lua
   RegisterOnActionPointEvent(function()
-      Add_party_to_level(PLAYER_GOOD, "PARTY2", 1, 1)
+      AddPartyToLevel(PLAYER_GOOD, "PARTY2", 1, 1)
   end, 2, PLAYER0)
   ```
 
@@ -144,7 +144,7 @@ KeeperFX Lua supports most commands from the original DKScript language. While m
 
 - **Slab properties**:
   ```lua
-  local slab = Get_slab(x, y)
+  local slab = GetSlab(x, y)
   slab.owner
   slab.type
   slab.style
@@ -184,12 +184,11 @@ KeeperFX Lua supports most commands from the original DKScript language. While m
 ### Working with Creatures
 - Manipulating individual creatures:
   ```lua
-  --multiple ways to get them, the Get_creature_by_criterion functions similar to how they were fetched in dkscript
-  local imp = Get_creature_by_criterion(PLAYER0, "IMP", "MOST_EXPERIENCED")
+  --multiple ways to get them, the GetCreatureByCriterion functions similar to how they were fetched in dkscript
+  local imp = GetCreatureByCriterion (PLAYER0, "IMP", "MOST_EXPERIENCED")
   -- then interact with them
-  imp:Creature_walk_to(50, 50)
   imp:level_up(2)
-  imp:Kill_creature()
+  imp:kill()
   ```
 
 	  
@@ -200,28 +199,28 @@ KeeperFX Lua supports most commands from the original DKScript language. While m
 ### 🎮 Game Setup
 
 ```lua													  
-Set_generate_speed(300)			  
-Start_money(PLAYER0, 7500)															 
-Creature_available(PLAYER1, "TROLL", true, 2)
+SetGenerateSpeed(300)			  
+StartMoney(PLAYER0, 7500)															 
+CreatureAvailable(PLAYER1, "TROLL", true, 2)
 ```
 
 ### 🤖 Spawning Creatures & Parties
 
 ```lua
 --when spawning a creature you could store it in a variable, this var can then later be used to do things with said unit
-local dragon = Add_creature_to_level(PLAYER0, "DRAGON", 1, 3, 200)
+local dragon = AddCreatureToLevel(PLAYER0, "DRAGON", 1, 3, 200)
 
 														 
-Create_party("RAIDERS")
-Add_to_party("RAIDERS", "TUNNELLER", 5, 0, "ATTACK_DUNGEON_HEART", 0)
-Add_tunneller_party_to_level(PLAYER0, "RAIDERS", 2, "DUNGEON", 1, 5, 0)
+CreateParty("RAIDERS")
+AddToParty("RAIDERS", "TUNNELLER", 5, 0, "ATTACK_DUNGEON_HEART", 0)
+AddTunnellerPartyToLevel(PLAYER0, "RAIDERS", 2, "DUNGEON", 1, 5, 0)
 ```
 
 ### 🧠 Scripting Logic
 
 ```lua
 --when one of PLAYER0's units enters actionpoint 3, show message 42
-RegisterOnActionPointEvent(function() Display_information(42, PLAYER0) end, 3, PLAYER0)
+RegisterOnActionPointEvent(function() DisplayInformation(42, PLAYER0) end, 3, PLAYER0)
 
 ```
 
@@ -279,14 +278,14 @@ function magic_use_power_teleport_orc_to_heart(player,power_kind,power_level,stl
     end
 
     --pay for the power, the function will return false if the player doesn't have enough gold
-    if (not Pay_for_power(player, power_kind, power_level, is_free)) then
+    if (not PayForPower(player, power_kind, power_level, is_free)) then
 
         -- -1 means it failed, and will make a reject sound
         return -1
     end
 
     --player here is used as a location, so it will teleport the player to the heart
-    thing:Teleport_creature(player, "EFFECT_EXPLOSION_4")
+    thing:teleport(player, "EFFECT_EXPLOSION_4")
 
     -- 1 means it was cast successfully
     return 1
