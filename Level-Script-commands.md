@@ -558,9 +558,9 @@ The following variables are used by Dungeon Keeper FX:
 | REWARDED[creature] | How many times a specific creature type has been given as a reward from the temple |
 | SACRIFICED[creature] | How many time a creature of a specific type is currently inside the sacrificial pool. Rewards reset it to 0 |
 | TOTAL_SCORE | The level score, based on quality of the dungeon and number of creatures |
-| TIMERx | The current value of the timer. |
-| FLAGx | TThe current value of the flag. |
-| CAMPAIGN_FLAGx | The current value of the campaign flag. |
+| TIMERx | The current value of the timer |
+| FLAGx | TThe current value of the flag |
+| CAMPAIGN_FLAGx | The current value of the campaign flag |
 
 ### Game turns
 A game turn is a counter that counts how many times Dungeon Keeper has run through it’s main loop. The main loop is a series of commands which tells the game to update and then draw everything on the screen. Each time it runs through these instructions, the game turn counter increases by one and the loop is run again.
@@ -4167,7 +4167,10 @@ The following variables are used by Dungeon Keeper FX:
 
 | *variable* | *description* |
 |:------- |:---------------- |
-| TOTAL_SLAPS | The amount of times the player slapped anything. |
+| MANAGE_SCORE | Part of level score, based on quality of the dungeon |
+| PLAYER_SCORE | The highest level score reached, only set when the level is won. Before that it is 0 |
+| SCORE | Sum of all the creatures the player has, based on stats and experience. Unrelated to the level score |
+| TOTAL_SLAPS | The amount of times the player slapped anything |
 
 ## Deprecated
 ### SET_CREATURE_STRENGTH
