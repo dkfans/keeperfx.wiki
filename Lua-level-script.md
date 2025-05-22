@@ -24,6 +24,8 @@ Lua support in KeeperFX is currently in early stages. It is available in the alp
 
 KeeperFX uses LuaJIT, which is based on Lua 5.1. For general Lua language reference, see the [official Lua 5.1 manual](https://www.lua.org/manual/5.1/). This document focuses specifically on KeeperFX's Lua implementation.
 
+Example maps can be found [here](https://keeperfx.net/workshop/item/748/lua-sample-maps).
+
 ## Setup IDE
 The recommended IDE for writing Lua scripts in KeeperFX is **VS Code** with the [sumneko Lua extension](https://marketplace.visualstudio.com/items?itemName=sumneko.lua).
 
