@@ -84,7 +84,9 @@ Understanding how KeeperFX stacks files/configs is helpful, see [here](https://g
 In your [campaign config file](https://github.com/dkfans/keeperfx/wiki/Creating-a-new-campaign#6-preparing-campaign-configuration-file) you will find the locations for each of the files.
 
 **1)** From your download, find `unicorn.cfg` and place it into the `CREATURES_LOCATION` folder. You can further edit this file to tweak the stats and abilities of the unicorn to your liking.
+
 **2)** From your download, find `unicorn.zip` and place it into the `CONFIGS_LOCATION` folder. Do NOT unzip it further, keeperfx will read the zip file directly. This is the file where all Sprites (images) are stored.
+
 **3)** Make a `creature.cfg` file in the `CONFIGS_LOCATION` and make sure it has the `Creatures` list with the your creature name included.Add the creature name in capitals to the end of the list of creatures. Like this:
 ```
 Creatures = WIZARD BARBARIAN ARCHER MONK DWARFA KNIGHT AVATAR TUNNELLER WITCH GIANT FAIRY THIEF SAMURAI HORNY SKELETON TROLL DRAGON DEMONSPAWN FLY DARK_MISTRESS SORCEROR BILE_DEMON IMP BUG VAMPIRE SPIDER HELL_HOUND GHOST TENTACLE ORC FLOATING_SPIRIT TIME_MAGE DRUID BIRD MAIDEN SPIDERLING UNICORN
