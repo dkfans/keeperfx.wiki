@@ -1,10 +1,10 @@
 ## Introduction
 
 This page will explain how to add a downloaded creature to your game. Do this if:  
-a) You're a mapmaker and want to include a new creature on your map.  
-b) You just like a creature and you want to include it in your own game.  
+a) [You're a mapmaker](#Adding-it-to-your-campaign) and want to include a new creature on your map.  
+b) [You just like a creature](#Adding-it-to-your-game) from the workshop and you want to include it in your own game.  
 
-In case of scenario B, please consider downloading a map with this creature already included instead. If you dismiss this option, please read on.
+In case of scenario B, please consider downloading a map with this creature already included instead. Creatures posted on the workshop are for use by mapmakers. If you insist on adding it to your game anyway, please read on.
 
 ## Overview
 
