@@ -12,24 +12,69 @@ Creatures are added to your game by name. It is important to consistently use th
 
 To add a creature to your game these things are needed:
 
-1. Place `unicorn.cfg` in the `CREATURES_LOCATION`. Default is the `/creatrs/` folder. This is the creatures specific config file.
-2. Place `unicorn.zip` in the `CONFIGS_LOCATION`. Default is your `/fxdata/` folder. This is the file where all Sprites (images) are stored.
+1. Place `unicorn.cfg` in the `CREATURES_LOCATION`.
+2. Place `unicorn.zip` in the `CONFIGS_LOCATION`.
 3. Add `UNICORN` to the `Creatures` list in `creature.cfg` in the `CONFIGS_LOCATION`.
 4. Add a lair to `objects.cfg` in the `CONFIGS_LOCATION`.
-5. The display name in the language specific String dat file in the `[strings]` location. Default is `/fxdata/` too. This is so the name is displayed ingame.
+5. Add the display name to the language specific String dat file in the `[strings]` location.
 6. The unicorn needs to be added to the level script of every map you want it to appear on, in every campaign you want it.
+
+Information on how files are stacked in keeperfx, can be found [here](https://github.com/dkfans/keeperfx/wiki/Custom-Configuration-files).
 
 ## Adding it to your game
 
-there's two ways how to add a creature, first way is not recommended because the creature.cfg is overwritten everytime you update your Version.
-If you do not update then this is the way to go:
+If you add the creature to your game, instead of just your own map/campaign, and you update the game to the latest alpha you will need to repeat some of these steps. So best to avoid using Alpha patches is you do so.
 
--open the creature.cfg in the fxdata Folder and add the creatures Name in capital to the top of the list to the very end, see following example where i add the reaper:
-`Creatures = WIZARD BARBARIAN ARCHER MONK DWARFA KNIGHT AVATAR TUNNELLER WITCH GIANT FAIRY THIEF SAMURAI HORNY SKELETON TROLL DRAGON DEMONSPAWN FLY DARK_MISTRESS SORCEROR BILE_DEMON IMP BUG VAMPIRE SPIDER HELL_HOUND GHOST TENTACLE ORC FLOATING_SPIRIT TIME_MAGE DRUID BIRD MAIDEN SPIDERLING REAPER`
--add the creature zip to your fxdata Folder
--add the creature specific cfg file to your "creatrs" Folder
--add the lair object to the object.cfg from fxdata Folder
--open and Change the string file with the Editor and Change the exact ID to the Creatures Name 
+1) From your download, find `unicorn.cfg` and place it into the `/creatrs/` folder inside your keeperfx directory. You can further edit this file to tweak the stats and abilities of the unicorn to your liking.
+2) From your download, find `unicorn.zip` and place it into the `/fxdata/` folder inside your keeperfx directory. Do NOT unzip it further, keeperfx will read the zip file directly. This is the file where all Sprites (images) are stored.
+3) Open `/fxdata/creature.cfg` with a text editor. Add the creature name in capitals to the end of the list of creatures. Like this:
+```
+Creatures = WIZARD BARBARIAN ARCHER MONK DWARFA KNIGHT AVATAR TUNNELLER WITCH GIANT FAIRY THIEF SAMURAI HORNY SKELETON TROLL DRAGON DEMONSPAWN FLY DARK_MISTRESS SORCEROR BILE_DEMON IMP BUG VAMPIRE SPIDER HELL_HOUND GHOST TENTACLE ORC FLOATING_SPIRIT TIME_MAGE DRUID BIRD MAIDEN SPIDERLING UNICORN
+```
+If you want to (also) add it to a specific campaign that already has custom creatures, find the `creature.cfg` specific to this campaign and add it there too/instead.
+4) Open `/fxdata/objects.cfg` with a text editor and add the lair object to the bottom. If the object is provided with the download, use it. Otherwise it should be something like this:
+
+```
+[object250]
+Name = LAIR_UNICORN
+Genre = LAIR_TOTEM
+AnimationID = UNICORN_LAIR
+AnimationSpeed = 12
+Size_XY = 0
+Size_Z = 0
+MaximumSize = 300
+DestroyOnLava = 0
+DestroyOnLiquid = 0
+RelatedCreature = UNICORN
+Health = 0
+FallAcceleration = 0
+LightUnaffected = 0
+LightIntensity = 0
+LightRadius = 0
+LightIsDynamic = 0
+DrawClass = 2
+Persistence = 2
+Immobile = 0
+Properties = EXISTS_ONLY_IN_ROOM DESTROYED_ON_ROOM_CLAIM DESTROYED_ON_ROOM_PLACE
+UpdateFunction = UPDATE_OBJECT_SCALE
+```
+Be sure the number in `[object250]`, in this example 250, is unique.
+
+5) Download the [String editor](https://keeperfx.net/workshop/item/11/dungeon-keeper-string-editor) from the workshop. Use it to open `fxdata/gtext_eng.dat` in case you are playing in English, or another gtext file if you are not.
+
+To this file, add the name of your choosing. This can be 'Unicorn' in your language, but it may also be 'Narwhal`, whatever you want to show up in game. Remember the number of the string you add.
+
+Open `/fxdata/unicorn.cfg` with a text editor and find. `NameTextID = ` near the top. Put in the string number there.
+
+6) Now decide which maps you want the unicorn to appear on. They need to be added to the creature pool of those maps, and be made available to the player.
+
+If you want to add unicorns to Tickle, open `/campgns/keeporig/map00008.txt` with a text editor, and find the correct locations to add these 2 lines:
+```
+ADD_CREATURE_TO_POOL(UNICORN,10)
+
+CREATURE_AVAILABLE(ALL_PLAYERS,UNICORN,1,0)
+```
+You can also open maps in the Unearth level editor and simply place down some unicorns.
 
 ## Adding it to your campaign
 
