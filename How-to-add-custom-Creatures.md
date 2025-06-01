@@ -23,7 +23,7 @@ Information on how files are stacked in keeperfx, can be found [here](https://gi
 
 ## Adding it to your game
 
-If you add the creature to your game, instead of just your own map/campaign, and you update the game to the latest alpha you will need to repeat some of these steps. So best to avoid using Alpha patches is you do so.
+Note: If you add the creature to the entire game, instead of just to your own map or campaign, you will need to redo some of these steps each time you update to a new alpha patch.  
 
 1) From your download, find `unicorn.cfg` and place it into the `/creatrs/` folder inside your keeperfx directory. You can further edit this file to tweak the stats and abilities of the unicorn to your liking.
 2) From your download, find `unicorn.zip` and place it into the `/fxdata/` folder inside your keeperfx directory. Do NOT unzip it further, keeperfx will read the zip file directly. This is the file where all Sprites (images) are stored.
@@ -78,8 +78,56 @@ You can also open maps in the Unearth level editor and simply place down some un
 
 ## Adding it to your campaign
 
--add a creature.cfg, that has the new creatures in it to the map or campaign specific cfg folder. 
--add the creature.zip to your campaigns config Folder or attach it to the map as map00000.creature.zip
--add the creature specific cfg file to your "creatrs" Folder from your campaign or attach it to your mapfile
--add the lair object to the object.cfg from your campaigns configs Folder or attach it to your mapfile
--open and Change the string file with the Editor and Change the exact ID to the Creatures Name and attach it to your campaigns config file or attach it to your mapfile
+Adding the creature to a specific campaign or mappack is the recommended way to add new creatures. Adding it to single maps is possible too.
+Understanding how KeeperFX stacks files/configs is helpful, see [here](https://github.com/dkfans/keeperfx/wiki/Custom-Configuration-files).
+
+In your [campaign config file](https://github.com/dkfans/keeperfx/wiki/Creating-a-new-campaign#6-preparing-campaign-configuration-file) you will find the locations for each of the files.
+
+1) From your download, find `unicorn.cfg` and place it into the `CREATURES_LOCATION` folder. You can further edit this file to tweak the stats and abilities of the unicorn to your liking.
+2) From your download, find `unicorn.zip` and place it into the `CONFIGS_LOCATION` folder. Do NOT unzip it further, keeperfx will read the zip file directly. This is the file where all Sprites (images) are stored.
+3) Make a `creature.cfg` file in the `CONFIGS_LOCATION` and make sure it has the `Creatures` list with the your creature name included.Add the creature name in capitals to the end of the list of creatures. Like this:
+```
+Creatures = WIZARD BARBARIAN ARCHER MONK DWARFA KNIGHT AVATAR TUNNELLER WITCH GIANT FAIRY THIEF SAMURAI HORNY SKELETON TROLL DRAGON DEMONSPAWN FLY DARK_MISTRESS SORCEROR BILE_DEMON IMP BUG VAMPIRE SPIDER HELL_HOUND GHOST TENTACLE ORC FLOATING_SPIRIT TIME_MAGE DRUID BIRD MAIDEN SPIDERLING UNICORN
+```
+4) Make an `objects.cfg` file in the `CONFIGS_LOCATION`add the lair object. If the object is provided with the download, use it. Otherwise it should be something like this:
+
+```
+[object250]
+Name = LAIR_UNICORN
+Genre = LAIR_TOTEM
+AnimationID = UNICORN_LAIR
+AnimationSpeed = 12
+Size_XY = 0
+Size_Z = 0
+MaximumSize = 300
+DestroyOnLava = 0
+DestroyOnLiquid = 0
+RelatedCreature = UNICORN
+Health = 0
+FallAcceleration = 0
+LightUnaffected = 0
+LightIntensity = 0
+LightRadius = 0
+LightIsDynamic = 0
+DrawClass = 2
+Persistence = 2
+Immobile = 0
+Properties = EXISTS_ONLY_IN_ROOM DESTROYED_ON_ROOM_CLAIM DESTROYED_ON_ROOM_PLACE
+UpdateFunction = UPDATE_OBJECT_SCALE
+```
+Be sure the number in `[object250]`, in this example 250, is unique and also does not overwrite an object from `fxdata/objects.cfg` you will use on your campaign. The exact name to use for the `AnimationID` should be provided on the download, if not, find it in the `sprites.json` inside `unicorn.zip`.
+
+5) Download the [QUICK to Pot to DAT](https://keeperfx.net/workshop/item/707/quick-to-pot-to-dat-for-campaigns-and-packs) tool from the workshop and use it on your campaign maps. Once it created a .pot file for you, edit it with a text editor and add a string for your creature to it. This file may be used to translate your campaign, including your unicorn.
+
+This string is the display name of your choosing and does not need to be `Unicorn`. It can be any string of your choosing. Remember the number of the string you add.
+
+Open the `unicorn.cfg` again and on `NameTextID = ` add the string number.
+
+6) Now decide which maps you want the unicorn to appear on. If you restart unearth and open a map from your campaign you can place the unicorn from there. You can also make them available through script like other units by using the name UNICORN.
+Be sure that inside your unicorn.cfg file, the name matches:
+```
+[attributes]
+Name = UNICORN
+```
+
+Other names, like 'AUNICORN` would fail. Be sure to correct this to `UNICORN` and post your complaint on the workshop where you downloaded this creature.
