@@ -25,14 +25,14 @@ Information on how files are stacked in keeperfx, can be found [here](https://gi
 
 Note: If you add the creature to the entire game, instead of just to your own map or campaign, you will need to redo some of these steps each time you update to a new alpha patch.  
 
-**1)** From your download, find `unicorn.cfg` and place it into the `/creatrs/` folder inside your keeperfx directory. You can further edit this file to tweak the stats and abilities of the unicorn to your liking.
-**2)** From your download, find `unicorn.zip` and place it into the `/fxdata/` folder inside your keeperfx directory. Do NOT unzip it further, keeperfx will read the zip file directly. This is the file where all Sprites (images) are stored.
-**3)** Open `/fxdata/creature.cfg` with a text editor. Add the creature name in capitals to the end of the list of creatures. Like this:
+**1)** From your download, find `unicorn.cfg` and place it into the `/creatrs/` folder inside your keeperfx directory. You can further edit this file to tweak the stats and abilities of the unicorn to your liking.  
+**2)** From your download, find `unicorn.zip` and place it into the `/fxdata/` folder inside your keeperfx directory. Do NOT unzip it further, keeperfx will read the zip file directly. This is the file where all Sprites (images) are stored.  
+**3)** Open `/fxdata/creature.cfg` with a text editor. Add the creature name in capitals to the end of the list of creatures. Like this:  
 ```
 Creatures = WIZARD BARBARIAN ARCHER MONK DWARFA KNIGHT AVATAR TUNNELLER WITCH GIANT FAIRY THIEF SAMURAI HORNY SKELETON TROLL DRAGON DEMONSPAWN FLY DARK_MISTRESS SORCEROR BILE_DEMON IMP BUG VAMPIRE SPIDER HELL_HOUND GHOST TENTACLE ORC FLOATING_SPIRIT TIME_MAGE DRUID BIRD MAIDEN SPIDERLING UNICORN
 ```
 If you want to (also) add it to a specific campaign that already has custom creatures, find the `creature.cfg` specific to this campaign and add it there too/instead.
-**4)** Open `/fxdata/objects.cfg` with a text editor and add the lair object to the bottom. If the object is provided with the download, use it. Otherwise it should be something like this:
+**4)** Open `/fxdata/objects.cfg` with a text editor and add the lair object to the bottom. If the object is provided with the download, use it. Otherwise it should be something like this:  
 
 ```
 [object250]
