@@ -25,14 +25,14 @@ Information on how files are stacked in keeperfx, can be found [here](https://gi
 
 Note: If you add the creature to the entire game, instead of just to your own map or campaign, you will need to redo some of these steps each time you update to a new alpha patch.  
 
-1) From your download, find `unicorn.cfg` and place it into the `/creatrs/` folder inside your keeperfx directory. You can further edit this file to tweak the stats and abilities of the unicorn to your liking.
-2) From your download, find `unicorn.zip` and place it into the `/fxdata/` folder inside your keeperfx directory. Do NOT unzip it further, keeperfx will read the zip file directly. This is the file where all Sprites (images) are stored.
-3) Open `/fxdata/creature.cfg` with a text editor. Add the creature name in capitals to the end of the list of creatures. Like this:
+**1)** From your download, find `unicorn.cfg` and place it into the `/creatrs/` folder inside your keeperfx directory. You can further edit this file to tweak the stats and abilities of the unicorn to your liking.
+**2)** From your download, find `unicorn.zip` and place it into the `/fxdata/` folder inside your keeperfx directory. Do NOT unzip it further, keeperfx will read the zip file directly. This is the file where all Sprites (images) are stored.
+**3)** Open `/fxdata/creature.cfg` with a text editor. Add the creature name in capitals to the end of the list of creatures. Like this:
 ```
 Creatures = WIZARD BARBARIAN ARCHER MONK DWARFA KNIGHT AVATAR TUNNELLER WITCH GIANT FAIRY THIEF SAMURAI HORNY SKELETON TROLL DRAGON DEMONSPAWN FLY DARK_MISTRESS SORCEROR BILE_DEMON IMP BUG VAMPIRE SPIDER HELL_HOUND GHOST TENTACLE ORC FLOATING_SPIRIT TIME_MAGE DRUID BIRD MAIDEN SPIDERLING UNICORN
 ```
 If you want to (also) add it to a specific campaign that already has custom creatures, find the `creature.cfg` specific to this campaign and add it there too/instead.
-4) Open `/fxdata/objects.cfg` with a text editor and add the lair object to the bottom. If the object is provided with the download, use it. Otherwise it should be something like this:
+**4)** Open `/fxdata/objects.cfg` with a text editor and add the lair object to the bottom. If the object is provided with the download, use it. Otherwise it should be something like this:
 
 ```
 [object250]
@@ -60,13 +60,13 @@ UpdateFunction = UPDATE_OBJECT_SCALE
 ```
 Be sure the number in `[object250]`, in this example 250, is unique.
 
-5) Download the [String editor](https://keeperfx.net/workshop/item/11/dungeon-keeper-string-editor) from the workshop. Use it to open `fxdata/gtext_eng.dat` in case you are playing in English, or another gtext file if you are not.
+**5)** Download the [String editor](https://keeperfx.net/workshop/item/11/dungeon-keeper-string-editor) from the workshop. Use it to open `fxdata/gtext_eng.dat` in case you are playing in English, or another gtext file if you are not.
 
 To this file, add the name of your choosing. This can be 'Unicorn' in your language, but it may also be 'Narwhal`, whatever you want to show up in game. Remember the number of the string you add.
 
 Open `/fxdata/unicorn.cfg` with a text editor and find. `NameTextID = ` near the top. Put in the string number there.
 
-6) Now decide which maps you want the unicorn to appear on. They need to be added to the creature pool of those maps, and be made available to the player.
+**6)** Now decide which maps you want the unicorn to appear on. They need to be added to the creature pool of those maps, and be made available to the player.
 
 If you want to add unicorns to Tickle, open `/campgns/keeporig/map00008.txt` with a text editor, and find the correct locations to add these 2 lines:
 ```
@@ -83,13 +83,13 @@ Understanding how KeeperFX stacks files/configs is helpful, see [here](https://g
 
 In your [campaign config file](https://github.com/dkfans/keeperfx/wiki/Creating-a-new-campaign#6-preparing-campaign-configuration-file) you will find the locations for each of the files.
 
-1) From your download, find `unicorn.cfg` and place it into the `CREATURES_LOCATION` folder. You can further edit this file to tweak the stats and abilities of the unicorn to your liking.
-2) From your download, find `unicorn.zip` and place it into the `CONFIGS_LOCATION` folder. Do NOT unzip it further, keeperfx will read the zip file directly. This is the file where all Sprites (images) are stored.
-3) Make a `creature.cfg` file in the `CONFIGS_LOCATION` and make sure it has the `Creatures` list with the your creature name included.Add the creature name in capitals to the end of the list of creatures. Like this:
+**1)** From your download, find `unicorn.cfg` and place it into the `CREATURES_LOCATION` folder. You can further edit this file to tweak the stats and abilities of the unicorn to your liking.
+**2)** From your download, find `unicorn.zip` and place it into the `CONFIGS_LOCATION` folder. Do NOT unzip it further, keeperfx will read the zip file directly. This is the file where all Sprites (images) are stored.
+**3)** Make a `creature.cfg` file in the `CONFIGS_LOCATION` and make sure it has the `Creatures` list with the your creature name included.Add the creature name in capitals to the end of the list of creatures. Like this:
 ```
 Creatures = WIZARD BARBARIAN ARCHER MONK DWARFA KNIGHT AVATAR TUNNELLER WITCH GIANT FAIRY THIEF SAMURAI HORNY SKELETON TROLL DRAGON DEMONSPAWN FLY DARK_MISTRESS SORCEROR BILE_DEMON IMP BUG VAMPIRE SPIDER HELL_HOUND GHOST TENTACLE ORC FLOATING_SPIRIT TIME_MAGE DRUID BIRD MAIDEN SPIDERLING UNICORN
 ```
-4) Make an `objects.cfg` file in the `CONFIGS_LOCATION`add the lair object. If the object is provided with the download, use it. Otherwise it should be something like this:
+**4)** Make an `objects.cfg` file in the `CONFIGS_LOCATION`add the lair object. If the object is provided with the download, use it. Otherwise it should be something like this:
 
 ```
 [object250]
@@ -117,17 +117,17 @@ UpdateFunction = UPDATE_OBJECT_SCALE
 ```
 Be sure the number in `[object250]`, in this example 250, is unique and also does not overwrite an object from `fxdata/objects.cfg` you will use on your campaign. The exact name to use for the `AnimationID` should be provided on the download, if not, find it in the `sprites.json` inside `unicorn.zip`.
 
-5) Download the [QUICK to Pot to DAT](https://keeperfx.net/workshop/item/707/quick-to-pot-to-dat-for-campaigns-and-packs) tool from the workshop and use it on your campaign maps. Once it created a .pot file for you, edit it with a text editor and add a string for your creature to it. This file may be used to translate your campaign, including your unicorn.
+**5)** Download the [QUICK to Pot to DAT](https://keeperfx.net/workshop/item/707/quick-to-pot-to-dat-for-campaigns-and-packs) tool from the workshop and use it on your campaign maps. Once it created a .pot file for you, edit it with a text editor and add a string for your creature to it. This file may be used to translate your campaign, including your unicorn.
 
 This string is the display name of your choosing and does not need to be `Unicorn`. It can be any string of your choosing. Remember the number of the string you add.
 
 Open the `unicorn.cfg` again and on `NameTextID = ` add the string number.
 
-6) Now decide which maps you want the unicorn to appear on. If you restart unearth and open a map from your campaign you can place the unicorn from there. You can also make them available through script like other units by using the name UNICORN.
+**6)** Now decide which maps you want the unicorn to appear on. If you restart unearth and open a map from your campaign you can place the unicorn from there. You can also make them available through script like other units by using the name UNICORN.
 Be sure that inside your unicorn.cfg file, the name matches:
 ```
 [attributes]
 Name = UNICORN
 ```
 
-Other names, like 'AUNICORN` would fail. Be sure to correct this to `UNICORN` and post your complaint on the workshop where you downloaded this creature.
+Other names, like `AUNICORN` would fail. Be sure to correct this to `UNICORN` and post your complaint on the workshop where you downloaded this creature.
