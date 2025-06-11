@@ -3860,6 +3860,13 @@ function TurnToLava(a,b,c,d)
 end
 ```
 
+You can also use it to enhance your script by placing variables as fields. The `RunDKScriptCommand` lua script can be used to keep the rest DK script:
+```
+REM Spawn the party brutes at the action point stored in PLAYER3,FLAG3.
+RUN_LUA_CODE("RunDKScriptCommand("ADD_PARTY_TO_LEVEL(PLAYER0,BRUTES ," .. PLAYER3.FLAG3 .. ",1)" )
+```
+Note: Lua has a `.` instead of a `,` in variables. And the ` .. `  in Lua is used to combine strings together.
+
 ### SET_DIGGER
 Determines which digger creature takes the top spot in the creature menu.
 ```
