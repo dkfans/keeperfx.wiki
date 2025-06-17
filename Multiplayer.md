@@ -20,6 +20,8 @@ you are over a couple hundred kilometer away from each other.
 Make sure the port 5556 is open for traffic and is forwarded to port 5556 on
 your computer. When you have started the game, click Multiplayer -> ENET/UDP ->
 Create Game.
+check this page to know if you if you correctly opened everything, the tool also tells your public IP, which you'll need to share with the person who wants to join the game you host
+https://keeperfx.net/workshop/tools/kfx-host-checker
 
 #### To join a ENET/UDP game:
 Specify a command line option -sessions [ip_address]:5556 when starting game.
