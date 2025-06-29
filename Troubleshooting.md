@@ -137,6 +137,10 @@ If that doesn't fix it for you, make sure you have read and write permissions to
 
 If that still doesn't work, feel free to ask for help on the [Discord](https://discord.gg/zKTjfDh). There are people using Wine that are willing to help.
 
+#### Q: My launcher shows a gray background instead of the nice picture I saw in screenshots
+
+This is most likely because of a working directory mistake. If you are using a shortcut on Windows, make sure the "Start In" path is set to the KeeperFX folder. If you don't know how to edit this, you should just try to make the shortcut again. If you are using Wine (Linux/Mac), read [this answer](Troubleshooting#q-i-use-wine-and-i-am-unable-to-finalize-the-installation-or-start-keeperfxexe) on using Wine and being unable to finalize the installation or start KeeperFX as it has the solution.
+
 #### Q: My problem is not in this list, what do I do now?
 
 A: Ask for help on the [Keeper Klan forum](https://keeperklan.com/) or [Discord](https://discord.gg/zKTjfDh) or report an issue on GitHub. Be sure to include your `keeperfx.log` file. If it is possible to reproduce the error by loading a specific saved game and
