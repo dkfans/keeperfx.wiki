@@ -47,7 +47,7 @@ A: The data files of the E.A. version are put in a data folder in a data folder 
 
 #### Q: I want to play KeeperFX but I do not have Microsoft Windows installed, what do I do now?
 
-A: You can use Wine. You cannot run the launcher.exe file to finalize the installation, so you need to copy [these files](https://github.com/dkfans/keeperfx/wiki/Launcher-Application#list-of-required-dungeon-keeper-files) over by hand instead. Settings can be configured by editing keeperfx.cfg with a text editor.
+A: You can use Wine. But make sure your current working directory is the directory where KeeperFX is installed. If you are unable to finalize the installation, you need to copy [these files](https://github.com/dkfans/keeperfx/wiki/Launcher-Application#list-of-required-dungeon-keeper-files) over by hand instead. 
 
 #### Q: I want to play KeeperFX on my phone but I do not have Microsoft Windows installed, what do I do now?
 
@@ -129,6 +129,13 @@ A: The launcher will not show all resolution options when your monitor has a ver
 
 A: The three cheat menus are only partially functional.
 
+#### Q: I use Wine and I am unable to finalize the installation or start keeperfx.exe
+
+A: The most common problem is that you are trying to do it from a wrong working directory. An easy way to see this is when you start the launcher and it has a gray background instead of a nice picture. For example, you can not do `wine /games/keeperfx/launcher.exe` directly from your home directory. You would have to first change your working directory using `cd /games/keeperfx` and then you can run the launcher with `wine launcher.exe`. The same is true for .desktop files which need to have the absolute directory path in its `Path` variable instead of putting the full path in the `Exec` variable.
+
+If that doesn't fix it for you, make sure you have read and write permissions to the keeperfx folder.
+
+If that still doesn't work, feel free to ask for help on the [Discord](https://discord.gg/zKTjfDh). There are people using Wine that are willing to help.
 
 #### Q: My problem is not in this list, what do I do now?
 
