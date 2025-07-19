@@ -58,7 +58,7 @@ Completely new commands added by KeeperFX and hidden key combinations that were 
   Use the Precision drop/sell key (default Alt) when looking at an object you can pick up in possession to get info about it.
 
 #### Possession teleport
-  You can now press a zoom key (as defined in the define key menu, which moves the camera to a specific room or event) before teleporting as a possessed unit. For example, press W before teleporting and you'll teleport to the workshop.
+  You can now press a zoom key (as defined in the define key menu, which moves the camera to a specific room or event) before teleporting as a possessed unit. For example, press Alt+W before teleporting and you'll teleport to the Workshop. You can also press / to teleport to the last place a Call to Arms flag was placed, or ; to teleport to the creature's last work room. The , key resets the destination to standard.
 
 #### Zoom the zoombox on the map
   You can - like always - press the +/- keys to change the zoom level of the minimap. Now, the zoom level of the zoombox on the minimap matches that zoom level. The +/- keys work on the map and during gameplay.
