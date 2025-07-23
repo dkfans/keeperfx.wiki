@@ -232,6 +232,7 @@ Every KeeperFX level needs a script file to work. This page explains how to make
   <li><a href="#set_object_configuration-1"> SET_OBJECT_CONFIGURATION </a> </li>
   <li><a href="#set_room_configuration-1"> SET_ROOM_CONFIGURATION </a> </li>
   <li><a href="#tag_map_rect"> TAG_MAP_RECT </a> </li>
+  <li><a href="#untag_map_rect"> UNTAG_MAP_RECT </a> </li>
   <li><a href="#use_power-1"> USE_POWER </a> </li>
   <li><a href="#use_power_at_location-1"> USE_POWER_AT_LOCATION </a> </li>
   <li><a href="#use_power_at_pos-1"> USE_POWER_AT_POS </a> </li>
@@ -4058,6 +4059,21 @@ SET_ROOM_CONFIGURATION(TEMPLE,Properties,"CANNOT_VANDALIZE HAS_NO_ENSIGN CANNOT_
 Tags a rectangular map area to be dug out by imps for given player. It's immediate and works for human players too.
 ```
 TAG_MAP_RECT([player],[slab x pos],[slab y pos],[width]*,[height]*)
+```
+Where:
+
+[player] - The player’s name, e.g. PLAYER1.
+
+[slab x pos],[slab y pos] - The x and y coordinates of the slab. Range 0-85 on a normal sized map.
+
+[width]* - The width of the area in slabs. Optional, defaults to 1.
+
+[height]* - The height of the area in slabs. Optional, defaults to 1.
+
+### UNTAG_MAP_RECT
+Untags a rectangular map area. It's immediate and works for human players too.
+```
+UNTAG_MAP_RECT([player],[slab x pos],[slab y pos],[width]*,[height]*)
 ```
 Where:
 
