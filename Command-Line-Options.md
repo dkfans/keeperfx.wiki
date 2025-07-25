@@ -51,16 +51,6 @@ Note that the [Launcher](https://github.com/dkfans/keeperfx/wiki/Launcher-Applic
   This consumes more CPU, and the effect is merely visible,
   so blurring is disabled by default.
 
-**-ppropoly \<mode\>**  
-  Allows to control "pentium pro polygon rendering". Default
-  value is 0, which means the game will detect if the CPU is
-  modern enough and enable advanced rendering based on that.
-  For processors below Pentium Pro (today such CPU would be
-  ancient) the game disables advanced polygon lightning
-  computing. Setting _mode_ to 1 will make sure the advanced
-  rendering is always enabled, and setting it to 2 disables
-  Pentium Pro polygons regardless of the CPU.
-
 **-altinput**  
   Uses alternate mouse input method. This allows the mouse cursor to go outside of the game window. Ingame mouse sensitivity setting will be ignored. May be useful when you want to use other applications in a different window or screen while you play the game.
 
