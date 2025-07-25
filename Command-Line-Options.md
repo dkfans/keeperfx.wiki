@@ -46,12 +46,6 @@ Note that the [Launcher](https://github.com/dkfans/keeperfx/wiki/Launcher-Applic
 **-q**  
   Works like '-level 1'.
 
-**-columnconvert**  
-  Deprecated flag, it was used to converts columns data to new format.
-
-**-lightconvert**  
-  Same thing, but for lights.
-
 **-vidsmooth**  
   Smooths the 3D view using 1-pixel bilinear blur.
   This consumes more CPU, and the effect is merely visible,
