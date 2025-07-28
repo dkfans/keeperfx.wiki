@@ -229,6 +229,7 @@ Every KeeperFX level needs a script file to work. This page explains how to make
   <li><a href="#set_door_configuration-1"> SET_DOOR_CONFIGURATION </a> </li>
   <li><a href="#set_flag-1"> SET_FLAG </a> </li>
   <li><a href="#set_game_rule-1"> SET_GAME_RULE </a> </li>
+  <li><a href="#set_next_level"> SET_NEXT_LEVEL</a> </li>
   <li><a href="#set_object_configuration-1"> SET_OBJECT_CONFIGURATION </a> </li>
   <li><a href="#set_room_configuration-1"> SET_ROOM_CONFIGURATION </a> </li>
   <li><a href="#tag_map_rect"> TAG_MAP_RECT </a> </li>
@@ -3975,6 +3976,15 @@ Example:
 SET_GAME_RULE(ImpWorkExperience,"200")
 SET_GAME_RULE(PreserveClassicBugs,"RESURRECT_FOREVER FULLY_HAPPY_WITH_GOLD")
 ```
+
+### SET_NEXT_LEVEL
+On a campaign level, sets which level will come after this one. Works forwards and backwards all the same.
+```
+SET_NEXT_LEVEL([level_number])
+```
+Where:
+
+[level_number] - Any number as found on `SINGLE_LEVELS` in the currect campaign config.
 
 ### SET_OBJECT_CONFIGURATION
 Allows you to make changes to object values set in `objects.cfg`.
