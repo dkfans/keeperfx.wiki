@@ -232,7 +232,8 @@ Every KeeperFX level needs a script file to work. This page explains how to make
   <li><a href="#set_next_level"> SET_NEXT_LEVEL</a> </li>
   <li><a href="#set_object_configuration-1"> SET_OBJECT_CONFIGURATION </a> </li>
   <li><a href="#set_room_configuration-1"> SET_ROOM_CONFIGURATION </a> </li>
-  <li><a href="#tag_map_rect"> TAG_MAP_RECT </a> </li>
+  <li><a href="#show_bonus_level"> SHOW_BONUS_LEVEL</a> </li>
+  <li><a href="#hide_bonus_level"> HIDE_BONUS_LEVEL</a> </li>
   <li><a href="#untag_map_rect"> UNTAG_MAP_RECT </a> </li>
   <li><a href="#use_power-1"> USE_POWER </a> </li>
   <li><a href="#use_power_at_location-1"> USE_POWER_AT_LOCATION </a> </li>
@@ -4064,6 +4065,25 @@ SET_ROOM_CONFIGURATION(BRIDGE,Roles,ROOM_ROLE_PASS_LAVA,0)
 REM Temple is a special room on this map
 SET_ROOM_CONFIGURATION(TEMPLE,Properties,"CANNOT_VANDALIZE HAS_NO_ENSIGN CANNOT_BE_CLAIMED CANNOT_BE_SOLD")
 ```
+
+### SHOW_BONUS_LEVEL
+On a campaign level, makes a bonus level available on the landview. 
+```
+SHOW_BONUS_LEVEL([level_number])
+```
+Where:
+
+[level_number] - Any number as found on `BONUS_LEVELS` in the currect campaign config.
+
+### HIDE_BONUS_LEVEL
+On a campaign level, makes a bonus level unavailable from the landview. 
+```
+HIDE_BONUS_LEVEL([level_number])
+```
+Where:
+
+[level_number] - Any number as found on `BONUS_LEVELS` in the currect campaign config.
+
 
 ### TAG_MAP_RECT
 Tags a rectangular map area to be dug out by imps for given player. It's immediate and works for human players too.
