@@ -230,6 +230,7 @@ Every KeeperFX level needs a script file to work. This page explains how to make
   <li><a href="#set_flag-1"> SET_FLAG </a> </li>
   <li><a href="#set_game_rule-1"> SET_GAME_RULE </a> </li>
   <li><a href="#set_next_level"> SET_NEXT_LEVEL</a> </li>
+  <li><a href="#set_generate_speed-1"> SET_GENERATE_SPEED </a> </li>
   <li><a href="#set_object_configuration-1"> SET_OBJECT_CONFIGURATION </a> </li>
   <li><a href="#set_room_configuration-1"> SET_ROOM_CONFIGURATION </a> </li>
   <li><a href="#show_bonus_level"> SHOW_BONUS_LEVEL</a> </li>
@@ -3796,6 +3797,40 @@ Where:
 
 Note: When using ALL_PLAYERS, it will place a trap that matches the owner of the slab. Using another player will fail if the slab owner is different from the desired trap owner.
 
+### RUN_LUA_CODE
+Calls a lua function from a lua file.
+```
+RUN_LUA_CODE("[function]")
+```
+While it is possible to make KeeperFX maps fully with Lua script, it is also still possible to make a map mostly in Dungeon Keeper script, and just use LUA for those things that are hard or impossible to do with the DK-script.  
+For information on LUA scripting itself, see the [Lua Level script page](https://github.com/dkfans/keeperfx/wiki/Lua-level-script).
+
+Example `map####.txt file`:
+```
+REM Change an entire area to lava once the player reaches action point 3
+IF_ACTION_POINT(3,PLAYER0)
+  RUN_LUA_CODE("TurnToLava(10,20,15,30)")
+ENDIF
+```
+Example `map####.lua file`:
+```lua
+function TurnToLava(a,b,c,d)
+    for x = a,b,1 do
+        for y = c,d,1 do
+            Change_slab_type(x, y, "LAVA", "NONE")
+        end
+    end
+end
+```
+
+You can also use it to enhance your script by placing variables as fields. The `RunDKScriptCommand` lua script can be used to keep the rest DK script:
+```
+REM Spawn the party brutes at the action point stored in PLAYER3,FLAG3.
+RUN_LUA_CODE("RunDKScriptCommand("ADD_PARTY_TO_LEVEL(PLAYER0,BRUTES ," .. PLAYER3.FLAG3 .. ",1)" )
+```
+Note: Lua has a `.` instead of a `,` in variables. And the ` .. `  in Lua is used to combine strings together.
+
+
 ### SET_CREATURE_CONFIGURATION
 Allows you to make changes to attribute values set in the unit configuration files. E.g. `Imp.cfg`.
 ```
@@ -3837,39 +3872,6 @@ SET_CREATURE_CONFIGURATION(ORC,PrimaryJobs,MANUFACTURE)
 REM Flies like to train(8), seek the enemy(128) and fight(256), no longer explore
 SET_CREATURE_CONFIGURATION(FLY,PrimaryJobs,PrimaryJobs,392)
 ```
-
-### RUN_LUA_CODE
-Calls a lua function from a lua file.
-```
-RUN_LUA_CODE("[function]")
-```
-While it is possible to make KeeperFX maps fully with Lua script, it is also still possible to make a map mostly in Dungeon Keeper script, and just use LUA for those things that are hard or impossible to do with the DK-script.  
-For information on LUA scripting itself, see the [Lua Level script page](https://github.com/dkfans/keeperfx/wiki/Lua-level-script).
-
-Example `map####.txt file`:
-```
-REM Change an entire area to lava once the player reaches action point 3
-IF_ACTION_POINT(3,PLAYER0)
-  RUN_LUA_CODE("TurnToLava(10,20,15,30)")
-ENDIF
-```
-Example `map####.lua file`:
-```lua
-function TurnToLava(a,b,c,d)
-    for x = a,b,1 do
-        for y = c,d,1 do
-            Change_slab_type(x, y, "LAVA", "NONE")
-        end
-    end
-end
-```
-
-You can also use it to enhance your script by placing variables as fields. The `RunDKScriptCommand` lua script can be used to keep the rest DK script:
-```
-REM Spawn the party brutes at the action point stored in PLAYER3,FLAG3.
-RUN_LUA_CODE("RunDKScriptCommand("ADD_PARTY_TO_LEVEL(PLAYER0,BRUTES ," .. PLAYER3.FLAG3 .. ",1)" )
-```
-Note: Lua has a `.` instead of a `,` in variables. And the ` .. `  in Lua is used to combine strings together.
 
 ### SET_DIGGER
 Determines which digger creature takes the top spot in the creature menu.
@@ -3976,6 +3978,26 @@ Example:
 ```
 SET_GAME_RULE(ImpWorkExperience,"200")
 SET_GAME_RULE(PreserveClassicBugs,"RESURRECT_FOREVER FULLY_HAPPY_WITH_GOLD")
+```
+
+### SET_GENERATE_SPEED
+This command tells the game how long to wait before generating a new creature for each player.
+```
+SET_GENERATE_SPEED([a],[player]*)
+```
+
+Where:
+
+[a] - The number of game turns between each creature.
+
+[player]* - The player’s name, e.g. PLAYER1, that gets the generate speed. Optional. Defaults to 'ALL_PLAYERS'.
+
+The type of creatures that appear cannot be scripted and will depend on the rooms the player has built. It will apply to all Portals on the map. The value can be changed within IF-statements.
+
+Example:
+```
+REM Create a new creature for each player every 500 game turns
+SET_GENERATE_SPEED(500)
 ```
 
 ### SET_NEXT_LEVEL
