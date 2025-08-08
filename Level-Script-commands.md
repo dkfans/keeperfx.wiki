@@ -235,6 +235,7 @@ Every KeeperFX level needs a script file to work. This page explains how to make
   <li><a href="#set_room_configuration-1"> SET_ROOM_CONFIGURATION </a> </li>
   <li><a href="#show_bonus_level"> SHOW_BONUS_LEVEL</a> </li>
   <li><a href="#hide_bonus_level"> HIDE_BONUS_LEVEL</a> </li>
+  <li><a href="#tutorial_flash_button-1"> TUTORIAL_FLASH_BUTTON </a> </li>
   <li><a href="#untag_map_rect"> UNTAG_MAP_RECT </a> </li>
   <li><a href="#use_power-1"> USE_POWER </a> </li>
   <li><a href="#use_power_at_location-1"> USE_POWER_AT_LOCATION </a> </li>
@@ -4137,6 +4138,23 @@ Where:
 
 [height]* - The height of the area in slabs. Optional, defaults to 1.
 
+### TUTORIAL_FLASH_BUTTON
+Flashes a button on the toolar until the player selects it.
+```
+TUTORIAL_FLASH_BUTTON([button],[duration])
+```
+Where:
+
+[button] - The [unique number](https://github.com/dkfans/FXInfo/wiki/Scripting-Miscellany) of the button. It also accepts the name of the room, trap, door or power.
+
+[duration] - In game turns. Setting it to positive number controls how long the button is flashing. Setting it to 0 will flash the button until clicked, with no time limit.
+
+Example:
+```
+ROOM_AVAILABLE(PLAYER0,WORKSHOP,1,1)
+QUICK_INFORMATION(1,"Build a 3x3 workshop which is now available to you.")
+TUTORIAL_FLASH_BUTTON(13,PLAYER0)
+```
 
 ### USE_POWER
 Casts an untargeted keeper power through the level script.
