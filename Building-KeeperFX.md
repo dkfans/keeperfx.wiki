@@ -81,7 +81,11 @@ The compiled files will be in the `/bin/` sub-directory. Copy these files to you
 
 ### 4. Linux Troubleshooting
 
-- **Compilation errors**: If you encounter `pkg_lang.mk:117: *** target pattern contains no '%'. Stop.`, edit the `pkg_lang.mk` file and comment out line 117
+- **Common compilation errors**:
+  - `pkg_lang.mk:117: *** target pattern contains no '%'. Stop.`
+
+    Various platforms such as Ubuntu will have the environment variable `LANGUAGE` predefined.
+    As a workaround, prepend `LANGUAGE=eng` to the make command (eg. `LANGUAGE=eng make standard`).
 - **Missing dependencies**: Re-run the package installation commands from step 1
 - **Compiler too old**: Ensure you're using a recent Ubuntu version with GCC 13+
 
