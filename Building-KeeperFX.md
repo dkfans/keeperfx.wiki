@@ -43,9 +43,8 @@ If you encounter compilation errors, check your mingw compiler version:
 i686-w64-mingw32-gcc --version
 ```
 
-For older Ubuntu versions with GCC 10.x or earlier, consider upgrading your system or using the manual compiler selection:
+MingW32 provides two separate threading implementations. One implementation uses POSIX threading whereas the other uses native Win32 threading. In order have threading support on Ubuntu versions with GCC 10.x or earlier, MingW32 requires you to manually select one of the two implementations. On such systems the POSIX implementation can be selected as the preferred compiler using the following commands: 
 ```bash
-# Set posix threading as default (recommended for compatibility)
 sudo update-alternatives --set i686-w64-mingw32-gcc /usr/bin/i686-w64-mingw32-gcc-posix
 sudo update-alternatives --set i686-w64-mingw32-g++ /usr/bin/i686-w64-mingw32-g++-posix
 ```
