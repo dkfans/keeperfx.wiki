@@ -74,7 +74,7 @@ make -j8 all
 **If you encounter issues:**
 ```bash
 make clean
-make all
+make -j8 all
 ```
 
 The compiled files will be in the `/bin/` sub-directory. Copy these files to your KeeperFX game directory.
@@ -153,7 +153,7 @@ wsl make -j8 all
 **If you encounter issues:**
 ```cmd
 wsl make clean
-wsl make all
+wsl make -j8 all
 ```
 
 ### 5. Transfer Files and Run
