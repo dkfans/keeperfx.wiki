@@ -5,6 +5,8 @@ Many commands require 'cheat mode' to be enabled for them to function.
 
 When you're entering a command, precede it with an exclamation point. So, type ```!quit``` to exit the game.
 
+In addition, starting from KeeperFX 1.3.0, commands support using TAB key for auto completion. Type `!r` or `!re` , then press the TAB key to see what happens.
+
 ## Commands
 
 | *command* | *parameters* | *function* |
