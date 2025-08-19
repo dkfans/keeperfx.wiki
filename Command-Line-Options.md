@@ -21,9 +21,6 @@ Note that the [Launcher](https://github.com/dkfans/keeperfx/wiki/Launcher-Applic
 **-fps \<num\>**  
   Changes the game speed; default _num_ is 20.
 
-**-usersfont**  
-  Disable the AWE32/64 SoundFonts (.SBK files).
-
 **-alex**  
   Used to show the 'JLW' easter egg. And not only that.
 
