@@ -2201,6 +2201,7 @@ Example:
 ```
 IF_ACTION_POINT(4,PLAYER0)
     QUICK_INFORMATION(6,"This is a battle to the death, destroy these units before you proceed",4)
+    REM Red cannot pick his horny when it is in range of action point 4, this is now rule 1
     SET_HAND_RULE(PLAYER0,HORNY,RULE1,DENY,AT_ACTION_POINT,4)
     ADD_CREATURE_TO_LEVEL(PLAYER_GOOD,DWARFA,4,6,5,250)
     SET_FLAG(PLAYER_GOOD,FLAG6,1)
@@ -2208,6 +2209,7 @@ ENDIF
 IF(PLAYER_GOOD,FLAG6 == 1)
     IF(PLAYER_GOOD,DWARFA == 0)
         QUICK_INFORMATION(7,"With the dwarves destroyed, pick up horny and prepare for the next battle",4)
+        Rem Disable rule 1, so that Red can pickup horny everywhere again
         SET_HAND_RULE(PLAYER0,HORNY,RULE1,DISABLE)
     ENDIF
 ENDIF
