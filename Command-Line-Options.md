@@ -89,10 +89,10 @@ Note that the [Launcher](https://github.com/dkfans/keeperfx/wiki/Launcher-Applic
 The command line options below are possible in the latest code, but have not been included in the latest full release. Wait for the next full version, compile your own version of the game, or download a prototype/alpha build of the next version.
 
 **-connect \<hostname:port\>**  
-  Start the game and immediately join an ENET multiplayer room.
+  Start the game and immediately join an ENET multiplayer room or level.
 
 **-server \<port\>**  
-  Start the game and immediately create an ENET multiplayer room. The port parameter is optional.
+  Start the game and immediately create an ENET multiplayer room. The port parameter is optional. Can be used together with `-campaign` and `level` command line options to go straight into the level.
 
 **-show_game_turns**  
   Displays the current GameTurn in the bottom right of the screen.
