@@ -229,6 +229,7 @@ Every KeeperFX level needs a script file to work. This page explains how to make
   <li><a href="#set_door_configuration-1"> SET_DOOR_CONFIGURATION </a> </li>
   <li><a href="#set_flag-1"> SET_FLAG </a> </li>
   <li><a href="#set_game_rule-1"> SET_GAME_RULE </a> </li>
+  <li><a href="#set_hand_rule-1"> SET_HAND_RULE </a> </li>
   <li><a href="#set_next_level"> SET_NEXT_LEVEL</a> </li>
   <li><a href="#set_generate_speed-1"> SET_GENERATE_SPEED </a> </li>
   <li><a href="#set_object_configuration-1"> SET_OBJECT_CONFIGURATION </a> </li>
@@ -3981,6 +3982,54 @@ Example:
 ```
 SET_GAME_RULE(ImpWorkExperience,"200")
 SET_GAME_RULE(PreserveClassicBugs,"RESURRECT_FOREVER FULLY_HAPPY_WITH_GOLD")
+```
+
+### SET_HAND_RULE
+Specifies advanced rules to limit picking up units.
+```
+SET_HAND_RULE([player],[creature],[rule_slot],[rule_action],[rule]*,[param]*)
+```
+Where:
+
+[player] - The player’s name, e.g. PLAYER1. See [Players](#players) section for more information.
+
+[creature] - The creature name, e.g. BILE_DEMON. See [Creatures](#creatures) section for more information. Works with ANY_CREATURE.
+
+[rule_slot] - Rule slot a rule will be assigned to. There are 8 available slots per player's creature type: RULE0, RULE1, ..., RULE7
+
+[rule_action] - ALLOW or DENY. Whether creatures that match the rule should be allowed/denied from being picked up. If you just want to disable or re-enable rule already stored in a slot, use DISABLE or ENABLE and leave the last two params (rule, param) empty.
+
+[rule]* - only specify if rule_action is ALLOW/DENY. One of the following: 
+- ALWAYS - all creatures match this rule until it is disabled or overridden  
+- AGE_LOWER/AGE_HIGHER - only creatures whose time in dungeon (age) is lower/higher than [param] match this rule  
+- LEVEL_LOWER/LEVEL_HIGHER - only creatures of level lower/higher than [param] match this rule  
+- AT_ACTION_POINT - only creatures within action point [param] radius match this rule  
+- AFFECTED_BY - only creatures affected by the spell in [param] match this rule  
+- WANDERING/WORKING/FIGHTING - only creatures with these jobs match this rule  
+- DROPPED_TIME_LOWER/DROPPED_TIME_HIGHER - only creatures picked up and dropped less/more turns ago match this rule
+- BLOCKED_FOR_PICKUP - special field to work along with LUA hand_blocked_turns field
+[param]* - rule parameter. See [rule] for usage info. Leave blank if rule does not use any param.
+
+Rule checks are evaluated from the highest rule index (RULE7) to lowest (RULE0) and lower rules are ignored once a match is found.
+
+Example:
+```
+IF_ACTION_POINT(4,PLAYER0)
+    QUICK_INFORMATION(6,"This is a battle to the death, destroy these units before you proceed",4)
+    REM Red cannot pick his horny when it is in range of action point 4, this is now rule 1
+    SET_HAND_RULE(PLAYER0,HORNY,RULE1,DENY,AT_ACTION_POINT,4)
+    ADD_CREATURE_TO_LEVEL(PLAYER_GOOD,DWARFA,4,6,5,250)
+    SET_FLAG(PLAYER_GOOD,FLAG6,1)
+ENDIF
+IF(PLAYER_GOOD,FLAG6 == 1)
+    IF(PLAYER_GOOD,DWARFA == 0)
+        QUICK_INFORMATION(7,"With the dwarves destroyed, pick up horny and prepare for the next battle",4)
+        Rem Disable rule 1, so that Red can pickup horny everywhere again
+        SET_HAND_RULE(PLAYER0,HORNY,RULE1,DISABLE)
+    ENDIF
+ENDIF
+
+Note: With Lua script, setting the hand_blocked_turns value on a creature blocks it from pickup, unless you have any BLOCKED_FOR_PICKUP handrule.
 ```
 
 ### SET_GENERATE_SPEED
