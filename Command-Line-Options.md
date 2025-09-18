@@ -100,6 +100,9 @@ The command line options below are possible in the latest code, but have not bee
 **-framestep**  
   When the game is paused, pressing the period key `.` on the alphanumeric field will step forward a single GameTurn (also enables `-show_game_turns`)
 
+**-log \<filename\>** 
+  Writes the log file with the specified name, as an alternative for keeperfx.log
+
 **-pause_at_gameturn**  
   Pauses the game at the specified GameTurn. Useful in combination with packetload (also enables `-show_game_turns`)
 
