@@ -85,6 +85,8 @@ After the pictures look OK, you have to write them in a format which will be acc
 - Resolution: 1280x960 pixels (land view images) or 960x720 pixels (frame window image)
 - Format: PNG
 
+Note: Sometimes there is an issue with discolored cursors. Then use 8-bit color depth instead.
+
 #### 3.3. Converting pictures to a format understood by KeeperFX engine
 
 Currently, KeeperFX supports only 8-bit color (256 colors) in land view pictures.
