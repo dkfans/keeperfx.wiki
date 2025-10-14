@@ -136,13 +136,12 @@ git clone --recursive https://github.com/dkfans/keeperfx.git
 
 ### 4. Compile
 
-Navigate to your cloned repository and compile:
+**Navigate to your cloned repository:**
 ```cmd
 cd C:\Github\keeperfx
-wsl make all
 ```
 
-**Compile:**
+**Then compile:**
 ```cmd
 wsl make all
 ```
