@@ -60,20 +60,14 @@ cd keeperfx
 
 ### 3. Compile
 
-**Quick Method:**
 ```bash
 make all
-```
-
-**Faster compilation (parallel build):**
-```bash
-make -j8 all
 ```
 
 **If you encounter issues:**
 ```bash
 make clean
-make -j8 all
+make all
 ```
 
 The compiled files will be in the `/bin/` sub-directory. Copy these files to your KeeperFX game directory.
@@ -148,15 +142,15 @@ cd C:\Github\keeperfx
 wsl make all
 ```
 
-**For faster compilation:**
+**Compile:**
 ```cmd
-wsl make -j8 all
+wsl make all
 ```
 
 **If you encounter issues:**
 ```cmd
 wsl make clean
-wsl make -j8 all
+wsl make all
 ```
 
 ### 5. Transfer Files and Run
@@ -260,6 +254,7 @@ Press `Alt+F4` to instantly close the game.
 - Initial compilation takes longer
 - Subsequent builds are much faster  
 - Header file changes (`.h/.hpp`) can slow compilation
+- If you have the RAM for it, use the `-j` argument for faster compilation. Like so: `wsl make -j all`
 
 ## Debugging and Logging
 
