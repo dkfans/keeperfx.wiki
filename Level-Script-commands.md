@@ -3964,7 +3964,7 @@ ENDIF
 ### SET_GAME_RULE
 Allows you to make changes to game rules set in `rules.cfg`. You can make them conditional with IF statements.
 ```
-SET_GAME_RULE([rulename],[value],[toggle]*)
+SET_GAME_RULE([rulename],[value],[toggle/player]*)
 ```
 Where:  
 
@@ -3976,12 +3976,15 @@ Where:
 
   * To set multiple bugs with `PreserveClassicBugs`, put them between quotation marks. `None` is a valid value.
 
-[toggle]* - If [value] is a single value of `PreserveClassicBugs` leave this empty to set [value] as the only value. Or set to 0 to remove the value from the list of values. Or set to 1 to add it to the list of values.
+[toggle/player]* 
+- If [rulename] is `PreserveClassicBugs`, and [value] is just a single value leave this empty to set [value] as the only value. Or set to 0 to remove the value from the list of values. Or set to 1 to add it to the list of values.
+- On other fields leave this empty to apply the rule to all player. But, where it applies, you can set this to a specific player name and have the rule count for that player only. The 'MapCreatureLimit' is not a per player rule.
 
 Example:
 ```
 SET_GAME_RULE(ImpWorkExperience,"200")
 SET_GAME_RULE(PreserveClassicBugs,"RESURRECT_FOREVER FULLY_HAPPY_WITH_GOLD")
+SET_GAME_RULE(BodiesForVampire,4,PLAYER1)
 ```
 
 ### SET_HAND_RULE
