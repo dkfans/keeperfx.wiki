@@ -83,6 +83,9 @@ Note that the [Launcher](https://github.com/dkfans/keeperfx/wiki/Launcher-Applic
 
 **-config \<filepath\>**  
   Load this config file instead of the default `keeperfx.cfg`
+
+**-timer \<mode\>** 
+  Displays a timer during the game. Mode can be omitted (so it is only for the current game), or 'continuous' (to apply to the entire game, including menus, since launch) or 'game' (to display game turns instead of real time).
  
 ## Unreleased
 
