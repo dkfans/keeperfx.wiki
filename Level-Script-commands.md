@@ -219,6 +219,7 @@ Every KeeperFX level needs a script file to work. This page explains how to make
   <li><a href="#add_object_to_level-1"> ADD_OBJECT_TO_LEVEL </a> </li>
   <li><a href="#add_object_to_level_at_pos-1"> ADD_OBJECT_TO_LEVEL_AT_POS </a> </li>
   <li><a href="#add_to_party-1"> ADD_TO_PARTY </a> </li>
+  <li><a href="#clear_message"> CLEAR_MESSAGE </a> </li>
   <li><a href="#location-1"> Location </a> </li>
   <li><a href="#lock_possession"> LOCK_POSSESSION </a> </li>
   <li><a href="#place_door"> PLACE_DOOR </a> </li>
@@ -3705,6 +3706,15 @@ These are the possible objectives:
 Note: In the original game this command could not be used inside an IF-statement, now it can.
 
 Note 2: Parties used to be limited to 8 members, and while this limit is raised, it is generally a good idea to not go much beyond this amount.
+
+### CLEAR_MESSAGE
+  Removes messages placed by chat or the QUICK_MESSAGE or DISPLAY_MESSAGE script commands.
+```
+CLEAR_MESSAGE([count]*)
+```
+Where:
+
+[count]* - Optional value. Set it and only this amount of messages will be removed. Leave it out or set to 0 to remove them all.
 
 ### Location
 
