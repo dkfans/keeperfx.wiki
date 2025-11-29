@@ -215,20 +215,16 @@ Every KeeperFX level needs a script file to work. This page explains how to make
 
 <details><summary>New or Modified Script commands - they will only work on alpha versions</summary><ul>
   <li><a href="#boolean-values"> Boolean values </a> </li>
-  <li><a href="#add_to_party-1"> ADD_TO_PARTY </a> </li>
   <li><a href="#clear_message"> CLEAR_MESSAGE </a> </li>
-  <li><a href="#location-1"> Location </a> </li>
   <li><a href="#lock_possession"> LOCK_POSSESSION </a> </li>
   <li><a href="#place_door"> PLACE_DOOR </a> </li>
   <li><a href="#place_trap"> PLACE_TRAP </a> </li>
   <li><a href="#run_lua_code"> RUN_LUA_CODE </a> </li>
-  <li><a href="#set_creature_configuration-1"> SET_CREATURE_CONFIGURATION </a> </li>
   <li><a href="#set_digger"> SET_DIGGER </a> </li>
   <li><a href="#set_next_level"> SET_NEXT_LEVEL</a> </li>
-  <li><a href="#set_room_configuration-1"> SET_ROOM_CONFIGURATION </a> </li>
   <li><a href="#show_bonus_level"> SHOW_BONUS_LEVEL</a> </li>
   <li><a href="#hide_bonus_level"> HIDE_BONUS_LEVEL</a> </li>
-  <li><a href="#tutorial_flash_button-1"> TUTORIAL_FLASH_BUTTON </a> </li>
+  <li><a href="#tag_map_rect"> TAG_MAP_RECT </a> </li>
   <li><a href="#untag_map_rect"> UNTAG_MAP_RECT </a> </li>
 </ul></details>
 
@@ -481,10 +477,12 @@ Positive number | Action Point of that number
 Negative number | Hero Gate with that number
 Player name | Dungeon Heart of the player
 LAST_EVENT | Last triggered Custom Mystery box or sacrificed unit
-COMBAT[player name] | The location of the last battle of the player in the brackets.
-CTA[player name] | The location where the Call to Arms power is cast by the player.
+LAST_DEATH_EVENT[playername] | The most recent location a creature with the EVENTFUL_DEATH property of the player died.
+LAST_TRAP_EVENT[playername] | The most recent location where a trap with a FlagNumber (above zero) was triggered.
+COMBAT[playername] | The most recent location the player in the brackets had a battle.
+CTA[playername] | The location where the Call to Arms power is cast by the player.
 
-COMBAT and CTA can be used without brackets to get the human player, but this must not be used on multiplayer maps.
+COMBAT, LAST_DEATH_EVENT, and CTA can be used without brackets to get the human player, but this must not be used on multiplayer maps.
 
 ### Variables
 
@@ -1599,15 +1597,15 @@ CREATE_PARTY(FIRST_STRIKE)
 ```
 
 ### ADD_TO_PARTY
-  This command adds a unit to a party. The party leader - the unit with the highest level, or most power when equal - is the one which will follow an objective, the others will follow the leader. There is a maximum of 30 party members.
+This command adds a unit to a party. The party leader - the unit with the highest level, or most power when equal - is the one which will follow an objective, the others will follow the leader. There is a maximum of 30 party members.
 ```
 ADD_TO_PARTY([party name],[creature],[experience],[gold],[objective],[countdown])
 ```
 Where:
 
-[party name] - The name of the party. This must have been declared with the [CREATE_PARTY](#create_party) command.
+[party name] - The name of the party. This must have been declared with the [CREATE_PARTY](https://github.com/dkfans/keeperfx/wiki/Level-Script-commands#create_party) command.
 
-[creature] - The creature’s name, e.g. HORNY. See [Creatures](#creatures) section for more information.
+[creature] - The creature’s name, e.g. HORNY. See [Creatures](https://github.com/dkfans/keeperfx/wiki/Level-Script-commands#creatures) section for more information.
 
 [experience] - The creature’s experience level.
 
@@ -1631,7 +1629,7 @@ These are the possible objectives:
 | STEAL_GOLD | Steal gold from the Treasure Room (amount depends on GoldHold parameter of the creature). Will avoid combat if it can. |
 | STEAL_SPELLS | Go to Library and steal one spell book. Will avoid combat if it can. |
 
-[countdown] - Number of game turns before the leader of the party start moving to the objective. Even if this is set to zero, there usually is a little delay (approx. 200 game turns) before the leader starts moving.
+[countdown] - Number of game turns before the leader of the party start moving to the objective, in addition to the default 400 turns. Accepts negative values down to -400 to make them act sooner.
 
 Note: In the original game this command could not be used inside an IF-statement, now it can.
 
@@ -1874,7 +1872,7 @@ TUTORIAL_FLASH_BUTTON([button],[duration])
 ```
 Where:
 
-[button] - The number of the button. Each button of the interface has corresponding unique number. More information [on this page](https://github.com/dkfans/FXInfo/wiki/Scripting-Miscellany).
+[button] - The [unique number](https://github.com/dkfans/FXInfo/wiki/Scripting-Miscellany) of the button. It also accepts the name of the room, trap, door or power.
 
 [duration] - In game turns. Setting it to positive number controls how long the button is flashing. Setting it to 0 will flash the button until clicked, with no time limit.
 
@@ -2229,7 +2227,7 @@ Where:
 
 [doorname] - The name of the door as defined in `trapdoor.cfg`  
   
-[attribute] - The name of the door attribute you want to change, as found in `trapdoor.cfg`. E.g. ManufactureRequired.
+[attribute] - The name of the door attributeyou want to change, as found in `trapdoor.cfg`. E.g. ManufactureRequired.
   
 [value] - The new value you want to set it to.
 To give the `Properties` attribute multiple values, put them between quotation marks. `None` is a valid value.
@@ -2386,20 +2384,20 @@ Mapmakers can bundle their map with a config and sprite that needs to be placed 
 ### SET_CREATURE_CONFIGURATION
 Allows you to make changes to attribute values set in the unit configuration files. E.g. `Imp.cfg`.
 ```
-SET_CREATURE_CONFIGURATION([creature],[variable],[value],[second value]*,[third value]*)
+SET_CREATURE_CONFIGURATION([creature],[attribute],[value],[value2/slot/toggle]*)
 ```
 Where:  
 
 [creature] - Creature model to be modified.
   
-[attribute] - The name of the creature property you want to change, as found in the [attributes], [job], [attraction], [sound] or [sprites] blocks in the unit configs.
-  E.g. SlapsToKill.
+[attribute] - The name of the creature attribute you want to change, works on every one. E.g. Strength, SlapsToKill, Smoke.
   
-[value] - The new value you want to set it to. It accepts the values as used in the config files.
+[value] - The new value you want to set it to. It accepts the values as used in the config files.  
 
-[second value]* - If there are two values to the attribute, use this value.
-
-[third value]* - If there are three values to the attribute, use this value.
+[value2/slot/toggle]*
+- If there are two values to the attribute, use this value. If [value] was a slot, this is the first value instead.
+- If the `[attribute]` is `Powers`, `PowersLevelRequired` or `LevelsTrainValues` it is the slot number instead (so, e.g. 4).
+- For values with jobs and SpellImmunity, leave this empty to set [value] as the only value. Or set to 0 to remove the value from the list of values. Or set to 1 to add it to the list of values.
   
 Use it to tweak creatures on a per map basis.
 
@@ -2410,10 +2408,19 @@ SET_CREATURE_CONFIGURATION(BILE_DEMON,Pay,200)
 SET_CREATURE_CONFIGURATION(BILE_DEMON,AttackPreference,RANGED)
 ```
 
+Example 2:
 ```
-REM Bile Demon needs 9 workshop slabs as third room requirement
-SET_CREATURE_CONFIGURATION(BILE_DEMON,EntranceRoom,GARDEN,LAIR,WORKSHOP)
-SET_CREATURE_CONFIGURATION(BILE_DEMON,RoomSlabsRequired,25,25,9)
+REM On this level, Bile Demons sometimes like to go to the torture room, but still like to workshop.
+SET_CREATURE_CONFIGURATION(BILE_DEMON,PrimaryJobs,KINKY_TORTURE,1)
+
+REM And Mistresses no longer do, but still train
+SET_CREATURE_CONFIGURATION(DARK_MISTRESS,SecondaryJobs,KINKY_TORTURE,0)
+
+REM Orcs care only about manufacture, no longer like training
+SET_CREATURE_CONFIGURATION(ORC,PrimaryJobs,MANUFACTURE)
+
+REM Flies like to train(8), seek the enemy(128) and fight(256), no longer explore
+SET_CREATURE_CONFIGURATION(FLY,PrimaryJobs,PrimaryJobs,392)
 ```
 
 ### SET_EFFECT_GENERATOR_CONFIGURATION
@@ -2517,64 +2524,32 @@ Use the [SET_ROOM_CONFIGURATION](#set_room_configuration) script command to then
 The script command is processed before other ones, and as such cannot be used inside IF-statements.
 
 ### SET_ROOM_CONFIGURATION
-Allows you to make changes to room values set in `terrain.cfg`. Look in that file for explanations on the numbers.
+Allows you to make changes to room values set in `terrain.cfg`. Look in that file for explanations on the attributes.
 ```
-SET_ROOM_CONFIGURATION([roomname],[property],[value],[second value]*,[third value]*)
+SET_ROOM_CONFIGURATION([roomname],[attribute],[value],[value2/toggle]*,[value3]*)
 ```
 Where:
 
 [roomname] - The name of the room as defined in `terrain.cfg`  
   
-[property] - The name of the room property you want to change, as found in `terrain.cfg`. E.g. CreatureCreation.
+[attribute] - The name of the room attribute you want to change, as found in `terrain.cfg`. E.g. CreatureCreation.
   
-[value] - The new value you want to set it to. If you want to set roles, you can use numbers instead of names too.
+[value] - The new value you want to set it to. To configure multiple `Properties` or `Roles`, put them between quotation marks. `None` is a valid value.
   
-[second value]* - Some properties have 2 or more values to set. For other properties, do not add this parameter.
+[value2/toggle]*
+- Some attributes have 2 or more values to set. Use this parameter for a second value.
+- If [value] is a single value of `Properties` or `Roles` leave this empty to set [value] as the only value. Or set to 0 to remove the value from the list of values. Or set to 1 to add it to the list of values.
 
-[third value]* - Some properties have 3 values to set. For other properties, do not add this parameter.
+[value3]* - Some attributes have 3 or more values to set. If not do not add this parameter.
   
 Use it to tweak rooms on a per map basis.
-
-  * To set Properties with numbers, add up the numbers of the properties you want to enable.
-
-| *number* | *property* | *description* |
-|:------- |:---------------- |:-----------|
-| 1 | HAS_NO_ENSIGN | The room does not display a room flag with. |
-| 2 | CANNOT_VANDALIZE| The room slabs cannot be attacked by creatures. | 
-| 4 | BUILD_TILL_BROKE| Computers will spend their last gold building this. | 
-| 8 | CANNOT_BE_SOLD| The room slabs cannot be sold. | 
-| 16 | CANNOT_BE_CLAIMED | The room cannot be claimed. | 
-
-  * To set Roles with numbers, add up the numbers of the roles you want to enable.
-
-| *number* | *role* | *description* |
-|:------- |:---------------- |:-----------|
-| 0 | ROOM_ROLE_NONE | Can be used to disable others roles if set as first value. |
-| 1 | ROOM_ROLE_KEEPER_STORAGE | The room is a storage for keeper soul (dungeon heart). |
-| 2 | ROOM_ROLE_LAIR_STORAGE | The room is a storage for creature lair totems. | 
-| 4 | ROOM_ROLE_GOLD_STORAGE | The room is a storage for gold. | 
-| 8 | ROOM_ROLE_FOOD_STORAGE | The room is a storage for food for creatures. | 
-| 16 | ROOM_ROLE_CRATES_STORAGE | The room is a storage for crates (trap and door boxes). |
-| 32 | ROOM_ROLE_POWERS_STORAGE | The room is a storage for keeper powers (spellbooks and specials). |
-| 64 | ROOM_ROLE_PRISON | The room is a prison, forcing friends and foes to stay within. |
-| 128 | ROOM_ROLE_DEAD_STORAGE | The room is a storage for dead bodies. |
-| 256 | ROOM_ROLE_POOL_SPAWN | The room is a spawn point for creatures coming into dungeon from creature pool. |
-| 512 | ROOM_ROLE_CONDITIONAL_SPAWN | The room is a spawn point for creatures with special spawn conditions programmed. |
-| 1024 | ROOM_ROLE_SACRIFICE | The room can be used to sacrifice creatures and gain rewards. |
-| 2048 | ROOM_ROLE_PURIFY_SPELLS | The room can be used to cancel negative spells affecting creatures. |
-| 4096 | ROOM_ROLE_FOOD_SPAWN | The room is a spawn place for food. |
-| 8192 | ROOM_ROLE_CRATES_MANUFACTURE | The room is a manufacture place for trap crates. |
-| 16384 | ROOM_ROLE_RESEARCH | The room is a research place for spellbooks and rooms. |
-| 32768 | ROOM_ROLE_TORTURE | The room is a torture chamber, allowing torture of friends and foes. |
-| 65536 | ROOM_ROLE_HAPPY_PRAY | The room makes its workers increase their happiness by praying. |
-| 131072 | ROOM_ROLE_HEAL_SLEEP | The room makes its workers to heal by sleeping. |
-| 262144 | ROOM_ROLE_SCAVENGE | The room makes its workers scavenge enemy creatures. |
-| 524288 | ROOM_ROLE_TRAIN_EXP | The room makes its workers increase their experience by training. |
-| 1048576 | ROOM_ROLE_MAKE_GROUP | The room makes its workers form a group of creatures. |
-| 2097152 | ROOM_ROLE_GUARD | The room makes its workers guard the room area for enemies. |
-| 4194304 | ROOM_ROLE_POOL_LEAVE | The room is a gate which allows a creature to leave the players dungeon back to pool. |
-| 8388608 | ROOM_ROLE_PASS_WATER | The room is a bridge for use over water. |
-| 16777216 | ROOM_ROLE_PASS_LAVA | The room is a bridge for use over lava. |
+Example:
+```
+REM Bridges do not work on lava on this level
+SET_ROOM_CONFIGURATION(BRIDGE,Roles,ROOM_ROLE_PASS_LAVA,0)
+REM Temple is a special room on this map
+SET_ROOM_CONFIGURATION(TEMPLE,Properties,"CANNOT_VANDALIZE HAS_NO_ENSIGN CANNOT_BE_CLAIMED CANNOT_BE_SOLD")
+```
 
 ### SET_SACRIFICE_RECIPE
 Creates or modifies a Temple recipe.
@@ -3590,47 +3565,6 @@ These commands accept the same values, but allow other strings (e.g. 'Free' as '
 - PLACE_TRAP
 - USE_POWER_ON_PLAYERS_CREATURES
 
-
-
-### ADD_TO_PARTY
-This command adds a unit to a party. The party leader - the unit with the highest level, or most power when equal - is the one which will follow an objective, the others will follow the leader. There is a maximum of 30 party members.
-```
-ADD_TO_PARTY([party name],[creature],[experience],[gold],[objective],[countdown])
-```
-Where:
-
-[party name] - The name of the party. This must have been declared with the [CREATE_PARTY](https://github.com/dkfans/keeperfx/wiki/Level-Script-commands#create_party) command.
-
-[creature] - The creature’s name, e.g. HORNY. See [Creatures](https://github.com/dkfans/keeperfx/wiki/Level-Script-commands#creatures) section for more information.
-
-[experience] - The creature’s experience level.
-
-[gold] - The amount of gold the creatures are carrying.
-
-[objective] - The target of the creatures and where they will make for when they enter the level. You will not need to specify the target player yet. This will be done when you place the party on the map.
-
-These are the possible objectives:
-
-| *objective* | *description* |
-|:------- |:---------------- |
-| ATTACK_DUNGEON_HEART | Attack the nearest Dungeon Heart. |
-| ATTACK_ENEMIES | Attack any enemies. |
-| ATTACK_ROOMS | Attack the nearest rooms. |
-| DEFEND_HEART | Go to own heart and defend it until destroyed. |
-| DEFEND_LOCATION | Never do any objective. |
-| DEFEND_PARTY | Will not do any objective so will not assume party leadership. |
-| DEFEND_ROOMS| Defend nearest owned room, not counting portals, hearts or bridges. |
-| SABOTAGE_ROOMS | Attacks the nearest rooms. Will avoid combat if it can. |
-| SNIPE_DUNGEON_HEART | Attack the nearest Dungeon Heart, and will totally ignore anything else. |
-| STEAL_GOLD | Steal gold from the Treasure Room (amount depends on GoldHold parameter of the creature). Will avoid combat if it can. |
-| STEAL_SPELLS | Go to Library and steal one spell book. Will avoid combat if it can. |
-
-[countdown] - Number of game turns before the leader of the party start moving to the objective, in addition to the default 400 turns. Accepts negative values down to -400 to make them act sooner.
-
-Note: In the original game this command could not be used inside an IF-statement, now it can.
-
-Note 2: Parties used to be limited to 8 members, and while this limit is raised, it is generally a good idea to not go much beyond this amount.
-
 ### CLEAR_MESSAGE
   Removes messages placed by chat or the QUICK_MESSAGE or DISPLAY_MESSAGE script commands.
 ```
@@ -3639,23 +3573,6 @@ CLEAR_MESSAGE([count]*)
 Where:
 
 [count]* - Optional value. Set it and only this amount of messages will be removed. Leave it out or set to 0 to remove them all.
-
-### Location
-
-Script commands with the [location] variable, called [where] in the old documentation, accepts the following commands:
-
-Command | Description
--- | --
-Positive number | Action Point of that number
-Negative number | Hero Gate with that number
-Player name | Dungeon Heart of the player
-LAST_EVENT | Last triggered Custom Mystery box or sacrificed unit
-LAST_DEATH_EVENT[playername] | The most recent location a creature with the EVENTFUL_DEATH property of the player died.
-LAST_TRAP_EVENT[playername] | The most recent location where a trap with a FlagNumber (above zero) was triggered.
-COMBAT[playername] | The most recent location the player in the brackets had a battle.
-CTA[playername] | The location where the Call to Arms power is cast by the player.
-
-COMBAT, LAST_DEATH_EVENT, and CTA can be used without brackets to get the human player, but this must not be used on multiplayer maps.
 
 ### LOCK_POSSESSION
 Makes a player unable to exit possession mode. Does not start possession.
@@ -3768,49 +3685,6 @@ RUN_LUA_CODE("RunDKScriptCommand("ADD_PARTY_TO_LEVEL(PLAYER0,BRUTES ," .. PLAYER
 ```
 Note: Lua has a `.` instead of a `,` in variables. And the ` .. `  in Lua is used to combine strings together.
 
-
-### SET_CREATURE_CONFIGURATION
-Allows you to make changes to attribute values set in the unit configuration files. E.g. `Imp.cfg`.
-```
-SET_CREATURE_CONFIGURATION([creature],[attribute],[value],[value2/slot/toggle]*)
-```
-Where:  
-
-[creature] - Creature model to be modified.
-  
-[attribute] - The name of the creature attribute you want to change, works on every one. E.g. Strength, SlapsToKill, Smoke.
-  
-[value] - The new value you want to set it to. It accepts the values as used in the config files.  
-
-[value2/slot/toggle]*
-- If there are two values to the attribute, use this value. If [value] was a slot, this is the first value instead.
-- If the `[attribute]` is `Powers`, `PowersLevelRequired` or `LevelsTrainValues` it is the slot number instead (so, e.g. 4).
-- For values with jobs and SpellImmunity, leave this empty to set [value] as the only value. Or set to 0 to remove the value from the list of values. Or set to 1 to add it to the list of values.
-  
-Use it to tweak creatures on a per map basis.
-
-Example:
-```
-REM On this level, Bile Demons costs lots of gold and would like to sit back.
-SET_CREATURE_CONFIGURATION(BILE_DEMON,Pay,200)
-SET_CREATURE_CONFIGURATION(BILE_DEMON,AttackPreference,RANGED)
-```
-
-Example 2:
-```
-REM On this level, Bile Demons sometimes like to go to the torture room, but still like to workshop.
-SET_CREATURE_CONFIGURATION(BILE_DEMON,PrimaryJobs,KINKY_TORTURE,1)
-
-REM And Mistresses no longer do, but still train
-SET_CREATURE_CONFIGURATION(DARK_MISTRESS,SecondaryJobs,KINKY_TORTURE,0)
-
-REM Orcs care only about manufacture, no longer like training
-SET_CREATURE_CONFIGURATION(ORC,PrimaryJobs,MANUFACTURE)
-
-REM Flies like to train(8), seek the enemy(128) and fight(256), no longer explore
-SET_CREATURE_CONFIGURATION(FLY,PrimaryJobs,PrimaryJobs,392)
-```
-
 ### SET_DIGGER
 Determines which digger creature takes the top spot in the creature menu.
 ```
@@ -3841,34 +3715,6 @@ SET_NEXT_LEVEL([level_number])
 Where:
 
 [level_number] - Any number as found on `SINGLE_LEVELS` in the currect campaign config.
-
-### SET_ROOM_CONFIGURATION
-Allows you to make changes to room values set in `terrain.cfg`. Look in that file for explanations on the attributes.
-```
-SET_ROOM_CONFIGURATION([roomname],[attribute],[value],[value2/toggle]*,[value3]*)
-```
-Where:
-
-[roomname] - The name of the room as defined in `terrain.cfg`  
-  
-[attribute] - The name of the room attribute you want to change, as found in `terrain.cfg`. E.g. CreatureCreation.
-  
-[value] - The new value you want to set it to. To configure multiple `Properties` or `Roles`, put them between quotation marks. `None` is a valid value.
-  
-[value2/toggle]*
-- Some attributes have 2 or more values to set. Use this parameter for a second value.
-- If [value] is a single value of `Properties` or `Roles` leave this empty to set [value] as the only value. Or set to 0 to remove the value from the list of values. Or set to 1 to add it to the list of values.
-
-[value3]* - Some attributes have 3 or more values to set. If not do not add this parameter.
-  
-Use it to tweak rooms on a per map basis.
-Example:
-```
-REM Bridges do not work on lava on this level
-SET_ROOM_CONFIGURATION(BRIDGE,Roles,ROOM_ROLE_PASS_LAVA,0)
-REM Temple is a special room on this map
-SET_ROOM_CONFIGURATION(TEMPLE,Properties,"CANNOT_VANDALIZE HAS_NO_ENSIGN CANNOT_BE_CLAIMED CANNOT_BE_SOLD")
-```
 
 ### SHOW_BONUS_LEVEL
 On a campaign level, makes a bonus level available on the landview. 
@@ -3918,24 +3764,6 @@ Where:
 [width]* - The width of the area in slabs. Optional, defaults to 1.
 
 [height]* - The height of the area in slabs. Optional, defaults to 1.
-
-### TUTORIAL_FLASH_BUTTON
-Flashes a button on the toolar until the player selects it.
-```
-TUTORIAL_FLASH_BUTTON([button],[duration])
-```
-Where:
-
-[button] - The [unique number](https://github.com/dkfans/FXInfo/wiki/Scripting-Miscellany) of the button. It also accepts the name of the room, trap, door or power.
-
-[duration] - In game turns. Setting it to positive number controls how long the button is flashing. Setting it to 0 will flash the button until clicked, with no time limit.
-
-Example:
-```
-ROOM_AVAILABLE(PLAYER0,WORKSHOP,1,1)
-QUICK_INFORMATION(1,"Build a 3x3 workshop which is now available to you.")
-TUTORIAL_FLASH_BUTTON(13,PLAYER0)
-```
 
 ## Deprecated
 ### SET_CREATURE_STRENGTH
