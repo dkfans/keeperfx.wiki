@@ -224,19 +224,12 @@ Every KeeperFX level needs a script file to work. This page explains how to make
   <li><a href="#run_lua_code"> RUN_LUA_CODE </a> </li>
   <li><a href="#set_creature_configuration-1"> SET_CREATURE_CONFIGURATION </a> </li>
   <li><a href="#set_digger"> SET_DIGGER </a> </li>
-  <li><a href="#set_door_configuration-1"> SET_DOOR_CONFIGURATION </a> </li>
-  <li><a href="#set_flag-1"> SET_FLAG </a> </li>
-  <li><a href="#set_game_rule-1"> SET_GAME_RULE </a> </li>
-  <li><a href="#set_hand_rule-1"> SET_HAND_RULE </a> </li>
   <li><a href="#set_next_level"> SET_NEXT_LEVEL</a> </li>
-  <li><a href="#set_generate_speed-1"> SET_GENERATE_SPEED </a> </li>
-  <li><a href="#set_object_configuration-1"> SET_OBJECT_CONFIGURATION </a> </li>
   <li><a href="#set_room_configuration-1"> SET_ROOM_CONFIGURATION </a> </li>
   <li><a href="#show_bonus_level"> SHOW_BONUS_LEVEL</a> </li>
   <li><a href="#hide_bonus_level"> HIDE_BONUS_LEVEL</a> </li>
   <li><a href="#tutorial_flash_button-1"> TUTORIAL_FLASH_BUTTON </a> </li>
   <li><a href="#untag_map_rect"> UNTAG_MAP_RECT </a> </li>
-  <li><a href="#variables-1"> Variables </a> </li>
 </ul></details>
 
 <details><summary>Deprecated</summary><ul>
@@ -561,6 +554,10 @@ The following variables are used by Dungeon Keeper FX:
 | TIMERx | The current value of the timer |
 | FLAGx | TThe current value of the flag |
 | CAMPAIGN_FLAGx | The current value of the campaign flag |
+| MANAGE_SCORE | Part of level score, based on quality of the dungeon |
+| PLAYER_SCORE | The highest level score reached, only set when the level is won. Before that it is 0 |
+| SCORE | Sum of all the creatures the player has, based on stats and experience. Unrelated to the level score |
+| TOTAL_SLAPS | The amount of times the player slapped anything |
 
 ### Game turns
 A game turn is a counter that counts how many times Dungeon Keeper has run through it’s main loop. The main loop is a series of commands which tells the game to update and then draw everything on the screen. Each time it runs through these instructions, the game turn counter increases by one and the loop is run again.
@@ -719,11 +716,14 @@ Destroy Walls	| POWER_DESTROY_WALLS	| 750000
 ### SET_GENERATE_SPEED
 This command tells the game how long to wait before generating a new creature for each player.
 ```
-SET_GENERATE_SPEED([a])
+SET_GENERATE_SPEED([a],[player]*)
 ```
+
 Where:
 
 [a] - The number of game turns between each creature.
+
+[player]* - The player’s name, e.g. PLAYER1, that gets the generate speed. Optional. Defaults to 'ALL_PLAYERS'.
 
 The type of creatures that appear cannot be scripted and will depend on the rooms the player has built. It will apply to all Portals on the map. The value can be changed within IF-statements.
 
@@ -1242,6 +1242,7 @@ There's multiple Flag types:
 | CAMPAIGN_FLAG | CAMPAIGN_FLAG0 to CAMPAIGN_FLAG7 | Value is not forgotten at the end of a level. |
 | BOX_ACTIVATED | BOX0_ACTIVATED to BOX255_ACTIVATED | Value is updated when you claim a custom special box with the respective number. |
 | SACRIFICED | SACRIFICED[creature] | Shows how many units of the type are currently in the temple pool. Example SACRIFICED[FLY]. |
+| TRAP_ACTIVATED | TRAP0_ACTIVATED to TRAP255_ACTIVATED | Value is updated when a trap with this `FlagNumber` is triggered. |
 | REWARDED | REWARDED[creature] | Shows how many units of the type the player has received from the temple. |
 
 Example:
@@ -2146,36 +2147,30 @@ Note: It is possible and easy to create your own effect generators.
 
 ## Manipulating Configs
 ### SET_GAME_RULE
-Allows you to make changes to door values set in `rules.cfg`. You can make them conditional with IF statements.
+Allows you to make changes to game rules set in `rules.cfg`. You can make them conditional with IF statements.
 ```
-SET_GAME_RULE([rulename],[val1])
+SET_GAME_RULE([rulename],[value],[toggle/player]*)
 ```
 Where:  
 
-[rulename] - The name of the variable you want to change.
+[rulename] - The name of the attribute you want to change.
 
-[val1] - The value you want to give it.
+[value] - The value you want to give it.
 
   * Almost all rules are configurable, except for those in [research] and [sacrifices] blocks.
 
-  * To set PreserveClassicBugs, add up the numbers of the bugs you want to enable
+  * To set multiple bugs with `PreserveClassicBugs`, put them between quotation marks. `None` is a valid value.
 
-| *number* | *bug* | *explanation* |
-|:------- |:---------------- |:-----------|
-| 1 | RESURRECT_FOREVER | Dead creatures can be resurrected multiple times with specials. |
-| 2 | OVERFLOW_8BIT | Creatures stats when growing past 255 would go to 0 again. | 
-| 4 | CLAIM_ROOM_ALL_THINGS | Claiming a room makes spells/crates on it unuseable. | 
-| 8 | RESURRECT_REMOVED | Fainted creatures can be resurrected (copied) with a special. | 
-| 16 | NO_HAND_PURGE_ON_DEFEAT | When you die you can hold on to creatures in your hand. |
-| 32 | MUST_OBEY_KEEPS_NOT_DO_JOBS | Creatures refuse jobs they dislike even with 'Must Obey' enabled. |
-| 64 | BREAK_NEUTRAL_WALLS | In possession you can dig through neutral walls. |
-| 128 | ALWAYS_TUNNEL_TO_RED | Heroes will always target the red keeper. |
-| 256 | FULLY_HAPPY_WITH_GOLD | Any creature will be fully happy with any gold given. |
-| 512 | FAINTED_IMMUNE_TO_BOULDER | Boulders are destroyed when hitting fainted creatures. |
-| 1024 | REBIRTH_KEEPS_SPELLS | Vampires keep the spells they learned after resurrection. |
-| 2048 | STUN_FRIENDLY_UNITS | Infighting with imprisonment on will not kill your creatures. |
-| 4096 | PASSIVE_NEUTRALS | Neutral creatures placed in prison or torture room wander out. |
-| 8192 | NEUTRAL_TORTURE_CONVERTS | Neutral torture rooms convert creatures into neutral creatures. |
+[toggle/player]* 
+- If [rulename] is `PreserveClassicBugs`, and [value] is just a single value leave this empty to set [value] as the only value. Or set to 0 to remove the value from the list of values. Or set to 1 to add it to the list of values.
+- On other fields leave this empty to apply the rule to all player. But, where it applies, you can set this to a specific player name and have the rule count for that player only. The 'MapCreatureLimit' is not a per player rule.
+
+Example:
+```
+SET_GAME_RULE(ImpWorkExperience,"200")
+SET_GAME_RULE(PreserveClassicBugs,"RESURRECT_FOREVER FULLY_HAPPY_WITH_GOLD")
+SET_GAME_RULE(BodiesForVampire,4,PLAYER1)
+```
 
 ### SET_HAND_RULE
 Specifies advanced rules to limit picking up units.
@@ -2200,7 +2195,7 @@ Where:
 - AFFECTED_BY - only creatures affected by the spell in [param] match this rule  
 - WANDERING/WORKING/FIGHTING - only creatures with these jobs match this rule  
 - DROPPED_TIME_LOWER/DROPPED_TIME_HIGHER - only creatures picked up and dropped less/more turns ago match this rule
-
+- BLOCKED_FOR_PICKUP - special field to work along with LUA hand_blocked_turns field
 [param]* - rule parameter. See [rule] for usage info. Leave blank if rule does not use any param.
 
 Rule checks are evaluated from the highest rule index (RULE7) to lowest (RULE0) and lower rules are ignored once a match is found.
@@ -2221,27 +2216,23 @@ IF(PLAYER_GOOD,FLAG6 == 1)
         SET_HAND_RULE(PLAYER0,HORNY,RULE1,DISABLE)
     ENDIF
 ENDIF
+
+Note: With Lua script, setting the hand_blocked_turns value on a creature blocks it from pickup, unless you have any BLOCKED_FOR_PICKUP handrule.
 ```
 
 ### SET_DOOR_CONFIGURATION
 Allows you to make changes to door values set in `trapdoor.cfg`. Look in that file for explanations on the numbers.
 ```
-SET_DOOR_CONFIGURATION([doorname],[property],[value],[second value]*)
+SET_DOOR_CONFIGURATION([doorname],[attribute],[value],[second value]*)
 ```
 Where: 
 
 [doorname] - The name of the door as defined in `trapdoor.cfg`  
   
-[property] - The name of the door property you want to change, as found in `trapdoor.cfg`. E.g. ManufactureRequired.
+[attribute] - The name of the door attributeyou want to change, as found in `trapdoor.cfg`. E.g. ManufactureRequired.
   
-[value] - The new value you want to set it to. If you want to set the 'Crate' property, you can use both the number or the name from `objects.cfg`. If you want to set the value of the property named 'Properties', use a number you get by adding up these values:
-
-| *number* | *property* |
-|:------- |:---------------- |
-| 1 | RESIST_NON_MAGIC |
-| 2 | SECRET |
-| 4 | THICK |
-| 8 | MIDAS |
+[value] - The new value you want to set it to.
+To give the `Properties` attribute multiple values, put them between quotation marks. `None` is a valid value.
   
 [second value]* - The SymbolSprites property has 2 values to set. For other properties, do not add this parameter.
   
@@ -2251,6 +2242,7 @@ REM On this level, magic and iron doors do not give much value after several hav
 IF(PLAYER0,DOORS_DESTROYED > 5)
     SET_DOOR_CONFIGURATION(MAGIC,SellingValue,150)
     SET_DOOR_CONFIGURATION(IRON,SellingValue,100)
+    SET_DOOR_CONFIGURATION(WOOD,Properties,"RESIST_NON_MAGIC MIDAS")
 ENDIF
 ```
 
@@ -2281,27 +2273,22 @@ SET_OBJECT_CONFIGURATION(MY_NEW_CRATE,Properties,CHOWNED_ON_ROOM_CLAIM)
 ### SET_OBJECT_CONFIGURATION
 Allows you to make changes to object values set in `objects.cfg`.
 ```
-SET_OBJECT_CONFIGURATION([objectname],[property],[value],[second value]*)
+SET_OBJECT_CONFIGURATION([objectname],[attribute],[value],[value2/toggle]*)
 ```
 Where:  
 
 [objectname] - The name of the object as defined in `objects.cfg` .
   
-[property] - The name of the object property you want to change, as found in `objects.cfg`. E.g. DestroyOnLava.
+[attribute] - The name of the attribute you want to change, as found in `objects.cfg`. E.g. DestroyOnLava.
   
-[value] - The new value you want to set it to. If you want to set the value of the property named 'Properties', use a number you get by adding up these values:
+[value] - The new value you want to set it to.
+To give the `Properties` attribute multiple values, put them between quotation marks. `None` is a valid value.
 
-| *number* | *property* |
-|:------- |:---------------- |
-| 1 | EXISTS_ONLY_IN_ROOM |
-| 2 | DESTROYED_ON_ROOM_CLAIM |
-| 4 | CHOWNED_ON_ROOM_CLAIM |
-| 8 | DESTROYED_ON_ROOM_PLACE |
-| 16 | BUOYANT |
-| 32 | BEATING |
-| 64 | HEART |
+[value2/toggle]*
 
-[second value] - Some properties have 2 or more values to set. For other properties, do not add this parameter.
+- Some attributes have 2 or more values to set. Use this parameter for a second value.
+- If [value] is a single value of `Properties` leave this empty to set [value] as the only value. Or set to 0 to remove the value from the list of values. Or set to 1 to add it to the list of values.
+
   
 Use it to tweak objects on a per map basis. Example:
 ```
@@ -2324,7 +2311,7 @@ IF(PLAYER0,TIME_MAGE > 3)
 	REM The soul container is just a regular object
 	SET_OBJECT_CONFIGURATION(SOUL_CONTAINER,UpdateFunction,0)
 	SET_OBJECT_CONFIGURATION(SOUL_CONTAINER,Health,0)
-	SET_OBJECT_CONFIGURATION(SOUL_CONTAINER,Properties,4)
+	SET_OBJECT_CONFIGURATION(SOUL_CONTAINER,Properties,"CHOWNED_ON_ROOM_CLAIM DESTROYED_ON_ROOM_PLACE")
 ENDIF
 ```
 If you have custom sprites, you can use this command to set a [custom sprite](https://github.com/dkfans/keeperfx/wiki/Adding-or-using-Custom-sprites) for an object. If it is rotatable, you could even set the direction. Use the custom sprite name and the wind direction for that.
@@ -3846,162 +3833,6 @@ IF(PLAYER0,SACRIFICED[IMP] > 16)
 ENDIF
 ```
 
-### SET_DOOR_CONFIGURATION
-Allows you to make changes to door values set in `trapdoor.cfg`. Look in that file for explanations on the numbers.
-```
-SET_DOOR_CONFIGURATION([doorname],[attribute],[value],[second value]*)
-```
-Where: 
-
-[doorname] - The name of the door as defined in `trapdoor.cfg`  
-  
-[attribute] - The name of the door attributeyou want to change, as found in `trapdoor.cfg`. E.g. ManufactureRequired.
-  
-[value] - The new value you want to set it to.
-To give the `Properties` attribute multiple values, put them between quotation marks. `None` is a valid value.
-  
-[second value]* - The SymbolSprites property has 2 values to set. For other properties, do not add this parameter.
-  
-Use it to tweak doors on a per map basis. Example:
-```
-REM On this level, magic and iron doors do not give much value after several have been sold or destroyed.
-IF(PLAYER0,DOORS_DESTROYED > 5)
-    SET_DOOR_CONFIGURATION(MAGIC,SellingValue,150)
-    SET_DOOR_CONFIGURATION(IRON,SellingValue,100)
-    SET_DOOR_CONFIGURATION(WOOD,Properties,"RESIST_NON_MAGIC MIDAS")
-ENDIF
-```
-
-### SET_FLAG
-Sets up a flag that is assigned a number.
-```
-SET_FLAG([player],[flag],[a])
-```
-Where: 
-
-[player] - The player’s name, e.g. PLAYER1.
-
-[flag] - The flag’s name. 
-
-[a] - The number assigned to the flag. This can be between -2,147,483,648 and 2,147,483,647.
-
-There's multiple Flag types: 
-| Type | *Flag names* | *Use* |
-|:------- |:------- |:------- |
-| FLAG | FLAG0 to FLAG7  | The classic flag. Will also be updated by custom sacrifice recipes. Accepts negative and very big numbers now. |
-| CAMPAIGN_FLAG | CAMPAIGN_FLAG0 to CAMPAIGN_FLAG7 | Value is not forgotten at the end of a level. |
-| BOX_ACTIVATED | BOX0_ACTIVATED to BOX255_ACTIVATED | Value is updated when you claim a custom special box with the respective number. |
-| SACRIFICED | SACRIFICED[creature] | Shows how many units of the type are currently in the temple pool. Example SACRIFICED[FLY]. |
-| TRAP_ACTIVATED | TRAP0_ACTIVATED to TRAP255_ACTIVATED | Value is updated when a trap with this `FlagNumber` is triggered. |
-| REWARDED | REWARDED[creature] | Shows how many units of the type the player has received from the temple. |
-
-Example:
-```
-IF(PLAYER0,MONEY == 0)
-  REM All units get angry now.
-  SET_FLAG(PLAYER0,SACRIFICED[VAMPIRE],2)
-ENDIF
-
-REM When player found both boxes with number 3, set the campaign flag give a unit on the next level
-IF(PLAYER0,BOX3_ACTIVATED >= 2)
-  SET_FLAG(PLAYER0,CAMPAIGN_FLAG1,1)
-ENDIF
-```
-
-### SET_GAME_RULE
-Allows you to make changes to game rules set in `rules.cfg`. You can make them conditional with IF statements.
-```
-SET_GAME_RULE([rulename],[value],[toggle/player]*)
-```
-Where:  
-
-[rulename] - The name of the attribute you want to change.
-
-[value] - The value you want to give it.
-
-  * Almost all rules are configurable, except for those in [research] and [sacrifices] blocks.
-
-  * To set multiple bugs with `PreserveClassicBugs`, put them between quotation marks. `None` is a valid value.
-
-[toggle/player]* 
-- If [rulename] is `PreserveClassicBugs`, and [value] is just a single value leave this empty to set [value] as the only value. Or set to 0 to remove the value from the list of values. Or set to 1 to add it to the list of values.
-- On other fields leave this empty to apply the rule to all player. But, where it applies, you can set this to a specific player name and have the rule count for that player only. The 'MapCreatureLimit' is not a per player rule.
-
-Example:
-```
-SET_GAME_RULE(ImpWorkExperience,"200")
-SET_GAME_RULE(PreserveClassicBugs,"RESURRECT_FOREVER FULLY_HAPPY_WITH_GOLD")
-SET_GAME_RULE(BodiesForVampire,4,PLAYER1)
-```
-
-### SET_HAND_RULE
-Specifies advanced rules to limit picking up units.
-```
-SET_HAND_RULE([player],[creature],[rule_slot],[rule_action],[rule]*,[param]*)
-```
-Where:
-
-[player] - The player’s name, e.g. PLAYER1. See [Players](#players) section for more information.
-
-[creature] - The creature name, e.g. BILE_DEMON. See [Creatures](#creatures) section for more information. Works with ANY_CREATURE.
-
-[rule_slot] - Rule slot a rule will be assigned to. There are 8 available slots per player's creature type: RULE0, RULE1, ..., RULE7
-
-[rule_action] - ALLOW or DENY. Whether creatures that match the rule should be allowed/denied from being picked up. If you just want to disable or re-enable rule already stored in a slot, use DISABLE or ENABLE and leave the last two params (rule, param) empty.
-
-[rule]* - only specify if rule_action is ALLOW/DENY. One of the following: 
-- ALWAYS - all creatures match this rule until it is disabled or overridden  
-- AGE_LOWER/AGE_HIGHER - only creatures whose time in dungeon (age) is lower/higher than [param] match this rule  
-- LEVEL_LOWER/LEVEL_HIGHER - only creatures of level lower/higher than [param] match this rule  
-- AT_ACTION_POINT - only creatures within action point [param] radius match this rule  
-- AFFECTED_BY - only creatures affected by the spell in [param] match this rule  
-- WANDERING/WORKING/FIGHTING - only creatures with these jobs match this rule  
-- DROPPED_TIME_LOWER/DROPPED_TIME_HIGHER - only creatures picked up and dropped less/more turns ago match this rule
-- BLOCKED_FOR_PICKUP - special field to work along with LUA hand_blocked_turns field
-[param]* - rule parameter. See [rule] for usage info. Leave blank if rule does not use any param.
-
-Rule checks are evaluated from the highest rule index (RULE7) to lowest (RULE0) and lower rules are ignored once a match is found.
-
-Example:
-```
-IF_ACTION_POINT(4,PLAYER0)
-    QUICK_INFORMATION(6,"This is a battle to the death, destroy these units before you proceed",4)
-    REM Red cannot pick his horny when it is in range of action point 4, this is now rule 1
-    SET_HAND_RULE(PLAYER0,HORNY,RULE1,DENY,AT_ACTION_POINT,4)
-    ADD_CREATURE_TO_LEVEL(PLAYER_GOOD,DWARFA,4,6,5,250)
-    SET_FLAG(PLAYER_GOOD,FLAG6,1)
-ENDIF
-IF(PLAYER_GOOD,FLAG6 == 1)
-    IF(PLAYER_GOOD,DWARFA == 0)
-        QUICK_INFORMATION(7,"With the dwarves destroyed, pick up horny and prepare for the next battle",4)
-        Rem Disable rule 1, so that Red can pickup horny everywhere again
-        SET_HAND_RULE(PLAYER0,HORNY,RULE1,DISABLE)
-    ENDIF
-ENDIF
-
-Note: With Lua script, setting the hand_blocked_turns value on a creature blocks it from pickup, unless you have any BLOCKED_FOR_PICKUP handrule.
-```
-
-### SET_GENERATE_SPEED
-This command tells the game how long to wait before generating a new creature for each player.
-```
-SET_GENERATE_SPEED([a],[player]*)
-```
-
-Where:
-
-[a] - The number of game turns between each creature.
-
-[player]* - The player’s name, e.g. PLAYER1, that gets the generate speed. Optional. Defaults to 'ALL_PLAYERS'.
-
-The type of creatures that appear cannot be scripted and will depend on the rooms the player has built. It will apply to all Portals on the map. The value can be changed within IF-statements.
-
-Example:
-```
-REM Create a new creature for each player every 500 game turns
-SET_GENERATE_SPEED(500)
-```
-
 ### SET_NEXT_LEVEL
 On a campaign level, sets which level will come after this one. Works forwards and backwards all the same.
 ```
@@ -4010,57 +3841,6 @@ SET_NEXT_LEVEL([level_number])
 Where:
 
 [level_number] - Any number as found on `SINGLE_LEVELS` in the currect campaign config.
-
-### SET_OBJECT_CONFIGURATION
-Allows you to make changes to object values set in `objects.cfg`.
-```
-SET_OBJECT_CONFIGURATION([objectname],[attribute],[value],[value2/toggle]*)
-```
-Where:  
-
-[objectname] - The name of the object as defined in `objects.cfg` .
-  
-[attribute] - The name of the attribute you want to change, as found in `objects.cfg`. E.g. DestroyOnLava.
-  
-[value] - The new value you want to set it to.
-To give the `Properties` attribute multiple values, put them between quotation marks. `None` is a valid value.
-
-[value2/toggle]*
-
-- Some attributes have 2 or more values to set. Use this parameter for a second value.
-- If [value] is a single value of `Properties` leave this empty to set [value] as the only value. Or set to 0 to remove the value from the list of values. Or set to 1 to add it to the list of values.
-
-  
-Use it to tweak objects on a per map basis. Example:
-```
-REM On this level gold pots look like gold bags and they can be found at the bottom of water
-SET_OBJECT_CONFIGURATION(GOLD,AnimationID,933)
-SET_OBJECT_CONFIGURATION(GOLD,DestroyOnLiquid,0)
-```
-Can be used to do advanced manipulations too. Example:
-```
-REM The red flag needs health when it becomes a dungeon hearth
-SET_OBJECT_CONFIGURATION(GUARDFLAG_RED,Health,18000)
-
-REM	Spawn a guard flag at action point 3 to be a backup heart
-IF(PLAYER0,TIME_MAGE > 3)
-	ADD_OBJECT_TO_LEVEL(GUARDFLAG_RED,1,0,PLAYER0)
-	REM The red flag is now a dungeon heart, a beating heart with the update function and 18000 health
-	SET_OBJECT_CONFIGURATION(GUARDFLAG_RED,Properties,96)
-	SET_OBJECT_CONFIGURATION(GUARDFLAG_RED,UpdateFunction,UPDATE_DUNGEON_HEART)
-
-	REM The soul container is just a regular object
-	SET_OBJECT_CONFIGURATION(SOUL_CONTAINER,UpdateFunction,0)
-	SET_OBJECT_CONFIGURATION(SOUL_CONTAINER,Health,0)
-	SET_OBJECT_CONFIGURATION(SOUL_CONTAINER,Properties,"CHOWNED_ON_ROOM_CLAIM DESTROYED_ON_ROOM_PLACE")
-ENDIF
-```
-If you have custom sprites, you can use this command to set a [custom sprite](https://github.com/dkfans/keeperfx/wiki/Adding-or-using-Custom-sprites) for an object. If it is rotatable, you could even set the direction. Use the custom sprite name and the wind direction for that.
-
-Example:
-```
-SET_OBJECT_CONFIGURATION(STATUE5,AnimationID,BANNER:NORTHWEST)
-```
 
 ### SET_ROOM_CONFIGURATION
 Allows you to make changes to room values set in `terrain.cfg`. Look in that file for explanations on the attributes.
@@ -4156,19 +3936,6 @@ ROOM_AVAILABLE(PLAYER0,WORKSHOP,1,1)
 QUICK_INFORMATION(1,"Build a 3x3 workshop which is now available to you.")
 TUTORIAL_FLASH_BUTTON(13,PLAYER0)
 ```
-
-### Variables
-
-Variables are names that have a number associated with them, e.g. the MONEY variable contains the amount of gold that player has. Most variables in Dungeon Keeper are individual to each player and are constantly updated with the correct information. Some, such as the FLAGS (see [SET_FLAG](#set_flag) command for more information) need to be created and updated by the script.
-
-The following variables are used by Dungeon Keeper FX:
-
-| *variable* | *description* |
-|:------- |:---------------- |
-| MANAGE_SCORE | Part of level score, based on quality of the dungeon |
-| PLAYER_SCORE | The highest level score reached, only set when the level is won. Before that it is 0 |
-| SCORE | Sum of all the creatures the player has, based on stats and experience. Unrelated to the level score |
-| TOTAL_SLAPS | The amount of times the player slapped anything |
 
 ## Deprecated
 ### SET_CREATURE_STRENGTH
