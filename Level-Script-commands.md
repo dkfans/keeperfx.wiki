@@ -2229,7 +2229,7 @@ Where:
 
 [doorname] - The name of the door as defined in `trapdoor.cfg`  
   
-[attribute] - The name of the door attributeyou want to change, as found in `trapdoor.cfg`. E.g. ManufactureRequired.
+[attribute] - The name of the door attribute you want to change, as found in `trapdoor.cfg`. E.g. ManufactureRequired.
   
 [value] - The new value you want to set it to.
 To give the `Properties` attribute multiple values, put them between quotation marks. `None` is a valid value.
