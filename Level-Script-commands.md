@@ -2152,9 +2152,9 @@ Where:
   
 [slab x pos],[slab y pos] - The x and y coordinates of the slab. Range 0-85 on a normal sized map.
 
-[locked] - Boolean, accepts `LOCKED` (1) or `UNLOCKED` (0). See [Boolean values](#boolean_values) section for more information.
+[locked] - Boolean, accepts `LOCKED` (1) or `UNLOCKED` (0). See [Boolean values](#boolean-values) section for more information.
   
-[free] - Boolean, accepts `FREE` (1) or `PAID` (0). When it is paid it takes a door from the players storage and fail if none available. Free always works at no cost. See [Boolean values](#boolean_values) section for more information.
+[free] - Boolean, accepts `FREE` (1) or `PAID` (0). When it is paid it takes a door from the players storage and fail if none available. Free always works at no cost. See [Boolean values](#boolean-values) section for more information.
 
 Note: When using ALL_PLAYERS, it will place a door that matches the owner of the slab. Using another player will fail if the slab owner is different from the desired door owner.
 
@@ -2183,7 +2183,7 @@ Where:
   
 [subtile_x],[subtile_y] - Coordinates of the map where trap is placed. In subtiles (range is 1..254 on default sized map).
 
-[free] - Boolean, accepts `FREE` (1) or `PAID` (0). When it is paid it behaves exactly like when a player manually places it. Free always works at no cost and instantly arms the trap. See [Boolean values](#boolean_values) section for more information.
+[free] - Boolean, accepts `FREE` (1) or `PAID` (0). When it is paid it behaves exactly like when a player manually places it. Free always works at no cost and instantly arms the trap. See [Boolean values](#boolean-values) section for more information.
 
 Note: When using ALL_PLAYERS, it will place a trap that matches the owner of the slab. Using another player will fail if the slab owner is different from the desired trap owner.
 
@@ -3598,7 +3598,7 @@ Where:
 
 [power_level] - The charge level of the power. Range 1-9. Is ignored for powers that cannot be charged.
 
-[free] - Boolean, accepts `FREE` (1) or `PAID` (0). When it is paid the price of the power is deducted from the player's gold reserves, otherwise it is free. See [Boolean values](#boolean_values) section for more information.
+[free] - Boolean, accepts `FREE` (1) or `PAID` (0). When it is paid the price of the power is deducted from the player's gold reserves, otherwise it is free. See [Boolean values](#boolean-values) section for more information.
 
 
 ### LOCATE_HIDDEN_WORLD
@@ -3655,7 +3655,7 @@ LOCK_POSSESSION([player],[locked])
 
 [player] - The player’s name, e.g. PLAYER1, that will be unable to exit possession.
 
-[locked] - Boolean, accepts `LOCKED` (1) or `UNLOCKED` (0). When true locks the player in possession, when false allows the player to exit again. See [Boolean values](#boolean_values) section for more information.
+[locked] - Boolean, accepts `LOCKED` (1) or `UNLOCKED` (0). When true locks the player in possession, when false allows the player to exit again. See [Boolean values](#boolean-values) section for more information.
 
 Example:
 ```
