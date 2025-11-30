@@ -14,6 +14,7 @@ Every KeeperFX level needs a script file to work. This page explains how to make
   <li><a href="#criterion"> Criterion </a> </li>
   <li><a href="#location"> Location </a> </li>
   <li><a href="#variables"> Variables </a> </li>
+  <li><a href="#boolean-values"> Boolean values </a> </li>
   <li><a href="#game-turns"> Game turns </a> </li>
   <li><a href="#comparisons"> Comparisons </a> </li>
   <li><a href="#action-points"> Action points </a> </li>
@@ -56,6 +57,7 @@ Every KeeperFX level needs a script file to work. This page explains how to make
   <li><a href="#reset_action_point"> RESET_ACTION_POINT </a> </li>
   <li><a href="#next_command_reusable"> NEXT_COMMAND_REUSABLE </a> </li>
   <li><a href="#run_after_victory"> RUN_AFTER_VICTORY </a> </li>
+  <li><a href="#set_next_level"> SET_NEXT_LEVEL</a> </li>
 </ul></details>
 
 <details><summary>Flags and Timers</summary><ul>
@@ -95,6 +97,7 @@ Every KeeperFX level needs a script file to work. This page explains how to make
   <li><a href="#quick_information_with_pos"> QUICK_INFORMATION_WITH_POS </a> </li>
   <li><a href="#display_message"> DISPLAY_MESSAGE </a> </li>
   <li><a href="#quick_message"> QUICK_MESSAGE </a> </li>
+  <li><a href="#clear_message"> CLEAR_MESSAGE </a> </li>
   <li><a href="#heart_lost_objective"> HEART_LOST_OBJECTIVE </a> </li>
   <li><a href="#heart_lost_quick_objective"> HEART_LOST_QUICK_OBJECTIVE </a> </li>
   <li><a href="#play_message"> PLAY_MESSAGE </a> </li>
@@ -108,17 +111,23 @@ Every KeeperFX level needs a script file to work. This page explains how to make
   <li><a href="#reveal_map_location"> REVEAL_MAP_LOCATION </a> </li>
   <li><a href="#reveal_map_rect"> REVEAL_MAP_RECT </a> </li>
   <li><a href="#conceal_map_rect"> CONCEAL_MAP_RECT </a> </li>
+  <li><a href="#tag_map_rect"> TAG_MAP_RECT </a> </li>
+  <li><a href="#untag_map_rect"> UNTAG_MAP_RECT </a> </li>
   <li><a href="#change_slab_owner"> CHANGE_SLAB_OWNER </a> </li>
   <li><a href="#change_slab_type"> CHANGE_SLAB_TYPE </a> </li>
   <li><a href="#change_slab_texture"> CHANGE_SLAB_TEXTURE </a> </li>
   <li><a href="#set_texture"> SET_TEXTURE </a> </li>
   <li><a href="#set_door"> SET_DOOR </a> </li>
+  <li><a href="#place_door"> PLACE_DOOR </a> </li>
+  <li><a href="#place_trap"> PLACE_TRAP </a> </li>
   <li><a href="#set_heart_health"> SET_HEART_HEALTH </a> </li>
   <li><a href="#add_heart_health"> ADD_HEART_HEALTH </a> </li>
   <li><a href="#hide_hero_gate"> HIDE_HERO_GATE </a> </li>
   <li><a href="#add_object_to_level"> ADD_OBJECT_TO_LEVEL </a> </li>
   <li><a href="#add_object_to_level_at_pos"> ADD_OBJECT_TO_LEVEL_AT_POS </a> </li>
   <li><a href="#add_effect_generator_to_level"> ADD_EFFECT_GENERATOR_TO_LEVEL </a> </li>
+  <li><a href="#make_safe"> MAKE_SAFE </a> </li>
+  <li><a href="#make_unsafe"> MAKE_UNSAFE </a> </li>
 </ul></details>
 
 <details><summary>Manipulating Configs</summary><ul>
@@ -130,6 +139,7 @@ Every KeeperFX level needs a script file to work. This page explains how to make
   <li><a href="#new_trap_type"> NEW_TRAP_TYPE </a> </li>
   <li><a href="#set_trap_configuration"> SET_TRAP_CONFIGURATION </a> </li>
   <li><a href="#new_creature_type"> NEW_CREATURE_TYPE </a> </li>
+  <li><a href="#set_digger"> SET_DIGGER </a> </li>
   <li><a href="#set_creature_configuration"> SET_CREATURE_CONFIGURATION </a> </li>
   <li><a href="#set_effect_generator_configuration"> SET_EFFECT_GENERATOR_CONFIGURATION </a> </li>
   <li><a href="#set_power_configuration"> SET_POWER_CONFIGURATION </a> </li>
@@ -203,29 +213,19 @@ Every KeeperFX level needs a script file to work. This page explains how to make
   <li><a href="#use_spell_on_players_creatures"> USE_SPELL_ON_PLAYERS_CREATURES </a> </li>
   <li><a href="#use_power_on_players_creatures"> USE_POWER_ON_PLAYERS_CREATURES </a> </li>
   <li><a href="#locate_hidden_world"> LOCATE_HIDDEN_WORLD </a> </li>
-  <li><a href="#make_safe"> MAKE_SAFE </a> </li>
-  <li><a href="#make_unsafe"> MAKE_UNSAFE </a> </li>
   <li><a href="#set_hand_graphic"> SET_HAND_GRAPHIC </a> </li>
   <li><a href="#set_increase_on_experience"> SET_INCREASE_ON_EXPERIENCE </a> </li>
+  <li><a href="#lock_possession"> LOCK_POSSESSION </a> </li>
+  <li><a href="#show_bonus_level"> SHOW_BONUS_LEVEL</a> </li>
+  <li><a href="#hide_bonus_level"> HIDE_BONUS_LEVEL</a> </li>
 </ul></details>
 
 <details><summary>Functions</summary><ul>
   <li><a href="#drawfrom"> DRAWFROM </a> </li>
+  <li><a href="#run_lua_code"> RUN_LUA_CODE </a> </li>
 </ul></details>
 
 <details><summary>New or Modified Script commands - they will only work on alpha versions</summary><ul>
-  <li><a href="#boolean-values"> Boolean values </a> </li>
-  <li><a href="#clear_message"> CLEAR_MESSAGE </a> </li>
-  <li><a href="#lock_possession"> LOCK_POSSESSION </a> </li>
-  <li><a href="#place_door"> PLACE_DOOR </a> </li>
-  <li><a href="#place_trap"> PLACE_TRAP </a> </li>
-  <li><a href="#run_lua_code"> RUN_LUA_CODE </a> </li>
-  <li><a href="#set_digger"> SET_DIGGER </a> </li>
-  <li><a href="#set_next_level"> SET_NEXT_LEVEL</a> </li>
-  <li><a href="#show_bonus_level"> SHOW_BONUS_LEVEL</a> </li>
-  <li><a href="#hide_bonus_level"> HIDE_BONUS_LEVEL</a> </li>
-  <li><a href="#tag_map_rect"> TAG_MAP_RECT </a> </li>
-  <li><a href="#untag_map_rect"> UNTAG_MAP_RECT </a> </li>
 </ul></details>
 
 <details><summary>Deprecated</summary><ul>
@@ -556,6 +556,35 @@ The following variables are used by Dungeon Keeper FX:
 | PLAYER_SCORE | The highest level score reached, only set when the level is won. Before that it is 0 |
 | SCORE | Sum of all the creatures the player has, based on stats and experience. Unrelated to the level score |
 | TOTAL_SLAPS | The amount of times the player slapped anything |
+
+### Boolean values
+
+Many script commands have a variable where the player needs to put in 0 or 1. For readability the script can now also understand boolean strings.  
+The following values are understood:
+| 1 | True | Yes | On | Enable | Enabled |
+|--------|--------|--------|--------|--------|--------|
+| 0 | False | No | Off | Disable | Disabled |
+
+These commands accepts the boolean values where they previously only had 0/1:
+
+- ADD_HEART_HEALTH
+- BONUS_LEVEL_TIME
+- COMPUTE_FLAG
+- DEAD_CREATURES_RETURN_TO_POOL
+- DISPLAY_COUNTDOWN
+- DISPLAY_TIMER
+- HIDE_HERO_GATE
+- LOCK_POSSESSION
+- RUN_AFTER_VICTORY
+- SET_CREATURE_PROPERTY
+- SET_CREATURE_TENDENCIES
+
+These commands accept the same values, but allow other strings (e.g. 'Free' as '1') for the boolean field:
+
+- CONCEAL_MAP_RECT
+- PLACE_DOOR
+- PLACE_TRAP
+- USE_POWER_ON_PLAYERS_CREATURES
 
 ### Game turns
 A game turn is a counter that counts how many times Dungeon Keeper has run through it’s main loop. The main loop is a series of commands which tells the game to update and then draw everything on the screen. Each time it runs through these instructions, the game turn counter increases by one and the loop is run again.
@@ -1219,6 +1248,15 @@ ENDIF
   Lets the game know the script should continue to run after the game is won. Normally everything stops as soon as the a player wins the map, but include `RUN_AFTER_VICTORY(1)` in the script to have the game continue normally until the player presses the space bar.
 Useful if you want to give a player the chance to complete an optional objective you want to bring over to a next campaign level with a [CAMPAIGN_FLAG](#set_flag) or [EXPORT_VARIABLE](#export_variable).
 
+### SET_NEXT_LEVEL
+On a campaign level, sets which level will come after this one. Works forwards and backwards all the same.
+```
+SET_NEXT_LEVEL([level_number])
+```
+Where:
+
+[level_number] - Any number as found on `SINGLE_LEVELS` in the currect campaign config.
+
 ## Flags and Timers
 ### SET_FLAG
 Sets up a flag that is assigned a number.
@@ -1824,6 +1862,15 @@ Where:
 
 [icon] - The name of the player, creature, creature spell, Keeper power, creature instance, room, or query icon that is shown as the sender of the message. Accepts 'None' for no icon.
 
+### CLEAR_MESSAGE
+  Removes messages placed by chat or the QUICK_MESSAGE or DISPLAY_MESSAGE script commands.
+```
+CLEAR_MESSAGE([count]*)
+```
+Where:
+
+[count]* - Optional value. Set it and only this amount of messages will be removed. Leave it out or set to 0 to remove them all.
+
 ### HEART_LOST_OBJECTIVE
 Displays an Objective message when the player lost his Dungeon Heart. Works like [DISPLAY_OBJECTIVE](#display_objective).
 ```
@@ -1965,6 +2012,36 @@ Where:
 
 [hide revealed]* is optional. Set to 0 to conceal slabs that are typically concealed at map start, but including neutral portals. Set to 1 or ALL to also hide impenetrable rock, gems and gold. 
 
+### TAG_MAP_RECT
+Tags a rectangular map area to be dug out by imps for given player. It's immediate and works for human players too.
+```
+TAG_MAP_RECT([player],[slab x pos],[slab y pos],[width]*,[height]*)
+```
+Where:
+
+[player] - The player’s name, e.g. PLAYER1.
+
+[slab x pos],[slab y pos] - The x and y coordinates of the slab. Range 0-85 on a normal sized map.
+
+[width]* - The width of the area in slabs. Optional, defaults to 1.
+
+[height]* - The height of the area in slabs. Optional, defaults to 1.
+
+### UNTAG_MAP_RECT
+Untags a rectangular map area. It's immediate and works for human players too.
+```
+UNTAG_MAP_RECT([player],[slab x pos],[slab y pos],[width]*,[height]*)
+```
+Where:
+
+[player] - The player’s name, e.g. PLAYER1.
+
+[slab x pos],[slab y pos] - The x and y coordinates of the slab. Range 0-85 on a normal sized map.
+
+[width]* - The width of the area in slabs. Optional, defaults to 1.
+
+[height]* - The height of the area in slabs. Optional, defaults to 1.
+
 ### CHANGE_SLAB_OWNER
 Changes the owner of a slab on the map to specified player. If it's part of a room, the entire room changes owner.
 Will change PATH to PRETTY_PATH.
@@ -2062,6 +2139,54 @@ Where:
 
 [slab x pos],[slab y pos] - The x and y coordinates of the slab. Range 0-85 on a normal sized map.
 
+### PLACE_DOOR
+Places a door through the script. It needs to be placed on a valid and explored location. 
+```
+PLACE_DOOR([player],[doorname],[slab x pos],[slab y pos],[locked],[free])
+```
+Where:
+
+[player] - The player’s name, e.g. PLAYER1, that will own the door.
+
+[doorname] - The name of the door as defined in `trapdoor.cfg`.
+  
+[slab x pos],[slab y pos] - The x and y coordinates of the slab. Range 0-85 on a normal sized map.
+
+[locked] - Boolean, accepts `LOCKED` (1) or `UNLOCKED` (0).
+  
+[free] - Boolean, accepts `FREE` (1) or `PAID` (0). When it is paid it takes a door from the players storage and fail if none available. Free always works at no cost.
+
+Note: When using ALL_PLAYERS, it will place a door that matches the owner of the slab. Using another player will fail if the slab owner is different from the desired door owner.
+
+Example:
+```
+IF_SLAB_OWNER(33,44,PLAYER1)
+  IF_SLAB_TYPE(33,44,PRETTY_PATH)
+    IF_ACTION_POINT(3,PLAYER0)
+      QUICK_MESSAGE(1,"You are getting too close, I will place a door to keep you out",PLAYER1)
+      PLACE_DOOR(PLAYER1,STEEL,33,44,LOCKED,FREE)
+    ENDIF
+  ENDIF
+ENDIF
+```
+
+### PLACE_TRAP
+Places a trap through the script. It needs to be placed on a valid and explored location.
+```
+PLACE_TRAP([player],[trapname],[subtile_x],[subtile_y],[free])
+```
+Where:
+
+[player] - The player’s name, e.g. PLAYER1, that will own the door.
+
+[trapname] - The name of the trap as defined in `trapdoor.cfg`.
+  
+[subtile_x],[subtile_y] - Coordinates of the map where trap is placed. In subtiles (range is 1..254 on default sized map).
+
+[free] - Boolean, accepts `FREE` (1) or `PAID` (0). When it is paid it behaves exactly like when a player manually places it. Free always works at no cost and instantly arms the trap.
+
+Note: When using ALL_PLAYERS, it will place a trap that matches the owner of the slab. Using another player will fail if the slab owner is different from the desired trap owner.
+
 ### SET_HEART_HEALTH
 Set the Dungeon Heart health to a specific value for a player. Must be below the max health of the player.
 ```
@@ -2142,6 +2267,18 @@ Where:
 [range] - The range within which the generator will spawn effects.
 
 Note: It is possible and easy to create your own effect generators.
+
+### MAKE_SAFE
+Has the same effect as a 'Make Safe' dungeon special for the player.
+```
+MAKE_SAFE([player])
+```
+
+### MAKE_UNSAFE
+Removes all the fortifications of the Dungeon Wall of target player.
+```
+MAKE_UNSAFE([player])
+```
 
 ## Manipulating Configs
 ### SET_GAME_RULE
@@ -2380,6 +2517,28 @@ Where:
 [name] - The name of the creature to add. Will load [name].cfg from the (campaign) creatures folder.
 
 Mapmakers can bundle their map with a config and sprite that needs to be placed in the correct folder, but without any need to modify game files.
+
+### SET_DIGGER
+Determines which digger creature takes the top spot in the creature menu.
+```
+SET_DIGGER([player],[creature])
+```
+Where:
+
+[player] - The player’s name, e.g. PLAYER1, that will get a different main digger.
+
+[creature] - The creature name, e.g. BILE_DEMON.
+
+Example:
+```
+REM Friendship with imps is over, now beetles are my best friend
+IF(PLAYER0,SACRIFICED[IMP] > 16)
+  SET_CREATURE_PROPERTY(IMP,SPECIAL_DIGGER,0)
+  SET_CREATURE_PROPERTY(BUG,DIGGING_CREATURE,1)
+  SET_DIGGER(PLAYER0,BUG)
+  QUICK_OBJECTIVE(1,"Your imps refuse to do any more work. Luckily your beetles will step up.")
+ENDIF
+```
 
 ### SET_CREATURE_CONFIGURATION
 Allows you to make changes to attribute values set in the unit configuration files. E.g. `Imp.cfg`.
@@ -3448,18 +3607,6 @@ Has the same effect as a 'Locate Hidden World' dungeon special.
 LOCATE_HIDDEN_WORLD
 ```
 
-### MAKE_SAFE
-Has the same effect as a 'Make Safe' dungeon special for the player.
-```
-MAKE_SAFE([player])
-```
-
-### MAKE_UNSAFE
-Removes all the fortifications of the Dungeon Wall of target player.
-```
-MAKE_UNSAFE([player])
-```
-
 ### SET_HAND_GRAPHIC
 Changes the sprite of the power hand to a different one.
 ```
@@ -3500,6 +3647,54 @@ Where:
 | TrainingCostIncreaseOnExp | Percentage of creature training cost increase for every experience level. |
 | ScavengingCostIncreaseOnExp | Percentage of creature scavenging cost increase for every experience level. |
 
+### LOCK_POSSESSION
+Makes a player unable to exit possession mode. Does not start possession.
+```
+LOCK_POSSESSION([player],[locked])
+```
+
+[player] - The player’s name, e.g. PLAYER1, that will be unable to exit possession.
+
+[locked] - Boolean, accepts `LOCKED` (1) or `UNLOCKED` (0). When true locks the player in possession, when false allows the player to exit again.
+
+Example:
+```
+IF(PLAYER0,SKELETON == 1)
+  USE_POWER_ON_CREATURE(PLAYER0,SKELETON,MOST_EXPERIENCED,PLAYER0,POWER_POSSESS,1,0)
+ENDIF
+
+IF(PLAYER0,VIEW_TYPE == 2)
+  QUICK_MESSAGE(13,"We are joined forever.",SKELETON)
+  SET_FLAG(PLAYER0,FLAG1,1)
+  LOCK_POSSESSION(PLAYER0,ENABLED)
+ENDIF
+
+IF(PLAYER0,FLAG1 == 1)
+  IF(PLAYER0,VIEW_TYPE == 1)
+    LOCK_POSSESSION(PLAYER0,DISABLED)
+    QUICK_INFORMATION(14,"You and your Skeleton died")
+  ENDIF
+ENDIF
+```
+
+### SHOW_BONUS_LEVEL
+On a campaign level, makes a bonus level available on the landview. 
+```
+SHOW_BONUS_LEVEL([level_number])
+```
+Where:
+
+[level_number] - Any number as found on `BONUS_LEVELS` in the currect campaign config.
+
+### HIDE_BONUS_LEVEL
+On a campaign level, makes a bonus level unavailable from the landview. 
+```
+HIDE_BONUS_LEVEL([level_number])
+```
+Where:
+
+[level_number] - Any number as found on `BONUS_LEVELS` in the currect campaign config.
+
 ## Functions
 ### DRAWFROM
 Is not a command itself but may replace a parameter of most other commands. Replaces the old [RANDOM](#random) command.
@@ -3532,125 +3727,6 @@ DRAWFROM(1~4,6,8~11,13)
 A range cannot be used for hero gates, action points or any non-consecutive values.
 
 Value represented by DRAWFROM is selected at start of a map, and never changes during the gameplay.
-
-## Script commands added or edited after the latest release
-Note: They will only work on alpha versions!
-
-### Boolean values
-
-Many script commands have a variable where the player needs to put in 0 or 1. For readability the script can now also understand boolean strings.  
-The following values are understood:
-| 1 | True | Yes | On | Enable | Enabled |
-|--------|--------|--------|--------|--------|--------|
-| 0 | False | No | Off | Disable | Disabled |
-
-These commands accepts the boolean values where they previously only had 0/1:
-
-- ADD_HEART_HEALTH
-- BONUS_LEVEL_TIME
-- COMPUTE_FLAG
-- DEAD_CREATURES_RETURN_TO_POOL
-- DISPLAY_COUNTDOWN
-- DISPLAY_TIMER
-- HIDE_HERO_GATE
-- LOCK_POSSESSION
-- RUN_AFTER_VICTORY
-- SET_CREATURE_PROPERTY
-- SET_CREATURE_TENDENCIES
-
-These commands accept the same values, but allow other strings (e.g. 'Free' as '1') for the boolean field:
-
-- CONCEAL_MAP_RECT
-- PLACE_DOOR
-- PLACE_TRAP
-- USE_POWER_ON_PLAYERS_CREATURES
-
-### CLEAR_MESSAGE
-  Removes messages placed by chat or the QUICK_MESSAGE or DISPLAY_MESSAGE script commands.
-```
-CLEAR_MESSAGE([count]*)
-```
-Where:
-
-[count]* - Optional value. Set it and only this amount of messages will be removed. Leave it out or set to 0 to remove them all.
-
-### LOCK_POSSESSION
-Makes a player unable to exit possession mode. Does not start possession.
-```
-LOCK_POSSESSION([player],[locked])
-```
-
-[player] - The player’s name, e.g. PLAYER1, that will be unable to exit possession.
-
-[locked] - Boolean, accepts `LOCKED` (1) or `UNLOCKED` (0). When true locks the player in possession, when false allows the player to exit again.
-
-Example:
-```
-IF(PLAYER0,SKELETON == 1)
-  USE_POWER_ON_CREATURE(PLAYER0,SKELETON,MOST_EXPERIENCED,PLAYER0,POWER_POSSESS,1,0)
-ENDIF
-
-IF(PLAYER0,VIEW_TYPE == 2)
-  QUICK_MESSAGE(13,"We are joined forever.",SKELETON)
-  SET_FLAG(PLAYER0,FLAG1,1)
-  LOCK_POSSESSION(PLAYER0,ENABLED)
-ENDIF
-
-IF(PLAYER0,FLAG1 == 1)
-  IF(PLAYER0,VIEW_TYPE == 1)
-    LOCK_POSSESSION(PLAYER0,DISABLED)
-    QUICK_INFORMATION(14,"You and your Skeleton died")
-  ENDIF
-ENDIF
-```
-
-### PLACE_DOOR
-Places a door through the script. It needs to be placed on a valid and explored location. 
-```
-PLACE_DOOR([player],[doorname],[slab x pos],[slab y pos],[locked],[free])
-```
-Where:
-
-[player] - The player’s name, e.g. PLAYER1, that will own the door.
-
-[doorname] - The name of the door as defined in `trapdoor.cfg`.
-  
-[slab x pos],[slab y pos] - The x and y coordinates of the slab. Range 0-85 on a normal sized map.
-
-[locked] - Boolean, accepts `LOCKED` (1) or `UNLOCKED` (0).
-  
-[free] - Boolean, accepts `FREE` (1) or `PAID` (0). When it is paid it takes a door from the players storage and fail if none available. Free always works at no cost.
-
-Note: When using ALL_PLAYERS, it will place a door that matches the owner of the slab. Using another player will fail if the slab owner is different from the desired door owner.
-
-Example:
-```
-IF_SLAB_OWNER(33,44,PLAYER1)
-  IF_SLAB_TYPE(33,44,PRETTY_PATH)
-    IF_ACTION_POINT(3,PLAYER0)
-      QUICK_MESSAGE(1,"You are getting too close, I will place a door to keep you out",PLAYER1)
-      PLACE_DOOR(PLAYER1,STEEL,33,44,LOCKED,FREE)
-    ENDIF
-  ENDIF
-ENDIF
-```
-
-### PLACE_TRAP
-Places a trap through the script. It needs to be placed on a valid and explored location.
-```
-PLACE_TRAP([player],[trapname],[subtile_x],[subtile_y],[free])
-```
-Where:
-
-[player] - The player’s name, e.g. PLAYER1, that will own the door.
-
-[trapname] - The name of the trap as defined in `trapdoor.cfg`.
-  
-[subtile_x],[subtile_y] - Coordinates of the map where trap is placed. In subtiles (range is 1..254 on default sized map).
-
-[free] - Boolean, accepts `FREE` (1) or `PAID` (0). When it is paid it behaves exactly like when a player manually places it. Free always works at no cost and instantly arms the trap.
-
-Note: When using ALL_PLAYERS, it will place a trap that matches the owner of the slab. Using another player will fail if the slab owner is different from the desired trap owner.
 
 ### RUN_LUA_CODE
 Calls a lua function from a lua file.
@@ -3685,85 +3761,9 @@ RUN_LUA_CODE("RunDKScriptCommand("ADD_PARTY_TO_LEVEL(PLAYER0,BRUTES ," .. PLAYER
 ```
 Note: Lua has a `.` instead of a `,` in variables. And the ` .. `  in Lua is used to combine strings together.
 
-### SET_DIGGER
-Determines which digger creature takes the top spot in the creature menu.
-```
-SET_DIGGER([player],[creature])
-```
-Where:
+## Script commands added or edited after the latest release
+Note: They will only work on alpha versions!
 
-[player] - The player’s name, e.g. PLAYER1, that will get a different main digger.
-
-[creature] - The creature name, e.g. BILE_DEMON.
-
-Example:
-```
-REM Friendship with imps is over, now beetles are my best friend
-IF(PLAYER0,SACRIFICED[IMP] > 16)
-  SET_CREATURE_PROPERTY(IMP,SPECIAL_DIGGER,0)
-  SET_CREATURE_PROPERTY(BUG,DIGGING_CREATURE,1)
-  SET_DIGGER(PLAYER0,BUG)
-  QUICK_OBJECTIVE(1,"Your imps refuse to do any more work. Luckily your beetles will step up.")
-ENDIF
-```
-
-### SET_NEXT_LEVEL
-On a campaign level, sets which level will come after this one. Works forwards and backwards all the same.
-```
-SET_NEXT_LEVEL([level_number])
-```
-Where:
-
-[level_number] - Any number as found on `SINGLE_LEVELS` in the currect campaign config.
-
-### SHOW_BONUS_LEVEL
-On a campaign level, makes a bonus level available on the landview. 
-```
-SHOW_BONUS_LEVEL([level_number])
-```
-Where:
-
-[level_number] - Any number as found on `BONUS_LEVELS` in the currect campaign config.
-
-### HIDE_BONUS_LEVEL
-On a campaign level, makes a bonus level unavailable from the landview. 
-```
-HIDE_BONUS_LEVEL([level_number])
-```
-Where:
-
-[level_number] - Any number as found on `BONUS_LEVELS` in the currect campaign config.
-
-
-### TAG_MAP_RECT
-Tags a rectangular map area to be dug out by imps for given player. It's immediate and works for human players too.
-```
-TAG_MAP_RECT([player],[slab x pos],[slab y pos],[width]*,[height]*)
-```
-Where:
-
-[player] - The player’s name, e.g. PLAYER1.
-
-[slab x pos],[slab y pos] - The x and y coordinates of the slab. Range 0-85 on a normal sized map.
-
-[width]* - The width of the area in slabs. Optional, defaults to 1.
-
-[height]* - The height of the area in slabs. Optional, defaults to 1.
-
-### UNTAG_MAP_RECT
-Untags a rectangular map area. It's immediate and works for human players too.
-```
-UNTAG_MAP_RECT([player],[slab x pos],[slab y pos],[width]*,[height]*)
-```
-Where:
-
-[player] - The player’s name, e.g. PLAYER1.
-
-[slab x pos],[slab y pos] - The x and y coordinates of the slab. Range 0-85 on a normal sized map.
-
-[width]* - The width of the area in slabs. Optional, defaults to 1.
-
-[height]* - The height of the area in slabs. Optional, defaults to 1.
 
 ## Deprecated
 ### SET_CREATURE_STRENGTH
