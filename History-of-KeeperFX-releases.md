@@ -5,7 +5,7 @@
 - Fixed a 1.3.0 bug that stopped enemy keepers from defending their dungeon
 - Fixed a room list bug that corrupted rooms
 
-https://github.com/dkfans/keeperfx/commits/Release1.3.1
+https://github.com/dkfans/keeperfx/commits/Bugfix1.3.1/
 
 #### Version: 1.3.0
 
