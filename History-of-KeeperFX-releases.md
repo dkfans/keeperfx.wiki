@@ -1,5 +1,33 @@
 # Changelog
 
+#### Version: 1.3.1
+
+- Fixed a 1.3.0 bug that stopped enemy keepers from defending their dungeon
+- Fixed a room list bug that corrupted rooms
+
+https://github.com/dkfans/keeperfx/commits/Release1.3.1
+
+#### Version: 1.3.0
+
+- [Maiden](https://keeperfx.net/workshop/item/647/maiden-of-the-nest) (new Creature to use on new maps)
+- Reworked [Druid](https://keeperfx.net/workshop/item/766/druid): New look and received a bird summon
+- Sentry and Ballista traps
+- Added Lua support (advanced mapmaking)
+- Many other mapmaker options, including:
+	- Branching campaigns
+	- Temporary secret levels
+	- Place traps and doors through script
+	- Different game rules on a per player basis
+	- New creature abilities, including ranged buffs
+- Multiplayer stability improvements
+- Fixed Power charging in battle menu
+- Signed keeperfx.exe by SignPath Foundation, prevents false positive virus reports
+- Some Deeper Dungeons levels fixed up
+- New included maps (and removed a few unpopular ones)
+- Game now available in Ukrainian and Brazilian Portuguese
+
+https://github.com/dkfans/keeperfx/commits/Release1.3.0
+
 #### Version: 1.2.0
 
 - Multiple different hero (roaming) players on a map
