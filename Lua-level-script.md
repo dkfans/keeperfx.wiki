@@ -18,9 +18,7 @@
 ---
 
 ## Introduction
-Lua support in KeeperFX is currently in early stages. It is available in the alphas, not yet in the stable. This documentation is also a work in progress and subject to change.
-
-**nothing is final at this point, feel free to try stuff, and give feedback, but assume changes might still break maps**
+Lua support in KeeperFX is currently in early stages. This documentation is also a work in progress and subject to change.
 
 KeeperFX uses LuaJIT, which is based on Lua 5.1. For general Lua language reference, see the [official Lua 5.1 manual](https://www.lua.org/manual/5.1/). This document focuses specifically on KeeperFX's Lua implementation.
 
