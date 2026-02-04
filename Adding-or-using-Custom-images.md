@@ -21,7 +21,7 @@ A smart approach would be to use the regular KeeperFX source images as a basis f
 
 ### Creating the JSON file
 
-A JSON file needs to be created to allow the game to use the images. A json file can be made with any text editor, but using an application that can validate them is recommended, as it's easy to miss a bracket or comma and have the entire file not work.
+A JSON file called 'icons.json' needs to be created to allow the game to use the images. A json file can be made with any text editor, but using an application that can validate them is recommended, as it's easy to miss a bracket or comma and have the entire file not work.
 
 Enter all the filenames of the images, following this format:
 
@@ -54,3 +54,12 @@ Be sure that custom configs only contain those [lines that differ](https://keepe
 
 For the level script, find the corresponding script command, usually called SET_****_CONFIGURATION, which allows you to overwrite the values from the config files on a er map basis.
 In either case, replace the number of the original image, with the name of your new icon as defined in the .json file.
+
+#### Custom lenses and mists
+
+Similar to custom icons, it is also possible to create custom overlays and mists for creature eye lenses.  
+Lens overlays are specified in a `lenses.json` file, mists in a `mists.json`. The format is identical to that of the 'icons.json' file.
+As for the overlay/mist image, this would be an in-palette png up to 4096*4096 pixels in size. The image will be stretched to the players viewport.
+To use them, specify the name in `lenses.cfg`.
+
+
