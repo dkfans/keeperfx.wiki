@@ -89,7 +89,7 @@ You will need [POedit](Game-Texts-&-Translation#poedit) (open-source translation
 
 ### Getting the files and tools you need
 
-Go to the [Language folder in KeeperFX source code tree](https://github.com/dkfans/keeperfx/tree/master/keeperfx/lang) and you will see a list of the language files for the original campaign. Click on the file of the language you wish to use - ‘gtext_xxx.po’ (where xxx is the language you wish to translate into). If there's no .po file for your language, then you'll have to create it from .pot file - click ‘gtext_eng.pot’.
+Go to the [Language folder in KeeperFX source code tree](https://github.com/dkfans/keeperfx/tree/master/lang) and you will see a list of the language files for the original campaign. Click on the file of the language you wish to use - ‘gtext_xxx.po’ (where xxx is the language you wish to translate into). If there's no .po file for your language, then you'll have to create it from .pot file - click ‘gtext_eng.pot’.
 
 After the file is clicked, right-click on the ‘Raw’ button and download the file.
 
