@@ -10,6 +10,14 @@ For more information see the [official website](https://keeperfx.net) or visit [
 
 ## Installation of KeeperFX
 
+Before starting, make sure you own a legal version of Dungeon Keeper. During installation the installer will copy files from your CD or GOG/Origin/Steam installation.
+
+To install KeeperFX, go to the [downloads page](https://keeperfx.net/downloads) of KeeperFX.net and download and run the Web installer. Follow the instructions on screen.
+
+The web installer will only work with Windows 10 and Higher. For other operating systems do a manual installation.
+
+## Manual Installation of KeeperFX
+
 You need an [official Dungeon Keeper version](https://github.com/dkfans/keeperfx/wiki#supported-dk-releases) to install KeeperFX.
 
 Please note that there are two types of KeeperFX release: complete (stable)
@@ -57,11 +65,7 @@ Pointing the launcher to the Dungeon Keeper GOG or EA Origin installation folder
 
 The following languages are currently functional:
 
-   ENG ITA FRE SPA DUT GER POL SWE JAP RUS KOR CZE LAT
-
-The following languages are partially functional:
-
-   CHI CHT
+   ENG ITA FRE SPA DUT GER POL CHI POR SWE JAP RUS KOR CZE UKR LAT
 
 Note that some campaigns may not support your language.
 In this case, default language will be used inside this
