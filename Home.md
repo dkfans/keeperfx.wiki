@@ -10,11 +10,11 @@ For more information see the [official website](https://keeperfx.net) or visit [
 
 ## Installation of KeeperFX
 
-Before starting, make sure you own a legal version of Dungeon Keeper. During installation the installer will copy files from your CD or GOG/Origin/Steam installation.
+Before starting, make sure you own a legal version of Dungeon Keeper. During installation the installer will copy files from your CD or GOG/Origin/Steam game folder.
 
-To install KeeperFX, go to the [downloads page](https://keeperfx.net/downloads) of KeeperFX.net and download and run the Web installer. Follow the instructions on screen.
+To install KeeperFX go to the [downloads page](https://keeperfx.net/downloads) of KeeperFX.net and download and run the Web installer. Follow the instructions on screen.
 
-The web installer will only work with Windows 10 and Higher. For other operating systems do a manual installation.
+The web installer will only work with Windows 10 and higher. For other operating systems do a manual installation.
 
 ## Manual Installation of KeeperFX
 
@@ -28,7 +28,7 @@ Even with the complete version, you still need the original Dungeon
 Keeper files (either the CD or a GOG/Origin/Steam installation) to prepare the game for playing.
 
 To install KeeperFX, you have to unpack the archive to
-your desired target location, and then run "keeperfx-launcher.exe" which will prompt you to copy over the original Dungeon Keeper files needed for KeeperFX. You can also use the [Legacy Launcher Application](https://github.com/dkfans/keeperfx/wiki/Legacy-Launcher-Application) to copy the files. That last hyperlink lists the files you need to copy over.
+your desired target location, and then run "keeperfx-launcher.exe" which will prompt you to copy over the original Dungeon Keeper files needed for KeeperFX. You can also use the [Legacy Launcher Application](https://github.com/dkfans/keeperfx/wiki/Legacy-Launcher-Application) to copy the files, or do it by hand. That last hyperlink lists the files you need to copy over.
 
 When using the legacy launcher to install from the disk version, you must select the "keeper" folder 
 from the CD content list. Selecting the root folder from your CD, 
