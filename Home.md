@@ -71,17 +71,6 @@ Note that some campaigns may not support your language.
 In this case, default language will be used inside this
 campaign.
 
-## Available screen resolutions
-
-To change available screen modes, edit "keeperfx.cfg".  
-
-Screen mode can be in a form `WIDTHxHEIGHTxBPP` which defines fullscreen mode, or `WIDTHxHEIGHTwBPP`, which defines windowed mode. When defining windowed mode, the BPP should be equal to  the colour depth on your desktop. It is not recommended to mix fullscreen and windowed modes in one config file. 
- 
-There are two lines which define resolutions:  'FRONTEND_RES=' and 'INGAME_RES='  
-'FRONTEND_RES=' should have exactly 3 parameters and is used in the menu, while 'INGAME_RES=' can have 1-5 parameters, which define list of resolutions to switch between in the actual game. 
- 
-If your preferred resolution is unstable try 640x400 or 640x480 instead.
-
 ## Running KeeperFX
 
 To start the game, run "keeperfx.exe". If you want to report
