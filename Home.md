@@ -63,28 +63,26 @@ Pointing the launcher to the Dungeon Keeper GOG or EA Origin installation folder
 
 ## Available languages
 
-The following languages are currently functional:
-
-   ENG ITA FRE SPA DUT GER POL CHI POR SWE JAP RUS KOR CZE UKR LAT
+- English
+- German
+- Spanish
+- Italian
+- French
+- Dutch
+- Swedish
+- Polish
+- Czech
+- Ukrainian
+- Russian
+- Portuguese (Brazil)
+- Chinese (Simplified and Traditional)
+- Japanese
+- Korean
+- Latin
 
 Note that some campaigns may not support your language.
-In this case, default language will be used inside this
-campaign.
 
 ## Running KeeperFX
 
-To start the game, run "keeperfx.exe". If you want to report
-any errors you encounter, you may run "keeperfx_hvlog.exe"
-instead. This will run a "heavylog version", which writes a lot
-of information into "keeperfx.log". In case of the game hanging
-on suddenly disappearing, you may send a last few lines of the
-generated LOG to the author with your description of the bug.
-
-Note that "keeperfx_hvlog.exe" requires a lot more CPU than
-standard version, and may be slow even on new computers.
-Also, the generated LOG file may be very large, and after
-a few hours of play it will have several hundreds megabytes.
-This is why you should use standard "keeperfx.exe" if you're
-not planning reporting any errors.
-
-Both versions will recognize all [command line options](https://github.com/dkfans/keeperfx/wiki/Command-Line-Options).
+To start the game, run "keeperfx-launcher.exe". It allows you to configure your language and other game settings and start the game.  
+The launcher requires Windows 10 or higher, if you do not have that run "keeperfx-launcher-legacy.exe" instead, or "keeperfx.exe" directly.
