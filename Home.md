@@ -28,16 +28,13 @@ Even with the complete version, you still need the original Dungeon
 Keeper files (either the CD or a GOG/Origin/Steam installation) to prepare the game for playing.
 
 To install KeeperFX, you have to unpack the archive to
-your desired target location, and then run "launcher.exe".
-The [Launcher utility](Launcher-Application) will allow you to select the source folder
-from which the original DK files will be copied from. Press the "Install" button and select the "keeper" folder and start copying files.
+your desired target location, and then run "keeperfx-launcher.exe" which will prompt you to copy over the original Dungeon Keeper files needed for KeeperFX. You can also use the [Legacy Launcher Application](https://github.com/dkfans/keeperfx/wiki/Legacy-Launcher-Application) to copy the files. That last hyperlink lists the files you need to copy over.
 
-When using the disk version, you must select the "keeper" folder 
+When using the legacy launcher to install from the disk version, you must select the "keeper" folder 
 from the CD content list. Selecting the root folder from your CD, 
 or selecting installation folder won't be enough.
 
-If you wish to change language, click "Settings" in the launcher
-and select it from list. Remember to save your changes. You may
+Both launchers allow you to change the game language, but you may
 also edit "keeperfx.cfg" by hand, using text editor.
 
 Press the correct button inside Launcher to start the game.
