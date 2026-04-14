@@ -1,6 +1,6 @@
-## KeeperFX Launcher Application
+## KeeperFX Legacy Launcher Application
 
-KeeperFX comes with a launcher application included in the KeeperFX game directory. After downloading and unpacking the KeeperFX archive to your desired target location run 'launcher.exe' to install, configure and play the game. 
+KeeperFX comes with a legacy launcher application included in the KeeperFX game directory. Use this if your operating system is not supported by the modern launcher. After downloading and unpacking the KeeperFX archive to your desired target location run 'keeperfx-launcher-legacy.exe' to install, configure and play the game.
 
 This utility can be used to:
 * Finish the game installation by selecting the 'Keeper' with the original Dungeon keeper files
