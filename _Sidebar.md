@@ -2,7 +2,6 @@
 
 #### Getting Started
 - [Installing KeeperFX](Home)
-- [Launcher](Launcher-Application)
 - [Alpha versions](Download-and-Play-an-Alpha-version)
 - [Troubleshooting](Troubleshooting)
 - [Changelog](History-of-KeeperFX-releases)
