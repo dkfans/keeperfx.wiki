@@ -7,7 +7,7 @@ A: It's a zip archive, which can be opened by many different archive managers. W
 
 #### Q: There is no game music.
 
-A: You need to download the music files separately. Put the files into your keeperfx/music directory. Inside there is a MusicReadme.txt file with a download link to get them. The .ogg music files also come bundled with the steam and gog releases, so you can copy them to the folder if you have them. Use the launcher or command line if you want to play music directly from your original Dungeon Keeper CD.
+A: You need to download the music files separately. The KeeperFX Launcher can do this for you. Otherwise, put the files into your keeperfx/music directory. Inside there is a MusicReadme.txt file with a download link to get them. The .ogg music files also come bundled with the steam and gog releases, so you can copy them to the folder if you have them. Use the launcher or command line if you want to play music directly from your original Dungeon Keeper CD.
 
 #### Q: Why are you hiding a virus or trojan in KeeperFX. My virus scanner blocks/deletes keeperfx.exe.
 
@@ -28,7 +28,7 @@ A: Go to your KeeperFX folder and delete the file `data/lightng.pal`. Then, make
   
 #### Q: I'm having problems with multiplayer games. 
 
-A: Be sure both players have the exact same version of KeeperFX without any modifications. Also note that only 2 human players are supported at this time.
+A: Be sure both players have the exact same version of KeeperFX without any modifications. Also note that only 2 human players are supported at this time. Try both updating to the latest alpha.
 
 
 #### Q: What's the difference between `keeperfx.exe` and `keeperfx_hvlog.exe`? 
@@ -42,12 +42,12 @@ A: You have to install the GOG edition of Dungeon Keeper first. Then point the [
 
 #### Q: I've bought the E.A. Origin edition of Dungeon Keeper. Why can I not finalize KeeperFX installation?
 
-A: The data files of the E.A. version are put in a data folder in a data folder so the data cannot be found. Point the launcher to the data folder of your DK Origin installation instead of the game directory.
+A: The data files of the E.A. version are put in a data folder in a data folder so the data cannot be found by the legacy launcher. Use the KeeperFX launcher or point the legacy launcher to the data folder of your DK Origin installation instead of the game directory.
 
 
 #### Q: I want to play KeeperFX but I do not have Microsoft Windows installed, what do I do now?
 
-A: You can use Wine. But make sure your current working directory is the directory where KeeperFX is installed. If you are unable to finalize the installation, you need to copy [these files](https://github.com/dkfans/keeperfx/wiki/Launcher-Application#list-of-required-dungeon-keeper-files) over by hand instead. 
+A: You can use Wine. But make sure your current working directory is the directory where KeeperFX is installed. If you are unable to finalize the installation, you need to copy [these files](https://github.com/dkfans/keeperfx/wiki/Legacy-Launcher-Application#list-of-required-dungeon-keeper-files) over by hand instead. 
 
 #### Q: I want to play KeeperFX on my phone but I do not have Microsoft Windows installed, what do I do now?
 
@@ -83,7 +83,7 @@ A: KeeperFX does not support serial cable, modem and IPX multiplayer. Use standa
 
 #### Q: After some time of gameplay, many in-game elements stops working. Creature spells and some keeper spells (ie. Create Imp spell) ain't working. Same with placing traps/doors, and creating gold piles. 
 
-A: The game has a limit for amount of 'things' - these 'things' are all the objects that generate sprites (graphic representations as an image). They are limited to 2047, and if all slots are taken, it's no longer possible to create spell shots, gold piles or doors. Creatures have additional limit - even if there are still free 'thing' slots, they are limited to 255. 
+A: The game has a limit for amount of 'things' - these 'things' are all the objects that generate sprites (graphic representations as an image). They are limited to 2047, and if all slots are taken, it's no longer possible to create spell shots, gold piles or doors. Creatures have additional limit - even if there are still free 'thing' slots, they are limited to 1000. 
 
 
 #### Q: I use Wine and I am unable to finalize the installation or start keeperfx.exe
