@@ -2590,7 +2590,8 @@ SET_CREATURE_CONFIGURATION(FLY,PrimaryJobs,PrimaryJobs,392)
 
 Example 3:
 ```
-REM On this level, Hounds are attracted by 9 slabs of Lair, 4 slabs of Guard Post and 1 slab of Hatchery, instead of 9 slabs of Scavenger Room.
+REM On this level, Hounds are attracted by 9 slabs of Lair, 4 slabs of Guard Post and 1 slab of Hatchery
+REM instead of 9 slabs of Scavenger Room.
 SET_CREATURE_CONFIGURATION(HELL_HOUND,EntranceRoom,LAIR,GUARD_POST,GARDEN)
 SET_CREATURE_CONFIGURATION(HELL_HOUND,RoomSlabsRequired,9,4,1)
 ```
