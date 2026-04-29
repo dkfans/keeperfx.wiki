@@ -2544,7 +2544,7 @@ ENDIF
 ### SET_CREATURE_CONFIGURATION
 Allows you to make changes to attribute values set in the unit configuration files. E.g. `Imp.cfg`.
 ```
-SET_CREATURE_CONFIGURATION([creature],[attribute],[value],[value2/slot/toggle]*)
+SET_CREATURE_CONFIGURATION([creature],[attribute],[value],[value2/slot/toggle]*,[value3]*)
 ```
 Where:  
 
@@ -2557,7 +2557,11 @@ Where:
 [value2/slot/toggle]*
 - If there are two values to the attribute, use this value. If [value] was a slot, this is the first value instead.
 - If the `[attribute]` is `Powers`, `PowersLevelRequired` or `LevelsTrainValues` it is the slot number instead (so, e.g. 4).
+- If the `[attribute]` is `EntranceRoom` or `RoomSlabsRequired` it is the second argument.
 - For values with jobs and SpellImmunity, leave this empty to set [value] as the only value. Or set to 0 to remove the value from the list of values. Or set to 1 to add it to the list of values.
+
+[value3]*
+- If the `[attribute]` is `EntranceRoom` or `RoomSlabsRequired` it is the third argument.
   
 Use it to tweak creatures on a per map basis.
 
@@ -2581,6 +2585,14 @@ SET_CREATURE_CONFIGURATION(ORC,PrimaryJobs,MANUFACTURE)
 
 REM Flies like to train(8), seek the enemy(128) and fight(256), no longer explore
 SET_CREATURE_CONFIGURATION(FLY,PrimaryJobs,PrimaryJobs,392)
+```
+
+
+Example 3:
+```
+REM On this level, Hounds are attracted by 9 slabs of Lair, 4 slabs of Guard Post and 1 slab of Hatchery, instead of 9 slabs of Scavenger Room.
+SET_CREATURE_CONFIGURATION(HELL_HOUND,EntranceRoom,LAIR,GUARD_POST,GARDEN)
+SET_CREATURE_CONFIGURATION(HELL_HOUND,RoomSlabsRequired,9,4,1)
 ```
 
 ### SET_EFFECT_GENERATOR_CONFIGURATION
