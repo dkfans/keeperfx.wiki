@@ -540,7 +540,6 @@ The following variables are used by Dungeon Keeper FX:
 | DOORS_DESTROYED | The number of doors belonging to the player which were sold or destroyed |
 | TOTAL_GOLD_MINED | Total amount of gold mined by the player |
 | GOLD_POTS_STOLEN | Number of gold pots that were stolen from the player |
-| BREAK_IN | Amount of break-ins |
 | GHOSTS_RAISED| Number of Ghosts created in torture room |
 | SKELETONS_RAISED| Number of Skeletons created in prison |
 | VAMPIRES_RAISED| Number of Vampires created in graveyard |
