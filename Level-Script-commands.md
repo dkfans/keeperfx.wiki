@@ -1104,7 +1104,7 @@ ENDIF
 ```
 
 ### IF_CONTROLS
-  Checks creatures controlled by a player and compares is to a second value. That value may be a number or variable. Units in an enemy prison are excluded here.
+  Checks creatures controlled by a player and compares it to a second value. That value may be a number or variable. Units in an enemy prison are excluded here.
 ```
 IF_CONTROLS([player],[variable][comparison][a])
 IF_CONTROLS([player],[variable][comparison][player],[variable])
