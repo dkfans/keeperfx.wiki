@@ -250,7 +250,7 @@ Every KeeperFX level needs a script file to work. This page explains how to make
 ## Introduction to level scripts
 Every map of KeeperFX, like the original game, has a script file that describes how the game works. KeeperFX has a changed and expanded level script compared to the original game. This document assumes you are writing KeeperFX script, in which case you need to include the [LEVEL_VERSION(1)](#level_version) command in your script or KeeperFX will interpret the level as a classic DK map.
 
-KeeperFX can also run maps that use the original Dungeon Keeper script. The commands reference for that can be found [here](https://lubiki.keeperklan.com/dk1_docs/dk_scripting_ref.htm). If you want to convert Dungeon Keeper maps to KeeperFX maps follow [this guide](https://github.com/dkfans/keeperfx/wiki/Converting-a-map-to-use-KeeperFX-script-commands).
+KeeperFX can also run maps that use the original Dungeon Keeper script. The commands reference for that can be found [here](https://keeper.lubiki.pl/dk1_docs/dk_scripting_ref.htm). If you want to convert Dungeon Keeper maps to KeeperFX maps follow [this guide](https://github.com/dkfans/keeperfx/wiki/Converting-a-map-to-use-KeeperFX-script-commands).
 
 ### Finding the level script
 When you first save your level, a number of files are created in the Levels directory. For example, for level 200 (the example map), the following files are created:
@@ -1801,7 +1801,7 @@ Where:
 ### QUICK_OBJECTIVE
 Works like [DISPLAY_OBJECTIVE](#display_objective), but instead of using a string from translations, allows to type it directly.
 ```
-QUICK_OBJECTIVE([a],["message"],[location])
+QUICK_OBJECTIVE([a],["message"],[location]*)
 ```
 Parameters have the same meaning as in [QUICK_INFORMATION](#quick_information) command.
 
@@ -1815,7 +1815,7 @@ Parameters have the same meaning as in [QUICK_INFORMATION](#quick_information) c
 ### QUICK_INFORMATION
   Works like [DISPLAY_INFORMATION](#display_information), but instead of using a string from translations, allows to type it directly.
 ```
-QUICK_INFORMATION([a],["message"],[location])
+QUICK_INFORMATION([a],["message"],[location]*)
 ```
 Where:
 
