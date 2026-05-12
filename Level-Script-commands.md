@@ -227,6 +227,14 @@ Every KeeperFX level needs a script file to work. This page explains how to make
 
 <details><summary>New or Modified Script commands - they will only work on alpha versions</summary><ul>
   <li><a href="#add_to_party-1"> ADD_TO_PARTY </a> </li>
+  <li><a href="#display_player_objective"> DISPLAY_PLAYER_OBJECTIVE </a> </li>
+  <li><a href="#display_player_objective_with_pos"> DISPLAY_PLAYER_OBJECTIVE_WITH_POS </a> </li>
+  <li><a href="#display_player_information"> DISPLAY_PLAYER_INFORMATION </a> </li>
+  <li><a href="#display_player_information_with_pos"> DISPLAY_PLAYER_INFORMATION_WITH_POS </a> </li>
+  <li><a href="#quick_player_objective"> QUICK_PLAYER_OBJECTIVE </a> </li>
+  <li><a href="#quick_player_objective_with_pos"> QUICK_PLAYER_OBJECTIVE_WITH_POS </a> </li>
+  <li><a href="#quick_player_information"> QUICK_PLAYER_INFORMATION </a> </li>
+  <li><a href="#quick_player_information_with_pos"> QUICK_PLAYER_INFORMATION_WITH_POS </a> </li>
 </ul></details>
 
 <details><summary>Deprecated</summary><ul>
@@ -3814,6 +3822,61 @@ Example:
 CREATE_PARTY(FOUR)
 	ADD_TO_PARTY(FOUR,WITCH,5,750,STEAL_SPELLS,0)
 	ADD_TO_PARTY(FOUR,THIEF,5,500,STEAL_GOLD[PLAYER1],0)
+```
+
+### DISPLAY_PLAYER_OBJECTIVE
+Same as DISPLAY_OBJECTIVE(#display_objective), but is only displayed for one player. Useful for multiplayer maps.
+```
+DISPLAY_PLAYER_OBJECTIVE([a],[player],[location])
+```
+Where:
+
+[a] - The number of the message, assigned to it in .po or .pot translation file.
+
+[player] - The player who gets the objective.
+
+[location] - [Location](#location) where the view should be centered if the player clicks on the "zoom to" icon on the Message Panel.
+
+### DISPLAY_PLAYER_OBJECTIVE_WITH_POS
+Same as DISPLAY_OBJECTIVE_WITH_POS(#display_objective_with_pos), but is only displayed for one player. Useful for multiplayer maps.
+```
+DISPLAY_PLAYER_OBJECTIVE_WITH_POS([a],[player],[subtile_x],[subtile_y])
+```
+
+### DISPLAY_PLAYER_INFORMATION
+Same as DISPLAY_INFORMATION(#display_information), but is only displayed for one player. Useful for multiplayer maps.
+```
+DISPLAY_PLAYER_INFORMATION([a],[player],[location])
+```
+
+### DISPLAY_PLAYER_INFORMATION_WITH_POS
+Same as DISPLAY_INFORMATION_WITH_POS(#display_information_with_pos), but is only displayed for one player. Useful for multiplayer maps.
+```
+DISPLAY_PLAYER_INFORMATION_WITH_POS([a],[player],[subtile_x],[subtile_y])
+```
+
+### QUICK_PLAYER_OBJECTIVE
+Same as QUICK_OBJECTIVE(#quick_objective), but is only displayed for one player. Useful for multiplayer maps.
+```
+QUICK_PLAYER_OBJECTIVE([a],[player],["message"],[location]*)
+```
+
+### QUICK_PLAYER_OBJECTIVE_WITH_POS
+Same as QUICK_OBJECTIVE_WITH_POS(#quick_objective_with_pos), but is only displayed for one player. Useful for multiplayer maps.
+```
+QUICK_PLAYER_OBJECTIVE_WITH_POS([a],[player],["message"],[subtile_x],[subtile_y])
+```
+
+### QUICK_PLAYER_INFORMATION
+Same as QUICK_INFORMATION(#quick_information), but is only displayed for one player. Useful for multiplayer maps.
+```
+QUICK_INFORMATION([a],[player],["message"],[location]*)
+```
+  
+### QUICK_PLAYER_INFORMATION_WITH_POS
+Works like [QUICK_INFORMATION](#quick_information), but accepts [x,y] coordinates as the position.
+```
+QUICK_PLAYER_INFORMATION_WITH_POS([a],["message"],[subtile_x],[subtile_y])
 ```
 
 ## Deprecated
