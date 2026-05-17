@@ -3856,19 +3856,19 @@ DISPLAY_PLAYER_INFORMATION_WITH_POS([a],[player],[subtile_x],[subtile_y])
 ```
 
 ### QUICK_PLAYER_OBJECTIVE
-Same as QUICK_OBJECTIVE(#quick_objective), but is only displayed for one player. Useful for multiplayer maps.
+Same as [QUICK_OBJECTIVE](#quick_objective), but is only displayed for one player. Useful for multiplayer maps.
 ```
 QUICK_PLAYER_OBJECTIVE([a],[player],["message"],[location]*)
 ```
 
 ### QUICK_PLAYER_OBJECTIVE_WITH_POS
-Same as QUICK_OBJECTIVE_WITH_POS(#quick_objective_with_pos), but is only displayed for one player. Useful for multiplayer maps.
+Same as [QUICK_OBJECTIVE_WITH_POS](#quick_objective_with_pos), but is only displayed for one player. Useful for multiplayer maps.
 ```
 QUICK_PLAYER_OBJECTIVE_WITH_POS([a],[player],["message"],[subtile_x],[subtile_y])
 ```
 
 ### QUICK_PLAYER_INFORMATION
-Same as QUICK_INFORMATION(#quick_information), but is only displayed for one player. Useful for multiplayer maps.
+Same as [QUICK_INFORMATION](#quick_information), but is only displayed for one player. Useful for multiplayer maps.
 ```
 QUICK_INFORMATION([a],[player],["message"],[location]*)
 ```
@@ -3876,7 +3876,7 @@ QUICK_INFORMATION([a],[player],["message"],[location]*)
 ### QUICK_PLAYER_INFORMATION_WITH_POS
 Works like [QUICK_INFORMATION](#quick_information), but accepts [x,y] coordinates as the position.
 ```
-QUICK_PLAYER_INFORMATION_WITH_POS([a],["message"],[subtile_x],[subtile_y])
+QUICK_PLAYER_INFORMATION_WITH_POS([a],[player],["message"],[subtile_x],[subtile_y])
 ```
 
 ## Deprecated
