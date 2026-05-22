@@ -1606,9 +1606,9 @@ Description | Command
 An Action Point	| ACTION_POINT
 A Player’s dungeon	| DUNGEON
 A Player’s Dungeon Heart	| DUNGEON_HEART
-The dungeon of the player with the highest score	| APPROPIATE_DUNGEON
+The dungeon of the player with the highest score	| APPROPRIATE_DUNGEON
 
-[action point/target player] - This command will tell the Tunneller which Action Point (if the [head for] command was ACTION_POINT) or Player (if the [head for] command was DUNGEON or DUNGEON_HEART) to go to. If the command was APPROPIATE_DUNGEON then this will just be 0 as the APPROPIATE_DUNGEON command sends the Tunneller to the dungeon of the player with the highest score.
+[action point/target player] - This command will tell the Tunneller which Action Point (if the [head for] command was ACTION_POINT) or Player (if the [head for] command was DUNGEON or DUNGEON_HEART) to go to. If the command was APPROPRIATE_DUNGEON then this will just be 0 as the APPROPRIATE_DUNGEON command sends the Tunneller to the dungeon of the player with the highest score.
 If you wish to put player here, you must type player number, like 1, not player name. If you will type PLAYER1, the game won't be able to recognize the number and will treat it as 0.
 
 [experience] - The experience level of the Tunneller.
@@ -1625,7 +1625,7 @@ ADD_TUNNELLER_TO_LEVEL(PLAYER_GOOD,3,DUNGEON_HEART,2,4,400)
 
 REM *** Add a level 9 Hero Tunneller at Action Point 5. He will tunnel towards
 REM *** the dungeon of the player with the highest score
-ADD_TUNNELLER_TO_LEVEL(PLAYER_GOOD,5,APPROPIATE_DUNGEON,0,9,400)
+ADD_TUNNELLER_TO_LEVEL(PLAYER_GOOD,5,APPROPRIATE_DUNGEON,0,9,400)
 ```
 
 ### CREATE_PARTY
@@ -1716,9 +1716,9 @@ Description | Command
 An Action Point	| ACTION_POINT
 A Player’s dungeon	| DUNGEON
 A Player’s Dungeon Heart	| DUNGEON_HEART
-The dungeon of the player with the highest score	| APPROPIATE_DUNGEON
+The dungeon of the player with the highest score	| APPROPRIATE_DUNGEON
 
-[action point/target player] - This command will tell the Tunneller which Action Point (if the [head for] command was ACTION_POINT) or Player (if the [head for] command was DUNGEON or DUNGEON_HEART) to go to. If the command was APPROPIATE_DUNGEON then this will just be 0 as the APPROPIATE_DUNGEON command sends the Tunneller to the dungeon of the player with the highest score.
+[action point/target player] - This command will tell the Tunneller which Action Point (if the [head for] command was ACTION_POINT) or Player (if the [head for] command was DUNGEON or DUNGEON_HEART) to go to. If the command was APPROPRIATE_DUNGEON then this will just be 0 as the APPROPRIATE_DUNGEON command sends the Tunneller to the dungeon of the player with the highest score.
 If you wish to put player here, you must type player number, like 1, not player name. If you will type PLAYER1, the game won't be able to recognize the number and will treat it as 0.
 
 [experience] - The experience level of the Tunneller.
