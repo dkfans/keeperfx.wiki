@@ -372,9 +372,9 @@ Player 3 (enemy) | PLAYER2 | GREEN | 2
 Player 4 (enemy) | PLAYER3 | YELLOW | 3
 Hero Dungeon | PLAYER_GOOD | WHITE | 4
 Neutral | PLAYER_NEUTRAL  | no colour/multicoloured | 5 | 
-Player 6 (enemy) | PLAYER4 | PURPLE| 6
-Player 7 (enemy) | PLAYER5 | BLACK | 7
-Player 8 (enemy) | PLAYER6 | ORANGE | 8
+Player 5 (enemy) | PLAYER4 | PURPLE| 6
+Player 6 (enemy) | PLAYER5 | BLACK | 7
+Player 7 (enemy) | PLAYER6 | ORANGE | 8
 All Players | ALL_PLAYERS | - | 9
 
 Neutral is used for creatures and rooms that have not been claimed by any players, e.g. unclaimed Portals and bonus creatures hidden on the level.
