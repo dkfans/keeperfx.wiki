@@ -4071,3 +4071,51 @@ IF(PLAYER0,IMP < 15)
 ENDIF
 ```
 </details>
+
+<details><summary>Battle music</summary>
+
+```
+REM Code that handles music playback
+
+SET_MUSIC("campaign_music/deepspace_calm.mp3")
+SET_FLAG(PLAYER0,FLAG5,2)
+
+IF(PLAYER0,FLAG5 != 4)
+	REM Time battle music been playing
+	NEXT_COMMAND_REUSABLE
+	SET_TIMER(PLAYER0,TIMER7)
+ENDIF
+IF(PLAYER0,ACTIVE_BATTLES == 0)
+	REM Time battle has been going on
+	NEXT_COMMAND_REUSABLE
+	SET_TIMER(PLAYER0,TIMER6)
+ENDIF
+IF(PLAYER0,ACTIVE_BATTLES > 0)
+	REM Time no battle has been going on
+	NEXT_COMMAND_REUSABLE
+	SET_TIMER(PLAYER0,TIMER5)
+ENDIF
+
+REM Start battle music if battle has been going on for at least 60 gameturns (3 seconds) and is not already playing
+IF(PLAYER0,TIMER6 > 60)
+	IF(PLAYER0,FLAG5 != 4)
+		NEXT_COMMAND_REUSABLE
+		SET_MUSIC("campaign_music/deepspace_battle.mp3")
+		NEXT_COMMAND_REUSABLE
+		SET_FLAG(PLAYER0,FLAG5,4)
+	ENDIF
+ENDIF
+
+REM Start regular music if battle music lasted at least 15 seconds and no fighting has occured for at least 5 seconds
+IF(PLAYER0,TIMER7 > 300)
+	IF(PLAYER0,TIMER5 > 100)
+		IF(PLAYER0,FLAG5 != 2)
+			NEXT_COMMAND_REUSABLE
+			SET_MUSIC("campaign_music/deepspace_calm.mp3")
+			NEXT_COMMAND_REUSABLE
+			SET_FLAG(PLAYER0,FLAG5,2)
+		ENDIF
+	ENDIF
+ENDIF
+```
+</details>
