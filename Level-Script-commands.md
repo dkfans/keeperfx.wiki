@@ -2338,7 +2338,8 @@ Where:
 - AFFECTED_BY - only creatures affected by the spell in [param] match this rule  
 - WANDERING/WORKING/FIGHTING - only creatures with these jobs match this rule  
 - DROPPED_TIME_LOWER/DROPPED_TIME_HIGHER - only creatures picked up and dropped less/more turns ago match this rule
-- BLOCKED_FOR_PICKUP - special field to work along with LUA hand_blocked_turns field
+- BLOCKED_FOR_PICKUP - special field to work along with LUA hand_blocked_turns field  
+
 [param]* - rule parameter. See [rule] for usage info. Leave blank if rule does not use any param.
 
 Rule checks are evaluated from the highest rule index (RULE7) to lowest (RULE0) and lower rules are ignored once a match is found.
