@@ -39,10 +39,12 @@ Enter all the filenames of the images, following this format:
 ```
 The json file gets zipped in with the image files, and now the image file is ready to be used.
 
-### Using a Custom images on a map
+### Using Custom Images on a Map
 
-When using a Custom images, first be sure it is installed properly. Do this by placing the zip file with the image in the \fxdata folder to use it game wide, in the CONFIGS_LOCATION as specified in the campaign/mappack config file to use it campaign/mappack wide, or name the zip file e.g. map00440.zip and place it with the other files of map 440 to use it on that map only. It's possible to have both images and sprites in a single zip.
-When the sprite is available for KeeperFX, the next step is to configure to be used in game.
+When using custom images, first be sure they are installed properly. To use them game wide, create a mod folder such as `/mods/my_custom_images/fxdata/`, place the zip file there, then add `my_custom_images` to the `[after_base]` section of `/mods/load_order.cfg`. If the file is still named `_load_order.cfg`, rename or copy it to `load_order.cfg` first.
+
+To use custom images campaign/mappack wide, place the zip file in the `CONFIGS_LOCATION` folder specified in the campaign/mappack config file. To use them on one map only, name the zip file e.g. `map00440.zip` and place it with the other files of map 440. It's possible to have both images and sprites in a single zip.
+When the image is available for KeeperFX, the next step is to configure it to be used in game.
 
 #### Using the new image
 
