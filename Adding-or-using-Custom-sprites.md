@@ -143,9 +143,11 @@ They are listed as `<per frame>` then `<First Person per file>` then `<Top Down 
    * 1 - means no shadows
 
 
-### Using a Custom sprite on a map
+### Using a Custom Sprite on a Map
 
-When using a Custom sprite, first be sure it is installed properly. Do this by placing the zip file with the sprite in the \fxdata folder to use it game wide, in the CONFIGS_LOCATION as specified in the campaign/mappack config file to use it campaign/mappack wide, or name the zip file e.g. map00440.zip and place it with the other files of map 440 to use it on that map only.
+When using a custom sprite, first be sure it is installed properly. To use it game wide, create a mod folder such as `/mods/my_custom_sprites/fxdata/`, place the zip file there, then add `my_custom_sprites` to the `[after_base]` section of `/mods/load_order.cfg`. If the file is still named `_load_order.cfg`, rename or copy it to `load_order.cfg` first.
+
+To use a custom sprite campaign/mappack wide, place the zip file in the `CONFIGS_LOCATION` folder specified in the campaign/mappack config file. To use it on one map only, name the zip file e.g. `map00440.zip` and place it with the other files of map 440.
 When the sprite is available for KeeperFX, the next step is to configure an object to use the new sprite instead of the default sprite.
 
 #### Modifying an Object for a campaign or mappack
@@ -200,7 +202,7 @@ It is also possible to bundle a map specific objects.cfg, for a map with number 
 
 ## Bundled custom sprites
 
-KeeperFX comes bundled with several custom sprites that are free to use for mapmakers. Look for '.zip' files in the '/fxdata' folder. Some notable ones:
+KeeperFX comes bundled with several custom sprites that are free to use for mapmakers. Look for '.zip' files in the main game's `/fxdata` folder. Some notable ones:
 * fxdata/creatures.zip
 * fxdata/decorative_objects.zip
 * fxdata/natural_features.zip
