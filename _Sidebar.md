@@ -12,6 +12,7 @@
 - [Playing Custom Maps](Playing-Custom-Maps)
 - [Command Line Options](Command-Line-Options)
 - [Multiplayer](Multiplayer)
+- [Multiplayer Connectivity Help](Multiplayer-Connectivity-Help)
 
 #### Mapmaking
 - [Creating a map](Creating-new-levels)
