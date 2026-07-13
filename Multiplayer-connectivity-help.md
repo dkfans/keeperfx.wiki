@@ -34,7 +34,7 @@ If others cannot join you, KeeperFX hosts on **UDP port 5556**. It tries NAT-PMP
 2. Enable NAT-PMP or UPnP in the router, for automatic port forwarding.
 3. Visit [test-ipv6.com](https://test-ipv6.com/) to check whether your computer has working IPv6 internet access. IPv6 may allow hosting without IPv4 port forwarding, but the router and PC firewalls must still allow KeeperFX.
 
-If the automatic methods fail, forward external **UDP 5556** to UDP 5556 at the host's local IPv4 address.
+If hosting still does not work, the host should open up their router settings and manually port-forward **UDP 5556** in the IPv4 section.
 
 Port forwarding may fail with:
 
