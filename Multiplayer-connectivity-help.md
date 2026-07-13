@@ -1,9 +1,6 @@
-# Multiplayer connectivity help
-
-Joining is much easier than hosting, so first try joining a known-working host player to determine whether hosting is the issue.
-
 ## Before troubleshooting
 
+- Joining is much easier than hosting, so first try joining a known-working host player to determine whether hosting is the issue.
 - Use the same [KeeperFX version](https://keeperfx.net/downloads) on every computer.
 - Allow KeeperFX through Windows Defender Firewall and other firewalls.
 - Temporarily disable VPNs.
