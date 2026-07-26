@@ -415,6 +415,7 @@ Ghost | GHOST
 Tentacle | TENTACLE
 Orc | ORC
 Druid | DRUID
+Maiden | MAIDEN
 
 </td><td>
 
@@ -437,6 +438,7 @@ Time Mage | TIME_MAGE
 -- | --  
 -- | --  
 -- | --  
+-- | -- 
 -- | -- 
 </td></tr> </table>
 
@@ -3847,7 +3849,7 @@ Copies an existing creature type, then adds it as a new creature type to the cre
 COPY_CREATURE_TYPE([creature],[name])
 ```
 Where:  
-[creature] - The creature’s name that gets copied, e.g. HORNY. See [Creatures](#creatures) section for more information.
+[creature] - The name of the creature that gets copied, e.g. HORNY. See [Creatures](#creatures) section for more information.
 
 [name] - The name of the creature to add. Use this name to reference it in the script.
 
