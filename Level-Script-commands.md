@@ -3842,9 +3842,9 @@ Note: Lua has a `.` instead of a `,` in variables. And the ` .. `  in Lua is use
 Note: They will only work on alpha versions!
 
 ### COPY_CREATURE_TYPE
-Copies an existing creature type, then adds it a new creature type to the creature list.
+Copies an existing creature type, then adds it as a new creature type to the creature list.
 ```
-NEW_CREATURE_TYPE([creature],[name])
+COPY_CREATURE_TYPE([creature],[name])
 ```
 Where:  
 [creature] - The creature’s name that gets copied, e.g. HORNY. See [Creatures](#creatures) section for more information.
