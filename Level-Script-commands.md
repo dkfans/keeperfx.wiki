@@ -1657,7 +1657,7 @@ Where:
 
 [gold] - The amount of gold the creatures are carrying.
 
-[objective] - The target of the creatures and where they will make for when they enter the level. You will not need to specify the target player yet. This will be done when you place the party on the map.
+[objective] - The job the creatures will do they enter the level. Only a the party leader will do the objective. You can also add a player name in brackets to the objective, so it will prefer to target that player. When a leader dies a new creature is elected leader so a new objective could be followed.
 
 These are the possible objectives:
 
@@ -1677,9 +1677,14 @@ These are the possible objectives:
 
 [countdown] - Number of game turns before the leader of the party start moving to the objective, in addition to the default 400 turns. Accepts negative values down to -400 to make them act sooner.
 
-Note: In the original game this command could not be used inside an IF-statement, now it can.
+Note: Parties used to be limited to 8 members, and while this limit is raised, it is generally a good idea to not go much beyond this amount.
 
-Note 2: Parties used to be limited to 8 members, and while this limit is raised, it is generally a good idea to not go much beyond this amount.
+Example:
+```
+CREATE_PARTY(FOUR)
+	ADD_TO_PARTY(FOUR,WITCH,5,750,STEAL_SPELLS,0)
+	ADD_TO_PARTY(FOUR,THIEF,5,500,STEAL_GOLD[PLAYER1],0)
+```
 
 ### DELETE_FROM_PARTY
 Removes a unit from a defined party. Use it before the party is added to the level. When two equal units are in the party, the one that was first added will be deleted.
@@ -3780,50 +3785,6 @@ Note: Lua has a `.` instead of a `,` in variables. And the ` .. `  in Lua is use
 
 ## Script commands added or edited after the latest release
 Note: They will only work on alpha versions!
-
-### ADD_TO_PARTY
-This command adds a unit to a party. The party leader - the unit with the highest level, or most power when equal - is the one which will follow an objective, the others will follow the leader. There is a maximum of 30 party members.
-```
-ADD_TO_PARTY([party name],[creature],[experience],[gold],[objective],[countdown])
-```
-Where:
-
-[party name] - The name of the party. This must have been declared with the [CREATE_PARTY](https://github.com/dkfans/keeperfx/wiki/Level-Script-commands#create_party) command.
-
-[creature] - The creature’s name, e.g. HORNY. See [Creatures](https://github.com/dkfans/keeperfx/wiki/Level-Script-commands#creatures) section for more information.
-
-[experience] - The creature’s experience level.
-
-[gold] - The amount of gold the creatures are carrying.
-
-[objective] - The job the creatures will do they enter the level. Only a the party leader will do the objective. You can also add a player name in brackets to the objective, so it will prefer to target that player. When a leader dies a new creature is elected leader so a new objective could be followed.
-
-These are the possible objectives:
-
-| *objective* | *description* |
-|:------- |:---------------- |
-| ATTACK_DUNGEON_HEART | Attack the nearest Dungeon Heart. |
-| ATTACK_ENEMIES | Attack any enemies. |
-| ATTACK_ROOMS | Attack the nearest rooms. |
-| DEFEND_HEART | Go to own heart and defend it until destroyed. |
-| DEFEND_LOCATION | Never do any objective. |
-| DEFEND_PARTY | Will not do any objective so will not assume party leadership. |
-| DEFEND_ROOMS| Defend nearest owned room, not counting portals, hearts or bridges. |
-| SABOTAGE_ROOMS | Attacks the nearest rooms. Will avoid combat if it can. |
-| SNIPE_DUNGEON_HEART | Attack the nearest Dungeon Heart, and will totally ignore anything else. |
-| STEAL_GOLD | Steal gold from the Treasure Room (amount depends on GoldHold parameter of the creature). Will avoid combat if it can. |
-| STEAL_SPELLS | Go to Library and steal one spell book. Will avoid combat if it can. |
-
-[countdown] - Number of game turns before the leader of the party start moving to the objective, in addition to the default 400 turns. Accepts negative values down to -400 to make them act sooner.
-
-Note: Parties used to be limited to 8 members, and while this limit is raised, it is generally a good idea to not go much beyond this amount.
-
-Example:
-```
-CREATE_PARTY(FOUR)
-	ADD_TO_PARTY(FOUR,WITCH,5,750,STEAL_SPELLS,0)
-	ADD_TO_PARTY(FOUR,THIEF,5,500,STEAL_GOLD[PLAYER1],0)
-```
 
 ### DISPLAY_PLAYER_OBJECTIVE
 Same as DISPLAY_OBJECTIVE(#display_objective), but is only displayed for one player. Useful for multiplayer maps.
