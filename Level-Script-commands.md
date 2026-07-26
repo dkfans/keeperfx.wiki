@@ -234,7 +234,7 @@ Every KeeperFX level needs a script file to work. This page explains how to make
 </ul></details>
 
 <details><summary>New or Modified Script commands - they will only work on alpha versions</summary><ul>
-
+  <li><a href="#copy_creature_type"> COPY_CREATURE_TYPE </a> </li>
 </ul></details>
 
 <details><summary>Deprecated</summary><ul>
@@ -3840,6 +3840,18 @@ Note: Lua has a `.` instead of a `,` in variables. And the ` .. `  in Lua is use
 
 ## Script commands added or edited after the latest release
 Note: They will only work on alpha versions!
+
+### COPY_CREATURE_TYPE
+Copies an existing creature type, then adds it a new creature type to the creature list.
+```
+NEW_CREATURE_TYPE([creature],[name])
+```
+Where:  
+[creature] - The creature’s name that gets copied, e.g. HORNY. See [Creatures](#creatures) section for more information.
+
+[name] - The name of the creature to add. Use this name to reference it in the script.
+
+Mapmakers can then use [SET_CREATURE_CONFIGURATION](#set_creature_configuration) to modify the stats of the new creature type.
 
 ## Deprecated
 ### SET_CREATURE_STRENGTH
