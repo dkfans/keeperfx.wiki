@@ -87,10 +87,6 @@ Note that the [Launcher](https://github.com/dkfans/keeperfx/wiki/Launcher-Applic
 **-timer \<mode\>** 
   Displays a timer during the game. Mode can be omitted (so it is only for the current game), or 'continuous' (to apply to the entire game, including menus, since launch) or 'game' (to display game turns instead of real time).
  
-## Unreleased
-
-The command line options below are possible in the latest code, but have not been included in the latest full release. Wait for the next full version, compile your own version of the game, or download a prototype/alpha build of the next version.
-
 **-connect \<hostname:port\>**  
   Start the game and immediately join an ENET multiplayer room or level.
 
