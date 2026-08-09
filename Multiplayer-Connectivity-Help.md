@@ -2,7 +2,7 @@
 
 KeeperFX uses **UDP port 5556** by default, it automatically tries UDP hole punching, NAT-PMP, UPnP, and direct connections over IPv4 and IPv6.
 
-Joining a lobby is much easier than hosting a lobby. So if you're having issues:
+If multiplayer isn't working, the problem is much more likely to be on the host's network than the player who is trying to join. So if you're having issues:
 
 1. Try switching who is hosting.
 2. Try joining a known-working host player from the discord.
