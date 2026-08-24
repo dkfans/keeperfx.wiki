@@ -235,6 +235,18 @@ Every KeeperFX level needs a script file to work. This page explains how to make
 
 <details><summary>New or Modified Script commands - they will only work on alpha versions</summary><ul>
   <li><a href="#copy_creature_type"> COPY_CREATURE_TYPE </a> </li>
+  <li><a href="#display_objective-1"> DISPLAY_OBJECTIVE </a> </li>
+  <li><a href="#display_objective_with_pos-1"> DISPLAY_OBJECTIVE_WITH_POS </a> </li>
+  <li><a href="#display_information-1"> DISPLAY_INFORMATION </a> </li> 
+  <li><a href="#quick_objective-1"> QUICK_OBJECTIVE </a> </li>
+  <li><a href="#quick_objective_with_pos-1"> QUICK_OBJECTIVE_WITH_POS </a> </li>
+  <li><a href="#quick_information-1"> QUICK_INFORMATION </a> </li>
+  <li><a href="#display_message-1"> DISPLAY_MESSAGE </a> </li>
+  <li><a href="#quick_message-1"> QUICK_MESSAGE </a> </li>
+  <li><a href="#display_player_objective-1"> DISPLAY_PLAYER_OBJECTIVE </a> </li>
+  <li><a href="#display_player_objective_with_pos-1"> DISPLAY_PLAYER_OBJECTIVE_WITH_POS </a> </li>
+  <li><a href="#quick_player_objective-1"> QUICK_PLAYER_OBJECTIVE </a> </li>
+  <li><a href="#quick_player_objective_with_pos-1"> QUICK_PLAYER_OBJECTIVE_WITH_POS </a> </li>
 </ul></details>
 
 <details><summary>Deprecated</summary><ul>
@@ -3854,6 +3866,132 @@ Where:
 [name] - The name of the creature to add. Use this name to reference it in the script.
 
 Mapmakers can then use [SET_CREATURE_CONFIGURATION](#set_creature_configuration) to modify the stats of the new creature type.
+
+### DISPLAY_OBJECTIVE
+Displays one of the text messages from language-specific strings banks in an Objective Box. Each Objective Box replaces previous one, and cannot be removed from the messages list. It removes itself only after level is won or lost.
+```
+DISPLAY_OBJECTIVE([a],[location],[icon]*)
+```
+Where:
+
+[a] - The number of the message, assigned to it in .po or .pot translation file.
+
+[location] - [Location](#location) where the view should be centered if the player clicks on the "zoom to" icon on the Message Panel.
+
+[icon]* - Alternative icon to display as the event button. Leave this out to show the default `?`-button. Alternatives are [available](https://github.com/dkfans/FXInfo/wiki/Gui2-icons-with-IDs), and it also accepts names of custom icons.
+
+### DISPLAY_OBJECTIVE_WITH_POS
+Displays one of the text messages from language-specific strings banks in an Objective Box. Each Objective Box replaces previous one, and cannot be removed from the messages list. It removes itself only after level is won or lost.
+```
+DISPLAY_OBJECTIVE_WITH_POS([a],[subtile_x],[subtile_y],[icon]*)
+```
+Where:
+
+[a] - The number of the message, assigned to it in .po or .pot translation file.
+
+[subtile_x],[subtile_y] - Coordinates of the map area to view when eye icon is clicked. In subtiles (range is 1..254 on default sized map).
+
+[icon]* - Alternative icon to display as the event button. Leave this out to show the default `?`-button. Alternatives are [available](https://github.com/dkfans/FXInfo/wiki/Gui2-icons-with-IDs), and it also accepts names of custom icons.
+
+### DISPLAY_INFORMATION
+Displays one of the text messages from language-specific strings banks in an Information Box. Each Information Box stacks over previous messages, and can be removed by right clicking. It disappears automatically some time after has been read.
+```
+DISPLAY_INFORMATION([a],[location],[icon]*)
+```
+Where:
+
+[a] - The number of the message, assigned to it in .po or .pot translation file.
+
+[location] - [Location](#location) where the view should be centered if the player clicks on the "zoom to" icon on the Message Panel.
+
+[icon]* - Alternative icon to display as the event button. Leave this out to show the default `i`-button. Alternatives are [available](https://github.com/dkfans/FXInfo/wiki/Gui2-icons-with-IDs), and it also accepts names of custom icons.
+
+### QUICK_OBJECTIVE
+Works like [DISPLAY_OBJECTIVE](#display_objective), but instead of using a string from translations, allows to type it directly.
+```
+QUICK_OBJECTIVE([a],["message"],[location]*,[icon]*)
+```
+Parameters have the same meaning as in [QUICK_INFORMATION](#quick_information) command.
+
+### QUICK_OBJECTIVE_WITH_POS
+Works like DISPLAY_OBJECTIVE_WITH_POS, but instead of using a string from translations, allows to type it directly.
+```
+QUICK_OBJECTIVE_WITH_POS([a],["message"],[subtile_x],[subtile_y],[icon]*)
+```
+Parameters have the same meaning as in [QUICK_INFORMATION](#quick_information) command.
+
+### QUICK_INFORMATION
+  Works like [DISPLAY_INFORMATION](#display_information), but instead of using a string from translations, allows to type it directly.
+```
+QUICK_INFORMATION([a],["message"],[location]*,[icon]*)
+```
+Where:
+
+[a] -  Message slot selection. There are 256 quick message slots, and each message you're making should use a different one. Using one message slot twice will lead to the first message being lost.
+
+["message"] -  The message string to be shown in a box. Message length may be up to 1024 characters.
+
+[location] - [Location](#location) where the view should be centered if the player clicks on the "zoom to" eye-icon on the Message Panel. ALL_PLAYERS disables the icon, or leave it empty.
+
+[icon]* - Alternative icon to display as the event button. Leave this out to show the default `i`-button. Alternatives are [available](https://github.com/dkfans/FXInfo/wiki/Gui2-icons-with-IDs), and it also accepts names of custom icons.
+
+### DISPLAY_MESSAGE
+Displays one of the text messages from language-specific strings banks as a chat message, with a specific unit or player shown as the sender. It disappears automatically after some time.
+```
+DISPLAY_MESSAGE([a], [icon])
+```
+Where:
+
+[a] - The number of the message, assigned to it in .po or .pot translation file.
+
+[icon] - The name of the player, creature, creature spell, Keeper power, creature instance, room, or creature query panel icon that is shown as the sender of the message, as named in their respective .cfg file. Accepts `None` for no icon. Also allows [numbers](https://github.com/dkfans/FXInfo/wiki/Gui2-icons-with-IDs) and names of [custom icons](https://github.com/dkfans/keeperfx/wiki/Adding-or-using-Custom-images).
+
+### QUICK_MESSAGE
+  Works like [DISPLAY_MESSAGE](#display_message), but instead of using a string from translations, allows to type it directly.
+```
+QUICK_MESSAGE([a], "[message]", [icon])
+```
+Where:
+
+[a] -  Message slot selection. There are 50 quick message slots, and each message you're making should use a different one. Using one message slot twice will lead to the first message being lost.
+
+[message] -  The message string to be shown in a box. Message length may be up to 1024 characters.
+
+[icon] - The name of the player, creature, creature spell, Keeper power, creature instance, room, or creature query panel icon that is shown as the sender of the message, as named in their respective .cfg file. Accepts `None` for no icon. Also allows [numbers](https://github.com/dkfans/FXInfo/wiki/Gui2-icons-with-IDs) and names of [custom icons](https://github.com/dkfans/keeperfx/wiki/Adding-or-using-Custom-images).
+
+### DISPLAY_PLAYER_OBJECTIVE
+Same as DISPLAY_OBJECTIVE(#display_objective), but is only displayed for one player. Useful for multiplayer maps.
+```
+DISPLAY_PLAYER_OBJECTIVE([a],[player],[location],[icon]*)
+```
+Where:
+
+[a] - The number of the message, assigned to it in .po or .pot translation file.
+
+[player] - The player who gets the objective.
+
+[location] - [Location](#location) where the view should be centered if the player clicks on the "zoom to" icon on the Message Panel.
+
+[icon]* - Alternative icon to display as the event button. Leave this out to show the default `?`-button. Alternatives are [available](https://github.com/dkfans/FXInfo/wiki/Gui2-icons-with-IDs), and it also accepts names of custom icons.
+
+### DISPLAY_PLAYER_OBJECTIVE_WITH_POS
+Same as DISPLAY_OBJECTIVE_WITH_POS(#display_objective_with_pos), but is only displayed for one player. Useful for multiplayer maps.
+```
+DISPLAY_PLAYER_OBJECTIVE_WITH_POS([a],[player],[subtile_x],[subtile_y],[icon]*)
+```
+
+### QUICK_PLAYER_OBJECTIVE
+Same as [QUICK_OBJECTIVE](#quick_objective), but is only displayed for one player. Useful for multiplayer maps.
+```
+QUICK_PLAYER_OBJECTIVE([a],[player],["message"],[location]*,[icon]*)
+```
+
+### QUICK_PLAYER_OBJECTIVE_WITH_POS
+Same as [QUICK_OBJECTIVE_WITH_POS](#quick_objective_with_pos), but is only displayed for one player. Useful for multiplayer maps.
+```
+QUICK_PLAYER_OBJECTIVE_WITH_POS([a],[player],["message"],[subtile_x],[subtile_y],[icon]*)
+```
+
 
 ## Deprecated
 ### SET_CREATURE_STRENGTH
