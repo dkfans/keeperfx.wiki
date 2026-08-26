@@ -3484,7 +3484,7 @@ Positive numbers are [Effects](https://github.com/dkfans/keeperfx/blob/master/sr
 
 [location] - The [location](#location) where the view should be centered if the player clicks on the "zoom to" icon on the Message Panel.
 
-[height]* - The z-position of the effect. However, when using `-41` as the 'effect' parameter, this is the gold amount displayed instead.
+[height]* - The z-position of the effect, where 1 cube of height is equal to a value of 256. However, when using `-41` as the 'effect' parameter, this is the gold amount displayed instead. 
 
 ### CREATE_EFFECT_AT_POS
 Create an Effect at a subtile.
@@ -3495,7 +3495,7 @@ CREATE_EFFECT_AT_POS([effect],[subtile_x],[subtile_y],[height]*)
 
 [subtile_x],[subtile_y] - Coordinates of area center point. In subtiles (range is 1..254 on a normal sized map).
 
-[height]* - The z-position of the effect. However, when using `-41` as the 'effect' parameter, this is the gold amount displayed instead.
+[height]* - The z-position of the effect, where 1 cube of height is equal to a value of 256. However, when using `-41` as the 'effect' parameter, this is the gold amount displayed instead.
 
 ### CREATE_EFFECTS_LINE
 Spawns an effect multiple times, forming a line.
