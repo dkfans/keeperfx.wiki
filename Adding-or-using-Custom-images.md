@@ -64,4 +64,8 @@ Lens overlays are specified in a `lenses.json` file, mists in a `mists.json`. Th
 As for the overlay/mist image, this would be an in-palette png up to 4096*4096 pixels in size. The image will be stretched to the players viewport.
 To use them, specify the name in `lenses.cfg`.
 
+#### Custom landview ensigns
+
+Custom ensigns are also possible. They are specified in a `ensigns.json`, and they hold a `name` and a list of images under `file`. Use [bundled ensigns](https://github.com/dkfans/FXGraphics/tree/main/landviewdattabs/landview_ensign) as an example.
+Try using the same colors as the default campaign ensigns for optimal color use, but otherwise the game will try to convert it to the best colors within the palette. Check each variation of your landview, since each one gets their own palette.
 
