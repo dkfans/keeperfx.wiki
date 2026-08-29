@@ -247,6 +247,7 @@ Every KeeperFX level needs a script file to work. This page explains how to make
   <li><a href="#display_player_objective_with_pos-1"> DISPLAY_PLAYER_OBJECTIVE_WITH_POS </a> </li>
   <li><a href="#quick_player_objective-1"> QUICK_PLAYER_OBJECTIVE </a> </li>
   <li><a href="#quick_player_objective_with_pos-1"> QUICK_PLAYER_OBJECTIVE_WITH_POS </a> </li>
+  <li><a href="#set_level_ensign"> SET_LEVEL_ENSIGN</a> </li>
 </ul></details>
 
 <details><summary>Deprecated</summary><ul>
@@ -3992,6 +3993,15 @@ Same as [QUICK_OBJECTIVE_WITH_POS](#quick_objective_with_pos), but is only displ
 QUICK_PLAYER_OBJECTIVE_WITH_POS([a],[player],["message"],[subtile_x],[subtile_y],[icon]*)
 ```
 
+### SET_LEVEL_ENSIGN
+Modifies the ensign (the flag you click to start a level) on the campaign landview. 
+```
+SET_LEVEL_ENSIGN([level_number],[ensign])
+```
+
+[level_number] - Any number as found on SINGLE_LEVELS, BONUS_LEVELS or EXTRA_LEVELS in the currect campaign config.
+
+[ensign] - The new ensign to display. Values are DEFAULT, TUTORIAL, SINGLE, BONUS, FULL_MOON, NEW_MOON for the bundled ensigns, or a custom name for a [custom ensign](https://github.com/dkfans/keeperfx/wiki/Adding-or-using-Custom-images#custom-landview-ensigns). Set to RESET to restore to the value in the campaign config.
 
 ## Deprecated
 ### SET_CREATURE_STRENGTH
