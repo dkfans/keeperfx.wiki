@@ -247,6 +247,7 @@ Every KeeperFX level needs a script file to work. This page explains how to make
   <li><a href="#display_player_objective_with_pos-1"> DISPLAY_PLAYER_OBJECTIVE_WITH_POS </a> </li>
   <li><a href="#quick_player_objective-1"> QUICK_PLAYER_OBJECTIVE </a> </li>
   <li><a href="#quick_player_objective_with_pos-1"> QUICK_PLAYER_OBJECTIVE_WITH_POS </a> </li>
+  <li><a href="#trigger_action_point"> TRIGGER_ACTION_POINT </a> </li>
   <li><a href="#set_level_ensign"> SET_LEVEL_ENSIGN</a> </li>
 </ul></details>
 
@@ -3992,6 +3993,17 @@ Same as [QUICK_OBJECTIVE_WITH_POS](#quick_objective_with_pos), but is only displ
 ```
 QUICK_PLAYER_OBJECTIVE_WITH_POS([a],[player],["message"],[subtile_x],[subtile_y],[icon]*)
 ```
+
+### TRIGGER_ACTION_POINT
+Set an action point as triggered for a player.
+```
+TRIGGER_ACTION_POINT([action point],[player]*)
+```
+Where:
+
+[action point] - Action Point number. See [Action points](#action-points) section for more information.
+
+[player]* - Optional value, triggers the Action Point only for the player name mentioned, or all players if left empty.
 
 ### SET_LEVEL_ENSIGN
 Modifies the ensign (the flag you click to start a level) on the campaign landview. 
