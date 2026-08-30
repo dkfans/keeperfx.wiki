@@ -68,4 +68,5 @@ To use them, specify the name in `lenses.cfg`.
 
 Custom ensigns are also possible. They are specified in a `ensigns.json`, and they hold a `name` and a list of images under `file`. Use [bundled ensigns](https://github.com/dkfans/FXGraphics/tree/main/landviewdattabs/landview_ensign) as an example.
 Try using the same colors as the default campaign ensigns for optimal color use, but otherwise the game will try to convert it to the best colors within the palette. Check each variation of your landview, since each one gets their own palette.
+Put them on `ENSIGN = ` in the .lof file or in the campaign config file.
 
