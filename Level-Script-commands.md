@@ -513,7 +513,7 @@ COMBAT, LAST_DEATH_EVENT, and CTA can be used without brackets to get the human 
 
 Variables are names that have a number associated with them, e.g. the MONEY variable contains the amount of gold that player has. Most variables in Dungeon Keeper are individual to each player and are constantly updated with the correct information. Some, such as the FLAGS (see [SET_FLAG](#set_flag) command for more information) need to be created and updated by the script.
 
-The following variables are used by Dungeon Keeper FX:
+Usable variable names are the type names of Creatures, Traps, Doors, Powers and Rooms. On top of that, the following variables are available:
 
 | *variable* | *description* |
 |:------- |:---------------- |
