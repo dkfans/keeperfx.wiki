@@ -2913,9 +2913,9 @@ Where:
 
 [player] - The player’s name, e.g. PLAYER1. See [Players](#players) section for more information.
 
-[creature] - The creature name, e.g. SKELETON.
+[creature] - The creature name, e.g. SKELETON. Also accepts ANY_CREATURE.
 
-[max experience] - The maximum experience level for that creature. The highest and default maximum experience level of any creature is 10, but setting it to 10 with this command has influence on the game - it prevents creatures from transforming when they reach level 10 and are still training.
+[max experience] - The maximum experience level for that creature. Setting this to 10 prevents creatures from training higher than 10 and transforming. Setting this to 0 allows creatures to train further and transform.
 
 Example:
 ```
