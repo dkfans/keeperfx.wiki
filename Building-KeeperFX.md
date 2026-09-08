@@ -2,11 +2,9 @@
 
 If you find any step in this guide unclear, seek out help on the [discord](https://discord.gg/zKTjfDh).
 
-## Table of Contents
-
 **Choose your platform:**
-- [Building on Linux](#building-on-linux) - Native Linux development
-- [Building on Windows](#building-on-windows-wsl-method) - Using WSL (Windows Subsystem for Linux)
+- [Build on Linux](#build-on-linux)
+- [Build on Windows](#build-on-windows-wsl-method)
 
 **Optional tools and guides:**
 - [Using Visual Studio Code](#using-visual-studio-code-optional) - IDE setup (optional but recommended)
@@ -20,7 +18,7 @@ If you find any step in this guide unclear, seek out help on the [discord](https
 ### 1. Install KeeperFX Alpha
 Update your game installation to the [latest alpha patch](https://keeperfx.net/downloads). Without the latest files, the game will encounter issues when launching the compiled executable.
 
-## Building on Linux
+## Build on Linux
 
 ### 1. Install Required Packages
 
@@ -82,12 +80,12 @@ The compiled files will be in the `/bin/` sub-directory. Copy these files to you
 - **Missing dependencies**: Re-run the package installation commands from step 1
 - **Compiler too old**: Ensure you're using a recent Ubuntu version with GCC 13+
 
-## Building on Windows (WSL Method)
+## Build on Windows (WSL Method)
 
 ### 1. Set Up WSL Environment
 
 **For New Installations:**
-Open a command prompt as administrator and install WSL with Ubuntu:
+Open a command prompt as administrator and install WSL:
 ```cmd
 wsl --install
 ```
@@ -195,18 +193,16 @@ Download and install [Visual Studio Code](https://code.visualstudio.com/).
 **For Windows/WSL users:**
 1. Open VSCode
 2. Click `File -> Open Folder` and select your `keeperfx` directory
-3. When prompted, select your game's `keeperfx.exe` executable
-4. A `launch.json` file will be created in `/.vscode/`
-5. Navigate to `/.vscode/` in VSCode's Explorer tab and open `launch.json`
-6. Modify the `"args"` section to set the map and campaign/mappack you wish to load immediately upon game launch
-7. The `"cwd"` field is your game directory where the compiled executable will be copied to
+3. Press `F5` and select your Dungeon Keeper game directory when prompted
+4. VSCode creates a junction at `.vscode/game` and uses it as the launch and copy destination
 
 **For Linux users:**
-1. Open VSCode  
+1. Open VSCode
 2. Click `File -> Open Folder` and select your `keeperfx` directory
-3. A `linuxscript.sh` file will be created in `/.vscode/`
-4. Open `linuxscript.sh` and update the `game_directory` path to your KeeperFX game installation
-5. Modify the `game_arguments` section to set the map and campaign/mappack you wish to load immediately upon game launch
+3. Press `F5` and enter your Dungeon Keeper game directory in the terminal when prompted
+4. VSCode creates a symbolic link at `.vscode/game` and uses it as the launch and copy destination
+
+The first build also creates `.vscode/compile_settings.cfg` with a debug build and automatic parallel compilation enabled.
 
 ### 3. Install Recommended Extensions
 
@@ -214,19 +210,15 @@ In VSCode, click the Extensions tab (located on the left side), search for `@rec
 
 ### 4. Configure Launch Settings
 
-**Windows (`launch.json`):**
-- Modify the `"args"` section to set startup map/campaign
-- Set `"cwd"` to your game directory path
+The launch configuration is stored under `"launch"` in `.vscode/settings.json`. Modify its `"args"` array to set the startup map, campaign or other command-line options. The `"program"` and `"cwd"` fields already use the `.vscode/game` link and normally should not be changed.
 
-**Linux (`linuxscript.sh`):**
-- Update `game_directory` to your KeeperFX installation path
-- Modify `game_arguments` for startup options
+Press `Ctrl+Shift+B` to run the **Configure build** task and select a debug mode. This updates `.vscode/compile_settings.cfg`; it does not compile the game. You can also edit that file to set `MAKE_JOBS` to a specific number of jobs or set `HEAVYLOG=1`.
 
 ### 5. Compile and Debug
 
 **Compile:**
-- Windows: Press `F5`
-- Linux: Press `Ctrl+Shift+B`
+- Press `F5` on Windows or Linux to compile, copy the files to `.vscode/game` and launch the game under the debugger
+- To compile and copy without launching, run the **Compile, Copy Files** task from `Terminal -> Run Task`
 
 **Debugging:**
 - Windows: After a crash, the executable will freeze for debugging and you'll need to press `Shift+F5` or hit `F5` twice to exit the game
@@ -235,25 +227,20 @@ In VSCode, click the Extensions tab (located on the left side), search for `@rec
 
 ### 6. VSCode File Management
 
-The files `settings.json`, `launch.json`, and `linuxscript.sh` in `/.vscode/` can be deleted to reset to defaults - they'll be recreated from templates when you restart VSCode. Git won't track any modifications to files inside `/.vscode/`.
+`.vscode/settings.json`, the build tasks and their scripts are tracked project files. The generated `.vscode/game` link and `.vscode/compile_settings.cfg` are ignored by Git. Delete the game link to select a different game directory on the next build, or delete the compile settings file to restore its defaults on the next build.
 
 ## Development Tips
 
 ### Faster Development
-In `keeperfx.cfg`, set:
-```
-DISABLE_SPLASH_SCREENS=TRUE
-SKIP_HEART_ZOOM=TRUE
-```
+Use the `-skipheartzoom` launch argument to skip the introductory zoom to the player's Dungeon Heart when a level starts.
 
 ### Quick Exit
 Press `Alt+F4` to instantly close the game.
 
 ### Compilation Speed
 - Initial compilation takes longer
-- Subsequent builds are much faster  
-- Header file changes (`.h/.hpp`) can slow compilation
-- If you have the RAM for it, use the `-j` argument for faster compilation. Like so: `wsl make -j all`
+- Subsequent builds reuse dependency information, cached objects and precompiled headers
+- Standard and heavy-log builds have separate object files, so switching between them does not require a clean build
 
 ## Debugging and Logging
 
@@ -296,10 +283,11 @@ Get-Content keeperfx.log -Wait
 
 | Command | Description |
 |:--------|:------------|
-| `make all` | Clean if necessary, then build standard release |
-| `make standard` | Build standard release binaries |
-| `make heavylog` | Build release with extensive logging |
-| `make clean` | Remove files from previous builds |
+| `make all` | Build the standard executable and report the elapsed build time |
+| `make standard` | Build `bin/keeperfx.exe` |
+| `make heavylog` | Build `bin/keeperfx_hvlog.exe` with extensive logging |
+| `make clean-build` | Remove game build outputs while keeping tools, dependencies and packages |
+| `make clean` | Remove game outputs, tools, external libraries and package outputs |
 | `make package` | Compress binaries into 7z archive |
 | `make pkg-languages` | Generate text strings from translations |
 | `make pkg-gfx` | Generate all graphics files from PNGs |
