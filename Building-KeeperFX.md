@@ -6,16 +6,14 @@ If you find any step in this guide unclear, seek out help on the [discord](https
 - [Build on Linux](#build-on-linux)
 - [Build on Windows](#build-on-windows-wsl-method)
 
-**Optional tools and guides:**
-- [Using Visual Studio Code](#using-visual-studio-code-optional) - IDE setup (optional but recommended)
-- [Development Tips](#development-tips) - Faster builds and shortcuts
-- [Debugging and Logging](#debugging-and-logging) - Debug tools and logging
-- [Make Commands Reference](#make-commands-reference) - Complete list of build commands
-- [Troubleshooting](#known-issues-and-solutions) - Common issues and solutions
+**Optional guides:**
+- [Visual Studio Code Setup](#using-visual-studio-code-optional)
+- [Faster Builds and Shortcuts](#development-tips)
+- [Debugging Tools and Logging](#debugging-and-logging)
+- [Build Commands Reference](#make-commands-reference)
+- [Troubleshooting](#known-issues-and-solutions)
 
 ## Prerequisites
-
-### 1. Install KeeperFX Alpha
 Update your game installation to the [latest alpha patch](https://keeperfx.net/downloads). Without the latest files, the game will encounter issues when launching the compiled executable.
 
 ## Build on Linux
