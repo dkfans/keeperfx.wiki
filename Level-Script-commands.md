@@ -248,6 +248,7 @@ Every KeeperFX level needs a script file to work. This page explains how to make
   <li><a href="#quick_player_objective-1"> QUICK_PLAYER_OBJECTIVE </a> </li>
   <li><a href="#quick_player_objective_with_pos-1"> QUICK_PLAYER_OBJECTIVE_WITH_POS </a> </li>
   <li><a href="#display_variable_with_label"> DISPLAY_VARIABLE_WITH_LABEL </a> </li>
+  <li><a href="#hide_variable-1"> HIDE_VARIABLE </a> </li>
   <li><a href="#trigger_action_point"> TRIGGER_ACTION_POINT </a> </li>
   <li><a href="#set_level_ensign"> SET_LEVEL_ENSIGN</a> </li>
 </ul></details>
@@ -4009,6 +4010,13 @@ Where:
 
 [icon]* - Accepts an icon number or the name of a custom icon. If left blank it will automatically select an appropriate label when available.
 
+### HIDE_VARIABLE
+Hides the variables that has been made visible with [DISPLAY_VARIABLE](#display_variable) and [DISPLAY_VARIABLE_WITH_LABEL](#display_variable_with_label)
+```
+HIDE_VARIABLE([player]*,[variable]*)
+```
+
+Without the optional parameters it will hide everything.
 
 ### TRIGGER_ACTION_POINT
 Set an action point as triggered for a player.
