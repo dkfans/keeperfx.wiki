@@ -8,9 +8,10 @@ If players are having trouble joining your lobby, the problem is much more likel
 2. Try joining a known-working host player from the discord.
 3. Open the host's router settings and manually port-forward **UDP 5556** in the IPv4 section. Alternatively, enable NAT-PMP or UPnP in the host's router.
 4. Be sure to use the same [KeeperFX version](https://keeperfx.net/downloads) on every computer.
-5. Visit [test-ipv6.com](https://test-ipv6.com/) to check whether the host has working IPv6 internet access, IPv6 sometimes just needs to be enabled in the router settings.
-6. IPv6 may allow hosting without IPv4 port forwarding, but both the router firewall and PC firewall must have exceptions for KeeperFX.
-7. Restart KeeperFX after changing network settings.
+5. Turn off VPNs.
+6. Visit [test-ipv6.com](https://test-ipv6.com/) to check whether the host has working IPv6 internet access, IPv6 sometimes just needs to be enabled in the router settings.
+7. IPv6 may allow hosting without IPv4 port forwarding, but both the router firewall and PC firewall must have exceptions for KeeperFX.
+8. Restart KeeperFX after changing network settings.
 
 KeeperFX uses a matchmaking master server to introduce players, then attempts a direct UDP connection over IPv4 or IPv6; the server does not relay game traffic. Online lobby discovery requires HTTPS/WebSocket access to `matchmaking.keeperfx.workers.dev`, while IPv4 hole punching also uses UDP 19302 to `stun.l.google.com`. Firewalls, DNS filters, routers, and restricted networks can block these services or UDP hole punching.
 
