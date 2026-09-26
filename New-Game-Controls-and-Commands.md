@@ -83,11 +83,14 @@ Completely new commands added by KeeperFX and hidden key combinations that were 
   option, which may be set to 'PNG' or 'BMP'.
 
 #### Make and replay packet file
-  These functions can be only enabled by command line
-  parameters. You can make a packet file which contains
-  the replay with '-packetsave' command, and then play it
-  with '-packetload'. When in the replay, you may always
-  take over control by pressing Alt+T, or exit with Alt+X.
+  This function is available through the launcher or can
+  be only enabled by command line parameters.
+  You can make a packet file which contains the replay with
+ '-packetsave' command, and then play it with '-packetload'.
+  When in the replay, you may always take over control by 
+  pressing Alt+T, or exit with Alt+X.
+  For a Multiplayer packet, press (shift +) Tab to switch
+  between players.
 
 #### Taunt
   In the original game you could press Alt+F1 to Alt+F8
