@@ -1,132 +1,115 @@
 ## Introduction
 
-Completely new commands added by KeeperFX and hidden key combinations that were already in the original game.
+Commands added by KeeperFX and useful controls inherited from Dungeon Keeper. This guide describes the current source in this checkout, including changes that may not be in older releases.
+
+The keys below are the defaults. Most named actions can be rebound in the 'Define keys' menu, including camera controls, screenshots, fast-forward, minimap zoom and teleport destinations. Saved bindings may differ from these defaults.
 
 ## KeeperFX specific commands
 
-#### Pick up strongest/weakest unit
-  Hold 'Ctrl' when picking up a unit from the menu to pick up the strongest one. Hold 'Shift' when clicking to pick up the weakest units. Do this but right click instead to zoom towards the unit. Without a modifier it 'rotates' and gives you all units. Now works on any number/button in the menu.
+#### Pick up highest/lowest-level creature
+  Hold Ctrl when left-clicking a creature portrait or activity count in the sidebar to pick up the highest-level eligible creature. Hold Shift to pick up the lowest-level one. Use the same modifiers with a right-click to zoom to the creature instead. Without a modifier, repeated clicks cycle through eligible creatures in that category. These controls also work on the wandering, working and fighting totals.
+
+#### Undo pickup
+  Press Backspace to return the first thing in your hand to its previous position, if it can be dropped there.
 
 #### Toggle sidebar
-  The menu can be hidden and unhidden by pressing 'Ctrl+TAB'.
+  Press Tab to hide or show the sidebar. Esc closes an open menu, shows the interface if it is hidden, or opens the options menu otherwise.
 
 #### Zoom camera
-  In addition to the default zoom controls ([zoom]+arrow up/down) it's possible to use [zoom]+W/S. The default [zoom] key is 'Ctrl'. It's also possible to scroll the mouse wheel.
+  Use Home/End or the mouse wheel to zoom in/out. In isometric view, holding the camera rotate modifier (default Ctrl) and pressing Up/Down or W/S also zooms in/out. Ctrl+Left/Right or Ctrl+A/D rotates the camera; Delete/Page Down rotate it directly. Hold Shift to move the camera faster.
+
+#### Tilt camera
+  In isometric view, use Shift+Page Up and Shift+Page Down to adjust the camera tilt. Shift+Insert resets it.
 
 #### Scroll lists
-  Use the mouse wheel to scroll up and down lists. Scrolling the creature list is done by holding 'Shift' while scrolling, as to not zoom the camera. Several lists can also be scrolled by using the arrow up/down keys.
+  Use the mouse wheel to scroll lists, including the creature list, load/save menus and resurrect/transfer creature lists. The creature list scrolls when the pointer is over the bottom part of the sidebar, or when you hold the camera speed modifier (default Shift). Several frontend lists also support Up/Down.
 
 #### Scroll message
-  Hold Ctrl and scroll the mouse wheel to scroll the ingame objective messages and battle menu.
+  Hold the camera rotate modifier (default Ctrl) and scroll the mouse wheel to scroll an open objective message or cycle through battles in the battle menu.
 
 #### Change game speed
-  This function is also available in original DK, but here it's a bit enhanced. The engine displays 20 frames per second, and normally does one
-  game turn per frame. This function decouples this connection and skips frames from being displayed, allowing for more game turns per second and 
-  thus causing the game to go faster.
-  To increase the number of game turns per second press Ctrl+'+' from numpad section of your keyboard, or Ctrl+'=' from the alphanumeric field.
-  Pressing it more than once will skip more frames which will result in even greater increase in speed.
-  To cancel the effect, press Ctrl+'-' as many times as you pressed Ctrl+'+' before.
+  Press Ctrl+numpad '+' to increase fast-forward, or Ctrl+numpad '-' to decrease it. Ctrl+'=' and Ctrl+'-' on the main keyboard also work. The speed increases through x2, x4, x8 and further doubling steps up to the x512 setting; decreasing from x2 returns to normal speed. The maximum setting runs as fast as possible outside multiplayer. Actual speed depends on performance and, in multiplayer, synchronization with the other players. Network spectators cannot change fast-forward.
+  Simulation turns and displayed frames are separate; the game is no longer limited to displaying one frame per game turn.
 
 #### Snap camera to angle
-  Pressing the middle mouse button will rotate the camera straight north. Unless the camera is already pointing either directly north, east, south or west, in which case the camera will do a 180 degree flip. Do it while holding 'Shift' to rotate 45 degrees clockwise or 'Ctrl' to rotate 45 degrees counter clockwise.
+  In isometric view, press the middle mouse button to face north. If the camera already faces north, east, south or west, it flips 180 degrees instead. Shift+middle-click snaps to the next 45-degree angle clockwise; Ctrl+middle-click snaps counterclockwise. In front view, an unmodified middle-click switches between north and south, while Shift/Ctrl+middle-click rotate in opposite directions.
 
 #### One-Click-Build
-  Holding shift while building will automatically fill the entire space, when selling to sell an entire room, and when marking it allows you to drag (in different ways when using Right or Left Mouse buttons). Hold Ctrl to build/sell a large square room, or mark a large square space. While holding either Shift or Ctrl, scroll the mouse to increase/decrease the size. When building bridges, hold Shift/Ctrl and drag the mouse across lava/water to create a large bridge. The keys can be changed in the define key menu.
+  Hold Shift while building a room to detect and fill the available space, or while selling to sell an entire room. While marking digging, Shift switches between the two marking modes: drag a rectangle or paint tiles.
+  Hold Ctrl to build, sell or mark a square area. With Ctrl held, scroll down to increase its size or up to decrease it. While holding Shift to build a room, the wheel changes how far automatic detection may extend through gold or rock; it does not set a square size. Holding a numpad digit from 2 to 9 also selects a fixed square size.
+  When building bridges, hold Shift or Ctrl and drag to paint a bridge across suitable terrain. These modifiers and size controls can be changed in 'Define keys'.
 
 #### Drag build
-  When building or selling rooms, simply drag the mouse across the room to mark an entire rectangle which will be filled with room or sold. Works for bridges too in an L-shape.
+  Without a building modifier, hold the left mouse button and drag to preview a rectangle, then release to build or sell it. Bridges use an L-shaped path.
 
 #### Toggle message
-  A new key [toggle message] has been introduced, it has a default value of 'E' but can be configured from the 'define keys' menu. It deletes the message currently active, and if there's none active opens the most recent one instead.
+  Press the toggle message key (default E) to dismiss the active event message. If none is open, it opens the most recent available event instead.
 
 #### Open battle menu
-  Pressing the [fight] key, default F, zooms you to the ongoing battle. Pressing Shift+[fight] will open/close the battle menu instead.
+  Press the fight key (default F) to zoom to an ongoing battle. Hold the camera speed modifier (default Shift) and press the fight key to open or close a battle event panel when a battle event is available.
 
 #### Change menu page in possession
-  During possession view the stat pages of the creature by scrolling the mouse wheel down or up. It's also possible to press the [Query] key (default: Q) or the [Toggle message]  key (default: E)
+  During possession, use the mouse wheel to cycle through the creature's information pages. The query key (default Q) moves to the previous page and the toggle message key (default E) moves to the next page. Number keys select the creature's available abilities and can switch to the page containing that ability.
 
 #### Pick up gold pile
-  Hold Ctrl when picking up gold from the treasure room, to pick up the entire pile in one go.
+  Hold the camera rotate modifier (default Ctrl) when picking up gold from a treasury to take the entire gold hoard in one go.
 
 #### Precision drop/sell
-  Hold alt to see a small boundbox that shows exactly where to drop units. This mode also enables you to sell a single trap on a slab with multiple traps. With a custom rule set it's possible to place multiple traps on a tile.
+  Hold the precision drop/sell key (default Alt) to target a single subtile when dropping creatures or selling traps. The smaller outline shows the target area. This is useful on custom maps that allow multiple traps on one slab.
 
 #### Possession alternate actions
-  Hold the possession shortcut in possession (default Shift) to reinforce instead of digging. Or when you are on a room to steal, to dig instead.
+  When using a possessed imp's dig ability, hold the possession modifier (default Shift) to reinforce an eligible wall instead of digging. When standing on a room the imp would otherwise claim, hold it to dig instead.
 
 #### Possession pick-up information
-  Use the Precision drop/sell key (default Alt) when looking at an object you can pick up in possession to get info about it.
+  With the possessed creature's dig/pickup ability selected, hold the precision drop/sell key (default Alt) while looking at an object it can pick up to see information about it.
 
 #### Possession teleport
-  You can now press a zoom key (as defined in the define key menu, which moves the camera to a specific room or event) before teleporting as a possessed unit. For example, press Alt+W before teleporting and you'll teleport to the Workshop. You can also press / to teleport to the last place a Call to Arms flag was placed, or ; to teleport to the creature's last work room. The , key resets the destination to standard.
+  If the possessed creature has Teleport, select a destination before using the ability. Room zoom shortcuts choose a room type: for example, Alt+W selects a workshop. F selects a battle, / selects the last Call to Arms location, and ; selects the creature's last work room. Press , to restore the default lair destination. Hold left Alt when teleporting to choose the nearest room of the selected type. The destination shortcuts can be rebound in 'Define keys'.
 
 #### Zoom the zoombox on the map
-  You can - like always - press the +/- keys to change the zoom level of the minimap. Now, the zoom level of the zoombox on the minimap matches that zoom level. The +/- keys work on the map and during gameplay.
+  Use numpad '+' and '-' to change the minimap zoom level. These controls also work on the full-screen map, where the zoom box uses the minimap's zoom level.
 
 #### Open second page
-  On some custom maps there might be more content then fits the side panel buttons, like on maps with many new trap types.
-  This is when a button appears to go to a second page. Pressing the tab-number will go to the second page. Example: Traps are tab 4, press 4 to open this tab, then press 4 again to go to the second page.
+  When rooms, powers or traps/doors need a second sidebar page, a next-page button appears. Press that tab's number again to switch pages: 2 for rooms, 3 for powers, or 4 for traps/doors. For example, press 4 to open the traps/doors tab, then 4 again to switch to its other page.
 
 #### Record a movie
-  To record a FLC movie, press 'Shift+M' during the game.
-  A text "REC" will appear to inform you that recording
-  is on (the text will not be visible in recorded movie).
-  Note that only video is recorded, no sound. The movie
-  will be placed in 'SCRSHOTS' folder; you may play it
-  with "mplayer" or its clones. Note that the generated
-  file may be large.
+  Shift+M starts or stops the legacy FLC recorder. It records video without sound to 'scrshots/gameNNNN.flc', and displays 'REC' after captured frames. This recorder requires an 8-bit screen mode and software framebuffer capture; it does not support the OpenGL renderer. Files can be large.
 
 #### Make a screenshot
-  Use the 'Shift+C' keys to make screenshot. The image may
-  be written in 'Portable Network Graphics' PNG format, or Windows BMP
-  format. Format is chosen in KEEPERFX.CFG, 'SCREENSHOT='
-  option, which may be set to 'PNG' or 'BMP'.
+  Press Shift+C to save a screenshot in the 'scrshots' folder. The 'SCREENSHOT=' option in 'keeperfx.cfg' selects PNG (the default) or BMP.
 
-#### Make and replay packet file
-  This function is available through the launcher or can
-  be only enabled by command line parameters.
-  You can make a packet file which contains the replay with
- '-packetsave' command, and then play it with '-packetload'.
-  When in the replay, you may always take over control by 
-  pressing Alt+T, or exit with Alt+X.
-  For a Multiplayer packet, press (shift +) Tab to switch
-  between players.
+#### Record and watch replays
+  Games are recorded automatically by default in the 'replays' folder, under 'campaign', 'freeplay' or 'multiplayer'. In 'keeperfx.cfg', 'AUTOMATIC_REPLAYS=' enables or disables this, 'MAX_REPLAYS=' sets how many recordings to retain in each category, and 'REPLAY_MAX_SIZE=' limits their size in KB (0 means unlimited).
+  To record manually, start the game with '-packetsave <filename>'. To watch a recording, use '-packetload <filename>'. Manual recording overrides automatic recording.
+  During playback, right-click in the game view, away from menus, to cycle through players. Left-click there to switch between following the selected player's camera and controlling a free camera. Moving or zooming the camera also enters free camera mode. Tab toggles the sidebar. Opening a menu pauses playback.
+  Press Alt+T to leave replay mode and take control of the selected player, or Alt+X to close the game.
 
 #### Taunt
-  In the original game you could press Alt+F1 to Alt+F8
-  to play audio clips of the keeper saying he was the best.
-  This worked in Multiplayer too. Because Alt+F4 is commonly
-  used to close programs, this has been changed to Ctrl+F1
-  to Ctrl+F8.
+  Press Ctrl+F1 through Ctrl+F8 to send the predefined keeper taunts, including in multiplayer. These replace the original game's Alt+F1 through Alt+F8 shortcuts.
 
-#### Open Log
-  Press ~ to display the keeperfx.log file. Press ~ again to close.
-
-## Commands added or edited after the latest release
-Note: They will only work on alpha versions!
+#### Open log console
+  Press the grave accent key (backtick), usually below Esc on a US keyboard, to toggle the in-game log console, which displays recent log output.
 
 #### Open menu in possession
-  Press Shift+Esc to open the menu. You can now save your game. You can also press P to pause, then press Esc to open the menu.
+  Press Esc to open the options menu during possession. Shift is not required. You can save from this menu when saving is available, or press P to pause and then Esc to open the menu.
 
 ## Dungeon Keeper commands
 
 #### Switch Screen Resolution
-  Press Alt+R to select the next configured screen resolution.
+  Press Alt+R to select the next screen mode from 'INGAME_RES=' in 'keeperfx.cfg'.
 
-#### Drop Creatures on minimap.
+#### Drop creatures on minimap
   You can drop units directly on the minimap, in the top of the
   menu. This can be used to assign creatures to rooms or battle.
 
-#### Switch menu tabs.
-  With keys 1~5 you can switch tabs in the side panel. Press `2`
-  to open the 'room build' menu.
+#### Switch menu tabs
+  Use keys 1 through 5 to select the sidebar tabs: information, rooms, powers, traps/doors and creatures. Press 2 to open the room building menu.
 
-#### Bookmark screen position.
-  With Ctrl+1 ~ Ctrl+5 you can bookmark (remember) a screen position.
-  Press Shift+1 ~ Shift+5 to return to the stored position.
+#### Bookmark screen position
+  Press Ctrl+1 through Ctrl+5 to store one of five camera positions. Press Shift+1 through Shift+5 to return to the corresponding position.
 
 #### Disable Tooltips
-  Press F8 to disable tooltips.
+  Press F8 to toggle tooltips on or off.
 
 #### Toggle Health Flowers
   Press Alt+F to toggle health flowers for the heroes.
@@ -134,5 +117,5 @@ Note: They will only work on alpha versions!
 #### Close Game
   Press Alt+X to close the game.
 
-#### Enter time code into log-file
-  Press Alt+D to put a debug point in your log file.
+#### Enter turn information into log file
+  Press Alt+D to write the current game turn and requested turns per second to the log.
