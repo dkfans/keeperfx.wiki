@@ -81,8 +81,14 @@ The keys below are the defaults. Most named actions can be rebound in the 'Defin
 #### Record and watch replays
   Games are recorded automatically by default in the 'replays' folder, under 'campaign', 'freeplay' or 'multiplayer'. In 'keeperfx.cfg', 'AUTOMATIC_REPLAYS=' enables or disables this, 'MAX_REPLAYS=' sets how many recordings to retain in each category, and 'REPLAY_MAX_SIZE=' limits their size in KB (0 means unlimited).
   To record manually, start the game with '-packetsave <filename>'. To watch a recording, use '-packetload <filename>'. Manual recording overrides automatic recording.
-  During playback, right-click in the game view, away from menus, to cycle through players. Left-click there to switch between following the selected player's camera and controlling a free camera. Moving or zooming the camera also enters free camera mode. Tab toggles the sidebar. Opening a menu pauses playback.
-  Press Alt+T to leave replay mode and take control of the selected player, or Alt+X to close the game.
+  While watching, use the replay and spectator controls below. Opening a menu pauses playback. Press Alt+T to leave replay mode and take control of the selected player, or Alt+X to close the game.
+
+#### Replay and spectator controls
+  These controls apply both when watching a replay and when spectating a multiplayer game:
+  - TAB: hide or show the sidebar.
+  - Left-click: switch between following the selected player's camera and controlling a free camera.
+  - Right-click: cycle through the players.
+  Moving or zooming the camera also enters free camera mode.
 
 #### Taunt
   Press Ctrl+F1 through Ctrl+F8 to send the predefined keeper taunts, including in multiplayer. These replace the original game's Alt+F1 through Alt+F8 shortcuts.
