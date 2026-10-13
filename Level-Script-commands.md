@@ -201,6 +201,7 @@ Every KeeperFX level needs a script file to work. This page explains how to make
   <li><a href="#use_special_increase_level"> USE_SPECIAL_INCREASE_LEVEL </a> </li>
   <li><a href="#use_special_multiply_creatures"> USE_SPECIAL_MULTIPLY_CREATURES </a> </li>
   <li><a href="#use_special_transfer_creature"> USE_SPECIAL_TRANSFER_CREATURE </a> </li>
+  <li><a href="#use_special_steal_hero"> USE_SPECIAL_STEAL_HERO </a> </li>
   <li><a href="#set_box_tooltip"> SET_BOX_TOOLTIP </a> </li>
   <li><a href="#set_box_tooltip_id"> SET_BOX_TOOLTIP_ID </a> </li>
 </ul></details>
@@ -3446,6 +3447,20 @@ USE_SPECIAL_TRANSFER_CREATURE([player])
 ```
 
 Note that the player could - on purpose or by accident - close the menu without transferring a creature. An updated objective will close the menu. Use the CREATURES_TRANSFERRED variable (see [Variables](#variables)) to be sure a creature is transferred.
+
+### USE_SPECIAL_STEAL_HERO
+Activates the effect of a 'Steal Hero' dungeon special.
+```
+USE_SPECIAL_STEAL_HERO([player],[location],[effect]*)
+```
+Where:
+
+[player] - The name of the player who owns the creature, e.g. PLAYER1.
+
+[location] - The [location](#location) where stolen hero is created.
+
+[effect]* - The effect to spawn. Can be any effect or effect element that is in game, like the hearts that appear when healing, or the red smoke when claiming a room. When set to 0 it shows no effect, left empty it takes a standard player color specific puff.
+Positive numbers are [Effects](https://github.com/dkfans/keeperfx/blob/master/src/thing_effects.h#L56), Negative numbers are [Effect Elements](https://github.com/dkfans/keeperfx/blob/master/src/thing_effects.h#L129). Also accepts the names as provided in `effects.toml`
 
 ### SET_BOX_TOOLTIP
 Creates a custom tooltip for Custom special boxes.
