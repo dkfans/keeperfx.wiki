@@ -86,9 +86,7 @@ The keys below are the defaults. Most named actions can be rebound in the 'Defin
 #### Replay and spectator controls
   These controls apply both when watching a replay and when spectating a multiplayer game:
   - TAB: hide or show the sidebar.
-  - Left-click: switch between following the selected player's camera and controlling a free camera.
-  - Right-click: cycle through the players.
-  Moving or zooming the camera also enters free camera mode.
+  - Space: cycle through the players, or re-attach the camera.
 
 #### Taunt
   Press Ctrl+F1 through Ctrl+F8 to send the predefined keeper taunts, including in multiplayer. These replace the original game's Alt+F1 through Alt+F8 shortcuts.
