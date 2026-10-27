@@ -830,7 +830,7 @@ COMPUTER_PLAYER(PLAYER2,1)
 Example 2:
 ```
 REM On this map the heroes build rooms and can be defeated by killing their heart.
-COMPUTER_PLAYER(PLAYER_GOOD,9)
+COMPUTER_PLAYER(PLAYER_GOOD,7)
 REM And also, there are black roaming creatures on the map that belong to no dungeon and attack everybody.
 COMPUTER_PLAYER(PLAYER5,ROAMING)
 ```
