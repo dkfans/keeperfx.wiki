@@ -2264,7 +2264,7 @@ PLACE_TRAP([player],[trapname],[subtile_x],[subtile_y],[free])
 ```
 Where:
 
-[player] - The player’s name, e.g. PLAYER1, that will own the door.
+[player] - The player’s name, e.g. PLAYER1, that will own the trap.
 
 [trapname] - The name of the trap as defined in `trapdoor.cfg`.
   
