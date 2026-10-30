@@ -549,8 +549,8 @@ Usable variable names are the type names of Creatures, Traps, Doors, Powers and 
 | TIMES_TORTURED_CREATURE| The number of times player placed any creature in torture room |
 | TIMES_LEVELUP_CREATURE| The number of times a creature gained a level in the training room |
 | ACTIVE_BATTLES | The amount of battles going on for the player. Multiple creatures can be part of a single battle. |
-| BATTLES_WON | The number of battles won by that player |
-| BATTLES_LOST | The number of battles lost by that player |
+| BATTLES_WON <br> BATTLES_WON[player]| The number of battles won by that player. If a [player] is given, against that player. |
+| BATTLES_LOST <br> BATTLES_LOST[player] | The number of battles lost by that player. If a [player] is given, against that player. |
 | ROOMS_DESTROYED | The number of rooms belonging to the player which were sold or destroyed |
 | SPELLS_STOLEN | The number of spells stolen from that player |
 | TIMES_BROKEN_INTO | The number of times that players walls have been breached |
@@ -577,7 +577,7 @@ Usable variable names are the type names of Creatures, Traps, Doors, Powers and 
 | SACRIFICED[creature] | How many time a creature of a specific type is currently inside the sacrificial pool. Rewards reset it to 0 |
 | TOTAL_SCORE | The level score, based on quality of the dungeon and number of creatures |
 | TIMERx | The current value of the timer |
-| FLAGx | TThe current value of the flag |
+| FLAGx | The current value of the flag |
 | CAMPAIGN_FLAGx | The current value of the campaign flag |
 | MANAGE_SCORE | Part of level score, based on quality of the dungeon |
 | PLAYER_SCORE | The highest level score reached, only set when the level is won. Before that it is 0 |
