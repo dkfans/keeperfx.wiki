@@ -2645,7 +2645,7 @@ Where:
 - If there are two values to the attribute, use this value. If [value] was a slot, this is the first value instead.
 - If the `[attribute]` is `Powers`, `PowersLevelRequired` or `LevelsTrainValues` it is the slot number instead (so, e.g. 4).
 - If the `[attribute]` is `EntranceRoom` or `RoomSlabsRequired` it is the second argument.
-- For values with jobs and SpellImmunity, leave this empty to set [value] as the only value. Or set to 0 to remove the value from the list of values. Or set to 1 to add it to the list of values.
+- For values with jobs and SpellImmunity, leave this empty to set [value] as the only value. Or set to 0/false to remove the value from the list of values. Or set to 1/true to add it to the list of values.
 
 [value3]*
 - If the `[attribute]` is `EntranceRoom` or `RoomSlabsRequired` it is the third argument.
