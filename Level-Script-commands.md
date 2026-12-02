@@ -814,12 +814,13 @@ Player | Description
 10	| A medium computer player.
 11	| Medium aggressive computer player.
 12	| Rapid Gold Digging Computer with Imp Army.
-13	| Skirmish Defensive: Can randomly be selected on 1 player maps, turtles
-14	| Skirmish Peculiar: Can randomly be selected on 1 player maps, will build an onortodox dungeon shape
-15	| Skirmish Balanced: Can randomly be selected on 1 player maps, plays well rounded
-16	| Skirmish Rush: Can randomly be selected on 1 player maps, attacks quickly
-ROAMING | Roaming creatures that do not need a dungeon to function. PLAYER_GOOD is set to ROAMING by default
+13	| Skirmish Defensive: Can randomly be selected on 1 player maps, turtles.
+14	| Skirmish Peculiar: Can randomly be selected on 1 player maps, will build an onortodox dungeon shape.
+15	| Skirmish Balanced: Can randomly be selected on 1 player maps, plays well rounded.
+16	| Skirmish Rush: Can randomly be selected on 1 player maps, attacks quickly.
+ROAMING | Roaming creatures that do not need a dungeon to function. PLAYER_GOOD is set to ROAMING by default.
 OFF	| Turns the computer back into a zombie player, without any activity.
+HUMAN	| On multiplayer maps, makes it available for human players. Default value.
 
 Example:
 ```
